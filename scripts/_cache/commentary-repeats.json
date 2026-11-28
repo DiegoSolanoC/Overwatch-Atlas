@@ -1,0 +1,951 @@
+{
+  "report": {
+    "eventsTotal": 434,
+    "commentaryKeys": 1099,
+    "usedOnce": 1027,
+    "repeatedKeys": 72,
+    "repeatedDialogue": 71,
+    "repeatedChatter": 1,
+    "repeatedUnknown": 0,
+    "maxEventReuse": 2,
+    "totalRepeatSlots": 144
+  },
+  "repeats": [
+    {
+      "name": "100% Potable",
+      "kind": "dialogue",
+      "theaterId": "857cbae6-07c5-40d3-af8f-8c82be1df13e",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Crystal Clear",
+        "Greener Energy"
+      ],
+      "eventsJoined": "Crystal Clear · Greener Energy"
+    },
+    {
+      "name": "Agents of Helix",
+      "kind": "dialogue",
+      "theaterId": "065b039a-0696-4319-b833-e3e9c3d69f39",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Free the Phreaks",
+        "Hazardous Tactics"
+      ],
+      "eventsJoined": "Free the Phreaks · Hazardous Tactics"
+    },
+    {
+      "name": "Always Worry",
+      "kind": "dialogue",
+      "theaterId": "d322c0ab-5d11-40de-b68e-9470f8ac2ac3",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "New Blood",
+        "Shrike"
+      ],
+      "eventsJoined": "New Blood · Shrike"
+    },
+    {
+      "name": "Answer the recall",
+      "kind": "dialogue",
+      "theaterId": "28e399f1-aa14-49df-a6a0-ce0dfe278da6",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Answering the Call",
+        "Zero Hour"
+      ],
+      "eventsJoined": "Answering the Call · Zero Hour"
+    },
+    {
+      "name": "Before the Crisis",
+      "kind": "dialogue",
+      "theaterId": "96e1f389-2b35-4fa1-9d71-0eaacba132d5",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Automation",
+        "Tekhartha Zenyatta is Made"
+      ],
+      "eventsJoined": "Automation · Tekhartha Zenyatta is Made"
+    },
+    {
+      "name": "Being in Charge",
+      "kind": "dialogue",
+      "theaterId": "89d0437e-d530-449c-835c-26228ce5cf64",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Masquerade",
+        "Taking the Throne"
+      ],
+      "eventsJoined": "Masquerade · Taking the Throne"
+    },
+    {
+      "name": "Biotic Misuse",
+      "kind": "dialogue",
+      "theaterId": "230112c2-d8d6-44b9-ac3e-a0ca5fc4bfc4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Heroes Never Die",
+        "Shrike"
+      ],
+      "eventsJoined": "Heroes Never Die · Shrike"
+    },
+    {
+      "name": "Chronal Uncertainty",
+      "kind": "dialogue",
+      "theaterId": "4465d5bf-afc9-4aac-b479-5fc402e7299f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Chronal Dissociation",
+        "Lost in Time"
+      ],
+      "eventsJoined": "Chronal Dissociation · Lost in Time"
+    },
+    {
+      "name": "Curious Whales",
+      "kind": "dialogue",
+      "theaterId": "0bc90184-0893-4b57-ab89-84040aa7cc0b",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Rising Tides",
+        "The Atlantic Arcology"
+      ],
+      "eventsJoined": "Rising Tides · The Atlantic Arcology"
+    },
+    {
+      "name": "Cursed Boy",
+      "kind": "dialogue",
+      "theaterId": "34fe0783-0d09-407e-839e-417af86103c0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Cursed",
+        "Double Life"
+      ],
+      "eventsJoined": "Cursed · Double Life"
+    },
+    {
+      "name": "Dancing anxiety",
+      "kind": "dialogue",
+      "theaterId": "22a60bfc-21ac-4513-9b88-c8a7da3b6c33",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Fire Star",
+        "Satya Vaswani is Born"
+      ],
+      "eventsJoined": "Fire Star · Satya Vaswani is Born"
+    },
+    {
+      "name": "Do My Job",
+      "kind": "dialogue",
+      "theaterId": "ca8e8f5c-f353-4983-86ba-ea74ccac9635",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Recall",
+        "The Museum Assault"
+      ],
+      "eventsJoined": "Recall · The Museum Assault"
+    },
+    {
+      "name": "Domineering Beast",
+      "kind": "dialogue",
+      "theaterId": "3f461069-d276-4d23-88b4-e6d2017530a7",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Idina Troopers",
+        "Idina Unit OR15A Goes Online"
+      ],
+      "eventsJoined": "Idina Troopers · Idina Unit OR15A Goes Online"
+    },
+    {
+      "name": "Don't Blow It",
+      "kind": "dialogue",
+      "theaterId": "423daf29-d24e-430f-b6e3-4864bb45e6a7",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "The Plan",
+        "Treassure"
+      ],
+      "eventsJoined": "The Plan · Treassure"
+    },
+    {
+      "name": "Doomfist",
+      "kind": "chatter",
+      "theaterId": "chatter-doomfist",
+      "lineId": "38a8d257-315d-42a7-b150-31fdc85bce32",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Counter Meassures",
+        "Stolen Gauntlet"
+      ],
+      "eventsJoined": "Counter Meassures · Stolen Gauntlet"
+    },
+    {
+      "name": "Eager to see you",
+      "kind": "dialogue",
+      "theaterId": "0b0693c2-87b3-43af-8537-d1437b4c8cd6",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "A Great Day",
+        "Traitor"
+      ],
+      "eventsJoined": "A Great Day · Traitor"
+    },
+    {
+      "name": "Enhanced Soldiers",
+      "kind": "dialogue",
+      "theaterId": "79cc87e3-d778-421d-a586-385c55cd5a52",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Super Soldiers",
+        "The Zurich Attack"
+      ],
+      "eventsJoined": "Super Soldiers · The Zurich Attack"
+    },
+    {
+      "name": "Family Business",
+      "kind": "dialogue",
+      "theaterId": "804276aa-3759-470a-b9f0-3953452b8be4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Medical Miracles",
+        "Shared Vision"
+      ],
+      "eventsJoined": "Medical Miracles · Shared Vision"
+    },
+    {
+      "name": "Fight for All Omnics",
+      "kind": "dialogue",
+      "theaterId": "971ab2db-e171-4e4a-9215-9d532fc38dc1",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Old Friend",
+        "Uneasy Alliance"
+      ],
+      "eventsJoined": "Old Friend · Uneasy Alliance"
+    },
+    {
+      "name": "Fond of you",
+      "kind": "dialogue",
+      "theaterId": "a55b2cc0-069b-41e2-9544-b927985d6c6a",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Genesis",
+        "The Oslo Attack"
+      ],
+      "eventsJoined": "Genesis · The Oslo Attack"
+    },
+    {
+      "name": "Freeing your Servant",
+      "kind": "dialogue",
+      "theaterId": "a1f422ac-4b65-4074-8749-46c774f83ecb",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Luck of the Draw",
+        "Omnic Liberation"
+      ],
+      "eventsJoined": "Luck of the Draw · Omnic Liberation"
+    },
+    {
+      "name": "Front Row Seat",
+      "kind": "dialogue",
+      "theaterId": "386d9d6f-8cae-4bf0-ba58-360fae15744c",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "A New Empire",
+        "The Upper Hand"
+      ],
+      "eventsJoined": "A New Empire · The Upper Hand"
+    },
+    {
+      "name": "Getting a Helmet",
+      "kind": "dialogue",
+      "theaterId": "82540ec2-9297-489d-ac5a-abff00793b18",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Squire",
+        "Zero Hour"
+      ],
+      "eventsJoined": "Squire · Zero Hour"
+    },
+    {
+      "name": "Going Soft",
+      "kind": "dialogue",
+      "theaterId": "7e06494f-fd0b-415f-88c4-9687865ee188",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Missing in Action",
+        "The Museum Assault"
+      ],
+      "eventsJoined": "Missing in Action · The Museum Assault"
+    },
+    {
+      "name": "Gossiping",
+      "kind": "dialogue",
+      "theaterId": "72a84e44-342d-42f3-96cc-9ca403401f4f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Infiltration",
+        "Voslkaya Industries"
+      ],
+      "eventsJoined": "Infiltration · Voslkaya Industries"
+    },
+    {
+      "name": "Grave Wounds",
+      "kind": "dialogue",
+      "theaterId": "a67471ee-52e9-4bcc-aaab-7ad5f8100e13",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Responsability",
+        "Tipping the Balance"
+      ],
+      "eventsJoined": "Responsability · Tipping the Balance"
+    },
+    {
+      "name": "Great Potential",
+      "kind": "dialogue",
+      "theaterId": "14c7e57d-e00b-4349-b13a-9b8205153375",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Ambush",
+        "In the Wolf's Mouth"
+      ],
+      "eventsJoined": "Ambush · In the Wolf's Mouth"
+    },
+    {
+      "name": "Hard Bargain",
+      "kind": "dialogue",
+      "theaterId": "5b16ee2f-5c53-4556-969b-97f10fa25b2a",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Lindholm Style",
+        "Valkirie"
+      ],
+      "eventsJoined": "Lindholm Style · Valkirie"
+    },
+    {
+      "name": "Her own Mistakes",
+      "kind": "dialogue",
+      "theaterId": "d98a0bdf-e798-4a8d-a2ff-3cf5ad563a2f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Where Honor Lives",
+        "Yokais"
+      ],
+      "eventsJoined": "Where Honor Lives · Yokais"
+    },
+    {
+      "name": "Hit the Slopes",
+      "kind": "dialogue",
+      "theaterId": "37cff327-ee3a-4112-b60c-bcffe73d1365",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Neighborhood Hero",
+        "Together"
+      ],
+      "eventsJoined": "Neighborhood Hero · Together"
+    },
+    {
+      "name": "Hope for more",
+      "kind": "dialogue",
+      "theaterId": "5e36e108-fd1d-4d03-9248-f48d3cc8d29b",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Protector",
+        "Yokais"
+      ],
+      "eventsJoined": "Protector · Yokais"
+    },
+    {
+      "name": "Hope from our people",
+      "kind": "dialogue",
+      "theaterId": "6105a672-670a-4f22-a700-b3ffed3a8404",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Fracture",
+        "Tough Call"
+      ],
+      "eventsJoined": "Fracture · Tough Call"
+    },
+    {
+      "name": "How's Bars",
+      "kind": "dialogue",
+      "theaterId": "1371a4c9-4bdf-4a11-b089-fe9bfc9526d4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Reunion",
+        "Runs in the Family"
+      ],
+      "eventsJoined": "Reunion · Runs in the Family"
+    },
+    {
+      "name": "Illegal Activities",
+      "kind": "dialogue",
+      "theaterId": "ac7bd131-4534-4ab4-8acb-3ab1a9b03499",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Hero",
+        "Recall"
+      ],
+      "eventsJoined": "Hero · Recall"
+    },
+    {
+      "name": "In a Dream",
+      "kind": "dialogue",
+      "theaterId": "806c9495-6205-4c7e-9b2d-245f5255de6c",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Legend of the Junker Queen",
+        "Survivor"
+      ],
+      "eventsJoined": "Legend of the Junker Queen · Survivor"
+    },
+    {
+      "name": "It isn't True",
+      "kind": "dialogue",
+      "theaterId": "bee870b7-c1cf-439f-bffc-56d93a415ed0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Facing Demons",
+        "Kept in Chains"
+      ],
+      "eventsJoined": "Facing Demons · Kept in Chains"
+    },
+    {
+      "name": "Killing Machine",
+      "kind": "dialogue",
+      "theaterId": "ed3be022-7bd8-4076-b6a4-aefeccb1e1c2",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Responsability",
+        "System Reboot"
+      ],
+      "eventsJoined": "Responsability · System Reboot"
+    },
+    {
+      "name": "Knew the champ",
+      "kind": "dialogue",
+      "theaterId": "3f5f3817-2f64-442d-ad58-13b4c22f145f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Champion",
+        "Left Behind"
+      ],
+      "eventsJoined": "Champion · Left Behind"
+    },
+    {
+      "name": "Lifting",
+      "kind": "dialogue",
+      "theaterId": "2c059852-c9ad-4ce7-a8a6-3d81e27c74e8",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Busan Defense",
+        "Strongest Woman Alive"
+      ],
+      "eventsJoined": "Busan Defense · Strongest Woman Alive"
+    },
+    {
+      "name": "Like mother like daughter",
+      "kind": "dialogue",
+      "theaterId": "331c30ee-2f48-4483-91a3-32c9154652a0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Ghost",
+        "Help for the Needy"
+      ],
+      "eventsJoined": "Ghost · Help for the Needy"
+    },
+    {
+      "name": "Like the Glory Days",
+      "kind": "dialogue",
+      "theaterId": "c674759f-d87e-48d8-b10c-c2f242d2fd22",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Call to Action",
+        "The Original Strike Team"
+      ],
+      "eventsJoined": "Call to Action · The Original Strike Team"
+    },
+    {
+      "name": "Magical Healing",
+      "kind": "dialogue",
+      "theaterId": "6fb1a4c9-db00-43e6-b819-2808d4baa240",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "One with the Iris",
+        "Stone by Stone"
+      ],
+      "eventsJoined": "One with the Iris · Stone by Stone"
+    },
+    {
+      "name": "Medieval History",
+      "kind": "dialogue",
+      "theaterId": "d8c9903d-306b-44f9-b6e0-b6b79ed3ad9b",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Answering the Call",
+        "Dragon Slayer"
+      ],
+      "eventsJoined": "Answering the Call · Dragon Slayer"
+    },
+    {
+      "name": "More Cats",
+      "kind": "dialogue",
+      "theaterId": "521e9c58-3b80-4703-8186-2a5c0789e61f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Cat Training",
+        "Sparkplug"
+      ],
+      "eventsJoined": "Cat Training · Sparkplug"
+    },
+    {
+      "name": "More Fortunate",
+      "kind": "dialogue",
+      "theaterId": "cc211729-c93f-4935-8699-cc352a647dc0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Another Life",
+        "Living Weapon"
+      ],
+      "eventsJoined": "Another Life · Living Weapon"
+    },
+    {
+      "name": "More Wires than Skin",
+      "kind": "dialogue",
+      "theaterId": "672e95f3-0ef1-4555-912c-a93715ed3037",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Another Life",
+        "Search and Destroy"
+      ],
+      "eventsJoined": "Another Life · Search and Destroy"
+    },
+    {
+      "name": "None of  your Business",
+      "kind": "dialogue",
+      "theaterId": "3e29f7a7-1dd3-4ff6-9f00-59144934a9e0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Storm Chaser",
+        "The Hunt Begins"
+      ],
+      "eventsJoined": "Storm Chaser · The Hunt Begins"
+    },
+    {
+      "name": "Not an Omnic",
+      "kind": "dialogue",
+      "theaterId": "e8ee5529-be36-42a5-abc0-b02e26615610",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Legend of the Junker Queen",
+        "Project Echo Goes Online"
+      ],
+      "eventsJoined": "Legend of the Junker Queen · Project Echo Goes Online"
+    },
+    {
+      "name": "Not Hanging up",
+      "kind": "dialogue",
+      "theaterId": "0126939d-3d21-46d1-a1e6-c01028a1472f",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Answering the Call",
+        "Zero Hour"
+      ],
+      "eventsJoined": "Answering the Call · Zero Hour"
+    },
+    {
+      "name": "Omnic Suffering",
+      "kind": "dialogue",
+      "theaterId": "7190f778-6023-48a8-bb0a-508b5f2035c7",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Assassination",
+        "Omnic Housing"
+      ],
+      "eventsJoined": "Assassination · Omnic Housing"
+    },
+    {
+      "name": "People Change",
+      "kind": "dialogue",
+      "theaterId": "70ed1b7d-cf42-4d9d-808d-6eec55e654b9",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Storm Chaser",
+        "The Hunt Begins"
+      ],
+      "eventsJoined": "Storm Chaser · The Hunt Begins"
+    },
+    {
+      "name": "Presents",
+      "kind": "dialogue",
+      "theaterId": "c003233c-09ec-408a-8b16-944894272031",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Chronal Dissociation",
+        "Reflections"
+      ],
+      "eventsJoined": "Chronal Dissociation · Reflections"
+    },
+    {
+      "name": "Pulling the Trigger",
+      "kind": "dialogue",
+      "theaterId": "e76d5550-0f65-4643-af31-93b494157200",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Reign of Talon",
+        "The Venice Incident"
+      ],
+      "eventsJoined": "Reign of Talon · The Venice Incident"
+    },
+    {
+      "name": "Rate the Prison",
+      "kind": "dialogue",
+      "theaterId": "d7315292-aa94-46b1-8fc6-b648dd585df4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Kept in Chains",
+        "Where Honor Lives"
+      ],
+      "eventsJoined": "Kept in Chains · Where Honor Lives"
+    },
+    {
+      "name": "Remebering the Past",
+      "kind": "dialogue",
+      "theaterId": "5c035815-a811-47de-ac6d-e0e10e84bcc4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Cold Snap",
+        "Rise and Shine"
+      ],
+      "eventsJoined": "Cold Snap · Rise and Shine"
+    },
+    {
+      "name": "Righteous Garbage",
+      "kind": "dialogue",
+      "theaterId": "038bd4cc-7581-40b0-a8ff-4e6ad9f78458",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Another Life",
+        "Old Friend"
+      ],
+      "eventsJoined": "Another Life · Old Friend"
+    },
+    {
+      "name": "Shared Programming",
+      "kind": "dialogue",
+      "theaterId": "edd64592-7320-4eba-8f87-b51d2a218d05",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Liao's Renaissance",
+        "Not Alone"
+      ],
+      "eventsJoined": "Liao's Renaissance · Not Alone"
+    },
+    {
+      "name": "Small World",
+      "kind": "dialogue",
+      "theaterId": "b24e77df-81d4-487d-b880-45ba9fc2b30a",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Water Fighter",
+        "Wuxing University"
+      ],
+      "eventsJoined": "Water Fighter · Wuxing University"
+    },
+    {
+      "name": "So Dramatic",
+      "kind": "dialogue",
+      "theaterId": "17d68491-a753-4aef-9e4f-85536222b8a9",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Shelter",
+        "Yearning"
+      ],
+      "eventsJoined": "Shelter · Yearning"
+    },
+    {
+      "name": "Sorry for your Father",
+      "kind": "dialogue",
+      "theaterId": "acb67145-f117-4953-b454-f142ac8d62f4",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Stolen Future",
+        "The Venice Incident"
+      ],
+      "eventsJoined": "Stolen Future · The Venice Incident"
+    },
+    {
+      "name": "Svyatogors",
+      "kind": "dialogue",
+      "theaterId": "7a0e092b-bb9a-4b78-b1d1-b8e64e93c304",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "The Road of Bones",
+        "The Svyatogor"
+      ],
+      "eventsJoined": "The Road of Bones · The Svyatogor"
+    },
+    {
+      "name": "Tame Emotions",
+      "kind": "dialogue",
+      "theaterId": "a9e9f764-1af5-4148-92f4-464e420a10f9",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Last Child of the Sun",
+        "Stolen Legacy"
+      ],
+      "eventsJoined": "Last Child of the Sun · Stolen Legacy"
+    },
+    {
+      "name": "Tempting",
+      "kind": "dialogue",
+      "theaterId": "2d5b7852-8ed1-449c-bc49-ad107ba56fcb",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Mass Backlash",
+        "Taking the Throne"
+      ],
+      "eventsJoined": "Mass Backlash · Taking the Throne"
+    },
+    {
+      "name": "Too hard on Wuyang",
+      "kind": "dialogue",
+      "theaterId": "ca72356c-e805-4b7d-8bd6-6f6c271bca60",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Failed Exams",
+        "Fire Star"
+      ],
+      "eventsJoined": "Failed Exams · Fire Star"
+    },
+    {
+      "name": "Two hearts",
+      "kind": "dialogue",
+      "theaterId": "f744aba8-7ba8-47c0-8c63-e23fe8c52eaf",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "End of the Line",
+        "Two Hearts"
+      ],
+      "eventsJoined": "End of the Line · Two Hearts"
+    },
+    {
+      "name": "Undo it all",
+      "kind": "dialogue",
+      "theaterId": "5ac2e55f-eff3-461c-b89b-59da9a8cadae",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Mass Backlash",
+        "The Tiger's Den"
+      ],
+      "eventsJoined": "Mass Backlash · The Tiger's Den"
+    },
+    {
+      "name": "Useful",
+      "kind": "dialogue",
+      "theaterId": "04ea5f0e-0643-4f90-9dfb-cb85ef5bb0ed",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "A Rare Power",
+        "Train Hopper"
+      ],
+      "eventsJoined": "A Rare Power · Train Hopper"
+    },
+    {
+      "name": "Vigilantes",
+      "kind": "dialogue",
+      "theaterId": "4414331a-f4a0-41a1-963d-bd4ddc8363b0",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "A Better World",
+        "Vigilante"
+      ],
+      "eventsJoined": "A Better World · Vigilante"
+    },
+    {
+      "name": "Visiting the Martinses",
+      "kind": "dialogue",
+      "theaterId": "4f138171-9f57-443a-b5f8-a185a80a5477",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Deep Sea Deception",
+        "The Atlantic Arcology"
+      ],
+      "eventsJoined": "Deep Sea Deception · The Atlantic Arcology"
+    },
+    {
+      "name": "What Happened",
+      "kind": "dialogue",
+      "theaterId": "8641f23c-4009-4a6b-b743-40ccbc765fc8",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "A Rare Power",
+        "Bounty Hunter"
+      ],
+      "eventsJoined": "A Rare Power · Bounty Hunter"
+    },
+    {
+      "name": "What is left",
+      "kind": "dialogue",
+      "theaterId": "52a5ef82-ba85-4194-b85f-21161a63cde1",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Answering the Call",
+        "Chivalry"
+      ],
+      "eventsJoined": "Answering the Call · Chivalry"
+    },
+    {
+      "name": "Your Employers",
+      "kind": "dialogue",
+      "theaterId": "f5b1e71e-4821-4bf3-977c-f3da30425f62",
+      "lineId": "",
+      "eventCount": 2,
+      "slotCount": 2,
+      "events": [
+        "Networking",
+        "Picture of Sucesss"
+      ],
+      "eventsJoined": "Networking · Picture of Sucesss"
+    }
+  ]
+}

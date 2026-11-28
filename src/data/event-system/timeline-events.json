@@ -2978,7 +2978,7 @@
       "name": "To Build a Better Soldier",
       "locationType": "earth",
       "cityDisplayName": "Camp Hale, United States",
-      "description": "Following her return from the Lunar Colony, Victoria Naughton was chosen to spearhead America's Soldier Enhancement program. The Australian marine evolutionary biologist focused on gene therapy, looking to enhance the mental progression, speed and strength of the test subjects, which caught the attention of the government, and with that came more funding. \n\nHer research with the apes at the Lunar Colony showed promising results, which led to the approval of the codename: Project Naughton, and an expanded laboratory in Camp Hale. The project was highly classified and didn't see human testing until years later during the crisis, as the moral questions and public preference for cybernetics prevented Naughton from reaching results faster.",
+      "description": "Following her return from the Lunar Colony, Victoria Naughton was chosen to spearhead America's Soldier Enhancement program. The Australian marine evolutionary biologist focused on gene therapy, looking to enhance the mental progression, speed and strength of the test subjects, which caught the attention of the government, and with that came more funding. \n\nHer research with the apes at the Lunar Colony showed promising results, which led to the approval of the codename: Project Naughton, and an expanded laboratory in Camp Hale. The project was highly classified and didn't see human testing until years later during the crisis, as the moral questions and public preference for cybernetics prevented Naughton from reaching results faster.\n\n\nThe Soldier Enhancement Program had been kept secret for a long time due to the many human rights violations going on with its research, and in spite of years of progress, Naughton lacked the ethical green light to move on to human subjects. That all changed when the Crisis started.",
       "image": "",
       "sources": [
         {
@@ -4492,7 +4492,7 @@
       "name": "Super Soldiers",
       "locationType": "earth",
       "cityDisplayName": "Wheeler County, United States",
-      "description": "The Soldier Enhancement Program had been kept secret for a long time due to the many human rights violations going on with its research, and in spite of years of progress, Naughton lacked the ethical green light to move on to human subjects. That all changed when the Crisis started. The United States turned into multiple warzones overnight, and any measures they took to stop the bloodshed seemed only temporary. In desperation, the government decided to go public with the Soldier Enhancement Program. In spite of concerns, the program gathered plenty of public support due to the dire circumstances of the Crisis, and recruitment for human trials began, though at this time the concept was purely fictional. After the initial success with Soldier 00, Kendra Banks, the program moved forward on test trials with the rest of the volunteers.\n\nAt least two hundred military personnel volunteered for the SEP initially, but only a handful would survive the horrors that awaited them in Naughton's labs, about sixty percent of the subjects died throughout the program. Anubis was also keenly aware of the situation and targeted the labs on multiple occasions. The initial lab at Camp Hale was destroyed within weeks of the announcement, and the team had to hop from one facility to another. In the end, the successful soldiers would be deployed around the country and quickly turn the tides in many battles where they showed up.\n\nThe two most notorious successes of the program were Soldier 24: Gabriel Reyes, and Soldier 76: Jack Morrison. The reputation of these two men was legendary even before Overwatch, the golden-haired hero who appeared out of nowhere and saved the day. And although Reyes was quieter and usually took less flashy missions, he was nonetheless just as effective and valuable, and even while he was still being actively tested on, he found time to communicate and coordinate with troops actively in battle.",
+      "description": "The Crisis turned the United States turned into multiple warzones overnight, and any measures they took to stop the bloodshed seemed only temporary. In desperation, the government decided to go public with the Soldier Enhancement Program. In spite of concerns, the program gathered plenty of public support due to the dire circumstances of the Crisis, and recruitment for human trials began, though at this time the concept was purely fictional. After the initial success with Soldier: 00, Kendra Banks, the program moved forward on test trials with the rest of the volunteers.\n\nAt least two hundred military personnel volunteered for the SEP initially, but only a handful would survive the horrors that awaited them in Naughton's labs, about sixty percent of the subjects died throughout the program. Anubis was also keenly aware of the situation and targeted the labs on multiple occasions. The initial lab at Camp Hale was destroyed within weeks of the announcement, and the team had to hop from one facility to another. In the end, the successful soldiers would be deployed around the country and quickly turn the tides in many battles where they showed up.\n\nThe two most notorious successes of the program were Soldier 24: Gabriel Reyes, and Soldier 76: Jack Morrison. The reputation of these two men was legendary even before Overwatch, the golden-haired hero who appeared out of nowhere and saved the day. And although Reyes was quieter and usually took less flashy missions, he was nonetheless just as effective and valuable, and even while he was still being actively tested on, he found time to communicate and coordinate with troops actively in battle.",
       "image": "",
       "sources": [
         {
@@ -4548,7 +4548,10 @@
         }
       ],
       "commentary": [
-        "Enhanced Soldiers",
+        {
+          "name": "Enhanced Soldiers",
+          "theaterId": "79cc87e3-d778-421d-a586-385c55cd5a52"
+        },
         {
           "name": "Soldier 76 · Right or wrong, I'm going to finish this war.",
           "label": "Right or Wrong"
@@ -6488,7 +6491,7 @@
     },
     {
       "name": "Sierra Turner Woods is Born",
-      "description": "Following the Omnic Crisis, most SEP subjects chose to lie low and fade into private lives, Soldier 00 included. Kendra Banks would meet a Virginian park ranger, James Turner, while she was off the grid. They settled down in the secluded Appalachian mountains and soon enough they would have a kid. On April 17th of 2054, Sierra Turner Woods is born.\n\nSierra was unknowingly the daughter of a super soldier, and seemingly inherited her mother's gifts. Sadly, however, this soon enough would put a target on both of their backs.",
+      "description": "Following the Omnic Crisis, most SEP subjects chose to lie low and fade into private lives, some even changing their names to keep their involvement in the program secret. A Virginian park ranger, James Turner, would go on to meet one of these soldiers while she was off the grid, Kendra Woods. They settled down in the secluded Appalachian mountains and soon enough they would have a kid. On April 17th of 2054, Sierra Turner Woods is born.\n\nSierra was unknowingly the daughter of a super soldier, and seemingly inherited her mother's gifts. Sadly, however, this soon enough would put a target on both of their backs.",
       "locationType": "earth",
       "image": "",
       "cityDisplayName": "Appalachian Virginia, United States",
@@ -7873,7 +7876,7 @@
     },
     {
       "name": "On the Run",
-      "description": "While the US publicly seemed content with SEP soldiers vanishing into obscuring, something about Soldier: 00 appears to be different. Kendra Banks had been the first candidate for the Soldier Enhancement Program, and much like the rest of Project Naughton, her service was heavily redacted and poorly documented. What little is known suggests she defected from the program shortly after her procedure and has been in hiding ever since. Kendra hoped living in Appalachia would keep her and her family hidden, but only a year after her daughter Sierra was born, Kendra would be found.\n\nKendra Banks, now going by Kendra Woods, fled into the night and took Sierra with her, as government agents raided their house asking questions about Project Naughton to her husband, James Turner. Ever since that day, Sierra has lived on the run, bouncing from one school to another, completely unaware of her mother's past. Each time they were found, they would have to move out quickly, and to calm little Sierra down, Kendra knew how to make a game out of evacuation and protocol.\n\nThrough it all, Sierra lived a relatively normal life. While she was always the new kid and had little to no friends due to this, she always placed at the top of her class and demonstrated innate physical skills and sharp thinking. While she always attributed this to her mother's teachings, little did she know one of Doctor Naughton's main hypothesis with the Soldier Enhancement Program, was the possibility of children inheriting the modifications.",
+      "description": "While the US publicly seemed content with SEP soldiers vanishing into obscuring, something about Soldier: 00 appears to be different. Kendra Banks had been the first candidate for the Soldier Enhancement Program, and much like the rest of Project Naughton, her service was heavily redacted and poorly documented, What little is known Indicates she ditched the program and had been in hiding ever since. Kendra hoped living in Appalachia would keep her and her family hidden, but only a year after her daughter Sierra was born, Kendra would be found.\n\nKendra Banks, now going by Kendra Woods, fled into the night and took Sierra with her, as government agents raided their house asking questions about Project Naughton to her husband, James Turner. Ever since that day, Sierra has lived on the run, bouncing from one school to another, completely unaware of her mother's past. Each time they were found, they would have to move out quickly, and to calm little Sierra down, Kendra knew how to make a game out of evacuation and protocol.\n\nThrough it all, Sierra lived a relatively normal life. While she was always the new kid and had little to no friends due to this, she always placed at the top of her class and demonstrated innate physical skills and sharp thinking. While she always attributed this to her mother's teachings, little did she know one of Doctor Naughton's main hypothesis with the Soldier Enhancement Program, was the possibility of children inheriting the modifications.",
       "locationType": "earth",
       "image": "",
       "cityDisplayName": "Appalachian Virginia, United States",
@@ -10589,7 +10592,7 @@
       "name": "Takeover",
       "locationType": "earth",
       "cityDisplayName": "City State of Numbani",
-      "description": "The power of the Doomfist gauntlet had allowed Adeyemi to brute force his way into Talon, where the council member was left to choose between bending to his will or taking the fist head on. Akande himself had grown connections within Talon's council through Adeyemi's network, and he soon began to see the shortcomings of his teacher. Hellbent causes mindless destruction for personal gain, hoarding all this power and influence over people and wasting his chance to use that position to command the world's future in his image. Akande resented him for this and secretly began to plan Adeyemi's downfall. Before long, Ogundimu made his move during a raid on Numbani, turning against his master and after a brutal face off, he was able to kill him, taking the Gauntlet and the mantle of Doomfist for himself. Much like his predecessor, the Talon council would bend easily under his command, afraid of the power of the Gauntlet at the hands of a mad man, but unlike his master, Akande was a well-studied visionary, who had grown to adopt a certain philosophy as his personal mantra: Humanity evolves through conflict\n\nIt was conflict like the pandemics earlier in the century that pushed medical advances to their limits. It was conflict like the ecological impact of humanity that led to the hundreds of inventions that made life better. It was a conflict like the Omnic Crisis that allowed humanity to come together with Overwatch, and push through an enemy larger than any nation on their own. It was conflict that prevented him from sports, and allowed him to realize his true calling. Akande was meant to spread conflict across the world, for the betterment of humanity. It was this vision, combined with the imposing force of the Gauntlet, that would persuade many in Talon to follow him, not just from fear of his power. After all, it would be easier to take advantage of governments and industry amid the chaos of ongoing conflicts, so while the new Doomfist pursued an ideology, his closest allies stuck around purely to profit from his crusade.\n\nUnder Doomfist, Talon would shift from being an amorphous, silent force that hijacked power across regions, to a loud, imposing terrorist that quickly proved to be Overwatch's primary obstacle in their peacekeeping duties. The organization was actively growing at this time as well. Research teams began to raise warnings of fringe scientists being recruited by Talon agents, and in some cases, reputable researchers getting kidnapped. Perhaps a more direct blow would be the beginning of a recruitment campaign across the Carribean Sea, as many experienced personnel from the Caribbean Coalition ranks began to be lured by the calling of Talon. Reyes and Lacroix became aware of the change in leadership and even obtained partial footage of the battle. The subject became a main priority for their research, but soon enough, Overwatch would have their hands full from dealing with Talon.",
+      "description": "The power of the Doomfist gauntlet had allowed Adeyemi to brute force his way into Talon, where the council member was left to choose between bending to his will or taking the fist head on. Akande himself had grown connections within Talon's council through Adeyemi's network, and he soon began to see the shortcomings of his teacher. Hellbent causes mindless destruction for personal gain, hoarding all this power and influence over people and wasting his chance to use that position to command the world's future in his image. Akande resented him for this and secretly began to plan Adeyemi's downfall. Before long, Ogundimu made his move during a raid on Numbani, turning against his master and after a brutal face off, he was able to kill him, taking the Gauntlet and the mantle of Doomfist for himself. Much like his predecessor, the Talon council would bend easily under his command, afraid of the power of the Gauntlet at the hands of a mad man, but unlike his master, Akande was a well-studied visionary, who had grown to adopt a certain philosophy as his personal mantra: Humanity evolves through conflict.\n\nIt was conflict like the pandemics earlier in the century that pushed medical advances to their limits. It was conflict like the ecological impact of humanity that led to the hundreds of inventions that made life better. It was a conflict like the Omnic Crisis that allowed humanity to come together with Overwatch, and push through an enemy larger than any nation on their own. It was conflict that prevented him from sports, and allowed him to realize his true calling. Akande was meant to spread conflict across the world, for the betterment of humanity. It was this vision, combined with the imposing force of the Gauntlet, that would persuade many in Talon to follow him, not just from fear of his power. After all, it would be easier to take advantage of governments and industry amid the chaos of ongoing conflicts, so while the new Doomfist pursued an ideology, his closest allies stuck around purely to profit from his crusade.\n\nUnder Doomfist, Talon would shift from being an amorphous, silent force that hijacked power across regions, to a loud, imposing terrorist that quickly proved to be Overwatch's primary obstacle in their peacekeeping duties. The organization was actively growing at this time as well. Research teams began to raise warnings of fringe scientists being recruited by Talon agents, and in some cases, reputable researchers getting kidnapped. Perhaps a more direct blow would be the beginning of a recruitment campaign across the Carribean Sea, as many experienced personnel from the Caribbean Coalition ranks began to be lured by the calling of Talon. Reyes and Lacroix became aware of the change in leadership and even obtained partial footage of the battle. The subject became a main priority for their research, but soon enough, Overwatch would have their hands full from dealing with Talon.",
       "image": "",
       "lat": 12.0022,
       "lon": 8.5919,
@@ -10657,7 +10660,10 @@
         "Reports of Talon across the Caribbean continue, corruption allegations among the Coaltion ranks on the rise"
       ],
       "commentary": [
-        "To Stagnate is to Die",
+        {
+          "name": "To Stagnate is to Die",
+          "theaterId": "2ade2627-3e81-4d77-8ea0-63b3d99509eb"
+        },
         {
           "name": "Doomfist · Curse me all you want. Without conflict, there is no future for humanity.",
           "label": "Curse me"
@@ -12351,7 +12357,7 @@
     },
     {
       "name": "Stolen Future",
-      "description": "Marzia had seen the death of her father. For years, they had clashed over how he managed the business, her believing that her input could help him make better decisions, but Antonio pushed her daughter away, wishing a different kind of life for her. Marzia was there when Doomfist came to discuss the plans following the Oslo and Rome bombings. She insisted on possible loose ends that could get them in trouble, but her opinion on the matter was disregarded by both her father and Akande.\n\nThe death of her father pained her, but she understood it as a grave he had dug himself. It was what came after that truly reshaped the course of her life. Marzia saw her father's business, as well as his seat on the Talon council, as her rightful inheritance, so it came as a cruel joke of fate when Doomfist seized all of Antonio's assets, and gave the council seat to Augusto Vialli, a Venetian who worked under Antonio, and was expected to take his place in the company.\n\nMarzia was discarded without much thought, as Doomfist did not believe that anyone was owed a place at his table, it had to be earned. Thus, she was left with nothing, by the very same people who her father dedicated years of work for, the very same ones who ignored her insight, the ones whose actions got him killed. Abandoned and bitter, Marzia grew resentment towards Doomfist and his lackeys. She was not going to forget what they did, and if she had to climb her way back to the top in order to get her revenge, so be it.",
+      "description": "When Blackwatch investigated Antonio's connections for possible successors, they never found out she had a daugther, and that was because he was careful enough to keep her away from his line of work. For years, Mariza had clashed with him over how to managed the business, believing that her input could help him make better decisions, but Antonio pushed her daughter away, wishing a different kind of life for her. Marzia was there when Doomfist came to discuss the plans following the Oslo and Rome bombings. She insisted on possible loose ends that could get them in trouble, but her opinion on the matter was disregarded by both her father and Akande.\n\nThe death of her father pained her, but she understood it as a grave he had dug himself. It was what came after that truly reshaped the course of her life. Marzia saw her father's business, as well as his seat on the Talon council, as her rightful inheritance, so it came as a cruel joke of fate when Doomfist seized all of Antonio's assets, and gave the council seat to Augusto Vialli, a Venetian who worked under Antonio, and was expected to take his place in the company.\n\nMarzia was discarded without much thought, as Doomfist did not believe that anyone was owed a place at his table, it had to be earned. Thus, she was left with nothing, by the very same people who her father dedicated years of work for, the very same ones who ignored her insight, the ones whose actions got him killed. Abandoned and bitter, Marzia grew resentment towards Doomfist and his lackeys. She was not going to forget what they did, and if she had to climb her way back to the top in order to get her revenge, so be it.",
       "locationType": "earth",
       "cityDisplayName": "Rome, Italy",
       "lat": 41.8933203,
@@ -12410,7 +12416,10 @@
         "Antonio Bartalotti's assests relocated out of Rialto following his death"
       ],
       "commentary": [
-        "Sorry for your Father"
+        {
+          "name": "Sorry for your Father",
+          "theaterId": "acb67145-f117-4953-b454-f142ac8d62f4"
+        }
       ]
     },
     {
@@ -13043,7 +13052,7 @@
       "name": "Failure at Sea",
       "locationType": "earth",
       "cityDisplayName": "Apia, Samoa",
-      "description": "The conflict between the Deepsea Raiders and the Polynesian League had become a drawn-out stalemate, and once local enforcement proved insufficient, Morrison decided to intervene and dispatch multiple teams to aid against the terrorists. What was meant to be another unilateral victory for Overwatch by aiding local forces against a radical group like in London instead turned out to be an international scandal due to a sequence of failed missions during the campaign.\n\nFor one, the strike team had historically struggled in Maritime battles, which gave the Raiders an advantage amidst the chaos, but even on the land-based missions,  Overwatch struggled to keep up, with one strike near the Black Sands of Tahiti resulting in the loss of a pair of chain guns at the hands of the Raiders. The biggest scandal followed after an attack in Samoa. Search and Rescue was meant to evacuate the city where the Raiders were hiding, but Reyes pulled in his troops before the evacuation efforts were done. 14 civilians died because of his impatience, and had it not been for Freja and Emre, many more might have also perished.\n\nThe controversy got so bad that it ended with every country in the Polynesian League leaving the United Nations, as well as the full nationalization of Ecopoint: Samoa. Overwatch was locked out of the region and The Raiders remained active and now effectively uncontested. Their incompetence soured the view many of their best agents and scientists had of the organization, resulting in several resignations.",
+      "description": "The conflict between the Deepsea Raiders and the Polynesian League had become a drawn-out stalemate, and once local enforcement proved insufficient, Morrison decided to intervene and dispatch multiple teams to aid against the terrorists. What was meant to be another unilateral victory for Overwatch by aiding local forces against a radical group like in London instead turned out to be an international scandal due to a sequence of failed missions during the campaign.\n\nFor one, the strike team had historically struggled in Maritime battles, which gave the Raiders an advantage amidst the chaos, but even on the land-based missions,  Overwatch struggled to keep up, with one strike near the Black Sands of Tahiti resulting in the loss of a pair of chain guns at the hands of the Raiders. The biggest scandal followed after an attack in Samoa. Search and Rescue was meant to evacuate the city where the Raiders were hiding, but Reyes pulled in his troops before the evacuation efforts were done. 14 civilians died because of his impatience, and had it not been for Freja and Emre, many more might have also perished.\n\nThe controversy got so bad that it ended with every country in the Polynesian League leaving the United Nations, as well as the full nationalization of Ecopoint: Samoa. Overwatch was locked out of the region and The Raiders remained active and now effectively uncontested. Their incompetence soured the view many of their best agents and scientists had of the organization, resulting in several resignations, among them the now veteran member of the Strike team, Emre Sarioglu.",
       "image": "",
       "lat": -13.8345235,
       "lon": -171.7630955,
@@ -13290,7 +13299,7 @@
       "name": "Overridden",
       "locationType": "earth",
       "cityDisplayName": "Helsinki, Finland",
-      "description": "After years of service, Emre made the hard choice to leave the strike team behind. Far too many times, the higher ups ignored his pleas and advice, and it often led to tragedy like the many deaths in Samoa during the Polynesian campaign. He had grown tired of how lost protocol had gotten and the level of corruption leadership Reyes was playing in. Freja tried to convince him to stay, valuing him too much as a friend to let him go, but Emre already had his eyes set elsewhere. Many security firms had offered him positions, and he wished to try and continue making a difference outside Overwatch's structure.\n\nLittle is known of what truly happened to him, but his body was heavily modified by cybernetics, turned into a living weapon against his will by an unknown force. The God AI Chernobog, believed to have shut himself down in the crisis, was implanted into his body, forcing him to follow his orders or else endure as his own mind is overridden into submission. \n\nIt's unknown what the true intentions for Chernobog's actions were, what caused his apparent shift of views towards humanity and what his relationship with those who did this to Emre is, or if the Program might have acted alone. Only one thing remains clear, he sees everything, and-MR TGQFFGCHRUIIR",
+      "description": "After years of service, Emre made the hard choice to leave the strike team behind. Far too many times, the higher ups ignored his pleas and advice, and it often led to tragedy like the many deaths in Samoa during the Polynesian campaign. He had grown tired of how lost protocol had gotten and the level of corruption leadership Reyes was playing in. Freja tried to convince him to stay, valuing him too much as a friend to let him go, but Emre already had his eyes set elsewhere. Many security firms had offered him positions, and he wished to try and continue making a difference outside Overwatch's structure.\n\nLittle is known of what truly happened to him, but it appears the job offers he accepted were a front to capture him. Against his will, his body was heavily modified by cybernetics, turned into a living weapon by an unknown force. The God AI Chernobog, believed to have shut himself down in the crisis, was implanted into his body, forcing him to follow his orders or else endure as his own mind is overridden into submission. It's unknown what the true intentions for Chernobog's actions were, what caused his apparent shift of views towards humanity and what his relationship with those who did this to Emre is, or if the Program might have acted alone, perhaps it too is a puppet in a larger plan, as much of a prisonner as Emre himself is. only one thing remains clear: \n\n\nVGQKCTUS: DBRQJKOKM-KBCTUS FÄYJJCSTRTTY: x7Q$gP2!mR4v@Zt9uE#sK1hW %Jb8^nC0yL* fD3qT&V5pB+oS6 rU=FjH?wA_McN )G(dX;YkO:[I] z>e<l/{}|aQ8M4 #v2P!t7$g5R@ w9S^h1C%u0K* f3D+J&b6T=FqW? yUoHjA_MpN)rG (dX;YkO[I]z> e<l/{}|aQ$gP2 !mR4v@Zt9uE# sK1hW%Jb8^nC0 yL*fD3qT&V5pB +oS6rU=FjH?wA_ McN)G(dX;YkO: :[ I]z>e<l/{} x7Q$gP2! mR4v@Zt9 uE#sK1hW %Jb8^nC%Jb8^nC 0yL*fD3q T&V5pB+o S6rU=FjH ?wA_McN) G(dX;YkO[I]z>e< l/{}|~aQ 8M4#v2P! t7$g5R@w 9S^h1C%u 0K*f3D+J &b6T=FqW ?yUoHjA_ MpN)rG(d X;YkO[I ]z 0 yL*fD3qT &V5pB+oS 6rU=FjH? wA_McN)G (dX;YkO [I]z>e<l /{}|aQ8 M4#v2P!t 7$g5R@w9 S^h1C%u0 K*f3D+J& b6T=FqW? yUoHjA_M pN)rG(dX ;YkO[I] z>e<l/{} |aQ$gP2 !mR4v@Zt 9uE#sK1h W >e<l/{} MR TGQFFGCHRUIIR",
       "image": "",
       "lat": 60.1666204,
       "lon": 24.9435408,
@@ -13341,8 +13350,14 @@
         }
       ],
       "commentary": [
-        "I've seen that before",
-        "Playing Dumb"
+        {
+          "name": "I've seen that before",
+          "theaterId": "2dcbfa83-93b9-400c-82a7-8e0fd820b066"
+        },
+        {
+          "name": "Playing Dumb",
+          "theaterId": "8db16467-48bb-4c85-adfa-a977c5698679"
+        }
       ]
     },
     {
@@ -13651,7 +13666,7 @@
     },
     {
       "name": "Disappeared",
-      "description": "Sierra and Kendra survived for years hoping from one place to another, but one day right before her thirteenth birthday, Kendra would mysteriously vanish overnight. Sierra was left alone for the first time in her life, but her mother had prepared her for this situation. Following the emergency protocol, Sierra took a bus ticket from her mother's belongings and ended up back in Appalachia, where she met with her arranged father. James sadly was just as confused as Sierra for years, wondering where the two had gone. The only thing he knew was that government agents came to the house soon after Kendra left with Sierra, asking questions about a certain secret project: Naughton.\n\nIn spite of their loss, James and Sierra were able to reconnect as father and daughter. Under James's care, Sierra would grow a love for the outdoors and mountain climbing. With her father's support, she managed to have a relatively peaceful life through the rest of her teenage years, but she never gave up on the idea of finding her mom, and discovering what she was hiding from her family all these years.",
+      "description": "Sierra and Kendra survived for years hoping from one place to another, but one day right before her thirteenth birthday, Kendra would mysteriously vanish overnight. Sierra was left alone for the first time in her life, but her mother had prepared her for this situation. Following the emergency protocol, Sierra took a bus ticket from her mother's belongings and ended up back in Appalachia, where she met with her stranged father. \n\nJames sadly was just as confused as Sierra for years, wondering where the two had gone. The only thing he knew was that government agents came to the house soon after Kendra left with Sierra, asking questions about a certain secret project: Naughton. In spite of their loss, James and Sierra were able to reconnect as father and daughter.  Adapting to live with him was hard given it had always been just Sierra and Kendra on the move, but under James's care, the two were able to find some common ground, and Sierra would grow a love for the outdoors and mountain climbing.\n\n\n With her father's support, she managed to have a relatively peaceful life through the rest of her teenage years, but she never gave up on the idea of finding her mom, and discovering what she was hiding from her family all these years. She took the habit of sending emails to her mom's address, telling her of all the things she missed since she left, allowing her to have some solice, hoping that even if they stayed unread, there was a way for her mom to know Sierra was looking for her.",
       "locationType": "earth",
       "image": "",
       "cityDisplayName": "Panola Mountain, United States",
@@ -13699,10 +13714,15 @@
         }
       ],
       "commentary": [
-        "Without my mom",
         {
-          "name": "Sierra · Nepal, Route 66 or Runasapi — I'm still looking, Kendra Woods. I know you're out there somewhere.",
-          "label": "Still Looking"
+          "name": "Without my mom",
+          "theaterId": "a27249e4-51f9-403e-b13a-d1c1ea43a186"
+        },
+        {
+          "name": "Sierra · Nepal, Route 66 or Runasapi — I'm still looking, momma. I know you're out there somewhere",
+          "label": "Still Looking",
+          "theaterId": "chatter-sierra",
+          "lineId": "55b095b5-e47c-4ab5-8c33-4a6bc7035d1e"
         }
       ]
     },
@@ -14012,6 +14032,12 @@
         {
           "name": "How can you live with yourself",
           "theaterId": "7802ba47-7b6c-47f8-b3ae-7d25b8415bf7"
+        },
+        {
+          "name": "Reaper · Watchpoint: Grímsvötn — Akande was right about what he said here. All that red tape really was holding me back.",
+          "label": "Red Tape",
+          "theaterId": "chatter-reaper",
+          "lineId": "178135f1-f245-4ce4-af94-f2d478a38225"
         }
       ]
     },
@@ -14693,7 +14719,7 @@
     },
     {
       "name": "Another Life",
-      "description": "Following Chernobog's command, Emre was compelled into joining Talon, where he would go on to become a highly efficient, ruthless killer, completely unlike himself. Many other Agents he worked with over the years noted he was pretty unreachable while working with them. Cold, quiet, and with a tendency to go dark in the middle of the mission, only to reappear right at the end to complete his objectives. Reyes himself got to see the man during his shared assignment in Luanda, and barely even recognized him.\n\nFrom a raid on a R&D Facility in Burkhala with Moira. To an infiltration at a Guatemalan black site with Mauga, and a weapons facility attack in Hungary alongside Widowmaker, many agents took note of his off behavior, in spite of how selective he was about the missions he took. What's more, he would often outright vanish for prolonged periods of time, leaving no clue of where he went, only to suddenly come back when a particular assignment peaked his interest. What none of them knew was that it was not Emre making this choice and going against all his morals, but instead Chernobog, enacting his will through a husk of a man.",
+      "description": "Following Chernobog's command, Emre was compelled into joining Talon, where he would go on to become a highly efficient, ruthless killer, completely unlike himself. Many other Agents he worked with over the years noted he was pretty unreachable while working with them. Cold, quiet, and with a tendency to go dark in the middle of the mission, only to reappear right at the end to complete his objectives. \n\nReyes himself got to see the man during his shared assignment in Luanda, and barely even recognized him. From a raid on a R&D Facility in Burkhala with Moira. To an infiltration at a Guatemalan black site with Mauga, and a weapons facility attack in Hungary alongside Widowmaker, many agents took note of his off behavior, in spite of how selective he was about the missions he took. \n\nAnd inspite of his tactical precision during assignments, Emre would often outright vanish for prolonged periods of time, leaving no clue of where he went, only to suddenly come back when a particular assignment peaked his interest. What none of them knew was that it was not Emre making this choice and going against all his morals, but instead Chernobog, enacting his will through a husk of a man, often overidding his entire body if he resisted, leaving to long lapses of time where Emre simply did not existed, as Chernobog pushed his conciousness into the background.",
       "locationType": "earth",
       "lat": 62.648888,
       "lon": 149.114685,
@@ -14769,10 +14795,22 @@
         }
       ],
       "commentary": [
-        "More Fortunate",
-        "Righteous Garbage",
-        "Useful when you show up",
-        "More Wires than Skin"
+        {
+          "name": "More Fortunate",
+          "theaterId": "cc211729-c93f-4935-8699-cc352a647dc0"
+        },
+        {
+          "name": "Righteous Garbage",
+          "theaterId": "038bd4cc-7581-40b0-a8ff-4e6ad9f78458"
+        },
+        {
+          "name": "Useful when you show up",
+          "theaterId": "c6206dd4-d61b-45cf-977b-4165bbedbe52"
+        },
+        {
+          "name": "More Wires than Skin",
+          "theaterId": "672e95f3-0ef1-4555-912c-a93715ed3037"
+        }
       ]
     },
     {
@@ -16386,7 +16424,7 @@
     },
     {
       "name": "Summit Squad",
-      "description": "For years, Sierra kept looking for her mom, trying to find more data on the only clue that she had, Project Naughton, but any information about it was highly classified, now transferred to what was left of Watchpoint: Gran Mesa to be guarded by Helix Securities. After graduating from high school, she applied to join Helix, seeking to gain the security clearance needed to review the Naughton Vault.\n\nHer unique physical skill and exceptional intelligence quickly allowed her to soar within the organization, where she was assigned to lead the Perilous Operations Team, colloquially known as Helix's Summit Squad, a division specialized for missions that took place in harsh terrain. Equipped with a plasma rifle and a remote-operated traversal helper drone, R.O.T.H, which she personally nicknamed Dorothy, Sierra went on to spearhead rescues in narrow ridges and stop criminal operations in cave systems. From Gran Canyon to Niagara Falls, she conquered every challenge and quickly gained notoriety amongst Helix's American staff as one of their most invaluable assets.",
+      "description": "For years, Sierra kept looking for her mom, trying to find more data on the only clue that she had, Project Naughton, but any information about it was highly classified, now transferred to what was left of Watchpoint: Gran Mesa to be guarded by Helix Securities. With her father's support, she applied to join Helix, not long after graduating from high school, seeking to gain the security clearance needed to review the Naughton Vault.\n\nHer unique physical skill and exceptional intelligence quickly allowed her to soar within the organization, where she was assigned to lead the Perilous Operations Team, colloquially known as Helix's Summit Squad, a division specialized for missions that took place in harsh terrain. Equipped with a plasma seeker rifles and a remote-operated traversal helper drone, R.O.T.H, which she personally nicknamed Dorothy.\n\nSierra went on to  lead several missions across the US, from rescues in narrow ridges to busting criminal operations in cave systems. Her team succeeded in reaching all sorts of heights, from the dangers of the Gran Canyon to Niagara Falls, she conquered every challenge and quickly gained notoriety amongst Helix's American staff as one of their most invaluable assets.",
       "locationType": "earth",
       "lat": 39.1131257,
       "lon": -108.0127646,
@@ -22601,7 +22639,7 @@
       "name": "Water Fighter",
       "locationType": "earth",
       "cityDisplayName": "Chengdu, China",
-      "description": "Wuyang performed well for his classes at Water College, earning pretty solid grades, especially considering he studied through the ongoing Invasion, but he still felt that he needed to give his parents something to be proud of. He had spent his entire childhood and teenage years preparing to be a fighter just like his sister, so maybe what he needed to do was be more like her.\n\nBehind the scenes, he hatched a plan to marry his years worth of training with his current studies, requesting help from Ming, now a Metal College architect. Wuyang wanted a modified version of the fire staff Ming was working on, only instead of breathing fire like the other weapons, it would use nano filtration and mag lev technology from the Water College. In addition to that, he began training in his spare time, and in between classes he would read and watch Fire College lectures, much to the dismay of his Master Shifu.\n\nBy combining the technology and teachings from both schools, Wuyang was able to come up with innovative uses for water both as a medic and as a fighter. He knew he could never be quite like Anran, but he was tired of living in her shadow, and perhaps this could be his chance to finally stand beside her. It was just a matter of waiting for the right opportunity to put his new tools and techniques to good use, showing the world what he is capable off.",
+      "description": "Wuyang performed well for his classes at Water College, earning pretty solid grades, especially considering he studied through the ongoing Invasion, but he still felt that he needed to give his parents something to be proud of. He had spent his entire childhood and teenage years preparing to be a fighter just like his sister, so maybe what he needed to do was be more like her.\n\nBehind the scenes, he hatched a plan to marry his years worth of training with his current studies, requesting help from Ming, now a Metal College architect. He invented the Xuanwu staff, a device not unlike the Fire College weapons, only instead of breathing fire, it would use nano filtration and mag lev technology from the Water College, allowing the user to bend and near enless amount of water at will for both combat and healing. In addition to that, he began training in his spare time, and in between classes he would read and watch Fire College lectures, much to the dismay of his Master Shifu.\n\nBy combining the technology and teachings from both schools, Wuyang was able to come up with innovative uses for water both as a medic and as a fighter. He knew he could never be quite like Anran, but he was tired of living in her shadow, and perhaps this could be his chance to finally stand beside her. It was just a matter of waiting for the right opportunity to put his new tools and techniques to good use, showing the world what he is capable off.",
       "image": "",
       "lat": 30.659867,
       "lon": 104.063315,
@@ -23800,7 +23838,7 @@
       ]
     },
     {
-      "name": "Old Friend",
+      "name": "Opportunity Knocks",
       "locationType": "earth",
       "cityDisplayName": "Monte-Carlo, Monaco",
       "description": "Freja began researching M4RQU1s, finding out it was actually Maximilien, the kingpin of Monte Carlo. She decided to send him a thread, attacking part of his cargo shipments and taking the contents as her own to make up for the lack of payment. When Max and his bodyguards went to check on the dock, they found that one of the empty cargo containers had Damian Barboza, Machete Betty and Sahil Bhediya, all of Max's targets neatly wrapped up. Freja stalked her way to the scene, surprising the guards, correcting Max as these were not gifts, and that she had come for him, no matter how much he feigned ignorance over her payment.\n\nMaximillien was quite intrigued by the hunter's skill and wished to know why she captured her bounties, but Freja did not wish to entertain his stalling attempts with stories. Disappointed by her lack of words, he decided a demonstration was in order, so he commanded his guards to open fire on Freja. She moved swiftly through the shipments, effortlessly taking down four guards on her own, destroying Max's car, removing his only way out. But to her surprise, Max applauded her, paying upfront for all three bounties, and letting her keep the cargo as a bonus.\n\nThis entire sequence of events had been orchestrated. He had always intended to pay her, but he wanted her to come to him that night, as he needed to make sure that Gefn was truly the legendary Freja of Overwatch's Search and Rescue, and that she truly meant business, because he had a job for her, a problem noone else was able to solve for him, a missing Talon agent that he needed back for his private plans to move forward. Freja was reluctant at first, but when Max called her by her real name, it made her reconsider, as he slid the holotab with her new target's information to her hand, she realized Max was chasing down Emre, her old partner in S&R, who vanished from the world after leaving Overwatch. She hadn't thought much about him for years, but the offer brought back memories of a life she never truly left behind. She accepted the offer, and began to prepare for a new hunt.",
@@ -24184,7 +24222,7 @@
       ],
       "sources": [
         {
-          "text": "Vengange Comes",
+          "text": "Vengance Comes",
           "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
           "urls": [
             "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
@@ -24305,7 +24343,7 @@
     },
     {
       "name": "New Heights",
-      "description": "No description available.",
+      "description": "After a couple of years with the Summit Squad, the golden opportunity that Sierra was hoping for came to her door; The head of security for Watchpoint: Grand Mesa was stepping down, and her prowess in the Summit Squad earned her the promotion, bringing her one step closer to finding out the truth. As the youngest Head of Security in Helix's history, Sierra earned access to classified documents regarding the many different assets stored in the Watchpoint, and among them, of course, was the Naughton vault.\n\nAmong the classified files she found that Kendra had lied to both Sierra and James, her real name was not Kendra Banks, not Woods, and the government knew her by yet another moniker, Soldier: 00, the very first candidate of the Soldier Enhancement Program. But beyond that point, there was little documentation of her service, a lot of it either lost or redacted. The only new clue Sierra had been that her mom seemingly defected from the program very early on, after the initial procedure that gave Naughton the go ahead to continue human testing. This is likely what placed a target on her back all these years. Suddenly, everything made sense to Sierra. She always stood out from her peers, both physically and intellectually. All along these had been gifts she inherited from her mother, much like Victoria Naughton herself had theorized all those years ago.\n\n While this was a promising lead that finally made everything click for Sierra, her mom's whereabouts remained a mystery to both her and seemingly the US Government. She remained loyal to Helix and became quite the efficient chief at Grand Mesa, but her true goal was always finding her mom, and it seemed that Helix had little left to offer her. If she wanted to follow her trail, she would need to find another SEP candidate. Perhaps they knew what happened to make Kendra leave. The problem was that almost all successful soldiers went into hiding after the war, and the two most public figures of the program, Soldier: 76 and 24, were both killed during the Zurich HQ's explosion. It seemed any time she got close to the Summit, there was always a bigger hill to climb, but nothing would stop Sierra from reuniting with her mom.",
       "locationType": "earth",
       "image": "",
       "cityDisplayName": "Watchpoint: Grand Mesa, United States",
@@ -24318,7 +24356,7 @@
         {
           "locationName": "Watchpoint: Grand Mesa, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Sierra is promoted to Head of Security at Grand Mesa",
           "lat": 39.1131257,
           "lon": -108.0127646
         }
@@ -24327,17 +24365,19 @@
         {
           "locationName": "",
           "country": "Sierra",
-          "reasoning": ""
+          "reasoning": "Finds out the truth behind Soldier: 00"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Helix Securities",
-          "reasoning": ""
+          "reasoning": "Promotes Sierra to Grand Mesa chief of security"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Sierra Turner Woods from the Summit Squad promoted as Helix Chief of Security at Watchpoint: Grand Mesa"
+      ],
       "sources": [
         {
           "text": "New Heights",
@@ -24353,11 +24393,103 @@
           "name": "Sharpshooters",
           "theaterId": "5ae539d1-57a8-496b-b8c5-d54ca6830cf3"
         }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Kendra,",
+          "reasoning": "Still on the run, getting emails from Sierra"
+        }
+      ]
+    },
+    {
+      "name": "Old Friend",
+      "description": "When Emre vanished after leaving Overwatch, people thought little of it, even Freja, but learning that he of all people, after years of service to many groups inside and out of Overwatch and after heavily criticizing them for breaking protocol and going against the law, would have started working with Talon made her determine to find out why. She began looking for him back in Istanbul, visiting his family to see if they knew where he was, only to find them in distress as they had not heard of their beloved son in nearly a decade.\n\nWithout many clues left to follow, she had to reach out within Talon's ranks, learning of the different jobs he had taken over the years, how the man she used to look up to so highly had turned into a cold-hearted killer, with no remorse or emotion and seemingly no pattern of motivation. He visited the different operatives and was not helped by the fact many of them were faces she recognized, with Reyes and Moira both relishing the sight of an old Overwatch legend falling so low as to work for Talon, but unlike them, she insisted this was merely a job she took, and she worked only for herself.\n\nShe studied all she could about Emre's past, but the story remained the same, and it began to seem as the old friend she once knew was never real, but as Freja examined the mission details from a job Emre did with Moira in Burkhala, she began to piece things together. The site housed genetics research but it also served other purposes, that could be important. Then she recognized a Helix installation in Kinshasa, one she visited with him in Overwatch. There was a pattern to Emre's attacks. They were either at or at nearby global security monitoring centers, all of which served as briefing sites for Overwatch. The Strike team did not prioritize these meetings with support teams, but Emre himself did, meaning he knew most of these facilities better than most. Whatever Emre's motivation was, he seemed to merely be using Talon as a means to search and destroy these sites.",
+      "locationType": "earth",
+      "lat": 41.006381,
+      "lon": 28.9758715,
+      "image": "",
+      "cityDisplayName": "Istanbul, Turkey",
+      "yearStart": 2079,
+      "yearEnd": 2080,
+      "eraName": "The Null Sector Invasion",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Istanbul, Turkey",
+          "country": "Turkey",
+          "reasoning": "Freja visits Emre's family for clues"
+        },
+        {
+          "locationName": "Apia, Samoa",
+          "country": "Samoa",
+          "reasoning": "Freja approaches Mauga for clues"
+        },
+        {
+          "locationName": "Oasis University, Iraq",
+          "country": "Iraq",
+          "reasoning": "Freja visits Moira for clues"
+        },
+        {
+          "locationName": "Rome, Italy",
+          "country": "Italy",
+          "reasoning": "Freja interrogates Reaper and Widowmaker for clues",
+          "lat": 41.8933203,
+          "lon": 12.4829321
+        },
+        {
+          "locationName": "Kinshasa, DR Congo",
+          "country": "DR Congo,",
+          "reasoning": "Emre destroys a briefing site used by Overwatch and Helix"
+        }
+      ],
+      "headlines": [
+        "Global Security Facility attacks around the world continue"
+      ],
+      "sources": [
+        {
+          "text": "Search and Destroy",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltd9cb1632b3fda9e8/696ae5fcc8f27714f043ae30/OW_Emre_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltd9cb1632b3fda9e8/696ae5fcc8f27714f043ae30/OW_Emre_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=NSZ1t4u54DA"
+          ]
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Freja,",
+          "reasoning": "Investigates Emre's past to find where he might go next"
+        },
+        {
+          "locationName": "",
+          "country": "Moira, Mauga, Widowmaker, Reaper,",
+          "reasoning": "Provide information for Freja"
+        },
+        {
+          "locationName": "",
+          "country": "Emre,",
+          "reasoning": "Missing, continues to evade Talon"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "The Chernobog Conspiracy, Talon Empire,",
+          "reasoning": "Chernobog seemignly loses interest in Talon"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Maximillien,",
+          "reasoning": "Uses his connections in Talon to provide Freja with intel"
+        }
       ]
     },
     {
       "name": "Elemental Kin",
-      "description": "No description available.",
+      "description": "Wuyang came to his dorm before dinner to find an invitation. A token for Overwatch slid under his door. The invitation had his mind wonder as he paced through the empty campus that night. This was his opportunity to become a celebrated hero, make his family proud and stand up among the champions of old, but at the same time, Overwatch were still technically outlaws. He could just as easily be labeled a criminal, and his parents might disown him. He ran into Anran that night, accidentally dropping the token, and he tried to avoid a confrontation, saying there must have been a mistake, he was not good enough for Overwatch, and perhaps it was meant for her instead. \n\nThe comment enraged Anran, forcefully taking his brother to the sparring Arena to prove a point. She challenged Wuyang to take her head on, and a battle of the elements began. As water and fire clashed throughout the arena, Anran began to taunt Wuyang, saying that if he truly wasn't ready, its because she made things too easy for him, getting under Wuyang's nerves as he had worked hard for months to try and prove he could match her. Channeling this anger, he was able to reverse the tides and knock down Anran, who was proud to see him stand up for himself, and would quite literally fight him if he refused the offer. \n\nWhile he assumed this would mean the siblings would split, Anran revealed to him, she also got a token, they were going together. But convincing each other was only half the battle. Getting their parents' approval was the hard part. Anran was only months away from officially graduating, so her invitation almost seemed like a job offer. She would still have to wait until she got out of school to make the trip to Gibraltar. Wuyang on the other hand, was only a first year. It would not look good to their parents if he dropped out to join Overwatch, but Anran was able to strike a deal with their parents behind Wuyang's back. He would be able to pause his studies and join her in Overwatch as an intern of sorts, if he came back to take a full masters' degree when possible.",
       "locationType": "earth",
       "cityDisplayName": "Chengdu, China",
       "lat": 30.659867,
@@ -24375,25 +24507,27 @@
         {
           "locationName": "Chengdu, China",
           "country": "China",
-          "reasoning": ""
+          "reasoning": "Wuyang and Anran accept the invitation to join Overwatch"
         }
       ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Wuyang, Anran",
-          "reasoning": ""
+          "reasoning": "Clash in the sparring Arena"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Wuxing University",
-          "reasoning": ""
+          "reasoning": "The Ye siblings accept Overwatch's invite as long as they can finish the school year before joining"
         }
       ],
       "yearEnd": null,
-      "headlines": [],
+      "headlines": [
+        "Overwatch cordially invites two Wuxing Students to join their ranks"
+      ],
       "commentary": [
         {
           "name": "Doing a Masters",
@@ -24407,7 +24541,7 @@
     },
     {
       "name": "Signs of Life",
-      "description": "No description available.",
+      "description": "Downtime at Gibraltar after Null Sector's retreat allowed Overwatch to finally focus on helping Juno. Mei had worked with the atmospheric readings that Juno brought from Mars. They weren't exactly like the ones on Earth, but the similarities allowed her to run simulations that could predict the storm patterns, and ways to prevent their severity. Overwatch managed to arrange a meeting with Lucheng to try an come up with a rescue mission. Winston even helped them prepare for it, sharing his own experience having to deal with Lucheng, and while he smiled at Juno, she knew enough about Horizon to know he was putting up a front. Lucheng seemed supportive during their initial conversations, and if anyone knew what caused Red Promises to lose contact it would be Dr. Chao. Mei and Juno made their trip to Lijiang, where the head of Project Red Promise, Dr. Shing, guided their tour around the gardens and into the tower. But when they made their way to the conference room, Mei's efforts seemed to go unappreciated. \n\nDr. Chao explained that Lucheng was in no position to send another ship to Mars after the Invasion, and it would be an imprudent use of resources without signs of life, something which Juno took personal offense to, as she was a living cry for help from the colony. In the end, the meeting was only ever a means to get Juno to share the data she arrived with, and to make sure she kept quiet of the details to the public, claiming it would limit their ability to support her. Dr. Shing insisted they at least take the tour through the museum, even gave Juno a model rocket with a Holo projector from the gift shop. Dr. Shing took her side, the cancellation of the mission was against her wishes, and warned them to be careful, because Lucheng wasn't what it looked like. Mei tried her best to cheer her up, taking her through the night market for dinner, proud of how Juno stood up for her family against Lucheng. Much like Juno she also felt quite lonely and hopeless after leaving Antartica, but this time there's still hope to save the Red Promises, even without Lucheng. Juno appreciated Mei's efforts to cheer her up, but she was too tired and disappointed about it. \n\nOn the fightback, the turbulence knocked off the toy rocket from her belongings. While she inspected it for damage, she found it had been tapered with, and when she tested the projector, it displayed a recording of Dr. Jiayi Teo, Juno's mother. It seemed to be an old distress message until the end when she addressed Juno, about how the colony is still stable, and they were proud of her no matter what happens, calling for whoever listens that even if they give up on Mars, do not give up on her daughter. Juno continued listening to the recording, relieved to hear her mother once more, but the message confirmed Lucheng never lost contact with the colony. On the modified part of the toy there was a written note by Dr. Shing, reading: \"Will contact you when I know more, don't lose hope.\"",
       "locationType": "earth",
       "cityDisplayName": "Lijiang, China",
       "lat": 26.8595868,
@@ -24425,25 +24559,28 @@
         {
           "locationName": "Lijiang, China",
           "country": "China",
-          "reasoning": ""
+          "reasoning": "Lucheng rejects Overwatch plans for a Mars rescue Mission"
         }
       ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Juno, Mei",
-          "reasoning": ""
+          "reasoning": "Come up with a plan to help Red Promise but get rejected"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Lucheng, Overwatch",
-          "reasoning": ""
+          "reasoning": "Lucheng and Overwatch exchange data for study at Lucheng"
         }
       ],
       "yearEnd": null,
-      "headlines": [],
+      "headlines": [
+        "Lucheng declares that Red Promise had given no signs of life since loosing communication",
+        "Overwatch collaborates with Lucheng sharing data from Mars delivered by Juno"
+      ],
       "commentary": [
         {
           "name": "Dr. Shing",
@@ -24469,7 +24606,7 @@
     },
     {
       "name": "Jetpack Katt",
-      "description": "No description available.",
+      "description": "Not long after Juno and Mei came back from Gibraltar, Brigitte found a lone cat wandering around the landing bay. Without a clue what their owner was, she decided to take her in, naming her Fika, after her Kanelbullar coloring and appetite for treats. Without much to do in Gibraltar after the Invasion came to an end, she began to think about her old blueprint designs, and the presence of Fika took her back to one of her favorites when she was a kit, a jetpack she had designed for lazy old Mitzi. She was too young back then and the design was not at all practical, but with time to spare and a new cat to pester, she decided to try an update it just in case.\n\nAs she worked on ways to make the build more plausible, she began to question how to make it suitable for a cat. Carbon fiber would make it lightweight, but aluminum would be more resilient, and she needed to have stabilizers to account for the weight distribution of a cat, especially the tail. With how much fur Fika had, she needed to determine if shock absorbers were a priority, and the controls needed to work without opposable thumbs. The motor also needed to be quiet on start-up to avoid scaring her off during take-off. She had put a lot of effort into the design, even if it was just another of her fantasies, from a sonic amplifier that could treat wounds with her purring, to a maglev grapple that would help the team look after Reinhardt when he charged off on his own. But at the time, this was really just another one of her fantasies, a nice project to tinker with but not something Sojourn would approve of.\n\nAs she worked on the design, she got stuck on the thruster schematics, until Fika knocked one of her old blueprints off the shelf, one which conveniently clued her on the answer to her problem. Later on, when she was thinking of the color palette, she laid out different buckets of paint to play around with her choices. While she wasn't looking, Fika knocked everything except for blue. It looked almost as if the cat was paying attention, guiding Brigitte through the project, pointing her in the right direction and even giving input into the cosmetic appearance. Brigitte saw this as destiny, a pioneer cat smart enough to match her madness and let her test her projects on her. It was clear Fika wasn't an ordinary cat, but her intelligence was as much of a mystery as her origins.",
       "locationType": "earth",
       "cityDisplayName": "Watchpoint: Gibraltar",
       "lat": 36.1407517,
@@ -24491,7 +24628,7 @@
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "Brigitte adopts a cat she found at the landing bay",
           "lat": 36.1407517,
           "lon": -5.345374
         }
@@ -24500,18 +24637,20 @@
         {
           "locationName": "",
           "country": "Jetpack Cat, Brigitte",
-          "reasoning": ""
+          "reasoning": "Fika guides Brigitte into designing a jetpack for her"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch",
-          "reasoning": ""
+          "reasoning": "Experiences downtime while on stanby"
         }
       ],
       "yearEnd": null,
-      "headlines": [],
+      "headlines": [
+        "Overwatch's future still uncertain, IJC yet to disband the group"
+      ],
       "commentary": [
         {
           "name": "A lot of Armor",
@@ -24522,8 +24661,8 @@
           "theaterId": "70ea8699-d634-467e-a5c0-6c980bd4d6db"
         },
         {
-          "name": "Stayed Retired",
-          "theaterId": "5311a9f1-2737-4727-8a9f-e4e82d16acd9"
+          "name": "She just likes you",
+          "theaterId": "c6e4df53-8790-4adf-84b5-fc7c79fc9266"
         },
         {
           "name": "Just a phase",
@@ -24540,12 +24679,12 @@
       ]
     },
     {
-      "name": "Reign of Talon",
-      "description": "No description available.",
+      "name": "Taking Reign",
+      "description": "Doomfist continued to ignore Vendetta's threads, from the murder of his own council members to the slow retaking of her father's assets in Venice. To him, it seemed like a petty tantrum, of a girl seeking recognition of power she believed she was owed, but when Doomfist appropriated Antonio's assets all those years ago, it was because he believed power was earned. All she accomplished by trying to get his attention was look like a spoiled brat, and if she really wanted to take on Talon, she should confront him head on. His fellow council members did not see it that way, Reaper insisted that Bartalotti had been a thread ever since she took control of the Colosseo, and Sombra's trackers caught up to her alliances with both Vishkar and the Deadlock Rebels.\n\nAn emergency meeting was arranged between the council and their top grade operatives to push for proper intervention, one that Doomfist saw as a waste of time, making it a holo call rather than bringing everyone to a table. Not long after the meeting started, the she-wolf stormed into Doomfist's office deep in the Alps, claiming she had earned her right to sit among them, paid in blood. Akande cared little about her arrogance, seeing that she mistook success for succession, and when Vendetta lounged to attack him, he gladly welcomed the chance to teach her a lesson. At first, it seemed that Doomfist had control of the fight, taunting Marzia for her arrogance, claiming that power wasn't passed down, but seized, yet, much like her battles in the Colosseo, Marzia was holding down, waiting for the chance where Akade lowered his guard.\n\nProwling in the shadows, she landed relentless hits on Akande until a sundering strike of her blade cut right through his arm. Without the Gauntlet, Doomfist was cornered, as all of his allies could only watch from afar a miscalculation of his own hubris. Marzia savored the sight of his defeat, proclaiming she was to be the new future of Talon, and when the wounded Akande attempted to attack her again, she reacted quickly, taking him by his other arm mid-charge and tossing him out of the window, where he fell through a snowy precipice. The room felt quiet from the shock, as the victorious Vendetta preached her triumph, and how this battle was but a footstep in her conquest, which would begin a new Empire for Talon, one that would bring the world to its knees.",
       "locationType": "earth",
-      "cityDisplayName": "Rome, Italy",
-      "lat": 41.8933203,
-      "lon": 12.4829321,
+      "cityDisplayName": "The Alps, Italy",
+      "lat": 46.1029536,
+      "lon": 11.1297425,
       "yearStart": 2080,
       "eraName": "The Reign of Talon",
       "image": "",
@@ -24557,9 +24696,14 @@
       ],
       "secondaryCountryPlaces": [
         {
+          "locationName": "The Alps, Italy",
+          "country": "Italy",
+          "reasoning": ""
+        },
+        {
           "locationName": "Rome, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Vendetta takes control of Talon",
           "lat": 41.8933203,
           "lon": 12.4829321
         }
@@ -24568,40 +24712,42 @@
         {
           "locationName": "",
           "country": "Vendetta, Doomfist,",
-          "reasoning": ""
+          "reasoning": "Battle for controlf of Talon"
         },
         {
           "locationName": "",
           "country": "Reaper, Widowmaker, Sombra, Moira, Mauga",
-          "reasoning": ""
+          "reasoning": "Schedule an meeting to deal with Vendetta"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "A new Empire begins following Vendetta's coup"
         },
         {
           "locationName": "",
           "country": "La Coterie,",
-          "reasoning": ""
+          "reasoning": "Secretly assist Vendetta's take over"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Maximillien",
-          "reasoning": ""
+          "reasoning": "Provides intel for Vendetta to Take on Doomfist alone"
         },
         {
           "locationName": "",
           "country": "Antonio,",
-          "reasoning": "Finally 'avenged'"
+          "reasoning": "Avanged by his daugther after Talon stole their assets"
         }
       ],
       "yearEnd": null,
-      "headlines": [],
+      "headlines": [
+        "The Wolf of Retribution's match is delayed due to an urgent last minute emergency"
+      ],
       "commentary": [
         {
           "name": "No Tyrant",
@@ -24635,25 +24781,25 @@
     },
     {
       "name": "Successors",
-      "description": "No description available.",
+      "description": "Akande faded in an out of consciousness, haunted by memories of his past. His mentor, Adeyemi and the day he died in Akande's hands, the way he laughed after he ripped the Doomfist Gauntlet off his hand, seeing any pretense of ego or content leaving him, as he understood that fight would be his last. He remembered his dying words, how power was not passed down, it must be seized. But the image of his mentor blurred, and it was a different person imparting that lesson onto him now, Vendetta.\n\nAs he woke, he found himself in a new fight, struggling to move and breathe. Somehow he managed to survive the fall down the mountains, but his body was heavily wounded and covered in debris, as pain rendered him paralyzed, as the thunder of the coming storm stung his wounded arm. Unable to get up and recounting his defeat, he began to reflect on his hubris. He used to believe in himself in repeating Adeyemi's mistakes, becoming complacent and blinded by the power of the Gauntlet, into thinking no one could strike him down for good. He had fallen along the same path he once rose, and there was only one choice left: adapt, or die.\n\nRefusing to meet the same fate as his master, outgrown by his own ambition, he found the resolve to get up and live. Fighting through the pain as he made his way out of the ditch he fell in. Vendetta's attack humbled him, showing that he too was a victim of stagnation, and in need for a new evolution. But it would take time before he could face her once more. He was still far too weak from his injuries and without the Doomfist Gauntlet, he stood little chance against the might of Talon. So he faced into the shadows, recovering slowly, letting both Marzia and the world assume he was dead, so that they could not anticipate his return.z",
       "locationType": "earth",
-      "lat": 41.8933203,
-      "lon": 12.4829321,
+      "lat": 46.1029536,
+      "lon": 11.1297425,
       "image": "",
-      "cityDisplayName": "Rome, Italy",
+      "cityDisplayName": "The Alps, Italy",
       "yearStart": 2080,
       "yearEnd": null,
       "eraName": "The Reign of Talon",
       "secondaryCountryPlaces": [
         {
-          "locationName": "Rome, Italy",
+          "locationName": "The Alps, Italy",
           "country": "Italy",
-          "reasoning": "",
-          "lat": 41.8933203,
-          "lon": 12.4829321
+          "reasoning": "Doomfist survives the fall from Vendetta's attack"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Talon activity in Rome sparks rumors of a change in leadership"
+      ],
       "sources": [
         {
           "text": "Successors",
@@ -24668,14 +24814,14 @@
         {
           "locationName": "",
           "country": "Doomfist,",
-          "reasoning": ""
+          "reasoning": "Recovers slowly after waking up from the fall"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Falls in control of Vendetta"
         }
       ],
       "commentary": [
@@ -24691,7 +24837,7 @@
     },
     {
       "name": "Jumping Ship",
-      "description": "No description available.",
+      "description": "Vendetta's coup divided Talon into factions, much like what Max predicted when he offered to help Marzia. There were some that cared little for Doomfist's ideology and fell in line with the new leadership. Mauga fully embraced Marzia as the new leader, admiring the might that defeated Doomfist and eagerly awaiting to see what fun came from her plans. Moira cared little either way, but the promise of new assets kept her satisfied, and with the prior negotiations with Domina, Vishkar stayed silent at Doomfist's fall.\n\nBut some of Talon's most senior agents were not as welcoming of Vendetta. Reyes went dark soon after the takeover, as his goals did not align with Vendetta's Empire, and he feared his life was never going to be spared either way, as he was the one who pulled the trigger on her father. Sombra too had no desire to serve under Vendetta, unsurprising given how selfish her partnership with Talon always was. But perhaps most shocking of all was the Widowmaker. \n\nMax assumed that Amélie had become too dependent on the steady supply of drugs provided by Talon. Without them, her skills as a killer would dull, and her mind would become tormented by the remorse she buried in her heart. But despite this, she too seemed to disagree with Vendetta's agenda, and despite her crave for blood, the thing she desired most was independence. She took the fall of Doomfist as a chance to break free of the constant experimentation under Moira's grip, slipping into the night, killing the targets she wanted, on her own terms, rather than those assigned to her. These three traitors were to be hunted down, and those who swore their loyalty to Vendetta would bask in the glory of the New Empire.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -24704,12 +24850,16 @@
         {
           "locationName": "Rome, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Talon falls appart after Doomfist' defear",
           "lat": 41.8933203,
           "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Murder staged by the Widowmaker in Paris",
+        "The Reaper seen prowling the streets of Los Angeles",
+        "Sombra Collective activity spikes after a hacking spree in Mexico City"
+      ],
       "sources": [
         {
           "text": "Crucible",
@@ -24718,30 +24868,38 @@
             "https://www.youtube.com/watch?v=6lbNb8SzfHs",
             "https://overwatch.blizzard.com/en-us/media/comic/crucible/"
           ]
+        },
+        {
+          "text": "Vengance Comes",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
+            "https://www.youtube.com/watch?v=zB_nnscVC4w"
+          ]
         }
       ],
       "heroFilterPlaces": [
         {
           "locationName": "",
-          "country": "Widowmaker,",
-          "reasoning": ""
+          "country": "Widowmaker, Reaper, Sombra,",
+          "reasoning": "Leave Talon due to leadership disagreements"
         },
         {
           "locationName": "",
-          "country": "Reaper,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sombra,",
-          "reasoning": ""
+          "country": "Moira, Mauga, Domina,",
+          "reasoning": "Remain at Domina's side"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "The Sombra Collective,",
-          "reasoning": ""
+          "reasoning": "Sombra loses access to Talon's resources and Intel"
+        },
+        {
+          "locationName": "",
+          "country": "Talon Empire, La Coterie, Vishkar Corporation,",
+          "reasoning": "Vendetta's alliances before her takeover remain loyal to her new council"
         }
       ],
       "commentary": [
@@ -24773,13 +24931,20 @@
           "name": "Serve Another's Vengeance",
           "theaterId": "6f6970d8-8157-4284-8626-2520249cbe8d"
         }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Maximillien,",
+          "reasoning": "Fails to forsee the Widowmaker's betrayal"
+        }
       ]
     },
     {
       "name": "Search and Destroy",
       "locationType": "earth",
       "cityDisplayName": "Riyadh, Saudi Arabia",
-      "description": "No description available.",
+      "description": "Freja went over all the command centers around the world that Overwatch once used for their missions, and so far every single one had been within striking distance of Emre's assignments, all but one. The Riyadh facility now managed by Helix had reported multiple minor breaches recently, almost as if someone was doing reconnaissance, stalking a target before a strike. If she wanted to prove her theory and find Emre, she had a very short window of time to act, and if her instincts were right and Emre was about to cause another carnage, she was not sure if she had it in her to shoot him down.\n\nBy the time she arrived in Riyadh, the site was burning down, and several Helix soldiers were in critical condition. She tried to gather information, and all she heard was of a demon soldier with the mark of an eye. Freja walked into the facility to find Emre, more wires than flesh, connected to a terminal, pulling up a synthesized blaster to shoot her at point-blank. She evaded his attacks and tried to neutralize him with a bola, but the commotion allowed Helix reinforcements to open all out fire on Emre. Freja feared he would be killed, but his body became completely overwritten in an orange glow, and a synthesized arm canon fired a devastating explosion that killed all remaining soldiers. When the smoke cleared up, she found Emre among the debris, not a demon this time, just Emre.\n\nWhile Emre seemed passive, happy to see his friend find him after so many years, Freja aimed his crossbow at him, confronting him for all the crimes he committed after months of chasing. The cyborg tried to defend himself, but his memory was blurred out. He knew nothing of what happened to his body, only that a monster in his head manipulated his actions, compelling him to act without mercy to achieve a goal he could not understand. He tried to fight it, several times, but it would simply take over his body, and slowly he began losing more of his identity and sense of self. He understood it was difficult to trust him, and if Freja was disappointed in the monster he became, he hated it even more, to the point he was willing to let Freja kill him. But Freja spared his life, choosing to believe there was still some humanity left in the monster. She wanted to help him find answers, and a way to regain control of his body, and if it meant sticking with Talon once she delivered him to Maximillien, she was willing to work for them in order to save her friend.",
       "image": "",
       "lat": 23.333333,
       "lon": 45.333333,
@@ -24789,26 +24954,26 @@
         {
           "locationName": "Riyadh, Saudi Arabia",
           "country": "Saudi Arabia",
-          "reasoning": ""
+          "reasoning": "Freja finds Emre destroying a Helix facility"
         }
       ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Freja, Emre",
-          "reasoning": ""
+          "reasoning": "Freja spares Emre and sticks with Talon to help him"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "The Chernobog Conspiracy,",
-          "reasoning": ""
+          "country": "The Chernobog Conspiracy, Talon Empire,",
+          "reasoning": "Chernobog seemingly willing to return to Talon"
         },
         {
           "locationName": "",
-          "country": "Talon Empire,",
-          "reasoning": ""
+          "country": "La Coterie,",
+          "reasoning": "Max pays Freja to stay with Talon"
         }
       ],
       "yearEnd": null,
@@ -24816,10 +24981,17 @@
         {
           "locationName": "",
           "country": "Chernobog,",
-          "reasoning": ""
+          "reasoning": "Lets go of Emre briefly after the Override"
+        },
+        {
+          "locationName": "",
+          "country": "Maximillien,",
+          "reasoning": "Pays Freja double for all the trouble Emre caused"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Helix facility in Riyadh completely destroyed after mysterious attack"
+      ],
       "sources": [
         {
           "text": "Search and Destroy",
@@ -24862,182 +25034,6 @@
         {
           "name": "Painful way",
           "theaterId": "067915ed-98e5-475b-8f96-e1894824b82f"
-        }
-      ]
-    },
-    {
-      "name": "Vengance Comes",
-      "description": "No description available.",
-      "locationType": "earth",
-      "cityDisplayName": "Serenza, Italy",
-      "lat": 45.4371908,
-      "lon": 12.3345898,
-      "yearStart": 2080,
-      "eraName": "The Reign of Talon",
-      "image": "",
-      "sources": [
-        {
-          "text": "Vengange Comes",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
-          "urls": [
-            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
-            "https://www.youtube.com/watch?v=zB_nnscVC4w"
-          ]
-        }
-      ],
-      "yearEnd": null,
-      "headlines": [],
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Serenza, Italy",
-          "country": "Italy",
-          "reasoning": "",
-          "lat": 45.4371908,
-          "lon": 12.3345898
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Vendetta,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Mauga, Domina,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Moira,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Freja, Emre,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Ashe,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Shion,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sombra, Reaper, Widowmaker,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sigma,",
-          "reasoning": ""
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Talon Empire, Colosseo Gladiatori, La Coterie,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Vishkar Corporation, Oasis Ministries,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "The Chernobog Conspiracy,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Deadlock Rebels,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Hashimoto Clan,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Junker Monarchy,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Helix Securities, Overwatch, IJC,",
-          "reasoning": ""
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Maximillien,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Chernobog,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sanjay,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Toshiro,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "B.O.B, Bars, The Triplets,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Aggression and Ability",
-          "theaterId": "980ba389-83d6-41e4-adc0-a50d777961d5"
-        },
-        {
-          "name": "Fighting for Vendetta",
-          "theaterId": "106a8910-2ac6-4228-83e9-3a8d06b4db34"
-        },
-        {
-          "name": "Forgetting about me",
-          "theaterId": "1e971b13-c6cf-459b-85a7-fea652e0434c"
-        },
-        {
-          "name": "Good Taste",
-          "theaterId": "efc23209-bc09-4e58-8536-fa07c4bd2dc9"
-        },
-        {
-          "name": "Tests from Talon",
-          "theaterId": "aad0fe73-4231-4b09-8a2f-12088af9ed69"
-        },
-        {
-          "name": "Both Stealing",
-          "theaterId": "5de85f39-5778-43b8-8519-0fd2b141ac33"
-        },
-        {
-          "name": "Killjoy",
-          "theaterId": "beb118ad-4576-4b60-94e9-36f3d3079b71"
-        },
-        {
-          "name": "Stuck around",
-          "theaterId": "5f465e10-6a84-41a7-a878-2dc1a9957d07"
-        },
-        {
-          "name": "Real Monster",
-          "theaterId": "9e2df146-d789-4ce7-8683-567d7ae4b2a6"
         }
       ]
     },
@@ -25091,8 +25087,142 @@
       ]
     },
     {
+      "name": "Vengance Comes",
+      "description": "With Talon at her control, Vendetta commandeered her gladiators to appropriate not just Talon's facilities across Italy, but also to slowly escalate military action in the country, boldly stationing ships in large cities like Rome and Venice, having troops patrolling the skies as many buildings began to display a newly designed banner. At her palace in Venice, she called on her allies to outline the plans for the Empire, where Talon would no longer hide in the shadows, and instead bask in the glory of a world they command. Having lost three of their most tenured agents, Vendetta focused on fostering alliances with many different groups that would provide her gladiators with resources to become unstoppable. \n\nVaira was already working on outfitting all Talon troops with standard issue hard light shielding, saving the best augmentation for Marzia's gladiator guard. But to accompany these new defenses, Talon was to steal the SEP formula from Watchpoint: Grand Mesa, allowing Moira to recreate the serum and empower their troops. The Deadlock rebels were already on standby, but now Max had finally delivered Emre to Vendetta, alongside Freja, who was willing to support her as long as Max covered her fee. With two ex-Overwatch agents, Talon had the intel needed to bypass the Watchpoint: Security and steal the Serum. The next piece of the puzzle was new weaponry, given Deadlock's part of the deal was keeping the Watchpoints Cargo. She reached out to the Hashimoto Clan, offering assistance against their rival gangs in Tokyo in exchange for the shipment of Anima weapons. \n\nFor the final step in their plan, they would steal the EMP Bomb developed in Busan, and use it to strike fear in the world. But in order to do so, they would need to create enough chaos to overwhelm MEKA, and the best candidate for this was to form an alliance with the Queen of the Junkers. The only threat to such an ambitious international plot was the existence of Overwatch, even if the IJC was still debating on shutting them down. The Null Sector Invasion made it clear that if Talon did not seize their moment, so-called heroes would come together, even defying the law if it meant stopping ambition. Marzia knew Overwatch had to be ended before they had the chance to mess with her plans, so before arranging this meeting she had already commanded a devastating attack on Watchpoint: Gibraltar, reducing Overwatch to ashes as her first official move in Talon.",
+      "locationType": "earth",
+      "cityDisplayName": "Serenza, Italy",
+      "lat": 45.4371908,
+      "lon": 12.3345898,
+      "yearStart": 2080,
+      "eraName": "The Reign of Talon",
+      "image": "",
+      "sources": [
+        {
+          "text": "Vengance Comes",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
+            "https://www.youtube.com/watch?v=zB_nnscVC4w"
+          ]
+        }
+      ],
+      "yearEnd": null,
+      "headlines": [
+        "Venice locals worried by sudden military escalation",
+        "Talon takes over Rome as Banners flight on the streets of the Colosseo"
+      ],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Serenza, Italy",
+          "country": "Italy",
+          "reasoning": "Vendetta takes over Italy and begins and attack on Overwatc",
+          "lat": 45.4371908,
+          "lon": 12.3345898
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Vendetta,",
+          "reasoning": "Commands an all out attack on Overwatch"
+        },
+        {
+          "locationName": "",
+          "country": "Mauga, Domina, Moira,",
+          "reasoning": "Given orders to carry out Vendetta's plan"
+        },
+        {
+          "locationName": "",
+          "country": "Freja, Emre,",
+          "reasoning": "Rejoin Talon while figuring out how to save Emre"
+        },
+        {
+          "locationName": "",
+          "country": "Ashe, Shion,",
+          "reasoning": "Made deals with Vendetta in exchange for troops"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Talon Empire, Colosseo Gladiatori, La Coterie,",
+          "reasoning": "Vendetta upgrades the equipment of Talon's troops and her gladiators"
+        },
+        {
+          "locationName": "",
+          "country": "The Chernobog Conspiracy, Hashimoto Clan, Deadlock Rebels, Vishkar Corporation,",
+          "reasoning": "Allianced formed by Vendetta for the new Talon"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Maximillien,",
+          "reasoning": "Pays Freja to keep her on Talon's side"
+        },
+        {
+          "locationName": "",
+          "country": "Chernobog,",
+          "reasoning": "Agrees to attack Watchpoint: Grand Mesa"
+        },
+        {
+          "locationName": "",
+          "country": "Sanjay,",
+          "reasoning": "Acts as Domina's mouthpiece for Talon"
+        },
+        {
+          "locationName": "",
+          "country": "Toshiro,",
+          "reasoning": "Order to mass produce high quality Anima"
+        },
+        {
+          "locationName": "",
+          "country": "B.O.B, Bars, The Triplets,",
+          "reasoning": "On Standby to attack Gran Mesa"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Aggression and Ability",
+          "theaterId": "980ba389-83d6-41e4-adc0-a50d777961d5"
+        },
+        {
+          "name": "Fighting for Vendetta",
+          "theaterId": "106a8910-2ac6-4228-83e9-3a8d06b4db34"
+        },
+        {
+          "name": "Forgetting about me",
+          "theaterId": "1e971b13-c6cf-459b-85a7-fea652e0434c"
+        },
+        {
+          "name": "Good Taste",
+          "theaterId": "efc23209-bc09-4e58-8536-fa07c4bd2dc9"
+        },
+        {
+          "name": "Tests from Talon",
+          "theaterId": "aad0fe73-4231-4b09-8a2f-12088af9ed69"
+        },
+        {
+          "name": "Both Stealing",
+          "theaterId": "5de85f39-5778-43b8-8519-0fd2b141ac33"
+        },
+        {
+          "name": "Killjoy",
+          "theaterId": "beb118ad-4576-4b60-94e9-36f3d3079b71"
+        },
+        {
+          "name": "Stuck around",
+          "theaterId": "5f465e10-6a84-41a7-a878-2dc1a9957d07"
+        },
+        {
+          "name": "Real Monster",
+          "theaterId": "9e2df146-d789-4ce7-8683-567d7ae4b2a6"
+        }
+      ]
+    },
+    {
       "name": "The Gibraltar Attack",
-      "description": "Overwatch was awaiting new recruits, this time formally invited rather than in the middle of the battlefield like most of the additions during the invasion. For such a special occasion, Juno had decided to prepare a welcome party, getting some help from some of the other members, like D.va, Lúcio. The sight was enough to get Cassidy and Genji to reminisce about how different their own recruitment was, and how this marked a new era for Overwatch, a clean slate. But as party preparations were being finished, Winston's console flared up during his routine scan, showing an incoming fleet of Talon ships. He tried to sound the alarms, but it was too late, as the entire Gibraltar base had been bombarded with heavy fire. Juno woke up out of what was left of the party room, was rescued by Cassidy and Baptiste as Genji and Reinhardt provided cover. Talon's troops had invaded Gibraltar, using uniquely strong hard light shields that overwhelmed the defense systems and shutting down the communications array. \n\nThis small group fought off Talon until reinforcements arrived in the form of Sojourn and Tracer, coming back from their latest meeting with the IJC to find Gibraltar on fire. Together they made their way into the command center, where they found Winston and Athena trying to reboot the systems. To clear off the multiple critical power failures, Sojourn split the team up to repair and investigate. Tracer and Juno headed to fix the communications system. They found Lúcio stuck on debris, surrounded by Talon, but as the two rushed in, a biotic shot fired from the distance, revitalizing Lúcio. Former Captain Ana Amari had returned to Gibraltar, and once fighting was over, could see that Juno struggled to injure sentient combatants given her only experience was with Null Sector troops, so she took the time to guide her on how to incapacitate enemies without dealing lethal blows. Once they regrouped, Ana explained how she had kept tabs on Talon using her Intel network and the backdoor data drive copy she had gotten from Jack. She knew of the incoming attack and intended to warn Overwatch, but she had come too late. She also came baring the damning news of Doomfist's death, and the reason for this brutal attack being a change in regime. \n\nAs Juno fixed the communications, many more problems became apparent, from the fires, evacuation, incoming reinforcements and the missing agents, quickly overwhelming the young Martian with the idea of losing a second home so soon after leaving her family. The team focused on trying to fight until the end, using the systems to find Pharah Efi and Orisa tending to a wounded Baptiste. The group headed their way and managed to repel Talon and heal Baptiste, but just as it started to look like they would be able to make it out, Lena received direct orders from Vivian to find a ship in good condition and prepare for a full-scale evacuation. Gibraltar was far too damaged and they needed to leave. The missions changed from rescue to salvaging whatever assets were still operational and stocking them up into a drop-ship before it was too late. Once the team found a suitable ship, Sojourn redirected all agents to their direction. In spite of Juno's pleas, Lena had to follow orders. There were simply too many Talon troops and not enough agents, Gibraltar was lost.",
+      "description": "The Ye Siblings accepted Winston's invitation, becoming the first new recruits to not join during active conflict, but rather as the beggining of a new era for Overwatch. For such a special occasion, Juno had decided to prepare a welcome party, getting some help from D.va and Lúcio. But while the team prepared for the ceremony, Winston's console flared up during his routine scan, showing an incoming fleet of Talon ships. He tried to sound the alarms, but it was too late, as the entire Gibraltar base had been bombarded with heavy fire. Juno woke up out of what was left of the room, was rescued by Cassidy and Baptiste as Genji and Reinhardt provided cover. Talon's troops had invaded Gibraltar, using uniquely strong hard light shields that overwhelmed the defense systems and shutting down the communications array.\n\nThis small group fought off Talon until Sojourn and Tracer from their latest meeting with the IJC, Together they made their way into the command center, where Winston and Athena were trying to reboot the systems. To clear off the multiple critical power failures, Sojourn split the team up to repair and investigate. Tracer and Juno headed to fix the communications system finding Lúcio stuck on debris, surrounded by Talon. But as the two rushed in, a biotic shot fired from the distance, revitalizing Lúcio. Former Captain Ana Amari had returned to Gibraltar, providing cover and even advice once she noticed Juno struggled to injure sentient combatants given her only experience was with warbots. Ana had kept tabs on Talon using her Intel network and the backdoor data drive copy she had gotten from Jack, where she found out that Doomfist had been killed, usurped, and the new regime was about to launch a brutal attack. She came to warn Overwatch but was evidently too late.\n\nJuno fixed the communications, but the cameras revealed new problems. The base was on fire, many agents needed to be evacuated or were outright missing, and incoming reinforcements quickly overwhelmed the young Martian with the idea of losing a second home.Still they would fight until the end, using the systems to find Pharah Efi and Orisa tending to a wounded Baptiste. Just as it started to look like they would be able to make it out, Lena received direct orders from Vivian to find a ship in good condition and prepare for a full-scale evacuation. Gibraltar was far too damaged and they needed to leave. The missions changed from rescue to salvaging whatever assets were still operational and stocking them up into a drop-ship before it was too late. Once the team found a suitable ship, Sojourn redirected all agents to their direction. In spite of Juno's pleas, Lena had to follow orders. There were simply too many Talon troops and not enough agents, Gibraltar was lost.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -25189,7 +25319,7 @@
       "name": "From the Ashes",
       "locationType": "earth",
       "cityDisplayName": "Watchpoint: Gibraltar",
-      "description": "Winston had been the last to join the evacuation ship, having to stay behind to destroy the command center before he left. Leaving Gibraltar risked giving Talon access to years worth of Overwatch's data and endangering even more people, but the only way to ensure that did not happen was a full system termination, that included shutting down Athena, effectively killing her. In her last words she thanked Winston, going down knowing her sacrifice would keep the Agents safe. As he boarded the ship, he warned that not everyone was accounted for, as Genji and Echo were still fighting near the comms tower, and Brigitte had arrived with the new recruits in the middle of the battle. Overwatch had suffered many major blows that day, but they would not leave agents behind if they could avoid it, so a small scouting party was sent to look for the remaining agents while the rest defended the drop-ship from Talon.\n\nEarlier that day, Brigitte had been sent to Chengdu on a separate ship to retrieve the Ye siblings, getting to know them better and telling them about the upcoming party they had ready. But while Wuyang was excited to meet everyone and become a part of Overwatch, Anran couldn't help but feel uneasy. Her whole life, she had been responsible for her brother's safety and while he was able to fend off the Chengdu attack, Overwatch was something else entirely. She was the one who convinced their parents to let him join, so that responsibility of being the older sibling loomed on her even more now. When the recruits arrived that night, Gibraltar was already set ablaze. Brigitte wanted to retreat and find somewhere safe since the recruits had not even gone through basic training yet, but the siblings, or at least Anran, were ready to stand next to Brigitte in battle.  As they landed, Brigitte got the message to find and rescue Echo and Genji, and while she told the siblings to stick nearby, Anran forced her way through the enemy ranks, burning down a path to the missing agents. \n\nIn the middle of the struggle, Wuyang got shot in the arm, forcing the agents to retreat, enraging Anran and causing her to push further in against the Talon troops, staying behind, caught up in the battle while the rest retreated. The scouting party met up with the missing agents but Wuyang told them how Anran was still out there fighting, so the team split up in two with Juno tending to Wuyang while Pharah, D.va, Echo, Brigitte and Genji cleared a path back to the drop-ship. Anran had overextended, fighting off Talon troops all by herself, buying the rest time to escape but endangering herself as troops continued to swarm, but it wouldn't be long before Sojourn, Reinhardt and Zarya found her shielding her long enough to rejoin the rest of the agents at the drop-ship. Once everyone was in, the drop-ship took off, leaving Gibraltar behind. Anran reflected on her hothead approach, and how being out of position caused problems for everyone else. Being the older sister and the star of the Fire College, she was used to calling the shots and taking most of the weight, but now in Overwatch she needed to learn how to learn on a team. Overwatch may have lost a lot that day, but everyone managed to make it out alive, and if they were to rise from the ashes, they would stand together, and win together.",
+      "description": "Winston stood behind to destroy the command center before he left, to avoid giving Talon access to years worth of Overwatch's data and endangering even more people, but the only way to stop this was a full system termination, shutting down Athena. In her last words she thanked Winston, going down knowing her sacrifice would keep the Agents safe. But when he boarded the evacuation ship, not everyone was accounted for. Genji and Echo were still fighting near the comms tower, and Brigitte had arrived with the new recruits in the middle of the battle. Overwatch had suffered many major blows that day, but they would not leave agents behind if they could avoid it.\n\nEarlier that day, Brigitte had been sent to Chengdu on a separate ship to retrieve the Ye siblings, getting to know them better and telling them about the upcoming party. But while Wuyang was excited about meeting everyone, Anran couldn't help but feel uneasy. When the recruits arrived that night, Gibraltar was already set ablaze. Brigitte wanted to retreat and find somewhere safe since the recruits had not even gone through basic training yet, but the siblings chose to fight alongside her. Brigitte got the message to rescue Echo and Genji, and while she told the siblings to stick nearby, Wuyang got shot in the arm, forcing a retreat. Anaran was responsible for her brother's safety, so seeing him get hurt enraged her, burning down a path rhrough the enemy ranks, allowing the rest to escape.\n\nThe scouting party met up with the missing agent, but Anran was still out there fighting. The team split up in two with Juno tending to Wuyang while Pharah, D.va, Echo, Brigitte and Genji cleared a path back to the drop-ship. Anra had overextended, fighting swarms of Talon troops until getting cornered, when Sojourn, Reinhardt and Zarya found her, shielding her long enough to rejoin the rest of the team. Once everyone was in the drop-ship, Overwatch took off, leaving Gibraltar behind. While Anran's approach was hot headed, the team was just glad she was safe. For years, she tackled problems by herself, but with Overwatch, they needed to act as a team. Gibraltar may be lost, but everyone survived, and if they were to rise from the ashes, they would need to stand together, undivided.Overwatch may have lost a lot that day, but everyone managed to make it out alive, and if they were to rise from the ashes, they would stand together, and win together.",
       "image": "",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -25309,7 +25439,7 @@
     },
     {
       "name": "Shelter",
-      "description": "The Drop-ship remained silent for a while as everyone processed what had happened. Having lost Gibraltar, Overwatch was without a base of operations and with an entire army hunting them down, Sojourn knew morale was low, but they had no time to waste. The first priorities now were to find a place to take sanctuary in and figure out what Talon was up to after such a bold, unprecedented attack. Luckily for them, they already had an answer to both, as the Lindholms had been calling Brigitte all night trying to make sure she was okay, and a city as fortified as Gothenburg made the Ironclad Workshop an ideal place to stay, if the Lindholms allowed it. On the other hand, while she had mentioned it to some agents before, Ana was not able to give more details about her arrival. Her information pointed to Doomfist having been killed at the hands of the Gladiator Vendetta, Marzia Bartalotti. The name was enough to send some of the older agents into the past, as the ghost of Antonio continued to haunt over a decade after his death. Blackwatch intel on Antonio did not know he had a daughter, likely due to how much he pushed Marzia away from the business, but regardless, this revelation meant Talon's new leader had a personal score to settle with Overwatch and the attack on Gibraltar made it clear she would stop at nothing to see them go down.\n\nThe team would set course to Gothenburg, where they were warmly welcomed by both Torbjörn and Ingrid, although they really questioned Brigitte's habit of picking up cats even while away from home. As everyone got situated and ready to rest, Vivian received news from the IJC.  The UN was aware of the Talon attack, and they wanted to set the record straight as soon as possible. They decided not to prosecute any agents for the recall or their actions during the Null Sector Invasion, but they also determined that reinstating Overwatch to its former position would require too extensive funding, resources and oversight, which they sorely lacked in the aftermath of the Invasion. As such, they decided it would be best to shut Overwatch down again. Osei tried her best to advocate for Vivians case, but in the end, all she managed was to buy them more time. In the wake of Talon's attack in Gibraltar and intel of military escalation going on in Italy, Overwatch was given permission to intervene only under absolute certainty that Talon was involved, otherwise they were in the process of getting decommissioned once more, so if they planned to save the world, they needed to do it fast. \n\nThe next day Sojourn withheld the news from the IJC fearing this would affect team morale, and knowing they had to give it their all against Talon, instead she selected a handful agents to be on standby for deployment, while everyone else should co-ordinate with Winston. Efi, ever optimistic began to ponder what it would take to repair Gibraltar's systems if they ever got to return, but it was here where Winston finally broke the news of Athena's loss, and how even if they ever saw to take back the base, it would never be the same again. Torbjörn, seeing the pain of the team and being quite hurt by the attack as an Ex Overwatch member, decided to personally help Overwatch fight back, aiming to one day rebuild Gibraltar together.",
+      "description": "Having lost their home and with an entire army hunting them down, Sojourn knew morale was low, but they had no time to waste. They needed to figure out why Talon would launch such a bold, unprecedented attack. Ana mentioned it before in the heat of battle, but her sources pointed at Doomfist's death, at the hands of the gladiator Vendetta, Marzia Bartalotti. The name was enough to send the older agents into the past, as the ghost of Antonio continued to haunt them. Talon's new leader had a personal score to settle with Overwatch and it was clear she would stop at nothing to see them go down. \n\nKnowing now the nature of their enemy, the team needed to find sanctuary, and lucky for them, the Lindholms had been calling Brigitte all night trying to make sure she was okay, and the Ironclad Workshop was large enough and heavily fortified, making it the perfect choice if the Lindholms allowed it. The team set course to Gothenburg, where they were warmly welcomed by both Torbjörn and Ingrid, who questioned Brigitte's habit of picking up cats even while away from home. As everyone got situated and ready to rest, Vivian received news from the IJC. The UN was aware of the Talon attack, and they wanted to set the record straight as soon as possible. They decided not to prosecute any agents for breaking the Petras Act, but they also determined that reinstating Overwatch to its former position would require extensive funding, resources and oversight, which they sorely lacked in the aftermath of the Invasion. Because of that, the IJC concluded Overwatch needed to be shut down again. Osei tried her best, but in the end, all she managed was to buy them more time. \n\nIn the wake of the Gibraltar attack and Talon's takeover of Italy, Overwatch was given permission to intervene only under absolute certainty that Talon was involved, and even then, under heavy scrutiny. If they planned to save the world, they needed to do it fast. Sojourn withheld the news from the IJC fearing this would affect team morale, and knowing they had to give it their all against Talon. Despite their lost, the younger recruits were eager to replace Gibraltar, and Efi even pondered what it would take to repair the data systems when they returned. Their optimism moved Winston, but he had to let them know everything was destroyed when he shut Athena down. Even if they ever returned, Gibraltar would never be the same again. Torbjörn shared the pain of the agents, old and new, as the Watchpoint: had once been a home to him as well, so in spite of his wish to stay retired from the right, he proudly offered them their help to take Talon down, and one day rebuild Gibraltar together.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -25427,7 +25557,7 @@
     },
     {
       "name": "Cat Training",
-      "description": "While most of the team was placed on standby or to coordinate deployment, with Winston, Juno and Efi, being some of the newer and younger members of the team, were told to work with the Ye Siblings using the basic training module. Things may not have gone as planned, but they were still new recruits, and they needed to go through orientation quickly before deployment. The Lindholms allowed them to use the Ironclad R&D workshop, which had plenty of space to prepare the Holo-Program for training. There was just one issue. Wuyang had no idea what they were talking about. The Overwatch Regulation Manual, a relic from Adawe's original groundwork, was a standardized insert on the invitation tokens that the siblings received, but while Anran paid attention to the full message, Wuyang thought it ended right after the invite.\n\nWhen the module started, the siblings were tested on field efficienty, a simulation of a civilian evacuation mission appeared in the room. Wuyang went first confused and improvising, doing his best to barely rescue some civilians while never following any protocols. On the opposite hand, when Anran stepped up for her turn, she was over prepared, confident and passed the test flawlessly. As Efi and Anran walked away to take a look at the Zhuque Fans, Juno tried to contort Wuyang. Her first try wasn't much better than his, so she let him know it didn't need to learn alone, just like how Mei was there for her when she arrived on earth. Their bonding was interrupted when they heard Anran screaming in the distance as what looked like a drone zoomed through the workshop. But this wasn't a Talon attack, it was a subsonic airborne feline.\n\nTo the dismay of Anran's allergies, Brigitte had a spark of inspiration the night prior while showing her old blueprints to the other girls in the team, and after a lot of hesitation, she decided to use the Ironclad tools to build the Jetpack unit she had been thinking of. Fika surprisingly got the hang of the Jetpack very quickly, to the point that Juno and Wuyang were struggling to catch her. Still, Brigitte feared this was far too unconventional, and if the rest of the team, especially Sojourn, saw it, they would shut it down. The irony of saying this when their head scientist was a talking Gorilla didn't escape the team's minds, especially since Winston walked into the room soon after to discuss upgrades to the training facilities. When Fika rushed towards the exit, he caught her midair, and ever an optimist, he was impressed with the design and the engineering prowess that came with tailoring it to a cat. But unfortunately, before the team could discuss this any further, the workshop's alarms went off. The systems had detected yet another Talon attack on Watch point, the weapons depot at Grand Mesa.",
+      "description": "Sojourn placed most of her Agents on Standby, coodrinating with Winston and Athena for deployment. But the Ye Siblings were still new arrivals and needed to go through orientation. The Lindholms allowed them to use Ironclad R&D workshop, a spatious warehouse where Juno and Efi could prepare the Holo-Program. The Overwatch Regulation Manual, a relic from Adawe's original groundwork, was a standardized insert on the invitation tokens that the siblings received, and it outlined the orientation process. But while Anran paid attention to the full message, Wuyang thought it ended right after the invite, and had no idea what anyone was talking about.\n\nThe basic training module tested the siblings on field efficienty, simulating a civilian evacuation scenario with holograms. Wuyang went first, confused and improvising, doing his best to barely rescue some civilians without knowing any protocol. On the opposite hand, Anran was overly prepared, confident and passed the test flawlessly. Juno tried to confort Wuyang, as her first attempt at the module wasn't much better than his, and he didn't need to learn alone, just like how Mei was there for her. In the mean time, Efi wanted to tinker with Anran's Zhuque Fans, but as they walked away a drone zoomed through the workship, scaringthem both, except it wasn't another Talon attack, but instead a subsonic airborne feline.\n\nTo the dismay of Anran's allergies, Brigitte had a spark of inspiration. She showed some of her blueprints to the girls the night prior, getting a lot of praise from both Juno and D.va on her old designs, and after a lot of hesitation, she decided to use the Ironclad tools to build the Jetpack unit she designed for Fika. The cat surprisingly got the hang of the Jetpack very quickly, making Juno and Wuyang struggle catching her. Still, Brigitte feared this was far too unconventional, and if the rest of the team, even if their head scientist was a talking Gorilla. Ironically, Winston himself walked into the room soon after, wanting to discuss upgrades to the training grounds, He caught Fika mid are as she rushed towards him, and he was quite impressed with Brigitte's the engineering prowess, giving it his seal of approval. But before the matter could be argued further, the workshop's alarms went off. Overwatch's systems had detected yet another Talon attack.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -25524,96 +25654,10 @@
         {
           "name": "Catting me",
           "theaterId": "c849f0bd-bb7d-4e81-9a96-270ca76d8fc9"
-        }
-      ]
-    },
-    {
-      "name": "Summit Breach",
-      "description": "No description available.",
-      "locationType": "earth",
-      "cityDisplayName": "Watchpoint: Grand Mesa, United States",
-      "lat": 39.1131257,
-      "lon": -108.0127646,
-      "yearStart": 2080,
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "image": "",
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Summit Breach",
-          "url": "https://www.youtube.com/watch?v=lxz-055QD6Q"
         },
         {
-          "text": "A Rare Power",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
-          "urls": [
-            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
-            "https://www.youtube.com/watch?v=ozaBSxQUFG0"
-          ]
-        }
-      ],
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Watchpoint: Grand Mesa, United States",
-          "country": "United States",
-          "reasoning": "",
-          "lat": 39.1131257,
-          "lon": -108.0127646
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Sierra,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Emre, Freja,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sojourn,",
-          "reasoning": ""
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Overwatch, Helix Securities,",
-          "reasoning": ""
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Chernobog,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Naughton,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Don't need Saving",
-          "theaterId": "f426b03e-b20e-4b52-8273-dc911fed6e17"
-        },
-        {
-          "name": "Take care of your people",
-          "theaterId": "86577ba7-bedc-4e92-bb8a-01a62815453a"
-        },
-        {
-          "name": "War machine",
-          "theaterId": "55bf7b99-72c2-45b0-92ff-4893ec7f53ec"
-        },
-        {
-          "name": "Naughton Vault",
-          "theaterId": "dec7d21d-1616-4f71-9ded-b3aa03cf4f36"
+          "name": "Stayed Retired",
+          "theaterId": "5311a9f1-2737-4727-8a9f-e4e82d16acd9"
         }
       ]
     },
@@ -25708,6 +25752,96 @@
         {
           "name": "Watch your Back",
           "theaterId": "080390f0-6bf1-4ad7-90ec-f1ffb92a73f5"
+        }
+      ]
+    },
+    {
+      "name": "Summit Breach",
+      "description": "No description available.",
+      "locationType": "earth",
+      "cityDisplayName": "Watchpoint: Grand Mesa, United States",
+      "lat": 39.1131257,
+      "lon": -108.0127646,
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "image": "",
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Summit Breach",
+          "url": "https://www.youtube.com/watch?v=lxz-055QD6Q"
+        },
+        {
+          "text": "A Rare Power",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=ozaBSxQUFG0"
+          ]
+        }
+      ],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Watchpoint: Grand Mesa, United States",
+          "country": "United States",
+          "reasoning": "",
+          "lat": 39.1131257,
+          "lon": -108.0127646
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Sierra,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Emre, Freja,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Sojourn,",
+          "reasoning": ""
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Overwatch, Helix Securities,",
+          "reasoning": ""
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Chernobog,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Naughton,",
+          "reasoning": ""
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Don't need Saving",
+          "theaterId": "f426b03e-b20e-4b52-8273-dc911fed6e17"
+        },
+        {
+          "name": "Take care of your people",
+          "theaterId": "86577ba7-bedc-4e92-bb8a-01a62815453a"
+        },
+        {
+          "name": "War machine",
+          "theaterId": "55bf7b99-72c2-45b0-92ff-4893ec7f53ec"
+        },
+        {
+          "name": "Naughton Vault",
+          "theaterId": "dec7d21d-1616-4f71-9ded-b3aa03cf4f36"
         }
       ]
     },
@@ -25876,6 +26010,101 @@
       ]
     },
     {
+      "name": "Expanding Operations",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": -25,
+      "lon": 135,
+      "image": "",
+      "cityDisplayName": "Junkertown, Australia",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Junkertown, Australia",
+          "country": "Australia",
+          "reasoning": ""
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Left Behind",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=O-2h2x0NrhQ"
+          ]
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Junker Queen, Vendetta,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Mauga,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Wrecking Ball, Roadhog, Junkrat,",
+          "reasoning": ""
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Talon Empire, Junker Monarchy,",
+          "reasoning": ""
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Meri,",
+          "reasoning": ""
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Fresh Meat",
+          "theaterId": "21abef55-bd75-4bf5-8d33-0ed3610e62ca"
+        },
+        {
+          "name": "Call it even",
+          "theaterId": "0ebd5fa2-fa4e-4ca5-99c4-03eed4cce94c"
+        },
+        {
+          "name": "Wildfire",
+          "theaterId": "7bdbc74d-86e0-41c3-904c-4e89c9c6163c"
+        },
+        {
+          "name": "Ruthless",
+          "theaterId": "313ce0d1-36ae-4b18-8f2f-a5fbd694ab7f"
+        },
+        {
+          "name": "Takeover",
+          "theaterId": "b3f294ec-0104-40ce-9731-e80d672b3620"
+        },
+        {
+          "name": "Not a Pawn",
+          "theaterId": "7bf6589a-3410-4552-9508-c009f37bd2fe"
+        },
+        {
+          "name": "Vacation",
+          "theaterId": "315283dd-1348-4272-b4fc-0b95cfbb601e"
+        },
+        {
+          "name": "Kingdom of wreckage",
+          "theaterId": "81fe664a-af5e-4aa0-8da5-2e0f015bf18b"
+        }
+      ]
+    },
+    {
       "name": "The Tiger's Den",
       "description": "The night of the Grand Mesa breach, Winston and Echo came across another signal, worth taking a look at. The Hashimoto had begun an all-out takeover of Tokyo. While Overwatch didn't know at the time, Talon had actually agreed to provide ground troops for the Clan, helping them seize the city by infiltrating the police force and eliminating the only two rival families that challenged their reign. In exchange, the Hashimoto would supply Talon with state-of-the-art Anima weaponry, which Vendetta planned to gift to her champions.\n\nGenji was horrified at the sight, as reports showed the clan members devastating the city with Anima blades, while casualties were low. Genji feared for what had become of his home. If the Hashimoto had such a wide supply of Anima that even their lower-level grunts could wield them, then the city was in grave danger. But while Angela shared his worries, she knew they couldn't stretch Overwatch's resources tightly again, especially not in their current circumstances. Seeing the younger recruits get acquainted with Sierra the next morning got both Genji and Cassidy thinking about how their own inductions went, and it pained them both, from what Cassidy had learned hours earlier about Deadlock, and how Genji now felt leaving his home to rot at the hands of the Tigers. \n\nHe knew he had to do something, so when he had his chance, he pulled Vivian to a private place, announcing his departure. Vivian did not grant him permission, as the Tokyo situation was already being monitored, but the IJC strictly forbade their intervention without solid proof of Talon's involvement. Genji volunteered for scouting, acting on his own behalf rather than as an Overwatch agent, because he had not come to ask permision, rather as an act of courtesy towards Vivian, he was going back to Tokyo and making things right, regardless of what Overwatch or the IJC thought. So he quietly left, leaving the team behind to worry what would come of making the same mistakes Overwatch did in the past, and intervening prematurely where they shouldn't.",
       "locationType": "earth",
@@ -25973,101 +26202,6 @@
         {
           "name": "Switching Sides",
           "theaterId": "d1c2c606-e011-4f9b-86d4-c9d1751bdee8"
-        }
-      ]
-    },
-    {
-      "name": "Expanding Operations",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": -25,
-      "lon": 135,
-      "image": "",
-      "cityDisplayName": "Junkertown, Australia",
-      "yearStart": 2080,
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Junkertown, Australia",
-          "country": "Australia",
-          "reasoning": ""
-        }
-      ],
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Left Behind",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
-          "urls": [
-            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
-            "https://www.youtube.com/watch?v=O-2h2x0NrhQ"
-          ]
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Junker Queen, Vendetta,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Mauga,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Wrecking Ball, Roadhog, Junkrat,",
-          "reasoning": ""
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Talon Empire, Junker Monarchy,",
-          "reasoning": ""
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Meri,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Fresh Meat",
-          "theaterId": "21abef55-bd75-4bf5-8d33-0ed3610e62ca"
-        },
-        {
-          "name": "Call it even",
-          "theaterId": "0ebd5fa2-fa4e-4ca5-99c4-03eed4cce94c"
-        },
-        {
-          "name": "Wildfire",
-          "theaterId": "7bdbc74d-86e0-41c3-904c-4e89c9c6163c"
-        },
-        {
-          "name": "Ruthless",
-          "theaterId": "313ce0d1-36ae-4b18-8f2f-a5fbd694ab7f"
-        },
-        {
-          "name": "Takeover",
-          "theaterId": "b3f294ec-0104-40ce-9731-e80d672b3620"
-        },
-        {
-          "name": "Not a Pawn",
-          "theaterId": "7bf6589a-3410-4552-9508-c009f37bd2fe"
-        },
-        {
-          "name": "Vacation",
-          "theaterId": "315283dd-1348-4272-b4fc-0b95cfbb601e"
-        },
-        {
-          "name": "Kingdom of wreckage",
-          "theaterId": "81fe664a-af5e-4aa0-8da5-2e0f015bf18b"
         }
       ]
     },

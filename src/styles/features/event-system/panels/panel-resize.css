@@ -926,6 +926,24 @@ body.color-palette-nulled .filters-panel .panel-resize-handle--inner-left .panel
     }
 
     /*
+     * Display image seats via left/right = --user-panel-*. Panel width snaps during drag
+     * (transition:none above), but the overlay still eased those insets (~0.3s) — leaving a
+     * brief gap that exposed the stage. Keep opacity/bottom fades; kill left/right only.
+     */
+    body:has(.event-slide.panel--resizing) .event-image-overlay,
+    body:has(.filters-panel.panel--resizing) .event-image-overlay,
+    body:has(.music-panel.panel--resizing) .event-image-overlay {
+        transition:
+            opacity 0.6s ease,
+            background 0.6s ease,
+            left 0s,
+            right 0s,
+            bottom var(--pagination-dock-transition-duration, 0.42s)
+                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
+            pointer-events 0s !important;
+    }
+
+    /*
      * Pagination dock present (collapsed or expanded): reserve dock top-cap border image space so
      * Cut / Mirrored Cut bands stop above that chrome instead of clipping into it.
      */

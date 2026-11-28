@@ -1,0 +1,215 @@
+  1. [dialogue] 100% Potable  ×2
+     → Crystal Clear · Greener Energy
+
+  2. [dialogue] Agents of Helix  ×2
+     → Free the Phreaks · Hazardous Tactics
+
+  3. [dialogue] Always Worry  ×2
+     → New Blood · Shrike
+
+  4. [dialogue] Answer the recall  ×2
+     → Answering the Call · Zero Hour
+
+  5. [dialogue] Before the Crisis  ×2
+     → Automation · Tekhartha Zenyatta is Made
+
+  6. [dialogue] Being in Charge  ×2
+     → Masquerade · Taking the Throne
+
+  7. [dialogue] Biotic Misuse  ×2
+     → Heroes Never Die · Shrike
+
+  8. [dialogue] Chronal Uncertainty  ×2
+     → Chronal Dissociation · Lost in Time
+
+  9. [dialogue] Curious Whales  ×2
+     → Rising Tides · The Atlantic Arcology
+
+ 10. [dialogue] Cursed Boy  ×2
+     → Cursed · Double Life
+
+ 11. [dialogue] Dancing anxiety  ×2
+     → Fire Star · Satya Vaswani is Born
+
+ 12. [dialogue] Do My Job  ×2
+     → Recall · The Museum Assault
+
+ 13. [dialogue] Domineering Beast  ×2
+     → Idina Troopers · Idina Unit OR15A Goes Online
+
+ 14. [dialogue] Don't Blow It  ×2
+     → The Plan · Treassure
+
+ 15. [chatter] Doomfist  ×2
+     → Counter Meassures · Stolen Gauntlet
+
+ 16. [dialogue] Eager to see you  ×2
+     → A Great Day · Traitor
+
+ 17. [dialogue] Enhanced Soldiers  ×2
+     → Super Soldiers · The Zurich Attack
+
+ 18. [dialogue] Family Business  ×2
+     → Medical Miracles · Shared Vision
+
+ 19. [dialogue] Fight for All Omnics  ×2
+     → Old Friend · Uneasy Alliance
+
+ 20. [dialogue] Fond of you  ×2
+     → Genesis · The Oslo Attack
+
+ 21. [dialogue] Freeing your Servant  ×2
+     → Luck of the Draw · Omnic Liberation
+
+ 22. [dialogue] Front Row Seat  ×2
+     → A New Empire · The Upper Hand
+
+ 23. [dialogue] Getting a Helmet  ×2
+     → Squire · Zero Hour
+
+ 24. [dialogue] Going Soft  ×2
+     → Missing in Action · The Museum Assault
+
+ 25. [dialogue] Gossiping  ×2
+     → Infiltration · Voslkaya Industries
+
+ 26. [dialogue] Grave Wounds  ×2
+     → Responsability · Tipping the Balance
+
+ 27. [dialogue] Great Potential  ×2
+     → Ambush · In the Wolf's Mouth
+
+ 28. [dialogue] Hard Bargain  ×2
+     → Lindholm Style · Valkirie
+
+ 29. [dialogue] Her own Mistakes  ×2
+     → Where Honor Lives · Yokais
+
+ 30. [dialogue] Hit the Slopes  ×2
+     → Neighborhood Hero · Together
+
+ 31. [dialogue] Hope for more  ×2
+     → Protector · Yokais
+
+ 32. [dialogue] Hope from our people  ×2
+     → Fracture · Tough Call
+
+ 33. [dialogue] How's Bars  ×2
+     → Reunion · Runs in the Family
+
+ 34. [dialogue] Illegal Activities  ×2
+     → Hero · Recall
+
+ 35. [dialogue] In a Dream  ×2
+     → Legend of the Junker Queen · Survivor
+
+ 36. [dialogue] It isn't True  ×2
+     → Facing Demons · Kept in Chains
+
+ 37. [dialogue] Killing Machine  ×2
+     → Responsability · System Reboot
+
+ 38. [dialogue] Knew the champ  ×2
+     → Champion · Left Behind
+
+ 39. [dialogue] Lifting  ×2
+     → Busan Defense · Strongest Woman Alive
+
+ 40. [dialogue] Like mother like daughter  ×2
+     → Ghost · Help for the Needy
+
+ 41. [dialogue] Like the Glory Days  ×2
+     → Call to Action · The Original Strike Team
+
+ 42. [dialogue] Magical Healing  ×2
+     → One with the Iris · Stone by Stone
+
+ 43. [dialogue] Medieval History  ×2
+     → Answering the Call · Dragon Slayer
+
+ 44. [dialogue] More Cats  ×2
+     → Cat Training · Sparkplug
+
+ 45. [dialogue] More Fortunate  ×2
+     → Another Life · Living Weapon
+
+ 46. [dialogue] More Wires than Skin  ×2
+     → Another Life · Search and Destroy
+
+ 47. [dialogue] None of  your Business  ×2
+     → Storm Chaser · The Hunt Begins
+
+ 48. [dialogue] Not an Omnic  ×2
+     → Legend of the Junker Queen · Project Echo Goes Online
+
+ 49. [dialogue] Not Hanging up  ×2
+     → Answering the Call · Zero Hour
+
+ 50. [dialogue] Omnic Suffering  ×2
+     → Assassination · Omnic Housing
+
+ 51. [dialogue] People Change  ×2
+     → Storm Chaser · The Hunt Begins
+
+ 52. [dialogue] Presents  ×2
+     → Chronal Dissociation · Reflections
+
+ 53. [dialogue] Pulling the Trigger  ×2
+     → Reign of Talon · The Venice Incident
+
+ 54. [dialogue] Rate the Prison  ×2
+     → Kept in Chains · Where Honor Lives
+
+ 55. [dialogue] Remebering the Past  ×2
+     → Cold Snap · Rise and Shine
+
+ 56. [dialogue] Righteous Garbage  ×2
+     → Another Life · Old Friend
+
+ 57. [dialogue] Shared Programming  ×2
+     → Liao's Renaissance · Not Alone
+
+ 58. [dialogue] Small World  ×2
+     → Water Fighter · Wuxing University
+
+ 59. [dialogue] So Dramatic  ×2
+     → Shelter · Yearning
+
+ 60. [dialogue] Sorry for your Father  ×2
+     → Stolen Future · The Venice Incident
+
+ 61. [dialogue] Svyatogors  ×2
+     → The Road of Bones · The Svyatogor
+
+ 62. [dialogue] Tame Emotions  ×2
+     → Last Child of the Sun · Stolen Legacy
+
+ 63. [dialogue] Tempting  ×2
+     → Mass Backlash · Taking the Throne
+
+ 64. [dialogue] Too hard on Wuyang  ×2
+     → Failed Exams · Fire Star
+
+ 65. [dialogue] Two hearts  ×2
+     → End of the Line · Two Hearts
+
+ 66. [dialogue] Undo it all  ×2
+     → Mass Backlash · The Tiger's Den
+
+ 67. [dialogue] Useful  ×2
+     → A Rare Power · Train Hopper
+
+ 68. [dialogue] Vigilantes  ×2
+     → A Better World · Vigilante
+
+ 69. [dialogue] Visiting the Martinses  ×2
+     → Deep Sea Deception · The Atlantic Arcology
+
+ 70. [dialogue] What Happened  ×2
+     → A Rare Power · Bounty Hunter
+
+ 71. [dialogue] What is left  ×2
+     → Answering the Call · Chivalry
+
+ 72. [dialogue] Your Employers  ×2
+     → Networking · Picture of Sucesss
