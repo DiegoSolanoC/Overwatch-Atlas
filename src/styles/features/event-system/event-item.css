@@ -928,9 +928,9 @@ body.color-palette-nulled :is(#eventsList, #storyTimelineEvents, #dialogueTheate
 :is(#eventsList, #storyTimelineEvents, #dialogueTheaterList, #dialogueTheaterStoryCommentaryRefs) .event-item.event-item--unfinished:not(.unsaved) .event-item__thumb-shell {
     border-top-color: rgba(244, 67, 54, 0.92) !important;
     border-bottom-color: rgba(244, 67, 54, 0.92) !important;
+    /* No outer 0 0 0 Npx ring — that reads as a second squared border behind the skew. */
     box-shadow:
         0 5px 18px rgba(0, 0, 0, 0.42),
-        0 0 0 3px rgba(244, 67, 54, 0.45),
         inset 0 0 100px rgba(183, 28, 28, 0.22);
 }
 
@@ -939,7 +939,6 @@ body.color-palette-nulled :is(#eventsList, #storyTimelineEvents, #dialogueTheate
     border-color: rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) !important;
     box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.55),
-        0 0 0 2px rgba(244, 67, 54, 0.45),
         inset 0 0 120px rgba(211, 47, 47, 0.28) !important;
 }
 
@@ -953,7 +952,6 @@ body.color-palette-nulled :is(#eventsList, #storyTimelineEvents, #dialogueTheate
     border-bottom-color: rgba(255, 152, 0, 0.95) !important;
     box-shadow:
         0 5px 18px rgba(0, 0, 0, 0.42),
-        0 0 0 3px rgba(255, 152, 0, 0.5),
         inset 0 0 100px rgba(230, 81, 0, 0.22);
 }
 
@@ -962,7 +960,6 @@ body.color-palette-nulled :is(#eventsList, #storyTimelineEvents, #dialogueTheate
     border-color: rgba(255, 183, 77, 0.98) rgba(255, 204, 128, 0.9) rgba(255, 183, 77, 0.98) rgba(255, 204, 128, 0.9) !important;
     box-shadow:
         0 10px 26px rgba(0, 0, 0, 0.55),
-        0 0 0 2px rgba(255, 152, 0, 0.55),
         inset 0 0 120px rgba(239, 108, 0, 0.3) !important;
 }
 

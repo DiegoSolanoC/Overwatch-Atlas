@@ -3,22 +3,26 @@
  */
 
 function oneButton(n) {
+    /* Shell mirrors Story/Theater `.event-item__thumb-shell`: skew + hover lift live
+     * on the inner face so the <button> hit box stays put (no hover flicker/shake). */
     return `<button type="button" class="event-number-btn" data-position="${n}" title="Event ${n}">
-            <div class="event-number-btn__visual">
-                <div class="event-number-btn__img-wrap" aria-hidden="true">
-                    <img class="event-number-btn__img" alt="" decoding="async" loading="eager" fetchpriority="auto" width="140" height="105" />
+            <div class="event-number-btn__shell">
+                <div class="event-number-btn__visual">
+                    <div class="event-number-btn__img-wrap" aria-hidden="true">
+                        <img class="event-number-btn__img" alt="" decoding="async" loading="eager" fetchpriority="auto" width="140" height="105" />
+                    </div>
+                    <span class="event-number-btn__name"></span>
+                    <span class="event-number-btn__key" aria-hidden="true">${n}</span>
+                    <div
+                        class="multi-event-badge event-number-btn__variant-badge"
+                        role="button"
+                        data-event-index=""
+                        title="Switch variant"
+                        aria-label="Cycle event variant"
+                        tabindex="-1"
+                        hidden
+                    ></div>
                 </div>
-                <span class="event-number-btn__name"></span>
-                <span class="event-number-btn__key" aria-hidden="true">${n}</span>
-                <div
-                    class="multi-event-badge event-number-btn__variant-badge"
-                    role="button"
-                    data-event-index=""
-                    title="Switch variant"
-                    aria-label="Cycle event variant"
-                    tabindex="-1"
-                    hidden
-                ></div>
             </div>
             <span class="event-number-btn__num">${n}</span>
         </button>`;

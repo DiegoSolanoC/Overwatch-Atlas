@@ -334,31 +334,22 @@
             "codexNodeId": "cn-1780263531440-4chlxqh7"
           },
           {
-            "id": "cn-1792187942745-dlxzdjcc",
+            "id": "cn-1794805818495-bquinjxf",
             "kind": "junction",
-            "x": 5908.375698312267,
-            "y": 7939.722227144058,
+            "x": 5568.37,
+            "y": 8157.4497254724865,
             "scale": 3,
             "bgColor": null,
-            "codexNodeId": "cn-1792187942745-dlxzdjcc"
+            "codexNodeId": "cn-1794805818495-bquinjxf"
           },
           {
-            "id": "cn-1792188021643-w1unf8ap",
+            "id": "cn-1794805823755-4fe1k14g",
             "kind": "junction",
-            "x": 5604.372801853657,
-            "y": 7942.627247113712,
+            "x": 5312.113499170812,
+            "y": 7892.893327805417,
             "scale": 3,
             "bgColor": null,
-            "codexNodeId": "cn-1792188021643-w1unf8ap"
-          },
-          {
-            "id": "cn-1792188037316-t7o3nyl7",
-            "kind": "junction",
-            "x": 5444.486995145377,
-            "y": 7782.866995145377,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792188037316-t7o3nyl7"
+            "codexNodeId": "cn-1794805823755-4fe1k14g"
           },
           {
             "id": "cn-1776187942174-ajc0gk24",
@@ -378,18 +369,14 @@
         "edges": [
           {
             "fromId": "cn-1780263531440-4chlxqh7",
-            "toId": "cn-1792187942745-dlxzdjcc"
+            "toId": "cn-1794805818495-bquinjxf"
           },
           {
-            "fromId": "cn-1792187942745-dlxzdjcc",
-            "toId": "cn-1792188021643-w1unf8ap"
+            "fromId": "cn-1794805818495-bquinjxf",
+            "toId": "cn-1794805823755-4fe1k14g"
           },
           {
-            "fromId": "cn-1792188021643-w1unf8ap",
-            "toId": "cn-1792188037316-t7o3nyl7"
-          },
-          {
-            "fromId": "cn-1792188037316-t7o3nyl7",
+            "fromId": "cn-1794805823755-4fe1k14g",
             "toId": "cn-1776187942174-ajc0gk24"
           }
         ],
@@ -399,7 +386,7 @@
           "showPackets": true,
           "snapAngles": true
         },
-        "worldW": 6353,
+        "worldW": 6097,
         "worldH": 8806
       },
       "connections": [

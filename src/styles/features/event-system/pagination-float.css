@@ -123,7 +123,8 @@
     }
 
     body:has(#paginationDock) .page-btn.page-btn--thumb-rail:hover:not(:disabled) {
-        transform: skewX(var(--thumb-skew)) translateY(-2px);
+        /* No translateY on the hit target — lifting the skewed button causes hover flicker/shake. */
+        transform: skewX(var(--thumb-skew));
     }
 
     body:has(#paginationDock) .page-btn.page-btn--thumb-rail:active:not(:disabled) {
@@ -877,8 +878,13 @@ button.event-number-btn.locked,
         container-name: dock-thumbs;
     }
 
-    /* Skewed shell: slope toward the right; inner content counter-skewed so photo + text stay upright.
-     * Expanded height = slot width × 2/3 (3∶2). Collapsed = 48px. Both are lengths → smooth tween. */
+    /*
+     * Match Story/Theater thumbs (event-item.css):
+     *   button / .event-item  → stable hit target (no skew, no hover translate)
+     *   __shell / __thumb-shell → parallelogram + hover lift
+     *   __visual / __thumb-visual → counter-skew art
+     * Hovering must NOT move the hit box (that caused dock thumb shake).
+     */
     .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn {
         --thumb-skew: -11deg;
         --thumb-slot-w: calc((100cqi - 9 * var(--thumb-row-gap)) / 10);
@@ -894,35 +900,53 @@ button.event-number-btn.locked,
         max-height: var(--thumb-h-expanded);
         padding: 0;
         box-sizing: border-box;
-        border-style: solid !important;
-        border-width: var(--thumb-outline-y) 0 var(--thumb-outline-y) 0 !important;
-        border-color: rgba(255, 255, 255, 0.93) !important;
+        border: none !important;
         background: transparent !important;
         position: relative;
         flex-direction: column;
         align-items: stretch;
         justify-content: stretch;
-        /* Clip counter-skewed bleed so the card reads as a parallelogram */
-        overflow: hidden;
-        border-radius: 16px;
-        transform: skewX(var(--thumb-skew));
-        /* Shrink/grow toward the slider (top), not into the footer. */
-        transform-origin: top center;
-        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.42);
+        overflow: visible;
+        border-radius: 0;
+        transform: none;
+        transform-origin: center center;
+        box-shadow: none;
         transition:
-            transform var(--panel-transition, 0.25s ease),
-            box-shadow var(--panel-transition, 0.25s ease),
-            border-color var(--panel-transition, 0.25s ease),
             height var(--pagination-dock-transition-duration, 0.42s)
                 var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
             min-height var(--pagination-dock-transition-duration, 0.42s)
                 var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
             max-height var(--pagination-dock-transition-duration, 0.42s)
                 var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
+            opacity var(--panel-transition, 0.25s ease);
+    }
+
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__shell {
+        --thumb-skew: -11deg;
+        position: absolute;
+        inset: 0;
+        display: block;
+        box-sizing: border-box;
+        border-style: solid !important;
+        border-width: var(--thumb-outline-y) 0 var(--thumb-outline-y) 0 !important;
+        border-color: rgba(255, 255, 255, 0.93) !important;
+        background: transparent !important;
+        overflow: hidden;
+        border-radius: 16px;
+        transform: skewX(var(--thumb-skew));
+        transform-origin: center center;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.42);
+        transition:
+            transform var(--panel-transition, 0.25s ease),
+            box-shadow var(--panel-transition, 0.25s ease),
+            border-color var(--panel-transition, 0.25s ease),
             background var(--pagination-dock-transition-duration, 0.42s)
-                var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1)),
-            border-width var(--pagination-dock-transition-duration, 0.42s)
                 var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1));
+        pointer-events: none;
+    }
+
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__shell * {
+        pointer-events: auto;
     }
 
     .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__visual {
@@ -1011,14 +1035,36 @@ button.event-number-btn.locked,
         opacity: 0 !important;
     }
 
-    /* Unfinished (no description): red frame + inset wash (scrim sits above image; tint the card shell) */
+    /*
+     * Unfinished / wrong-category: red (or orange) parallelogram frame + inset wash only.
+     * Never paint an outer 0 0 0 Npx ring on the button or shell — that reads as a
+     * second axis-aligned “squared” border behind the skewed card.
+     */
     .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:not(:disabled):not(.locked) {
+        .event-number-btn.event-number-btn--unfinished:not(:disabled):not(.locked),
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--wrong-category-relevancy:not(:disabled):not(.locked) {
+        box-shadow: none !important;
+        border: none !important;
+        background: transparent !important;
+    }
+
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--unfinished:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         border-color: rgba(244, 67, 54, 0.92) !important;
         box-shadow:
             0 5px 18px rgba(0, 0, 0, 0.42),
-            0 0 0 3px rgba(244, 67, 54, 0.5),
             inset 0 0 140px rgba(183, 28, 28, 0.38) !important;
+    }
+
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--wrong-category-relevancy:not(:disabled):not(.locked)
+        .event-number-btn__shell {
+        border-color: rgba(255, 152, 0, 0.85) !important;
+        box-shadow:
+            0 5px 18px rgba(0, 0, 0, 0.42),
+            inset 0 0 100px rgba(230, 81, 0, 0.28) !important;
     }
 
     .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__img {
@@ -1216,97 +1262,130 @@ button.event-number-btn.locked,
             visibility 0s linear var(--pagination-dock-transition-duration, 0.42s);
     }
 
+    /* Kill compact-chip hover (scale 1.2 / border-width 3px / blue fill) on dock thumbs. */
     .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:hover:not(:disabled),
     .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked),
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:active:not(:disabled) {
+        transform: none !important;
+        border: none !important;
+        background: transparent !important;
+        box-shadow: none !important;
+    }
+
+    /* Story-parity hover: lift the shell only (hit box stays put). */
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
+    .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55);
         border-color: rgba(255, 186, 80, 0.9) rgba(255, 255, 255, 0.93) rgba(255, 186, 80, 0.9) rgba(255, 255, 255, 0.93) !important;
     }
 
     .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled),
+        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled)
+        .event-number-btn__shell,
     .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         border-color: rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) !important;
         box-shadow:
             0 10px 26px rgba(0, 0, 0, 0.55),
-            0 0 0 2px rgba(244, 67, 54, 0.45),
             inset 0 0 120px rgba(211, 47, 47, 0.32) !important;
     }
 
-    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:active:not(:disabled) {
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:active:not(:disabled) .event-number-btn__shell {
         transform: skewX(var(--thumb-skew));
     }
 
-    /* Keep parallelogram when filtered/locked (global rule uses transform: none) */
-    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:disabled,
-    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn.locked {
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:disabled .event-number-btn__shell,
+    .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn.locked .event-number-btn__shell {
         transform: skewX(var(--thumb-skew)) !important;
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35) !important;
         border-color: rgba(255, 255, 255, 0.55) !important;
     }
 
-    /* Palette buttons use solid fills — thumbnails stay image-only */
     body.color-palette-gray .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn,
     body.color-palette-crimson .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn,
     body.color-palette-nulled .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn {
         background: transparent !important;
     }
 
-    body.color-palette-gray .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:hover:not(:disabled),
     body.color-palette-gray
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-gray
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         background: transparent !important;
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
         border-color: rgba(100, 181, 246, 0.92) rgba(144, 202, 249, 0.95) rgba(100, 181, 246, 0.92) rgba(144, 202, 249, 0.95) !important;
     }
 
-    body.color-palette-crimson .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:hover:not(:disabled),
     body.color-palette-crimson
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-crimson
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         background: transparent !important;
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
         border-color: rgba(255, 255, 255, 0.92) rgba(255, 255, 255, 0.98) rgba(255, 255, 255, 0.92) rgba(255, 255, 255, 0.98) !important;
     }
 
-    body.color-palette-nulled .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn:hover:not(:disabled),
     body.color-palette-nulled
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-nulled
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         background: transparent !important;
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         box-shadow: 0 10px 26px rgba(0, 0, 0, 0.55) !important;
         border-color: rgba(255, 202, 40, 0.9) rgba(255, 213, 79, 0.95) rgba(255, 202, 40, 0.9) rgba(255, 213, 79, 0.95) !important;
     }
 
-    /* Keep unfinished red treatment on hover for all palettes */
-    body.color-palette-gray .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled),
     body.color-palette-gray
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked),
-    body.color-palette-crimson .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled),
+        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-gray
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell,
     body.color-palette-crimson
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked),
-    body.color-palette-nulled .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled),
+        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-crimson
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell,
     body.color-palette-nulled
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn.event-number-btn--unfinished:hover:not(:disabled)
+        .event-number-btn__shell,
+    body.color-palette-nulled
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn.event-number-btn--unfinished.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         background: transparent !important;
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         border-color: rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) rgba(255, 138, 128, 0.95) rgba(255, 186, 80, 0.88) !important;
         box-shadow:
             0 10px 26px rgba(0, 0, 0, 0.55),
-            0 0 0 2px rgba(244, 67, 54, 0.45),
             inset 0 0 120px rgba(211, 47, 47, 0.32) !important;
     }
 
@@ -1370,13 +1449,22 @@ button.event-number-btn.locked,
         height: var(--thumb-h-collapsed, 48px);
         min-height: var(--thumb-h-collapsed, 48px);
         max-height: var(--thumb-h-collapsed, 48px);
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        justify-content: center;
+        align-items: center;
+        transform: none !important;
+    }
+
+    body.pagination-dock-collapsed
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn__shell {
         background: #ffffff !important;
         border-width: var(--thumb-outline-y) 0 var(--thumb-outline-y) 0 !important;
         border-color: rgba(0, 0, 0, 0.14) !important;
         box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28) !important;
-        justify-content: center;
-        align-items: center;
-        transform-origin: top center;
+        transform-origin: center center;
     }
 
     body.pagination-dock-collapsed .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn__num {
@@ -1401,10 +1489,12 @@ button.event-number-btn.locked,
 
     body.pagination-dock-collapsed
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn:hover:not(:disabled),
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         background: #f3f7ff !important;
         border-color: rgba(255, 186, 80, 0.95) !important;
@@ -1413,37 +1503,50 @@ button.event-number-btn.locked,
 
     body.pagination-dock-collapsed
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.event-number-btn--unfinished:not(:disabled):not(.locked) {
+        .event-number-btn.event-number-btn--unfinished:not(:disabled):not(.locked)
+        .event-number-btn__shell {
+        border-color: rgba(244, 67, 54, 0.85) !important;
         box-shadow:
             0 3px 10px rgba(0, 0, 0, 0.28),
-            inset 0 0 0 2px rgba(244, 67, 54, 0.75),
             inset 0 0 20px rgba(211, 47, 47, 0.15) !important;
     }
 
-    body.pagination-dock-collapsed.color-palette-gray .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn,
-    body.pagination-dock-collapsed.color-palette-crimson .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn,
-    body.pagination-dock-collapsed.color-palette-nulled .event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn {
+    body.pagination-dock-collapsed.color-palette-gray
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn__shell,
+    body.pagination-dock-collapsed.color-palette-crimson
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn__shell,
+    body.pagination-dock-collapsed.color-palette-nulled
+        .event-number-buttons.event-number-buttons--thumbs-desktop
+        .event-number-btn__shell {
         background: #ffffff !important;
     }
 
     body.pagination-dock-collapsed.color-palette-gray
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn:hover:not(:disabled),
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed.color-palette-gray
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked),
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed.color-palette-crimson
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn:hover:not(:disabled),
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed.color-palette-crimson
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked),
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed.color-palette-nulled
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn:hover:not(:disabled),
+        .event-number-btn:hover:not(:disabled)
+        .event-number-btn__shell,
     body.pagination-dock-collapsed.color-palette-nulled
         .event-number-buttons.event-number-buttons--thumbs-desktop
-        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked) {
+        .event-number-btn.number-btn-marker-hover:not(:disabled):not(.locked)
+        .event-number-btn__shell {
         background: #f3f3f3 !important;
         transform: skewX(var(--thumb-skew)) translateY(-2px);
         box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35) !important;

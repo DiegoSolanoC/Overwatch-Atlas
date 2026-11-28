@@ -248,186 +248,6 @@
             "scale": 3,
             "bgColor": null,
             "codexNodeId": "cn-1792855141592-3n20hkzf"
-          },
-          {
-            "id": "cn-1793465473732-ahqv94hf",
-            "kind": "junction",
-            "x": 10720.1,
-            "y": 8946.187680080917,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1793465473732-ahqv94hf"
-          },
-          {
-            "id": "cn-1793465495470-zadq2evy",
-            "kind": "junction",
-            "x": 10820.151046000072,
-            "y": 8844.259465885949,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1793465495470-zadq2evy"
-          },
-          {
-            "id": "cn-1792886333624-lj4zms8m",
-            "kind": "junction",
-            "x": 10951.731014114212,
-            "y": 8842.938985885788,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792886333624-lj4zms8m"
-          },
-          {
-            "id": "cn-1792957572375-9ps1nsy3",
-            "kind": "junction",
-            "x": 11175.322783390637,
-            "y": 8619.367216609364,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792957572375-9ps1nsy3"
-          },
-          {
-            "id": "cn-1792957575724-a65luzbf",
-            "kind": "junction",
-            "x": 11377.18716959364,
-            "y": 8618.49283040636,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792957575724-a65luzbf"
-          },
-          {
-            "id": "cn-1792957580804-5pgxjrxz",
-            "kind": "junction",
-            "x": 11697.601111525537,
-            "y": 8298.078888474463,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792957580804-5pgxjrxz"
-          },
-          {
-            "id": "cn-1792958236610-jpgcdnfc",
-            "kind": "junction",
-            "x": 11899.101111525537,
-            "y": 8298.478888474463,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792958236610-jpgcdnfc"
-          },
-          {
-            "id": "cn-1792958238944-5xrwsm9r",
-            "kind": "junction",
-            "x": 12003.032923220711,
-            "y": 8194.547076779289,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792958238944-5xrwsm9r"
-          },
-          {
-            "id": "cn-1792958246423-el9gr8k7",
-            "kind": "junction",
-            "x": 12003.860844522716,
-            "y": 8107.961280356712,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792958246423-el9gr8k7"
-          },
-          {
-            "id": "cn-1792958277145-j8caz4wc",
-            "kind": "junction",
-            "x": 12084.101934770591,
-            "y": 8028.95,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792958277145-j8caz4wc"
-          },
-          {
-            "id": "cn-1792958318428-spqeake4",
-            "kind": "junction",
-            "x": 12345.998934636147,
-            "y": 8028.95,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792958318428-spqeake4"
-          },
-          {
-            "id": "cn-1792957428723-ne4g9h9q",
-            "kind": "junction",
-            "x": 12451.017946614114,
-            "y": 7926.005748384233,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792957428723-ne4g9h9q"
-          },
-          {
-            "id": "cn-1792950671769-psdxv18m",
-            "kind": "junction",
-            "x": 12451.9,
-            "y": 7704.684381339978,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792950671769-psdxv18m"
-          },
-          {
-            "id": "cn-1792950674796-1e4n16lj",
-            "kind": "junction",
-            "x": 12609.1,
-            "y": 7546.139119741016,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792950674796-1e4n16lj"
-          },
-          {
-            "id": "cn-1792950628413-mnhd4nm2",
-            "kind": "junction",
-            "x": 12609.14081009716,
-            "y": 7175.510257501739,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792950628413-mnhd4nm2"
-          },
-          {
-            "id": "cn-1792950631837-8az5wfbx",
-            "kind": "junction",
-            "x": 12448.300000255495,
-            "y": 7015.888117271819,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792950631837-8az5wfbx"
-          },
-          {
-            "id": "cn-1792854686306-suc2iw5s",
-            "kind": "junction",
-            "x": 12056.31442337482,
-            "y": 7015.884231595199,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792854686306-suc2iw5s"
-          },
-          {
-            "id": "cn-1792854691352-wx1ucb02",
-            "kind": "junction",
-            "x": 11792.8005715884,
-            "y": 6756.9099128559465,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792854691352-wx1ucb02"
-          },
-          {
-            "id": "cn-1792854333159-g2vz3t0h",
-            "kind": "junction",
-            "x": 11585.192971943554,
-            "y": 6757.795,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792854333159-g2vz3t0h"
-          },
-          {
-            "id": "cn-1793493716968-bkk08sv1",
-            "kind": "junction",
-            "x": 11684.836926478716,
-            "y": 6860.324466556108,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1793493716968-bkk08sv1"
           }
         ],
         "edges": [
@@ -518,90 +338,6 @@
           {
             "fromId": "cn-1792855141592-3n20hkzf",
             "toId": "cn-1776197740892-6e9fqzn6"
-          },
-          {
-            "fromId": "cn-1776197531895-fyylpmp4",
-            "toId": "cn-1793465473732-ahqv94hf"
-          },
-          {
-            "fromId": "cn-1793465473732-ahqv94hf",
-            "toId": "cn-1793465495470-zadq2evy"
-          },
-          {
-            "fromId": "cn-1793465495470-zadq2evy",
-            "toId": "cn-1792886333624-lj4zms8m"
-          },
-          {
-            "fromId": "cn-1792886333624-lj4zms8m",
-            "toId": "cn-1792957572375-9ps1nsy3"
-          },
-          {
-            "fromId": "cn-1792957572375-9ps1nsy3",
-            "toId": "cn-1792957575724-a65luzbf"
-          },
-          {
-            "fromId": "cn-1792957575724-a65luzbf",
-            "toId": "cn-1792957580804-5pgxjrxz"
-          },
-          {
-            "fromId": "cn-1792957580804-5pgxjrxz",
-            "toId": "cn-1792958236610-jpgcdnfc"
-          },
-          {
-            "fromId": "cn-1792958236610-jpgcdnfc",
-            "toId": "cn-1792958238944-5xrwsm9r"
-          },
-          {
-            "fromId": "cn-1792958238944-5xrwsm9r",
-            "toId": "cn-1792958246423-el9gr8k7"
-          },
-          {
-            "fromId": "cn-1792958246423-el9gr8k7",
-            "toId": "cn-1792958277145-j8caz4wc"
-          },
-          {
-            "fromId": "cn-1792958277145-j8caz4wc",
-            "toId": "cn-1792958318428-spqeake4"
-          },
-          {
-            "fromId": "cn-1792958318428-spqeake4",
-            "toId": "cn-1792957428723-ne4g9h9q"
-          },
-          {
-            "fromId": "cn-1792957428723-ne4g9h9q",
-            "toId": "cn-1792950671769-psdxv18m"
-          },
-          {
-            "fromId": "cn-1792950671769-psdxv18m",
-            "toId": "cn-1792950674796-1e4n16lj"
-          },
-          {
-            "fromId": "cn-1792950674796-1e4n16lj",
-            "toId": "cn-1792950628413-mnhd4nm2"
-          },
-          {
-            "fromId": "cn-1792950628413-mnhd4nm2",
-            "toId": "cn-1792950631837-8az5wfbx"
-          },
-          {
-            "fromId": "cn-1792950631837-8az5wfbx",
-            "toId": "cn-1792854686306-suc2iw5s"
-          },
-          {
-            "fromId": "cn-1792854686306-suc2iw5s",
-            "toId": "cn-1792854691352-wx1ucb02"
-          },
-          {
-            "fromId": "cn-1792854691352-wx1ucb02",
-            "toId": "cn-1792854333159-g2vz3t0h"
-          },
-          {
-            "fromId": "cn-1792854333159-g2vz3t0h",
-            "toId": "cn-1793493716968-bkk08sv1"
-          },
-          {
-            "fromId": "cn-1793493716968-bkk08sv1",
-            "toId": "cn-1776197740892-6e9fqzn6"
           }
         ],
         "display": {
@@ -610,7 +346,7 @@
           "showPackets": true,
           "snapAngles": true
         },
-        "worldW": 13054,
+        "worldW": 12918,
         "worldH": 9554
       }
     },
@@ -736,6 +472,33 @@
             "scale": 3,
             "bgColor": null,
             "codexNodeId": "cn-1792631278562-1ry4w8hl"
+          },
+          {
+            "id": "cn-1795021380043-eglmuj9a",
+            "kind": "junction",
+            "x": 5290.870000000001,
+            "y": 5736.375,
+            "scale": 3,
+            "bgColor": null,
+            "codexNodeId": "cn-1795021380043-eglmuj9a"
+          },
+          {
+            "id": "cn-1795021377658-uipf81gq",
+            "kind": "junction",
+            "x": 5455.977667620527,
+            "y": 5574.403675762851,
+            "scale": 3,
+            "bgColor": null,
+            "codexNodeId": "cn-1795021377658-uipf81gq"
+          },
+          {
+            "id": "cn-1795021586734-p7zqg8dp",
+            "kind": "junction",
+            "x": 5085.603646726914,
+            "y": 5520.9447056057625,
+            "scale": 3,
+            "bgColor": null,
+            "codexNodeId": "cn-1795021586734-p7zqg8dp"
           }
         ],
         "edges": [
@@ -770,6 +533,26 @@
           {
             "fromId": "cn-1792631278562-1ry4w8hl",
             "toId": "cn-1776198330904-1m57omri"
+          },
+          {
+            "fromId": "cn-1776196781651-ocp88l4m",
+            "toId": "cn-1795021380043-eglmuj9a"
+          },
+          {
+            "fromId": "cn-1795021380043-eglmuj9a",
+            "toId": "cn-1795021377658-uipf81gq"
+          },
+          {
+            "fromId": "cn-1795021377658-uipf81gq",
+            "toId": "cn-1776199068032-gsp8p36b"
+          },
+          {
+            "fromId": "cn-1776198330904-1m57omri",
+            "toId": "cn-1795021586734-p7zqg8dp"
+          },
+          {
+            "fromId": "cn-1795021586734-p7zqg8dp",
+            "toId": "cn-1776199068032-gsp8p36b"
           }
         ],
         "display": {
@@ -881,8 +664,8 @@
             "role": "subject",
             "entityKind": "faction",
             "entityName": "IJC",
-            "x": 7997.491862499286,
-            "y": 6222.87,
+            "x": 7997.366352836974,
+            "y": 6232.649778550613,
             "scale": 4,
             "bgColor": "#899fbd",
             "factionFilename": "IJC",
@@ -981,31 +764,22 @@
             "codexNodeId": "cn-1776187942174-ajc0gk24"
           },
           {
-            "id": "cn-1792188037316-t7o3nyl7",
+            "id": "cn-1794805823755-4fe1k14g",
             "kind": "junction",
-            "x": 5444.486995145377,
-            "y": 7782.866995145377,
+            "x": 5312.113499170812,
+            "y": 7892.893327805417,
             "scale": 3,
             "bgColor": null,
-            "codexNodeId": "cn-1792188037316-t7o3nyl7"
+            "codexNodeId": "cn-1794805823755-4fe1k14g"
           },
           {
-            "id": "cn-1792188021643-w1unf8ap",
+            "id": "cn-1794805818495-bquinjxf",
             "kind": "junction",
-            "x": 5604.372801853657,
-            "y": 7942.627247113712,
+            "x": 5568.37,
+            "y": 8157.4497254724865,
             "scale": 3,
             "bgColor": null,
-            "codexNodeId": "cn-1792188021643-w1unf8ap"
-          },
-          {
-            "id": "cn-1792187942745-dlxzdjcc",
-            "kind": "junction",
-            "x": 5908.375698312267,
-            "y": 7939.722227144058,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792187942745-dlxzdjcc"
+            "codexNodeId": "cn-1794805818495-bquinjxf"
           },
           {
             "id": "cn-1780263531440-4chlxqh7",
@@ -1083,105 +857,6 @@
             "codexNodeId": "cn-1776196918049-3szka57e"
           },
           {
-            "id": "cn-1792624384657-ajoc5k85",
-            "kind": "junction",
-            "x": 5858.1139405797585,
-            "y": 8561.8081696254,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792624384657-ajoc5k85"
-          },
-          {
-            "id": "cn-1792624289867-x776wkch",
-            "kind": "junction",
-            "x": 6438.052737325874,
-            "y": 8562.522711323174,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792624289867-x776wkch"
-          },
-          {
-            "id": "cn-1792624287591-0qnyxw08",
-            "kind": "junction",
-            "x": 6632.304448802465,
-            "y": 8369.19,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792624287591-0qnyxw08"
-          },
-          {
-            "id": "cn-1792624286545-lja09d4v",
-            "kind": "junction",
-            "x": 6940.524343501765,
-            "y": 8369.184343501765,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792624286545-lja09d4v"
-          },
-          {
-            "id": "cn-1792591057863-j7s15kxl",
-            "kind": "junction",
-            "x": 7129.119394024216,
-            "y": 8557.779394024215,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792591057863-j7s15kxl"
-          },
-          {
-            "id": "cn-1792591105844-7nsnfalj",
-            "kind": "junction",
-            "x": 7128.587786916049,
-            "y": 8239.7626851477,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792591105844-7nsnfalj"
-          },
-          {
-            "id": "cn-1792591105199-qj18kfbb",
-            "kind": "junction",
-            "x": 6694.976979230625,
-            "y": 7807.04,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792591105199-qj18kfbb"
-          },
-          {
-            "id": "cn-1792498396072-5zlhkngk",
-            "kind": "junction",
-            "x": 6261.425853668907,
-            "y": 7807.04,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792498396072-5zlhkngk"
-          },
-          {
-            "id": "cn-1792498348732-1gtz1u5q",
-            "kind": "junction",
-            "x": 6149.5656022425055,
-            "y": 7807.044397757495,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792498348732-1gtz1u5q"
-          },
-          {
-            "id": "cn-1792498344343-c23oy0ip",
-            "kind": "junction",
-            "x": 5925.375936184742,
-            "y": 7582.845936184742,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792498344343-c23oy0ip"
-          },
-          {
-            "id": "cn-1792498412078-j3ybc7a6",
-            "kind": "junction",
-            "x": 5821.368211245071,
-            "y": 7582.85,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792498412078-j3ybc7a6"
-          },
-          {
             "id": "cn-1792714297482-u8mnuh4x",
             "kind": "junction",
             "x": 5796.6,
@@ -1257,18 +932,14 @@
         "edges": [
           {
             "fromId": "cn-1776187942174-ajc0gk24",
-            "toId": "cn-1792188037316-t7o3nyl7"
+            "toId": "cn-1794805823755-4fe1k14g"
           },
           {
-            "fromId": "cn-1792188037316-t7o3nyl7",
-            "toId": "cn-1792188021643-w1unf8ap"
+            "fromId": "cn-1794805823755-4fe1k14g",
+            "toId": "cn-1794805818495-bquinjxf"
           },
           {
-            "fromId": "cn-1792188021643-w1unf8ap",
-            "toId": "cn-1792187942745-dlxzdjcc"
-          },
-          {
-            "fromId": "cn-1792187942745-dlxzdjcc",
+            "fromId": "cn-1794805818495-bquinjxf",
             "toId": "cn-1780263531440-4chlxqh7"
           },
           {
@@ -1294,54 +965,6 @@
           {
             "fromId": "cn-1792619758272-a554v05x",
             "toId": "cn-1776196918049-3szka57e"
-          },
-          {
-            "fromId": "cn-1780263531440-4chlxqh7",
-            "toId": "cn-1792624384657-ajoc5k85"
-          },
-          {
-            "fromId": "cn-1792624384657-ajoc5k85",
-            "toId": "cn-1792624289867-x776wkch"
-          },
-          {
-            "fromId": "cn-1792624289867-x776wkch",
-            "toId": "cn-1792624287591-0qnyxw08"
-          },
-          {
-            "fromId": "cn-1792624287591-0qnyxw08",
-            "toId": "cn-1792624286545-lja09d4v"
-          },
-          {
-            "fromId": "cn-1792624286545-lja09d4v",
-            "toId": "cn-1792591057863-j7s15kxl"
-          },
-          {
-            "fromId": "cn-1792591057863-j7s15kxl",
-            "toId": "cn-1792591105844-7nsnfalj"
-          },
-          {
-            "fromId": "cn-1792591105844-7nsnfalj",
-            "toId": "cn-1792591105199-qj18kfbb"
-          },
-          {
-            "fromId": "cn-1792591105199-qj18kfbb",
-            "toId": "cn-1792498396072-5zlhkngk"
-          },
-          {
-            "fromId": "cn-1792498396072-5zlhkngk",
-            "toId": "cn-1792498348732-1gtz1u5q"
-          },
-          {
-            "fromId": "cn-1792498348732-1gtz1u5q",
-            "toId": "cn-1792498344343-c23oy0ip"
-          },
-          {
-            "fromId": "cn-1792498344343-c23oy0ip",
-            "toId": "cn-1792498412078-j3ybc7a6"
-          },
-          {
-            "fromId": "cn-1792498412078-j3ybc7a6",
-            "toId": "cn-1776196835600-1h52n95b"
           },
           {
             "fromId": "cn-1776196835600-1h52n95b",
@@ -1386,8 +1009,8 @@
           "showPackets": true,
           "snapAngles": true
         },
-        "worldW": 7574,
-        "worldH": 9007
+        "worldW": 6325,
+        "worldH": 8806
       }
     },
     {
@@ -1574,15 +1197,6 @@
             "codexNodeId": "cn-1792619026036-02hiir80"
           },
           {
-            "id": "cn-1794754689612-brkr8spy",
-            "kind": "junction",
-            "x": 6342.455138609491,
-            "y": 6300.700913312668,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1794754689612-brkr8spy"
-          },
-          {
             "id": "cn-1794754689610-brkxt04s",
             "kind": "junction",
             "x": 6568.22495132547,
@@ -1703,14 +1317,6 @@
           {
             "fromId": "cn-1792619026036-02hiir80",
             "toId": "cn-1776197773898-vrt0idb9"
-          },
-          {
-            "fromId": "cn-1791839859282-8n8yl2te",
-            "toId": "cn-1794754689612-brkr8spy"
-          },
-          {
-            "fromId": "cn-1794754689612-brkr8spy",
-            "toId": "cn-1776197779816-8kojasku"
           },
           {
             "fromId": "cn-1791839859282-8n8yl2te",
@@ -3546,123 +3152,6 @@
             "bgColor": null,
             "portraitKey": "Sierra",
             "codexNodeId": "cn-1776196828122-lxi2dv4l"
-          },
-          {
-            "id": "cn-1792160333929-xw1vh8yg",
-            "kind": "junction",
-            "x": 9965.833968109899,
-            "y": 7334.607121442424,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792160333929-xw1vh8yg"
-          },
-          {
-            "id": "cn-1792160332789-rvt7suzs",
-            "kind": "junction",
-            "x": 10341.871736754123,
-            "y": 7711.961956820111,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792160332789-rvt7suzs"
-          },
-          {
-            "id": "cn-1792589599116-42ewah02",
-            "kind": "junction",
-            "x": 10406.225323772342,
-            "y": 7774.992198907972,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792589599116-42ewah02"
-          },
-          {
-            "id": "cn-1792189585620-cwdql98u",
-            "kind": "junction",
-            "x": 10564.983636225566,
-            "y": 7774.072672115716,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792189585620-cwdql98u"
-          },
-          {
-            "id": "cn-1792189489674-sucbe91y",
-            "kind": "junction",
-            "x": 10776.409841279003,
-            "y": 7773.730606746324,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792189489674-sucbe91y"
-          },
-          {
-            "id": "cn-1792589621461-lmhi1mik",
-            "kind": "junction",
-            "x": 10883.739800995027,
-            "y": 7770.59,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792589621461-lmhi1mik"
-          },
-          {
-            "id": "cn-1792882891841-ryavyxlz",
-            "kind": "junction",
-            "x": 11418.187627211304,
-            "y": 7768.655000000001,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792882891841-ryavyxlz"
-          },
-          {
-            "id": "cn-1792364479959-qtufrb4s",
-            "kind": "junction",
-            "x": 11539.275255380944,
-            "y": 7766.719744619057,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792364479959-qtufrb4s"
-          },
-          {
-            "id": "cn-1792364478095-9nh95rdn",
-            "kind": "junction",
-            "x": 11472.504599760989,
-            "y": 7833.66,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792364478095-9nh95rdn"
-          },
-          {
-            "id": "cn-1792362067645-69411vlm",
-            "kind": "junction",
-            "x": 11386.368638660273,
-            "y": 7833.655,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792362067645-69411vlm"
-          },
-          {
-            "id": "cn-1792362065866-td5x6p7h",
-            "kind": "junction",
-            "x": 9961.711336018576,
-            "y": 7831.277168072719,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792362065866-td5x6p7h"
-          },
-          {
-            "id": "cn-1792362136147-zw5wt4er",
-            "kind": "junction",
-            "x": 9529.230790444075,
-            "y": 7400.549001286219,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792362136147-zw5wt4er"
-          },
-          {
-            "id": "cn-1792362135675-f9kgil02",
-            "kind": "junction",
-            "x": 9045.16,
-            "y": 7402.144288836164,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1792362135675-f9kgil02"
           }
         ],
         "edges": [
@@ -3689,62 +3178,6 @@
           {
             "fromId": "cn-1794013103674-brknko1x",
             "toId": "cn-1776196828122-lxi2dv4l"
-          },
-          {
-            "fromId": "cn-1776196774051-4c33pw30",
-            "toId": "cn-1792160333929-xw1vh8yg"
-          },
-          {
-            "fromId": "cn-1792160333929-xw1vh8yg",
-            "toId": "cn-1792160332789-rvt7suzs"
-          },
-          {
-            "fromId": "cn-1792160332789-rvt7suzs",
-            "toId": "cn-1792589599116-42ewah02"
-          },
-          {
-            "fromId": "cn-1792589599116-42ewah02",
-            "toId": "cn-1792189585620-cwdql98u"
-          },
-          {
-            "fromId": "cn-1792189585620-cwdql98u",
-            "toId": "cn-1792189489674-sucbe91y"
-          },
-          {
-            "fromId": "cn-1792189489674-sucbe91y",
-            "toId": "cn-1792589621461-lmhi1mik"
-          },
-          {
-            "fromId": "cn-1792589621461-lmhi1mik",
-            "toId": "cn-1792882891841-ryavyxlz"
-          },
-          {
-            "fromId": "cn-1792882891841-ryavyxlz",
-            "toId": "cn-1792364479959-qtufrb4s"
-          },
-          {
-            "fromId": "cn-1792364479959-qtufrb4s",
-            "toId": "cn-1792364478095-9nh95rdn"
-          },
-          {
-            "fromId": "cn-1792364478095-9nh95rdn",
-            "toId": "cn-1792362067645-69411vlm"
-          },
-          {
-            "fromId": "cn-1792362067645-69411vlm",
-            "toId": "cn-1792362065866-td5x6p7h"
-          },
-          {
-            "fromId": "cn-1792362065866-td5x6p7h",
-            "toId": "cn-1792362136147-zw5wt4er"
-          },
-          {
-            "fromId": "cn-1792362136147-zw5wt4er",
-            "toId": "cn-1792362135675-f9kgil02"
-          },
-          {
-            "fromId": "cn-1792362135675-f9kgil02",
-            "toId": "cn-1776196828122-lxi2dv4l"
           }
         ],
         "display": {
@@ -3753,8 +3186,8 @@
           "showPackets": true,
           "snapAngles": true
         },
-        "worldW": 11984,
-        "worldH": 8278
+        "worldW": 10343,
+        "worldH": 7870
       }
     },
     {
@@ -5397,15 +4830,6 @@
             "codexNodeId": "cn-1779221458220-5oxiyekf"
           },
           {
-            "id": "cn-1794013103641-brkrswq1",
-            "kind": "junction",
-            "x": 4132.166189479543,
-            "y": 6654.655206011952,
-            "scale": 3,
-            "bgColor": null,
-            "codexNodeId": "cn-1794013103641-brkrswq1"
-          },
-          {
             "id": "cn-1792672737528-v09gqpgk",
             "kind": "junction",
             "x": 3805.432416180637,
@@ -5413,6 +4837,15 @@
             "scale": 3,
             "bgColor": null,
             "codexNodeId": "cn-1792672737528-v09gqpgk"
+          },
+          {
+            "id": "cn-1794013103641-brkrswq1",
+            "kind": "junction",
+            "x": 4132.166189479543,
+            "y": 6654.655206011952,
+            "scale": 3,
+            "bgColor": null,
+            "codexNodeId": "cn-1794013103641-brkrswq1"
           },
           {
             "id": "cn-1793458247213-6e3vxryi",
@@ -5508,19 +4941,19 @@
           },
           {
             "fromId": "cn-1776196245474-7zeubdc1",
-            "toId": "cn-1794013103641-brkrswq1"
-          },
-          {
-            "fromId": "cn-1794013103641-brkrswq1",
-            "toId": "cn-1776198988218-izi2wsik"
-          },
-          {
-            "fromId": "cn-1776196245474-7zeubdc1",
             "toId": "cn-1792672737528-v09gqpgk"
           },
           {
             "fromId": "cn-1792672737528-v09gqpgk",
             "toId": "cn-1779221458220-5oxiyekf"
+          },
+          {
+            "fromId": "cn-1776196245474-7zeubdc1",
+            "toId": "cn-1794013103641-brkrswq1"
+          },
+          {
+            "fromId": "cn-1794013103641-brkrswq1",
+            "toId": "cn-1776198988218-izi2wsik"
           },
           {
             "fromId": "cn-1776196880352-54bx34qm",
