@@ -25663,7 +25663,7 @@
     },
     {
       "name": "Crossroads",
-      "description": "No description available.",
+      "description": "When Helix confirmed Talon's involvement, they gave the go ahead for Overwatch to send a strike team for support. Sojourn picked Pharah Zarya Lúcio to offer Helix some support, while Cassidy took off on his own, trying to neutralize Ashe personally and call off the whole attack. The closer he got to Deadlock, Frankie managed to hack into Overwatch's channels and alert Ashe of his presence. Cassidy reached the weapons depot, and was met with a sniper shot courtesy of Bars. He tried chasing Ashe down but was stooped right in his tracks by B.O.B., forcing him to shoot down a crate on top of him to slow him down.\n\nCassidy pushed Ashe into a corner, forcing both into a stalemate as they took cover in the cargo. Each shot was followed by a quip, taunting each other over their past, until Cassidy mentioned Ashe's parents, striking a nerve. Their back and forward revealed to Ashe that Cassidy saw his defection as a noble sacrifice, so she took the chance to make things clear between them. Deadlock tried to rescue him for months, putting it all on the line for him, only for none of it to matter since he had already changed sides. These comments caught Cassidy by Surprise, allowing the Rebels to finish loading the cargo and make a run for it.\n\nDeadlocks got away with the weapons and Talon stole the SEP formula, yet the complete failure didn't sink on Cassidy. He was too overwhelmed by Ashe's words. Part of Cassidy wanted to believe she was lying just to throw him off, but he knew Ashe wasn't one to bluff. What's done is done, but while the gang got their freedom, he became a pawn for a man who fractured Overwatch, making him get labeled as a criminal all the same. Cassidy always struggled to tell if Overwatch did enough good to offset the bad, but knowing now his old family would have saved him had he just trusted them and waited a little longer, he couldnt help but wonder, what would have happened if he never took Reyes' offer.",
       "locationType": "earth",
       "cityDisplayName": "Watchpoint: Grand Mesa, United States",
       "lat": 39.1131257,
@@ -25672,7 +25672,10 @@
       "yearEnd": null,
       "eraName": "The Reign of Talon",
       "image": "",
-      "headlines": [],
+      "headlines": [
+        "Deadlock Rebels escape with most of the cargo from the weapons depot",
+        "Helix confirms breach at the Naughton Vault"
+      ],
       "sources": [
         {
           "text": "Cross Roads",
@@ -25687,7 +25690,7 @@
         {
           "locationName": "Watchpoint: Grand Mesa, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Overwatch reinforcements arrive to help Helix",
           "lat": 39.1131257,
           "lon": -108.0127646
         }
@@ -25696,36 +25699,36 @@
         {
           "locationName": "",
           "country": "Cassidy, Ashe,",
-          "reasoning": ""
+          "reasoning": "Cassidy confronts Ashe"
         },
         {
           "locationName": "",
-          "country": "Sierra, Sojourn, Freja, Emre,",
-          "reasoning": ""
+          "country": "Sierra, Freja, Emre,",
+          "reasoning": "Sierra fails to stop Talon"
         },
         {
           "locationName": "",
-          "country": "Lúcio, Pharah, Zarya,",
-          "reasoning": ""
+          "country": "Sojourn, Lúcio, Pharah, Zarya,",
+          "reasoning": "Sent to help Helix stop Talon"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Helix Securities, Overwatch,",
-          "reasoning": ""
+          "reasoning": "Work together to put an end to the attack"
         },
         {
           "locationName": "",
           "country": "Deadlock Rebels, Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Both get away with the weapons and the serum"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
-          "country": "Bars, B.O.B, Bez, Frankie,",
-          "reasoning": ""
+          "country": "Bars, B.O.B, Bez, Frankie, The Triplets,",
+          "reasoning": "Attempt to slow down Cassidy"
         }
       ],
       "commentary": [
@@ -25757,7 +25760,7 @@
     },
     {
       "name": "Summit Breach",
-      "description": "No description available.",
+      "description": "After months of planning, the Deadlock Rebels made their move on Grand Mesa, and it caught Overwatch's attention given this was the second Watchpoint: attack in a matter of days. The attack seemed off to Cassidy. It wasn't Deadlocks style to create such coordinated chaos, it seemed more like Talon's tactics, and as it turned out, he was right. Chief of Security Sierra Turner Woods quickly realized the attack was merely a diversion for the real heist, commanding Helix to alert Overwatch while she tracked down Talon's movement.\n\nBut by the time Talon had been discovered, they had already breached the Naughton Vault, and Helix was far too overwhelmed dealing with two fronts at a time. Overwatch reinforcements were on the way, but Talon was about to escape, so Sierra began climbing her way up the canyon into the mountain pass to cut off the intruders and recover the serum, or at least stall them long enough until Sojourn arrived. While fighting the intruders, she was surprised to recognize the battle tactics of her target as Overwatch protocol. Emre held back against her, trying to avoid casualties, but Sierra's aerial maneuvers with her R.O.T.H unity and the heavy fire from her rifle quickly overwhelmed him.\n\nJust as she thought the enemy was neutralized, Chernobog realized the mission was compromised, and began a fail-safe overwrite. He would have completely vaporized Sierra had Sierra not shown up in time with their getaway ship, neutralizing Sierra with a bola and reasoning with the monster once there was no active or threat, allowing Emre to regain control briefly, sparring her life as he got into the ship. Talon got away with the serum, but Sierra landed a tracker during the encounter, allowing her to see where the thieves were heading next, and confront them once more.",
       "locationType": "earth",
       "cityDisplayName": "Watchpoint: Grand Mesa, United States",
       "lat": 39.1131257,
@@ -25766,7 +25769,10 @@
       "yearEnd": null,
       "eraName": "The Reign of Talon",
       "image": "",
-      "headlines": [],
+      "headlines": [
+        "Helix confirms Talon's involvement on the Grand Mesa attack",
+        "Naughton Vault breached during Gunfight with the Deadlock Rebels"
+      ],
       "sources": [
         {
           "text": "Summit Breach",
@@ -25785,7 +25791,7 @@
         {
           "locationName": "Watchpoint: Grand Mesa, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Deadlock and Talon attack Watchpoint: Grand Mesa",
           "lat": 39.1131257,
           "lon": -108.0127646
         }
@@ -25794,36 +25800,36 @@
         {
           "locationName": "",
           "country": "Sierra,",
-          "reasoning": ""
+          "reasoning": "Fails to stop Talon"
         },
         {
           "locationName": "",
           "country": "Emre, Freja,",
-          "reasoning": ""
+          "reasoning": "Escape with the SEP formula"
         },
         {
           "locationName": "",
           "country": "Sojourn,",
-          "reasoning": ""
+          "reasoning": "On her way to provide support"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Helix Securities,",
-          "reasoning": ""
+          "reasoning": "Work together to stop the attack"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Chernobog,",
-          "reasoning": ""
+          "reasoning": "Argues with Freja over the mission"
         },
         {
           "locationName": "",
           "country": "Naughton,",
-          "reasoning": ""
+          "reasoning": "Has her research Stolen"
         }
       ],
       "commentary": [
@@ -25847,7 +25853,7 @@
     },
     {
       "name": "A Rare Power",
-      "description": "No description available.",
+      "description": "With the Grand Mesa attack over, Overwatch and Helix took the chance to exchange intel and wager on their options. Sierra met with Sojourn, showing her the security camera recordings, confirming that the criminals who stole the serum were Emre Sarioglu and Freja Skov, two highly known ex-Overwatch personnel. It was too much to take in for Vivian. She had heard many agents turn to mercenary work after the Petras Act, but working with Talon seemed unthinkable, especially for these two in particular. The image of the two ghosts haunted her mind, she could almost hear their chats and laughs from back in the day while in the Watchpoint: they used to patrol.\n\nYet somehow, there was a bigger elephant in the room than Talon's new hires. The cameras replayed the fight between Sierra and the thieves, showing her effortlessly climbing up the Mesa as a shortcut, taking down Emre with precise shots and explosive speed. It was almost inhuman, in a way she had seen before back in Overwatch. When questioned about it, Sierra shared the intel she found about her mom in the Naughton files, how she was the daughter of an enhanced soldier, made with the very same serum Talon had stolen. Whatever Talon's goals were with this attack likely involved creating new enhanced soldiers. Sierra wanted to bring both Deadlock and Talon to justice, and recover what they stole. Given her tracker was still giving off a signal, it seemed prudent for Helix and Overwatch to work together against this common enemy.\n\n Sojourn hesitated. She knew Overwatch was on dead row, with Helix, Sierra had a career ahead of her, but if she joined them, it would drag a promising young woman into a sinking ship. But the real reason Sierra was bringing this up was because working with Overwatch gave her a chance to interrogate several agents who knew both Jack Morrison and Gabriel Reyes, and might have many more leads on what happened to her mom. No matter how much Sojourn suggested against it, Sierra knew the risks, and it was worth it in her eyes. When Sierra introduced herself to the team, Cassidy also hesitated, his mind still wondering over the ghost of his past. She was hardly more than a kid, just like he was when Reyes nabbed him. And while Overwatch could use the help, both him and Vivian knew it would only bring Sierra trouble.",
       "locationType": "earth",
       "lat": 39.1131257,
       "lon": -108.0127646,
@@ -25860,30 +25866,41 @@
         {
           "locationName": "Watchpoint: Grand Mesa, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Sierra joins Overwatch to chase down Talon",
           "lat": 39.1131257,
           "lon": -108.0127646
         }
       ],
-      "headlines": [],
-      "sources": [],
+      "headlines": [
+        "Chief of Security Sierra Woods to chase down Talon alongside Overwatch"
+      ],
+      "sources": [
+        {
+          "text": "A Rare Power",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=ozaBSxQUFG0"
+          ]
+        }
+      ],
       "heroFilterPlaces": [
         {
           "locationName": "",
-          "country": "Sierra, Sojourn,",
-          "reasoning": ""
+          "country": "Sierra, Sojourn, Cassidy,",
+          "reasoning": "Sierra joins Overwatch in spite of Sojourn and Cassidy's concerns"
         },
         {
           "locationName": "",
           "country": "Emre, Freja,",
-          "reasoning": ""
+          "reasoning": "Identified and wanted"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Helix Securities,",
-          "reasoning": ""
+          "reasoning": "Helix lets Sierra chase down Talon with Overwatch"
         }
       ],
       "commentary": [
@@ -25927,7 +25944,7 @@
     },
     {
       "name": "Old Love",
-      "description": "Half of the team was busy at Grand Mesa, with Winston and Echo giving support and intel all the way back into the workshop. The last attack still had Winston shaken, mulling the loss of Athena, his long-time companion, when everyone else left. Losing Athena and her old home was a lot to take for Winston, but Echo shared those feelings. Having lost Mina Liao and her other creations, Athena was the closest thing to a Sister that Echo had, and she to felt the hole she left on the team, but she reminded Winston how their shared purpose was to hlep the world through Overwatch, continuing the fight despite adversity. If she was still around she would be proud of them both. In the meantime, however, the rest of the team didn't have much to do besides wait. Anran joined Efi Hana and Mei in the training yard while Brigitte went back to adjusting Fika's jetpack, but as everyone went their separate ways, Wuyang and Juno noticed the team morale wasn't doing that well, and they needed a plan to bring it up.\n\nAs they thought of ideas for pranks to lighten the mood, they come across Ana and Reinhardt, catching up with the years' loss, talking about Brigitte's new invention, and how much she reminded them of Torbjörn back in the day. As they reminisce of their youth, Reinhardt recalled the Edelwiss flowers of Zugspitzel, gathering Efi, Orisa, Bastion, Brigitte, Hana and Anran to work as matchmakers, and arrange a date for the old lovers. While Anran thought they had no time for distractions in war, the rest of the team thought they could use something to smile at. Brigitte, in particular, had known them both all their life, and she never saw him smile like he did when Ana was around. The group set their plan in motion, even convincing Angela and Genji to help by guarding the perimeter after six that night, getting the pair to joke about their own youth and, in particular, Genji's old-man about-town lifestyle. As the night approached, the team even got Baptiste to help with the cooking right and Mei with the music, before sending both Ana and Reinhardt mysterious invites at their doors, telling them to look sharper for dinner.\n\nBefore everything was set up, Ana decided to arrive fifteen minutes early, only to see Reinhardt had done the same. Once they saw the surprise, Wuyang and Juno acted as their waiters, guiding them to the table. As they waited for food, it got the old soldiers to look back at their past, how they met, the Crisis, their trips with young Fareeha, and how, in spite of all the bad things, Reinhardt was more grateful for the memories he shared with Ana. The two finally brought up their shared feelings, how they both thought they would work well together, but life always got in the way. The timing was never right for something real, but now they finally did. The lovers got up from the table and began to dance under the lights of a disco ball held by Fika's grapple, just as Sojourn and the rest of the Strike team returned from Grand Mesa. As Juno and Wuyang rushed outside to tell the team about the dinner so that they did not interrupt the moment, Fareeha was beaming with joy at the news, relieved that after all these years, it was finally official.",
+      "description": "While Sojourn's team handled Grand Mesa, Winston and Echo provided support back in the workshop. But Winston was still shaken by the lost of Gibraltar. Losing Athena and his old home was a lot to take in, but Echo shared his grief, as Athena was the closest thing to a Sister that Echo had, and the only one who truly understood her after the lost Mina Liao and her other creations. Echo reminded Winston how their shared purpose was to help the world, in spite of adversity. If Athena was still around she would be proud. Morale was at an absolute low at Gothenburg, and with the rest of the team on stanby there was little they could do to help it. Wuyang and Juno noticed this and tried to come up with a way to cheer everyone up. As they discussed ideas, they came across Ana and Reinhardt, catching up after so many years lost. How much Brigitte reminded them of old Torbjörn, reminiscing of their youth. The silent love of the old soldiers gave the new recruits an idea.\n\nWuyang and Juno gathered Efi, Orisa, Bastion, Brigitte, Hana and Anran to work as matchmakers, and arrange a date. Anran, ready to scold her brother, argued there was no time for distractions in war, but Brigitte knew them both all her life, and never saw him smile like he did when Ana was around. The team really could use something to smile at, so the plan was set in motion, convincing Angela and Genji to help by guarding the perimetergetting them thinking of their youth, and Genji's playboy persona. As the night approached, the team even got Baptiste to help with the cooking while Mei chose the music, before sending Ana and Reinhardt mysterious invites at their doors, telling them to look sharp for dinner. Both arrived fifteen minutes early to be prudent.\n\nWuyang and Juno acted as their waiters, guiding them to the table. As they waited for food, it got the old soldiers to look back at their past, the Crisis, their trips with young Fareeha, and how in spite of all the bad things, Reinhardt was grateful for the memories they shared. They confessed their shared feelings, how they both thought they would work well together, but the timing was never right for something real. But after so long, the team had brought them together, they finally had a moment for love. The two got up from the table and began to dance under the lights of a disco ball held by Fika's grapple, just as Sojourn's Strike team returned from Grand Mesa. Juno and Wuyang rushed outside to let them about the dinner and to not interrupt the moment, and upon hearing the news Fareeha was beaming with joy, it was finally official.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -26006,101 +26023,6 @@
         {
           "name": "Never lose sight",
           "theaterId": "ac40d69e-8099-4f71-b5c4-3c3a53e6fe8f"
-        }
-      ]
-    },
-    {
-      "name": "Expanding Operations",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": -25,
-      "lon": 135,
-      "image": "",
-      "cityDisplayName": "Junkertown, Australia",
-      "yearStart": 2080,
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Junkertown, Australia",
-          "country": "Australia",
-          "reasoning": ""
-        }
-      ],
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Left Behind",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
-          "urls": [
-            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
-            "https://www.youtube.com/watch?v=O-2h2x0NrhQ"
-          ]
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Junker Queen, Vendetta,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Mauga,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Wrecking Ball, Roadhog, Junkrat,",
-          "reasoning": ""
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Talon Empire, Junker Monarchy,",
-          "reasoning": ""
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Meri,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Fresh Meat",
-          "theaterId": "21abef55-bd75-4bf5-8d33-0ed3610e62ca"
-        },
-        {
-          "name": "Call it even",
-          "theaterId": "0ebd5fa2-fa4e-4ca5-99c4-03eed4cce94c"
-        },
-        {
-          "name": "Wildfire",
-          "theaterId": "7bdbc74d-86e0-41c3-904c-4e89c9c6163c"
-        },
-        {
-          "name": "Ruthless",
-          "theaterId": "313ce0d1-36ae-4b18-8f2f-a5fbd694ab7f"
-        },
-        {
-          "name": "Takeover",
-          "theaterId": "b3f294ec-0104-40ce-9731-e80d672b3620"
-        },
-        {
-          "name": "Not a Pawn",
-          "theaterId": "7bf6589a-3410-4552-9508-c009f37bd2fe"
-        },
-        {
-          "name": "Vacation",
-          "theaterId": "315283dd-1348-4272-b4fc-0b95cfbb601e"
-        },
-        {
-          "name": "Kingdom of wreckage",
-          "theaterId": "81fe664a-af5e-4aa0-8da5-2e0f015bf18b"
         }
       ]
     },
@@ -26207,7 +26129,7 @@
     },
     {
       "name": "Distress Signal",
-      "description": "When Genji arrived in Japan, he found the usually bustling and bright Shibuya completely dark and desolate. Tokyo had already been lost. From the shadows, he scanned the area until he found a dozen grunts on stand by. As he got impatient to see what they were up to, he decided to step in, planing on taking all but one down so he could chase him into their stronghold, but as he dropped behind them, a warrior in a black Oni mask spotted him, leading to an all-out fight. He managed to take them in the end, but as he had the last one, pinned down a hulking figure in a golden mask attacked him with an Anima katana, with Genji deflecting the attack on his last grunt, taking her out. \n\nAt the sight of a lieutenant challenging him, Genji thought taking him down would bring a prisoner with all the intel needed for Overwatch to tie Talon into the Tokyo takeover and be able to intervene, but before he could have a serious fight, the attacker vanished. Genji chased him down through the rooftops until his blade caused one corner to grumble, forcing Genji to take the fall. His cybernetics absorbed most of it, and when he looked up, the warrior was looming over the old arcade in which Genji used to spend his youth, a place he knew in and out, where he finally could fight with the advantage. He did not have the foresight to realize he was being ambushed, as dozens of goons awaited behind the cabinets. As soon as he took the bait, he found himself surrounded.\n\nBefore he could heft his sword, an arrow flew by hitting the lieutenant's shoulder, followed by a volley of arrows hitting him all at once. While he knew who it was, he was wary of his brother, given the state in which he was. The last time they found each other, but Hanzo appeared different, at peace. He mentioned how last time they met Genji asked him to pick a side, but he had always been on Genji's side, and so he was here to help. Right after, a familiar voice sneaked up behind Genji, pinning an Ofuda to his chest to make his wounds fade. Kiriko had grown, but mischief never left her. This brief calm was interrupted when reinforcements arrived, Talon soldiers, the evidence Genji was seeking. The trio tried to fight them off, but it was too much to handle, they needed to run. In haste, Genji decided to distract the troops, letting himself be captured so he could gather intel from inside the stronghold, and getting Hanzo and Kiriko and Opening to escape, using Genji's communication device so that they could contact Sojourn back in Gothenubrg, letting her know that Talon was indeed involved, and that they needed Overwatch's help.",
+      "description": "The usually bustling and bright Shibuya completely dark and desolate. Tokyo had already been lost. From the shadows, Genji scanned the area until he found a dozen grunts on stand by. As he got impatient to see what they were up to, he decided to step in, planing on taking all but one down so he could chase him into their stronghold, but as he dropped behind them, a warrior in a black Oni mask spotted him, commanding the rest to attack. He managed to take them in the end, but as he had the last one, pinned down a hulking figure in a golden mask attacked him with an Anima katana, with Genji deflecting the attack on his last grunt, taking her out. At the sight of a lieutenant challenging him, Genji thought taking him down would bring a prisoner with all the intel needed for Overwatch to tie Talon into the Tokyo takeover and be able to intervene, but before he could have a serious fight, the attacker vanished. \n\nGenji chased him down through the rooftops until his blade caused one corner to crumble. Genji's cybernetics absorbed most of the fall, and when he looked up, the warrior was looming over the old arcade in which Genji used to spend his youth, a place he knew in and out, where he finally could fight with the advantage. He did not have the foresight to realize he was being ambushed, as dozens of goons awaited behind the cabinets. As soon as he took the bait, he found himself surrounded. Before he could heft his sword, an arrow flew by hitting the lieutenant's shoulder, followed by a volley hitting him all at once. While he knew who it was, he was wary of his brother, given the state in which he was. The last time they found each other, but Hanzo appeared different, at peace. The last time they met Genji asked him to pick a side, but he had always been on Genji's side.\n\nRight after, a familiar voice sneaked up behind Genji, pinning an Ofuda to his chest to make his wounds fade. Kiriko had grown, but mischief never left her. Their reunion was interrupted when reinforcements arrived with Talon soldiers, the evidence Genji was seeking. The trio tried to fight them off, but it was too much to handle, they needed to run. In haste, Genji decided to distract the troops, letting himself be captured so he could gather intel from inside the stronghold, and getting Hanzo and Kiriko and Opening to escape. Before splitting, Genji gave them his communication device so that they could contact Sojourn back in Gothenubrg, letting her know that Talon was indeed involved, and that they needed Overwatch's help.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -26452,6 +26374,104 @@
         {
           "name": "Hourly Patrols",
           "theaterId": "cda197a3-2f2c-4c69-a5c1-4da553414074"
+        }
+      ]
+    },
+    {
+      "name": "Expanding Operations",
+      "description": "In order to get the Junkers to agree on the Busan strike, they needed to find out what drives their Queen, so that Vendetta could offer them a deal. In order to do that, she sent Mauga to negotiate. While Moira saw it imprudent to send a madman on a diplomatic mission, the Junkers respected power above anything, and Mauga is power personified. He was able to break into the city, and while he just wanted to talk, his presence alerted several Junkers, causing a long brawl near the city's doors. He was more than happy to keep it going, loving a good tussle more than anyone, but he needed someone to bring the Queen to him for the negotiation to start.\n\nJust as he finished beating Junkrat off, the Queen arrived with the other faction leaders, ready to break the fight by force. This gave Mauga a chance to offer them anything in exchange for help; weapons, money, non-irradiated food. The Queen had no intention of actually hearing him out, but Junkrat, too intrigued to read the room, brought up the Anti-Grav trusters they needed to finally get their Crisis Era ship going. Talon's long reach of connections would be able to get the parts needed without problems, and he was happy to help the Junkers expand their operations into new lands to plunder. All he asked in return was for their first stop to be at Busan, where the Junkers would get to raid one of the biggest cities in the world while Talon pinch the MEKA HQ.\n\nWith the wombat out of the bag with the ship and their touring plans, the Queen wouldn't make a deal without at least knowing what Talon wanted from MEKA. While it was a hard bargain, Mauga saw eye to eye with the queen, and let them know of the EMP Bomb, and how Talon had the gravitational technology to expand its radius, this was enough to catch the Queen's attention. She made the deal with Mauga, and while Wrecking Ball had his concerns, knowing well Talon was not to be trusted, the Queen was already ahead of him. They would keep MEKA busy and raid Busan just fine, but at the end of the day it would be the Junkers who left with the EMP at hand, not Talon. With a flying ship and a powerful bomb, they would be unstoppable at terrorizing any city they please, ravaging new lands and expanding Junker territory.",
+      "locationType": "earth",
+      "lat": -25,
+      "lon": 135,
+      "image": "",
+      "cityDisplayName": "Junkertown, Australia",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Junkertown, Australia",
+          "country": "Australia",
+          "reasoning": "Mauga settles a deal with the Junkers to work with Talon"
+        }
+      ],
+      "headlines": [
+        "Talon troops seen travelling the Outback",
+        "Roaring noises from a ship overheard in Junker territory"
+      ],
+      "sources": [
+        {
+          "text": "Left Behind",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=O-2h2x0NrhQ"
+          ]
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Junker Queen, Vendetta,",
+          "reasoning": "Strike a deal to attakc busan in exchange for ship parts"
+        },
+        {
+          "locationName": "",
+          "country": "Mauga,",
+          "reasoning": "Travels to Junkertown to negotiate with the Junkers"
+        },
+        {
+          "locationName": "",
+          "country": "Wrecking Ball, Roadhog, Junkrat,",
+          "reasoning": "Attempt to fight Mauga off but settle after the deal for the trusters"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Talon Empire, Junker Monarchy,",
+          "reasoning": "Work together to raid Talon"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Meri, Geiger,",
+          "reasoning": "Accompany the Queen to fight the intruder"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Fresh Meat",
+          "theaterId": "21abef55-bd75-4bf5-8d33-0ed3610e62ca"
+        },
+        {
+          "name": "Call it even",
+          "theaterId": "0ebd5fa2-fa4e-4ca5-99c4-03eed4cce94c"
+        },
+        {
+          "name": "Wildfire",
+          "theaterId": "7bdbc74d-86e0-41c3-904c-4e89c9c6163c"
+        },
+        {
+          "name": "Ruthless",
+          "theaterId": "313ce0d1-36ae-4b18-8f2f-a5fbd694ab7f"
+        },
+        {
+          "name": "Takeover",
+          "theaterId": "b3f294ec-0104-40ce-9731-e80d672b3620"
+        },
+        {
+          "name": "Not a Pawn",
+          "theaterId": "7bf6589a-3410-4552-9508-c009f37bd2fe"
+        },
+        {
+          "name": "Vacation",
+          "theaterId": "315283dd-1348-4272-b4fc-0b95cfbb601e"
+        },
+        {
+          "name": "Kingdom of wreckage",
+          "theaterId": "81fe664a-af5e-4aa0-8da5-2e0f015bf18b"
         }
       ]
     },
