@@ -29072,7 +29072,7 @@
       "cityDisplayName": "New York City, United States",
       "yearStart": 2080,
       "yearEnd": null,
-      "eraName": "The Null Sector Invasion",
+      "eraName": "The Reign of Talon",
       "heroFilterPlaces": [
         {
           "locationName": "",
@@ -29080,7 +29080,15 @@
           "reasoning": ""
         }
       ],
-      "secondaryCountryPlaces": [],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "New York City, United States",
+          "country": "United States",
+          "reasoning": "",
+          "lat": 40.7579554,
+          "lon": -73.9855319
+        }
+      ],
       "headlines": [],
       "sources": [
         {
