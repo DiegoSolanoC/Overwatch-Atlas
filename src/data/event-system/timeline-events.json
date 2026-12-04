@@ -21933,6 +21933,53 @@
       ]
     },
     {
+      "name": "Shot in the Dark",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 40.7579554,
+      "lon": -73.9855319,
+      "image": "",
+      "cityDisplayName": "New York City, United States",
+      "yearStart": 2079,
+      "yearEnd": null,
+      "eraName": "The Null Sector Invasion",
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Hudson,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Ramattra,",
+          "reasoning": ""
+        }
+      ],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "New York City, United States",
+          "country": "United States",
+          "reasoning": "",
+          "lat": 40.7579554,
+          "lon": -73.9855319
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Shot in the Dark",
+          "url": "https://www.youtube.com/watch?v=hFZrXAc_dJA"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Null Sector,",
+          "reasoning": ""
+        }
+      ]
+    },
+    {
       "name": "Resistance",
       "locationType": "earth",
       "cityDisplayName": "Rio de Janeiro, Brazil",
@@ -29012,6 +29059,33 @@
         {
           "name": "Shore Leave",
           "theaterId": "d97e6046-a7df-40d7-a3dc-dab7a4ac64b0"
+        }
+      ]
+    },
+    {
+      "name": "Chasing Shadows",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 40.7579554,
+      "lon": -73.9855319,
+      "image": "",
+      "cityDisplayName": "New York City, United States",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Null Sector Invasion",
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Hudson,",
+          "reasoning": ""
+        }
+      ],
+      "secondaryCountryPlaces": [],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Shot in the Dark",
+          "url": "https://www.youtube.com/watch?v=hFZrXAc_dJA"
         }
       ]
     }
