@@ -37,7 +37,7 @@ import {
     serializeCommentaryEntries,
 } from '../../../interface-shared/storyEventCommentary.js';
 import { stampCommentaryTheaterIds } from '../../../interface-shared/storyEventCommentaryTheater.js';
-import { dialogueTheaterDataService } from '../../../../dialogue-theater/data/DialogueTheaterDataService.js?v=105';
+import { dialogueTheaterDataService } from '../../../../dialogue-theater/data/DialogueTheaterDataService.js';
 
 /**
  * @param {Object} formData See destructure below for shape.

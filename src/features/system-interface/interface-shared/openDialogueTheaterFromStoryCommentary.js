@@ -6,12 +6,13 @@
  * Dialogue Theater panel. On mobile, subtitles use the same between-image-and-info
  * slot as dialogue entries (with Replay when finished).
  *
- * IMPORTANT: import DialogueTheaterDataService with the same `?v=` as theater modules
- * so we share one in-memory conversation store (not a second empty instance).
+ * Import DialogueTheaterDataService with the same URL as the theater panel
+ * (no cache-bust query). A different `?v=` is a second module and an empty
+ * store, so Open in Theater looks up an id the panel has never loaded.
  */
 
 import { updateStatus } from '../../universal-features/atlas-mode-runtime/statusFeed.js';
-import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js?v=105';
+import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js';
 import {
     closeDialogueTheaterInfoPanel,
     isDialogueTheaterInfoPanelActive,

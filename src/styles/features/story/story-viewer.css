@@ -64,7 +64,7 @@
 }
 
 /* Event preview grid: gutters from screen edge + centered max width on ultrawide */
-.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList).events-list {
+.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list {
     width: 100%;
     max-width: min(var(--story-archive-list-max-width), 100%);
     margin-inline: auto;
@@ -74,7 +74,7 @@
 }
 
 /* Data Archive grid: list column thumb sizing */
-.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList) {
+.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList) {
     --em-visual-min: calc(215px * 0.82);
     --em-visual-max: calc(292px * 0.82);
 }
@@ -85,7 +85,7 @@
     --em-visual-max: 248px;
 }
 
-.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList) .event-item,
+.story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList) .event-item,
 .story-viewer-panel-embedded #storyTimelineEvents .event-item {
     min-height: 272px;
     gap: 6px;
@@ -224,23 +224,23 @@ body.color-palette-gray #dialogueTheaterStoryCommentaryRefs .event-item__thumb-t
 }
 
 @media (min-width: 1201px) {
-    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList).events-list {
+    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list {
         grid-template-columns: repeat(10, minmax(0, 1fr));
     }
 }
 
 @media (max-width: 1200px) and (min-width: 769px) {
-    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList).events-list {
+    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list {
         grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
     }
 }
 
 @media (max-width: 768px) {
-    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList).events-list {
+    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list {
         grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
     }
 
-    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList) .event-item {
+    .story-viewer-panel-embedded :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList) .event-item {
         min-height: 240px;
     }
 }
@@ -587,10 +587,22 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
 
 .story-timeline-view__track {
     position: relative;
+    top: 0;
     height: min(80vh, 760px);
     min-height: 600px;
     flex-shrink: 0;
     will-change: transform;
+    transition: top
+        var(--pagination-dock-transition-duration, 0.42s)
+        var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1));
+}
+
+/* Expanded dock still clips the lower previews after the track recenters — lift a little more. */
+body:has(#paginationDock):not(.pagination-dock-collapsed)
+    .story-viewer-container--timeline-mode
+    .story-timeline-view:not(.story-timeline-view--vertical)
+    .story-timeline-view__track {
+    top: -64px;
 }
 
 .story-timeline-view__line {
@@ -598,7 +610,8 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
     left: 0;
     right: 0;
     top: 50%;
-    z-index: 5;
+    /* Behind previews so the bar and its glow do not paint over the top-row thumbs. */
+    z-index: 1;
     transform: translateY(-50%);
     height: 20px;
     border-radius: 10px;
@@ -680,7 +693,7 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
 .story-timeline-view__events {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
 }
 
@@ -703,7 +716,7 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
     transform: translateX(-50%);
 }
 
-/* Preview nearest the line; stem runs behind it up to thumb center */
+/* Preview nearest the line; stem tucks under the near edge and stays behind the card */
 .story-timeline-event--above .story-timeline-event__card.event-item {
     flex-direction: column-reverse;
 }
@@ -818,7 +831,7 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
 
     body:has(#storyViewerContainer.story-viewer-container--timeline-mode.active)
         .story-viewer-panel-embedded
-        :is(#eventsList, #dialogueTheaterList).events-list {
+        :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list {
         padding-top: clamp(4px, 1vh, 8px);
     }
 
@@ -1420,7 +1433,7 @@ body:has(#paginationDock).pagination-dock-collapsed
 }
 
 body:has(#paginationDock) .story-viewer-container.active .story-viewer-panel-embedded
-    :is(#eventsList, #dialogueTheaterList).events-list,
+    :is(#eventsList, #dialogueTheaterList, #atlasGalleryMediaList).events-list,
 body:has(#paginationDock) .dialogue-theater-list-host.active .dialogue-theater-panel-embedded
     #dialogueTheaterList.events-list {
     padding-bottom: 16px;

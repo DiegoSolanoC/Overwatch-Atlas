@@ -949,6 +949,8 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #dialogueTheaterEntryToggle.dock
 
 #eventSlide.event-slide--dialogue-theater #eventSourcesSection,
 
+#eventSlide.event-slide--dialogue-theater #eventSlideCommentaryPane,
+
 #eventSlide.event-slide--dialogue-theater #eventCommentarySection,
 
 #eventSlide.event-slide--dialogue-theater #eventFiltersSection,

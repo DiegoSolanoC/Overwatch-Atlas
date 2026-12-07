@@ -55,13 +55,13 @@ function applyFloatInline(badge) {
         'position:fixed',
         'left:0',
         'right:auto',
-        'bottom:0',
+        'bottom:8px',
         'top:auto',
         `width:${width}`,
         `height:${height}`,
         'margin:0',
         'padding:4px 14px 4px 6px',
-        'z-index:2500',
+        'z-index:2700',
         'background:#C93439',
         'box-shadow:0 4px 12px rgba(0,0,0,0.3)',
         'transform:none',
@@ -83,7 +83,7 @@ function applyFloatInline(badge) {
     badge.style.removeProperty('z-index');
     badge.style.setProperty('width', width, 'important');
     badge.style.setProperty('height', height, 'important');
-    badge.style.setProperty('bottom', '0', 'important');
+    badge.style.setProperty('bottom', '8px', 'important');
     badge.style.setProperty('left', '0', 'important');
     badge.style.setProperty('overflow', 'visible', 'important');
     badge.style.setProperty(

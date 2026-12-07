@@ -67,6 +67,7 @@ export async function enterMode(orchCtx, cfg, entryFn) {
     if (window.standaloneEventSlide?.hideEventSlide) {
         window.standaloneEventSlide.hideEventSlide();
     }
+    window.globeController?.interactionController?.releaseEventCameraFocus?.();
 
     // Lock + opaque mask FIRST — then tear down chrome under the black.
     // Do not flip false→true first — that opens a re-entry window for mode clicks.

@@ -286,8 +286,8 @@
       "kind": "faction",
       "factionFilename": "Wuxing University",
       "factionDisplay": "Wuxing University",
-      "x": 11575.934666209718,
-      "y": 5009.531913100541,
+      "x": 11555.127566307008,
+      "y": 5559.999492864298,
       "scale": 3,
       "bgColor": "#e5dad0"
     },
@@ -1344,8 +1344,8 @@
       "id": "cn-1781040471790-2oh9g17u",
       "kind": "npc",
       "npcName": "Ming",
-      "x": 11939.26655986408,
-      "y": 5316.24155986408,
+      "x": 12030.2,
+      "y": 5569.102084509239,
       "scale": 1.5,
       "bgColor": null
     },
@@ -1547,8 +1547,8 @@
       "id": "cn-1791886037268-c2jwknf4",
       "kind": "hero",
       "heroName": "Hudson",
-      "x": 7871.282469149962,
-      "y": 6826.427060759669,
+      "x": 11704.014207621034,
+      "y": 5102.21351773946,
       "scale": 2.5,
       "bgColor": null
     },
@@ -10171,42 +10171,26 @@
       "bgColor": null
     },
     {
-      "id": "cn-1792970437987-whm9wn6o",
-      "kind": "junction",
-      "x": 11909.303247605012,
-      "y": 5648.4277300999465,
-      "scale": 3,
-      "bgColor": null
-    },
-    {
       "id": "cn-1792970438737-cxpd9qeb",
       "kind": "junction",
-      "x": 11743.9,
-      "y": 5481.869448642466,
+      "x": 11745.499862066412,
+      "y": 5676.936666843325,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1792970490568-eq5r09v0",
       "kind": "junction",
-      "x": 12148.6,
-      "y": 5786.391528969219,
-      "scale": 3,
-      "bgColor": null
-    },
-    {
-      "id": "cn-1792970492661-7v021bvs",
-      "kind": "junction",
-      "x": 11823.3,
-      "y": 5456.141528969219,
+      "x": 12149.45092872735,
+      "y": 5860.250332851662,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1792970497224-5qxjzo89",
       "kind": "junction",
-      "x": 11823.3,
-      "y": 5314.775662558782,
+      "x": 12018.387896128508,
+      "y": 5728,
       "scale": 3,
       "bgColor": null
     },
@@ -10222,23 +10206,7 @@
       "id": "cn-1792970540498-baahiq0h",
       "kind": "junction",
       "x": 12314.6,
-      "y": 5682.975361160549,
-      "scale": 3,
-      "bgColor": null
-    },
-    {
-      "id": "cn-1792970563879-xj8u4zfd",
-      "kind": "junction",
-      "x": 12029.93063189381,
-      "y": 5176.729858707242,
-      "scale": 3,
-      "bgColor": null
-    },
-    {
-      "id": "cn-1792970598506-i623ixqh",
-      "kind": "junction",
-      "x": 12801.015609517202,
-      "y": 5946.671963656376,
+      "y": 5847.822084509238,
       "scale": 3,
       "bgColor": null
     },
@@ -10845,8 +10813,8 @@
     {
       "id": "cn-1793115200174-jg4opcot",
       "kind": "junction",
-      "x": 10967.674619647521,
-      "y": 5647.996114734502,
+      "x": 10867.524799889055,
+      "y": 5651.0936273975985,
       "scale": 3,
       "bgColor": null
     },
@@ -11077,8 +11045,8 @@
     {
       "id": "cn-1793314915492-1q7fjksb",
       "kind": "junction",
-      "x": 11192.455186332909,
-      "y": 4810.25,
+      "x": 11156.511491585732,
+      "y": 4806.557715099894,
       "scale": 3,
       "bgColor": null
     },
@@ -11101,8 +11069,8 @@
     {
       "id": "cn-1793315331863-288v57p5",
       "kind": "junction",
-      "x": 11395.710571088202,
-      "y": 5012.330407078116,
+      "x": 11396.5,
+      "y": 5041.329734514772,
       "scale": 3,
       "bgColor": null
     },
@@ -11541,16 +11509,16 @@
     {
       "id": "cn-1793366255520-uqqdhupa",
       "kind": "junction",
-      "x": 12157.032488313354,
-      "y": 4825.942488313356,
+      "x": 12043.596872522925,
+      "y": 4712.546872522926,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1793366276107-jvsnvjlw",
       "kind": "junction",
-      "x": 12387.306490358216,
-      "y": 6104.271683995405,
+      "x": 12409.437427389119,
+      "y": 6127.5374273891175,
       "scale": 3,
       "bgColor": null
     },
@@ -11837,8 +11805,8 @@
     {
       "id": "cn-1793407348421-jo22pvoo",
       "kind": "junction",
-      "x": 9404.439708576263,
-      "y": 4444.739808425775,
+      "x": 9405.425294567549,
+      "y": 4442.457999035945,
       "scale": 3,
       "bgColor": null
     },
@@ -11982,8 +11950,8 @@
     {
       "id": "cn-1793455095346-7bq6mjd2",
       "kind": "junction",
-      "x": 11054.739528978616,
-      "y": 4370.359528978617,
+      "x": 10951.091532744525,
+      "y": 4375.069475784339,
       "scale": 3,
       "bgColor": null
     },
@@ -12014,8 +11982,8 @@
     {
       "id": "cn-1793456029287-jm72qg1c",
       "kind": "junction",
-      "x": 11196.43450483437,
-      "y": 4512.0245048343695,
+      "x": 11092.799974525715,
+      "y": 4508.675,
       "scale": 3,
       "bgColor": null
     },
@@ -12958,8 +12926,8 @@
     {
       "id": "cn-1793722451482-r4wc04sy",
       "kind": "junction",
-      "x": 11180.686328852165,
-      "y": 5704.623671147833,
+      "x": 11151.482531785517,
+      "y": 5704.62,
       "scale": 3,
       "bgColor": null
     },
@@ -13134,24 +13102,24 @@
     {
       "id": "cn-1793750661547-wj0bablo",
       "kind": "junction",
-      "x": 12157,
-      "y": 5406.159384457293,
+      "x": 12042.477296355213,
+      "y": 5193.967296355213,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1793750666787-xjc4h5us",
       "kind": "junction",
-      "x": 12387.137882242303,
-      "y": 5643.877412151934,
+      "x": 12409.4,
+      "y": 5560.886244960822,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1793750730437-dlt56j3e",
       "kind": "junction",
-      "x": 11870.915758646923,
-      "y": 5256.466420600464,
+      "x": 11819.777871443595,
+      "y": 5630.021031718159,
       "scale": 3,
       "bgColor": null
     },
@@ -13166,16 +13134,16 @@
     {
       "id": "cn-1793751556455-gkkvrfpe",
       "kind": "junction",
-      "x": 10986.924777999788,
-      "y": 5898.405222000213,
+      "x": 10988.436145664356,
+      "y": 5867.777946172409,
       "scale": 3,
       "bgColor": null
     },
     {
       "id": "cn-1793752076887-1hc88tw2",
       "kind": "junction",
-      "x": 11083.8,
-      "y": 5801.514999999999,
+      "x": 11084.593199640618,
+      "y": 5770.386347855984,
       "scale": 3,
       "bgColor": null
     },
@@ -15120,6 +15088,175 @@
       "kind": "junction",
       "x": 11256.650000000001,
       "y": 7462.88,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796479555156-p56n5xpz",
+      "kind": "junction",
+      "x": 11883.087221644288,
+      "y": 5791.668124349821,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796479560049-9m89k9eb",
+      "kind": "junction",
+      "x": 12372.133504032188,
+      "y": 5789.703504032188,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796479810120-1i9pyoks",
+      "kind": "npc",
+      "npcName": "Rigby",
+      "x": 11568.96075821317,
+      "y": 4991.2350751647555,
+      "scale": 1.5,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503129465-ee9a7at3",
+      "kind": "junction",
+      "x": 11379.448356579724,
+      "y": 5256.39165617527,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503137613-bswlq4v5",
+      "kind": "junction",
+      "x": 11519.185001257474,
+      "y": 5402.8727444435,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503318831-ak4nxsru",
+      "kind": "junction",
+      "x": 11669.270816876593,
+      "y": 5402.070651859063,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503440668-nr3algu8",
+      "kind": "junction",
+      "x": 11168.841353596672,
+      "y": 5754.455369525158,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503443650-6psdfelv",
+      "kind": "junction",
+      "x": 10969.642388797214,
+      "y": 5754.46,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796503559095-f9rp9nip",
+      "kind": "junction",
+      "x": 10965.361427847904,
+      "y": 5650.270918328222,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796504413663-f6sbvkhx",
+      "kind": "junction",
+      "x": 11069.402275601688,
+      "y": 5048.431524688752,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796504421668-42qb1skg",
+      "kind": "junction",
+      "x": 11326.335286950234,
+      "y": 5049.304276071967,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796504427828-aapkjz3i",
+      "kind": "junction",
+      "x": 11513.164902033022,
+      "y": 5235.020601643908,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796505034584-ujf1tloq",
+      "kind": "junction",
+      "x": 8639.639293085436,
+      "y": 4219.410706914564,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796505064840-3uzd4rof",
+      "kind": "junction",
+      "x": 8558.76104843132,
+      "y": 4300.29368946085,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796505911441-x0a4tm45",
+      "kind": "junction",
+      "x": 6078.725781174508,
+      "y": 4299.114218825493,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796506385927-wc1fomew",
+      "kind": "junction",
+      "x": 5195.041068382548,
+      "y": 5182.8,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796511254507-ohwi9noq",
+      "kind": "junction",
+      "x": 10826.848667923237,
+      "y": 4136.50460996014,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796511260038-ax7dw1iu",
+      "kind": "junction",
+      "x": 10540.19740336138,
+      "y": 4136.5,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796511267633-rt0fbo7p",
+      "kind": "junction",
+      "x": 10456.001789980179,
+      "y": 4219.41,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796511322090-wuqpv0ax",
+      "kind": "junction",
+      "x": 11630.29538791789,
+      "y": 4941.8602195517415,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1796594974107-brki0ox1",
+      "kind": "junction",
+      "x": 11732.487482917102,
+      "y": 5142.724296452108,
       "scale": 3,
       "bgColor": null
     }
@@ -20490,32 +20627,16 @@
       "toId": "cn-1776197969276-beq1rriu"
     },
     {
-      "fromId": "cn-1792970437987-whm9wn6o",
-      "toId": "cn-1776190150580-gay8nq0u"
-    },
-    {
       "fromId": "cn-1776189386504-93hariwi",
       "toId": "cn-1792970438737-cxpd9qeb"
-    },
-    {
-      "fromId": "cn-1792970438737-cxpd9qeb",
-      "toId": "cn-1792970437987-whm9wn6o"
     },
     {
       "fromId": "cn-1792970490568-eq5r09v0",
       "toId": "cn-1776196949591-cyopgpwx"
     },
     {
-      "fromId": "cn-1792970492661-7v021bvs",
-      "toId": "cn-1792970490568-eq5r09v0"
-    },
-    {
       "fromId": "cn-1776189386504-93hariwi",
       "toId": "cn-1792970497224-5qxjzo89"
-    },
-    {
-      "fromId": "cn-1792970497224-5qxjzo89",
-      "toId": "cn-1792970492661-7v021bvs"
     },
     {
       "fromId": "cn-1792970539399-okdb1evj",
@@ -20528,18 +20649,6 @@
     {
       "fromId": "cn-1792970540498-baahiq0h",
       "toId": "cn-1792970539399-okdb1evj"
-    },
-    {
-      "fromId": "cn-1792970563879-xj8u4zfd",
-      "toId": "cn-1776189386504-93hariwi"
-    },
-    {
-      "fromId": "cn-1776189366354-irv4wkok",
-      "toId": "cn-1792970598506-i623ixqh"
-    },
-    {
-      "fromId": "cn-1792970598506-i623ixqh",
-      "toId": "cn-1792970563879-xj8u4zfd"
     },
     {
       "fromId": "cn-1792970995008-33svu3x5",
@@ -20936,10 +21045,6 @@
     {
       "fromId": "cn-1793114285427-jasao2jf",
       "toId": "cn-1793114204629-ftvw2vxf"
-    },
-    {
-      "fromId": "cn-1793115200174-jg4opcot",
-      "toId": "cn-1776196515659-bjdag5mi"
     },
     {
       "fromId": "cn-1793115201268-xq35ao8b",
@@ -24124,6 +24229,122 @@
     {
       "fromId": "cn-1795888177834-ztxfsyiu",
       "toId": "cn-1792774427602-x8jjlzre"
+    },
+    {
+      "fromId": "cn-1792970497224-5qxjzo89",
+      "toId": "cn-1792970490568-eq5r09v0"
+    },
+    {
+      "fromId": "cn-1796479555156-p56n5xpz",
+      "toId": "cn-1776189386504-93hariwi"
+    },
+    {
+      "fromId": "cn-1776189366354-irv4wkok",
+      "toId": "cn-1796479560049-9m89k9eb"
+    },
+    {
+      "fromId": "cn-1796479560049-9m89k9eb",
+      "toId": "cn-1796479555156-p56n5xpz"
+    },
+    {
+      "fromId": "cn-1791886037268-c2jwknf4",
+      "toId": "cn-1796594974107-brki0ox1"
+    },
+    {
+      "fromId": "cn-1796594974107-brki0ox1",
+      "toId": "cn-1796479810120-1i9pyoks"
+    },
+    {
+      "fromId": "cn-1792970438737-cxpd9qeb",
+      "toId": "cn-1776190150580-gay8nq0u"
+    },
+    {
+      "fromId": "cn-1776199008484-l590n2nt",
+      "toId": "cn-1796503129465-ee9a7at3"
+    },
+    {
+      "fromId": "cn-1796503129465-ee9a7at3",
+      "toId": "cn-1796503137613-bswlq4v5"
+    },
+    {
+      "fromId": "cn-1796503318831-ak4nxsru",
+      "toId": "cn-1791886037268-c2jwknf4"
+    },
+    {
+      "fromId": "cn-1796503137613-bswlq4v5",
+      "toId": "cn-1796503318831-ak4nxsru"
+    },
+    {
+      "fromId": "cn-1796503440668-nr3algu8",
+      "toId": "cn-1796503137613-bswlq4v5"
+    },
+    {
+      "fromId": "cn-1793115200174-jg4opcot",
+      "toId": "cn-1796503443650-6psdfelv"
+    },
+    {
+      "fromId": "cn-1796503443650-6psdfelv",
+      "toId": "cn-1796503440668-nr3algu8"
+    },
+    {
+      "fromId": "cn-1793115200174-jg4opcot",
+      "toId": "cn-1796503559095-f9rp9nip"
+    },
+    {
+      "fromId": "cn-1796503559095-f9rp9nip",
+      "toId": "cn-1776196515659-bjdag5mi"
+    },
+    {
+      "fromId": "cn-1796504413663-f6sbvkhx",
+      "toId": "cn-1776189155391-blrdsyra"
+    },
+    {
+      "fromId": "cn-1796504421668-42qb1skg",
+      "toId": "cn-1796504413663-f6sbvkhx"
+    },
+    {
+      "fromId": "cn-1791886037268-c2jwknf4",
+      "toId": "cn-1796504427828-aapkjz3i"
+    },
+    {
+      "fromId": "cn-1796504427828-aapkjz3i",
+      "toId": "cn-1796504421668-42qb1skg"
+    },
+    {
+      "fromId": "cn-1796505064840-3uzd4rof",
+      "toId": "cn-1796505034584-ujf1tloq"
+    },
+    {
+      "fromId": "cn-1796505911441-x0a4tm45",
+      "toId": "cn-1796505064840-3uzd4rof"
+    },
+    {
+      "fromId": "cn-1791849083648-1x4of3av",
+      "toId": "cn-1796506385927-wc1fomew"
+    },
+    {
+      "fromId": "cn-1796506385927-wc1fomew",
+      "toId": "cn-1796505911441-x0a4tm45"
+    },
+    {
+      "fromId": "cn-1796511260038-ax7dw1iu",
+      "toId": "cn-1796511254507-ohwi9noq"
+    },
+    {
+      "fromId": "cn-1796505034584-ujf1tloq",
+      "toId": "cn-1796511267633-rt0fbo7p"
+    },
+    {
+      "fromId": "cn-1796511267633-rt0fbo7p",
+      "toId": "cn-1796511260038-ax7dw1iu"
+    },
+    {
+      "fromId": "cn-1796511254507-ohwi9noq",
+      "toId": "cn-1796511322090-wuqpv0ax"
+    },
+    {
+      "fromId": "cn-1796511322090-wuqpv0ax",
+      "toId": "cn-1796479810120-1i9pyoks"
     }
   ],
   "connections": [
@@ -28824,7 +29045,6 @@
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "pruned": true,
       "subjectKind": "hero",
       "subjectName": "Cassidy",
       "linkedKind": "hero",
@@ -31010,237 +31230,6 @@
     },
     {
       "kind": "hero",
-      "name": "Ana",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Ana"
-    },
-    {
-      "kind": "hero",
-      "name": "Baptiste",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Baptiste"
-    },
-    {
-      "kind": "hero",
-      "name": "Bastion",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Bastion"
-    },
-    {
-      "kind": "hero",
-      "name": "Brigitte",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Brigitte"
-    },
-    {
-      "kind": "hero",
-      "name": "Cassidy",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Cassidy"
-    },
-    {
-      "kind": "hero",
-      "name": "Genji",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Genji"
-    },
-    {
-      "kind": "hero",
-      "name": "Mizuki",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Mizuki"
-    },
-    {
-      "kind": "hero",
-      "name": "Orisa",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Orisa"
-    },
-    {
-      "kind": "hero",
-      "name": "Pharah",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Pharah"
-    },
-    {
-      "kind": "hero",
-      "name": "Sierra",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Sierra"
-    },
-    {
-      "kind": "hero",
-      "name": "Sojourn",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Sojourn"
-    },
-    {
-      "kind": "hero",
-      "name": "Sombra",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Sombra"
-    },
-    {
-      "kind": "hero",
-      "name": "Torbjörn",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Torbjörn"
-    },
-    {
-      "kind": "hero",
-      "name": "Venture",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Venture"
-    },
-    {
-      "kind": "hero",
-      "name": "Zarya",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Zarya"
-    },
-    {
-      "kind": "hero",
-      "name": "Zenyatta",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "hero",
-      "linkedName": "Zenyatta"
-    },
-    {
-      "kind": "faction",
-      "name": "Overwatch",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "faction",
-      "linkedName": "Overwatch"
-    },
-    {
-      "kind": "npc",
-      "name": "Adawe",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "npc",
-      "linkedName": "Adawe"
-    },
-    {
-      "kind": "npc",
-      "name": "Efi",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "npc",
-      "linkedName": "Efi"
-    },
-    {
-      "kind": "npc",
-      "name": "Ingrid",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "npc",
-      "linkedName": "Ingrid"
-    },
-    {
-      "kind": "hero",
       "name": "Domina",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
@@ -32246,390 +32235,6 @@
       "subjectName": "Baptiste",
       "linkedKind": "npc",
       "linkedName": "Efi"
-    },
-    {
-      "kind": "hero",
-      "name": "Baptiste",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Baptiste"
-    },
-    {
-      "kind": "hero",
-      "name": "Bastion",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Bastion"
-    },
-    {
-      "kind": "hero",
-      "name": "Cassidy",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Cassidy"
-    },
-    {
-      "kind": "hero",
-      "name": "Doctrine",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Doctrine"
-    },
-    {
-      "kind": "hero",
-      "name": "Emre",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Emre"
-    },
-    {
-      "kind": "hero",
-      "name": "Freja",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Freja"
-    },
-    {
-      "kind": "hero",
-      "name": "Genji",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Genji"
-    },
-    {
-      "kind": "hero",
-      "name": "Mercy",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Mercy"
-    },
-    {
-      "kind": "hero",
-      "name": "Mizuki",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Mizuki"
-    },
-    {
-      "kind": "hero",
-      "name": "Moira",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Moira"
-    },
-    {
-      "kind": "hero",
-      "name": "Orisa",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Orisa"
-    },
-    {
-      "kind": "hero",
-      "name": "Pharah",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Pharah"
-    },
-    {
-      "kind": "hero",
-      "name": "Reaper",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Reaper"
-    },
-    {
-      "kind": "hero",
-      "name": "Reinhardt",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "ranges": [
-        {
-          "startEvent": "The Original Strike Team",
-          "reasoningSubjectToLinked": "",
-          "reasoningLinkedToSubject": "",
-          "endEvent": "Missing in Action"
-        },
-        {
-          "startEvent": "From the Ashes",
-          "reasoningSubjectToLinked": "",
-          "reasoningLinkedToSubject": ""
-        }
-      ],
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Reinhardt"
-    },
-    {
-      "kind": "hero",
-      "name": "Sierra",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Sierra"
-    },
-    {
-      "kind": "hero",
-      "name": "Sojourn",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Sojourn"
-    },
-    {
-      "kind": "hero",
-      "name": "Soldier 76",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Soldier 76"
-    },
-    {
-      "kind": "hero",
-      "name": "Sombra",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Sombra"
-    },
-    {
-      "kind": "hero",
-      "name": "Venture",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Venture"
-    },
-    {
-      "kind": "hero",
-      "name": "Widowmaker",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Widowmaker"
-    },
-    {
-      "kind": "hero",
-      "name": "Zarya",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Zarya"
-    },
-    {
-      "kind": "hero",
-      "name": "Zenyatta",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "hero",
-      "linkedName": "Zenyatta"
-    },
-    {
-      "kind": "faction",
-      "name": "Blackwatch",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "faction",
-      "linkedName": "Blackwatch"
-    },
-    {
-      "kind": "faction",
-      "name": "Overwatch",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "faction",
-      "linkedName": "Overwatch"
-    },
-    {
-      "kind": "faction",
-      "name": "Search & Rescue",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "faction",
-      "linkedName": "Search & Rescue"
-    },
-    {
-      "kind": "npc",
-      "name": "Adawe",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Adawe"
-    },
-    {
-      "kind": "npc",
-      "name": "Efi",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Efi"
-    },
-    {
-      "kind": "npc",
-      "name": "Gérard",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Gérard"
-    },
-    {
-      "kind": "npc",
-      "name": "Mirembe",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Mirembe"
-    },
-    {
-      "kind": "npc",
-      "name": "Naughton",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Naughton"
-    },
-    {
-      "kind": "npc",
-      "name": "Sam",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Sam"
-    },
-    {
-      "kind": "npc",
-      "name": "Tatenda",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Tatenda"
     },
     {
       "kind": "hero",
@@ -38291,191 +37896,6 @@
     },
     {
       "kind": "hero",
-      "name": "Anran",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Anran"
-    },
-    {
-      "kind": "hero",
-      "name": "Cassidy",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Cassidy"
-    },
-    {
-      "kind": "hero",
-      "name": "D.mon",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "D.mon"
-    },
-    {
-      "kind": "hero",
-      "name": "Juno",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Juno"
-    },
-    {
-      "kind": "hero",
-      "name": "Lúcio",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Lúcio"
-    },
-    {
-      "kind": "hero",
-      "name": "Pharah",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Pharah"
-    },
-    {
-      "kind": "hero",
-      "name": "Tracer",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Tracer"
-    },
-    {
-      "kind": "hero",
-      "name": "Wuyang",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Wuyang"
-    },
-    {
-      "kind": "hero",
-      "name": "Zarya",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "hero",
-      "linkedName": "Zarya"
-    },
-    {
-      "kind": "faction",
-      "name": "M.E.K.A Squad",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "faction",
-      "linkedName": "M.E.K.A Squad"
-    },
-    {
-      "kind": "faction",
-      "name": "Overwatch",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "faction",
-      "linkedName": "Overwatch"
-    },
-    {
-      "kind": "npc",
-      "name": "Casino",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "npc",
-      "linkedName": "Casino"
-    },
-    {
-      "kind": "npc",
-      "name": "Dae-Hyun",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "npc",
-      "linkedName": "Dae-Hyun"
-    },
-    {
-      "kind": "npc",
-      "name": "King",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "npc",
-      "linkedName": "King"
-    },
-    {
-      "kind": "npc",
-      "name": "Myung",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "npc",
-      "linkedName": "Myung"
-    },
-    {
-      "kind": "npc",
-      "name": "Overlord",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "hero",
-      "subjectName": "D.va",
-      "linkedKind": "npc",
-      "linkedName": "Overlord"
-    },
-    {
-      "kind": "hero",
       "name": "Domina",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
@@ -39500,18 +38920,6 @@
       "linkedName": "Ana"
     },
     {
-      "kind": "npc",
-      "name": "Katya",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Ana",
-      "linkedKind": "npc",
-      "linkedName": "Katya"
-    },
-    {
       "kind": "hero",
       "name": "Baptiste",
       "reasoningSubjectToLinked": "",
@@ -39618,18 +39026,6 @@
       "subjectName": "Katya",
       "linkedKind": "hero",
       "linkedName": "Mercy"
-    },
-    {
-      "kind": "npc",
-      "name": "Katya",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "pruned": true,
-      "subjectKind": "hero",
-      "subjectName": "Mercy",
-      "linkedKind": "npc",
-      "linkedName": "Katya"
     },
     {
       "kind": "hero",
@@ -41674,10 +41070,1311 @@
     },
     {
       "kind": "hero",
+      "name": "Ramattra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "npc",
+      "subjectName": "Lanet",
+      "linkedKind": "hero",
+      "linkedName": "Ramattra"
+    },
+    {
+      "kind": "faction",
+      "name": "Null Sector",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "hideInCodex": true,
+      "subjectKind": "npc",
+      "subjectName": "Lanet",
+      "linkedKind": "faction",
+      "linkedName": "Null Sector"
+    },
+    {
+      "kind": "npc",
+      "name": "Nameless",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "npc",
+      "subjectName": "Lanet",
+      "linkedKind": "npc",
+      "linkedName": "Nameless"
+    },
+    {
+      "kind": "npc",
+      "name": "Zera",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "npc",
+      "subjectName": "Lanet",
+      "linkedKind": "npc",
+      "linkedName": "Zera"
+    },
+    {
+      "kind": "hero",
+      "name": "Ramattra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "npc",
+      "subjectName": "Nameless",
+      "linkedKind": "hero",
+      "linkedName": "Ramattra"
+    },
+    {
+      "kind": "faction",
+      "name": "Null Sector",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "npc",
+      "subjectName": "Nameless",
+      "linkedKind": "faction",
+      "linkedName": "Null Sector"
+    },
+    {
+      "kind": "npc",
+      "name": "Lanet",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "npc",
+      "subjectName": "Nameless",
+      "linkedKind": "npc",
+      "linkedName": "Lanet"
+    },
+    {
+      "kind": "npc",
+      "name": "Zera",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "npc",
+      "subjectName": "Nameless",
+      "linkedKind": "npc",
+      "linkedName": "Zera"
+    },
+    {
+      "kind": "npc",
+      "name": "Nameless",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "npc",
+      "subjectName": "Zera",
+      "linkedKind": "npc",
+      "linkedName": "Nameless"
+    },
+    {
+      "kind": "hero",
+      "name": "Baptiste",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Baptiste"
+    },
+    {
+      "kind": "hero",
+      "name": "Bastion",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Bastion"
+    },
+    {
+      "kind": "hero",
+      "name": "Cassidy",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Cassidy"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
       "name": "Doctrine",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Doctrine"
+    },
+    {
+      "kind": "hero",
+      "name": "Emre",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Emre"
+    },
+    {
+      "kind": "hero",
+      "name": "Freja",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Freja"
+    },
+    {
+      "kind": "hero",
+      "name": "Genji",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Genji"
+    },
+    {
+      "kind": "hero",
+      "name": "Mercy",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Mercy"
+    },
+    {
+      "kind": "hero",
+      "name": "Mizuki",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Mizuki"
+    },
+    {
+      "kind": "hero",
+      "name": "Moira",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Moira"
+    },
+    {
+      "kind": "hero",
+      "name": "Orisa",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Orisa"
+    },
+    {
+      "kind": "hero",
+      "name": "Pharah",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Pharah"
+    },
+    {
+      "kind": "hero",
+      "name": "Reaper",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Reaper"
+    },
+    {
+      "kind": "hero",
+      "name": "Reinhardt",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "ranges": [
+        {
+          "startEvent": "The Original Strike Team",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "",
+          "endEvent": "Missing in Action"
+        },
+        {
+          "startEvent": "From the Ashes",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": ""
+        }
+      ],
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Reinhardt"
+    },
+    {
+      "kind": "hero",
+      "name": "Sierra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Sierra"
+    },
+    {
+      "kind": "hero",
+      "name": "Sojourn",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Sojourn"
+    },
+    {
+      "kind": "hero",
+      "name": "Soldier 76",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Soldier 76"
+    },
+    {
+      "kind": "hero",
+      "name": "Sombra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Sombra"
+    },
+    {
+      "kind": "hero",
+      "name": "Venture",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Venture"
+    },
+    {
+      "kind": "hero",
+      "name": "Widowmaker",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Widowmaker"
+    },
+    {
+      "kind": "hero",
+      "name": "Zarya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Zarya"
+    },
+    {
+      "kind": "hero",
+      "name": "Zenyatta",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "hero",
+      "linkedName": "Zenyatta"
+    },
+    {
+      "kind": "faction",
+      "name": "Blackwatch",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "faction",
+      "linkedName": "Blackwatch"
+    },
+    {
+      "kind": "faction",
+      "name": "Overwatch",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "faction",
+      "linkedName": "Overwatch"
+    },
+    {
+      "kind": "faction",
+      "name": "Search & Rescue",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "faction",
+      "linkedName": "Search & Rescue"
+    },
+    {
+      "kind": "npc",
+      "name": "Adawe",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Adawe"
+    },
+    {
+      "kind": "npc",
+      "name": "Efi",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Efi"
+    },
+    {
+      "kind": "npc",
+      "name": "Gérard",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Gérard"
+    },
+    {
+      "kind": "npc",
+      "name": "Katya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Katya"
+    },
+    {
+      "kind": "npc",
+      "name": "Mirembe",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Mirembe"
+    },
+    {
+      "kind": "npc",
+      "name": "Naughton",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Naughton"
+    },
+    {
+      "kind": "npc",
+      "name": "Sam",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Sam"
+    },
+    {
+      "kind": "npc",
+      "name": "Tatenda",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Ana",
+      "linkedKind": "npc",
+      "linkedName": "Tatenda"
+    },
+    {
+      "kind": "hero",
+      "name": "Ana",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Ana"
+    },
+    {
+      "kind": "hero",
+      "name": "Baptiste",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Baptiste"
+    },
+    {
+      "kind": "hero",
+      "name": "Bastion",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Bastion"
+    },
+    {
+      "kind": "hero",
+      "name": "Brigitte",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Brigitte"
+    },
+    {
+      "kind": "hero",
+      "name": "Cassidy",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Cassidy"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "Genji",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Genji"
+    },
+    {
+      "kind": "hero",
+      "name": "Mizuki",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Mizuki"
+    },
+    {
+      "kind": "hero",
+      "name": "Orisa",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Orisa"
+    },
+    {
+      "kind": "hero",
+      "name": "Pharah",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Pharah"
+    },
+    {
+      "kind": "hero",
+      "name": "Sierra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Sierra"
+    },
+    {
+      "kind": "hero",
+      "name": "Sojourn",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Sojourn"
+    },
+    {
+      "kind": "hero",
+      "name": "Sombra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Sombra"
+    },
+    {
+      "kind": "hero",
+      "name": "Torbjörn",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Torbjörn"
+    },
+    {
+      "kind": "hero",
+      "name": "Venture",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Venture"
+    },
+    {
+      "kind": "hero",
+      "name": "Zarya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Zarya"
+    },
+    {
+      "kind": "hero",
+      "name": "Zenyatta",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "hero",
+      "linkedName": "Zenyatta"
+    },
+    {
+      "kind": "faction",
+      "name": "Overwatch",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "faction",
+      "linkedName": "Overwatch"
+    },
+    {
+      "kind": "npc",
+      "name": "Adawe",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "npc",
+      "linkedName": "Adawe"
+    },
+    {
+      "kind": "npc",
+      "name": "Efi",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "npc",
+      "linkedName": "Efi"
+    },
+    {
+      "kind": "npc",
+      "name": "Ingrid",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "npc",
+      "linkedName": "Ingrid"
+    },
+    {
+      "kind": "npc",
+      "name": "Katya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mercy",
+      "linkedKind": "npc",
+      "linkedName": "Katya"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Baptiste",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Bastion",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Genji",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Mizuki",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Orisa",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Sierra",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Sojourn",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Sombra",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Venture",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "Zenyatta",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "npc",
+      "subjectName": "Efi",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "npc",
+      "subjectName": "Katya",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "hero",
+      "name": "Ana",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Ana"
+    },
+    {
+      "kind": "hero",
+      "name": "Anran",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Anran"
+    },
+    {
+      "kind": "hero",
+      "name": "Baptiste",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Baptiste"
+    },
+    {
+      "kind": "hero",
+      "name": "Bastion",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Bastion"
+    },
+    {
+      "kind": "hero",
+      "name": "Cassidy",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Cassidy"
+    },
+    {
+      "kind": "hero",
+      "name": "D.mon",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "D.mon"
+    },
+    {
+      "kind": "hero",
+      "name": "Genji",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Genji"
+    },
+    {
+      "kind": "hero",
+      "name": "Juno",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Juno"
+    },
+    {
+      "kind": "hero",
+      "name": "Lúcio",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Lúcio"
+    },
+    {
+      "kind": "hero",
+      "name": "Mercy",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Mercy"
+    },
+    {
+      "kind": "hero",
+      "name": "Mizuki",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Mizuki"
+    },
+    {
+      "kind": "hero",
+      "name": "Orisa",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Orisa"
+    },
+    {
+      "kind": "hero",
+      "name": "Pharah",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Pharah"
+    },
+    {
+      "kind": "hero",
+      "name": "Sierra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Sierra"
+    },
+    {
+      "kind": "hero",
+      "name": "Sojourn",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Sojourn"
+    },
+    {
+      "kind": "hero",
+      "name": "Sombra",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Sombra"
+    },
+    {
+      "kind": "hero",
+      "name": "Tracer",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Tracer"
+    },
+    {
+      "kind": "hero",
+      "name": "Venture",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Venture"
+    },
+    {
+      "kind": "hero",
+      "name": "Wuyang",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Wuyang"
+    },
+    {
+      "kind": "hero",
+      "name": "Zarya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Zarya"
+    },
+    {
+      "kind": "hero",
+      "name": "Zenyatta",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "hero",
+      "linkedName": "Zenyatta"
+    },
+    {
+      "kind": "faction",
+      "name": "M.E.K.A Squad",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "faction",
+      "linkedName": "M.E.K.A Squad"
+    },
+    {
+      "kind": "faction",
+      "name": "Overwatch",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "faction",
+      "linkedName": "Overwatch"
+    },
+    {
+      "kind": "npc",
+      "name": "Adawe",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Adawe"
+    },
+    {
+      "kind": "hero",
+      "name": "D.va",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "npc",
+      "subjectName": "Adawe",
+      "linkedKind": "hero",
+      "linkedName": "D.va"
+    },
+    {
+      "kind": "npc",
+      "name": "Casino",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Casino"
+    },
+    {
+      "kind": "npc",
+      "name": "Dae-Hyun",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Dae-Hyun"
+    },
+    {
+      "kind": "npc",
+      "name": "Efi",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Efi"
+    },
+    {
+      "kind": "npc",
+      "name": "Katya",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "pruned": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Katya"
+    },
+    {
+      "kind": "npc",
+      "name": "King",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "King"
+    },
+    {
+      "kind": "npc",
+      "name": "Myung",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Myung"
+    },
+    {
+      "kind": "npc",
+      "name": "Overlord",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "",
+      "thisEntryLane": "A",
+      "hideInCodex": true,
+      "subjectKind": "hero",
+      "subjectName": "D.va",
+      "linkedKind": "npc",
+      "linkedName": "Overlord"
+    },
+    {
+      "kind": "hero",
+      "name": "Doctrine",
+      "reasoningSubjectToLinked": "Akande's new \"right hand\" man",
+      "reasoningLinkedToSubject": "Second in command in Talon",
+      "thisEntryLane": "A",
+      "ranges": [
+        {
+          "startEvent": "Shared Vision",
+          "reasoningSubjectToLinked": "Eployee of Ogundimu Synergies",
+          "reasoningLinkedToSubject": "His boss, Yejide Ogundimu's son",
+          "endEvent": "Grave Devotion"
+        },
+        {
+          "startEvent": "Breakout",
+          "reasoningSubjectToLinked": "Akande's new \"right hand\" man",
+          "reasoningLinkedToSubject": "Second in command in Talon",
+          "endEvent": "All That Follows"
+        }
+      ],
       "subjectKind": "hero",
       "subjectName": "Doomfist",
       "linkedKind": "hero",
@@ -41698,9 +42395,22 @@
     {
       "kind": "hero",
       "name": "Mauga",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
+      "reasoningSubjectToLinked": "Reinstated within his council",
+      "reasoningLinkedToSubject": "His Boss buddy?",
       "thisEntryLane": "A",
+      "ranges": [
+        {
+          "startEvent": "Fun with Friends",
+          "reasoningSubjectToLinked": "Among his top lieutenants",
+          "reasoningLinkedToSubject": "His Boss buddy",
+          "endEvent": "Taking Reign"
+        },
+        {
+          "startEvent": "All That Follows",
+          "reasoningSubjectToLinked": "Reinstated within his council",
+          "reasoningLinkedToSubject": "His Boss buddy?"
+        }
+      ],
       "subjectKind": "hero",
       "subjectName": "Doomfist",
       "linkedKind": "hero",
@@ -41732,9 +42442,17 @@
     {
       "kind": "hero",
       "name": "Ramattra",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
+      "reasoningSubjectToLinked": "Both leaders in alliance",
+      "reasoningLinkedToSubject": "Deals with Akande for Talon's assets",
       "thisEntryLane": "A",
+      "ranges": [
+        {
+          "startEvent": "Doomed to Fail",
+          "reasoningSubjectToLinked": "Both leaders in alliance",
+          "reasoningLinkedToSubject": "Deals with Akande for Talon's assets",
+          "endEvent": "Reconciliation"
+        }
+      ],
       "subjectKind": "hero",
       "subjectName": "Doomfist",
       "linkedKind": "hero",
@@ -41823,8 +42541,16 @@
       "kind": "faction",
       "name": "Helix Securities",
       "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
+      "reasoningLinkedToSubject": "Imprisons Doomfist within Grímsvötn",
       "thisEntryLane": "B",
+      "ranges": [
+        {
+          "startEvent": "Interrogation",
+          "reasoningSubjectToLinked": "",
+          "reasoningLinkedToSubject": "Imprisons Doomfist within Grímsvötn",
+          "endEvent": "Doomfist Escapes"
+        }
+      ],
       "subjectKind": "hero",
       "subjectName": "Doomfist",
       "linkedKind": "faction",
@@ -41954,107 +42680,80 @@
     },
     {
       "kind": "hero",
-      "name": "Ramattra",
+      "name": "Lifeweaver",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "subjectKind": "npc",
-      "subjectName": "Lanet",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "hero",
-      "linkedName": "Ramattra"
-    },
-    {
-      "kind": "faction",
-      "name": "Null Sector",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "B",
-      "hideInCodex": true,
-      "subjectKind": "npc",
-      "subjectName": "Lanet",
-      "linkedKind": "faction",
-      "linkedName": "Null Sector"
-    },
-    {
-      "kind": "npc",
-      "name": "Nameless",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "npc",
-      "subjectName": "Lanet",
-      "linkedKind": "npc",
-      "linkedName": "Nameless"
-    },
-    {
-      "kind": "npc",
-      "name": "Zera",
-      "reasoningSubjectToLinked": "",
-      "reasoningLinkedToSubject": "",
-      "thisEntryLane": "A",
-      "subjectKind": "npc",
-      "subjectName": "Lanet",
-      "linkedKind": "npc",
-      "linkedName": "Zera"
+      "linkedName": "Lifeweaver"
     },
     {
       "kind": "hero",
-      "name": "Ramattra",
+      "name": "Vendetta",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "subjectKind": "npc",
-      "subjectName": "Nameless",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "hero",
-      "linkedName": "Ramattra"
+      "linkedName": "Vendetta"
     },
     {
       "kind": "faction",
-      "name": "Null Sector",
+      "name": "Colosseo Gladiatori",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "B",
-      "subjectKind": "npc",
-      "subjectName": "Nameless",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "faction",
-      "linkedName": "Null Sector"
+      "linkedName": "Colosseo Gladiatori"
+    },
+    {
+      "kind": "faction",
+      "name": "Vishkar Corporation",
+      "reasoningSubjectToLinked": "",
+      "reasoningLinkedToSubject": "Vice President of O&D",
+      "thisEntryLane": "B",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
+      "linkedKind": "faction",
+      "linkedName": "Vishkar Corporation"
     },
     {
       "kind": "npc",
-      "name": "Lanet",
+      "name": "Bhatt",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "npc",
-      "subjectName": "Nameless",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "npc",
-      "linkedName": "Lanet"
+      "linkedName": "Bhatt"
     },
     {
       "kind": "npc",
-      "name": "Zera",
+      "name": "Sanjay",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "npc",
-      "subjectName": "Nameless",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "npc",
-      "linkedName": "Zera"
+      "linkedName": "Sanjay"
     },
     {
       "kind": "npc",
-      "name": "Nameless",
+      "name": "Titus",
       "reasoningSubjectToLinked": "",
       "reasoningLinkedToSubject": "",
       "thisEntryLane": "A",
-      "hideInCodex": true,
-      "subjectKind": "npc",
-      "subjectName": "Zera",
+      "subjectKind": "hero",
+      "subjectName": "Domina",
       "linkedKind": "npc",
-      "linkedName": "Nameless"
+      "linkedName": "Titus"
     }
   ]
 }

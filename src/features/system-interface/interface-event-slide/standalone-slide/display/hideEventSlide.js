@@ -94,5 +94,6 @@ export function runHideEventSlide(slide) {
 
             if (wasOpen) {
                 restoreHubMenuIfHidden();
+                window.globeController?.interactionController?.releaseEventCameraFocus?.();
             }
 }

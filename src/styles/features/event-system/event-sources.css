@@ -15,20 +15,37 @@ body.color-palette-gray .event-sources-section {
     border-left: 3px solid #ff6600; /* Orange for gray palette */
 }
 
+.event-slide-pane--story > .event-sources-section,
+body .event-slide-pane--story > .event-sources-section {
+    margin: 18px 0 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-left: none;
+    border-radius: 0;
+}
+
+.event-sources-section {
+    --hero-bio-chip-max-h: clamp(64px, 8vw, 88px);
+}
+
 .event-sources-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 12px;
     margin-top: 8px;
 }
 
 .event-source-display-item {
-    padding: 8px 12px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 10px 12px;
     background: rgba(255, 255, 255, 0.05);
     border-radius: 4px;
-    font-size: var(--info-description-font-size);
-    line-height: 1.55;
-    color: #e0e0e0;
+    color: rgba(255, 255, 255, 0.94);
 }
 
 .event-source-display-item--with-play {
@@ -51,15 +68,21 @@ body.color-palette-gray .event-sources-section {
 
 .event-source-media-play,
 .event-source-youtube-play {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
     flex-shrink: 0;
-    width: 34px;
-    height: 34px;
-    padding: 0;
-    border-radius: 8px;
+    width: var(--hero-bio-chip-max-h, 72px);
+    height: var(--hero-bio-chip-max-h, 72px);
+    min-width: var(--hero-bio-chip-max-h, 72px);
+    min-height: var(--hero-bio-chip-max-h, 72px);
+    padding: 6px;
+    border-radius: 10px;
     border: 2px solid rgba(255, 255, 255, 0.22);
     background: var(--btn-primary-bg, rgba(33, 150, 243, 0.85));
     color: #fff;
-    font-size: 14px;
+    font-size: calc(var(--hero-bio-chip-max-h, 72px) * 0.42);
     line-height: 1;
     cursor: pointer;
     transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
@@ -94,35 +117,59 @@ body.color-palette-gray .event-sources-section {
     border-color: rgba(255, 170, 170, 0.75);
 }
 
-.event-source-media-play--pdf {
-    padding: 4px;
+.event-source-media-play--pdf,
+.event-source-media-play--webtoon {
+    padding: 6px;
 }
 
-.event-source-media-play__icon {
+.event-source-media-play__icon,
+.event-source-media-play .event-source-media-play__close.ui-close-icon {
     display: block;
-    width: 20px;
-    height: 20px;
+    width: 100%;
+    height: 100%;
+    margin: 0;
     object-fit: contain;
+    object-position: center;
     pointer-events: none;
+}
+
+.event-source-link--webtoon {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-source-link__icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.event-source-link,
+.event-source-text {
+    flex: 1 1 160px;
+    min-width: 0;
+    font-size: clamp(22px, 2.6vw, 32px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    text-decoration: none;
+}
+
+.event-source-text {
+    color: rgba(255, 255, 255, 0.94);
 }
 
 .event-source-link {
     color: #2196F3;
-    text-decoration: none;
-    font-size: var(--info-description-font-size);
-    line-height: 1.55;
-    transition: color 0.2s ease;
 }
 
 .event-source-link:hover {
     color: #42A5F5;
     text-decoration: underline;
-}
-
-.event-source-text {
-    color: #e0e0e0;
-    font-size: var(--info-description-font-size);
-    line-height: 1.55;
 }
 
 /* Event Source Item in Edit Form */
@@ -290,6 +337,30 @@ body.color-palette-gray .event-sources-section {
 .event-commentary-section .event-slide-filter-token-chip:focus-visible {
     outline: 2px solid rgba(33, 150, 243, 0.95);
     outline-offset: 3px;
+}
+
+.event-commentary-section:not(.event-commentary-section--expanded) .event-commentary-display-item--extra {
+    display: none;
+}
+
+.event-commentary-more-toggle {
+    align-self: flex-start;
+    margin-top: 2px;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 2px solid rgba(255, 255, 255, 0.28);
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    font-size: clamp(16px, 1.5vw, 20px);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+.event-commentary-more-toggle:hover {
+    background: rgba(255, 255, 255, 0.16);
 }
 
 .event-commentary-play-group {

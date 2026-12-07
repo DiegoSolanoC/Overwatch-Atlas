@@ -11,7 +11,7 @@
  * An end spacer (one viewport tall) lets mid-pane sections pin flush to the top.
  */
 
-const SECTION_JUMP_IDS = ['eventSlideJumpStory', 'eventSlideJumpDetails'];
+const SECTION_JUMP_IDS = ['eventSlideJumpStory', 'eventSlideJumpCommentary', 'eventSlideJumpDetails'];
 const PIN_SPACER_ID = 'eventSlideScrollPinSpacer';
 
 /** @type {ResizeObserver | null} */
@@ -67,10 +67,13 @@ function ensurePinSpacerObserver(host) {
 }
 
 /**
- * @param {'story' | 'details' | 'theater-info' | 'theater-lines'} section
+ * @param {'story' | 'details' | 'commentary' | 'theater-info' | 'theater-lines'} section
  * @returns {HTMLElement | null}
  */
 function resolveSectionPane(section) {
+  if (section === 'commentary') {
+    return document.getElementById('eventSlideCommentaryPane');
+  }
   if (section === 'story') {
     return (
       document.getElementById('eventSlideStorySection') ||
@@ -164,9 +167,30 @@ export function syncEventSlideSectionJumpsMode(mode, opts = {}) {
     detailsBtn.setAttribute('data-event-section', 'details');
   }
 
+  syncCommentarySectionJump();
+
   for (const id of SECTION_JUMP_IDS) {
     document.getElementById(id)?.classList.remove('is-active');
     document.getElementById(id)?.removeAttribute('aria-current');
+  }
+}
+
+/**
+ * Commentary jump is only offered in story mode when that pane has entries.
+ */
+export function syncCommentarySectionJump() {
+  const btn = document.getElementById('eventSlideJumpCommentary');
+  const pane = document.getElementById('eventSlideCommentaryPane');
+  if (!btn) return;
+  const slide = document.getElementById('eventSlide');
+  const storyMode = !slide?.classList.contains('event-slide--dialogue-theater')
+    && !slide?.classList.contains('event-slide--bio-archive');
+  const show = storyMode && !!pane && !pane.hasAttribute('hidden');
+  btn.hidden = !show;
+  btn.setAttribute('aria-hidden', show ? 'false' : 'true');
+  if (!show) {
+    btn.classList.remove('is-active');
+    btn.removeAttribute('aria-current');
   }
 }
 
@@ -245,6 +269,7 @@ export function wireEventSlideSectionJumps() {
       const section = btn.getAttribute('data-event-section');
       if (
         section !== 'story' &&
+        section !== 'commentary' &&
         section !== 'details' &&
         section !== 'theater-info' &&
         section !== 'theater-lines'

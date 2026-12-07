@@ -11,7 +11,7 @@ import {
     directPlayDialogueTheaterFromStoryCommentary,
     openDialogueTheaterFromStoryCommentary,
 } from '../../../interface-shared/openDialogueTheaterFromStoryCommentary.js';
-import { dialogueTheaterDataService } from '../../../../dialogue-theater/data/DialogueTheaterDataService.js?v=105';
+import { dialogueTheaterDataService } from '../../../../dialogue-theater/data/DialogueTheaterDataService.js';
 import {
     commentaryLiveDisplayTitle,
     resolveStoryCommentaryTheaterTarget,
@@ -19,6 +19,9 @@ import {
 } from '../../../interface-shared/storyEventCommentaryTheater.js';
 import { fitHeroChipLabelTextInRoot } from '../../../../gallery/gallery-mode/fitHeroChipLabelText.js';
 import { wireSlideChipFloatingLabels } from '../../../../gallery/gallery-mode/wireSlideChipFloatingLabels.js';
+import { syncCommentarySectionJump } from './wireEventSlideSectionJumps.js';
+
+const COMMENTARY_COLLAPSE_AFTER = 3;
 
 const DIALOGUE_THEATER_ICON =
     'src/assets/images/Icons/Mode%20Icons/Theater.png';
@@ -126,12 +129,32 @@ function wireCommentaryBioArchiveNav(section) {
  */
 export function clearStoryCommentarySlideDom() {
     const section = document.getElementById('eventCommentarySection');
+    const pane = document.getElementById('eventSlideCommentaryPane');
     const list = document.getElementById('eventSlideCommentary');
     if (list) list.innerHTML = '';
-    if (section) {
-        section.style.display = 'none';
-        section.setAttribute('hidden', 'hidden');
+    section?.classList.remove('event-commentary-section--expanded');
+    if (section) section.removeAttribute('hidden');
+    if (pane) {
+        pane.style.display = 'none';
+        pane.setAttribute('hidden', 'hidden');
     }
+    syncCommentarySectionJump();
+}
+
+/**
+ * @param {HTMLElement} pane
+ * @param {boolean} visible
+ */
+function setCommentaryPaneVisible(pane, visible) {
+    if (!pane) return;
+    if (visible) {
+        pane.style.display = '';
+        pane.removeAttribute('hidden');
+    } else {
+        pane.style.display = 'none';
+        pane.setAttribute('hidden', 'hidden');
+    }
+    syncCommentarySectionJump();
 }
 
 /**
@@ -139,20 +162,26 @@ export function clearStoryCommentarySlideDom() {
  */
 export function updateStoryCommentarySlideFromEvent(event) {
     const section = document.getElementById('eventCommentarySection');
+    const pane = document.getElementById('eventSlideCommentaryPane');
     const list = document.getElementById('eventSlideCommentary');
     if (!section || !list) return;
 
     const entries = getEventCommentaryEntries(event);
     list.innerHTML = '';
+    section.classList.remove('event-commentary-section--expanded');
 
     if (!entries.length) {
-        section.style.display = 'none';
-        section.setAttribute('hidden', 'hidden');
+        if (section) {
+            section.style.display = 'none';
+            section.setAttribute('hidden', 'hidden');
+        }
+        setCommentaryPaneVisible(pane, false);
         return;
     }
 
     section.style.display = '';
     section.removeAttribute('hidden');
+    setCommentaryPaneVisible(pane, true);
 
     const R = window.__FlagFileResolver;
 
@@ -167,7 +196,7 @@ export function updateStoryCommentarySlideFromEvent(event) {
         });
     }
 
-    entries.forEach((entry) => {
+    entries.forEach((entry, index) => {
         const theaterName = entry.name;
         const displayTitle = commentaryLiveDisplayTitle(
             entry,
@@ -176,6 +205,9 @@ export function updateStoryCommentarySlideFromEvent(event) {
 
         const item = document.createElement('div');
         item.className = 'event-commentary-display-item';
+        if (index >= COMMENTARY_COLLAPSE_AFTER) {
+            item.classList.add('event-commentary-display-item--extra');
+        }
 
         const label = document.createElement('span');
         label.className = 'event-commentary-display-item__title';
@@ -268,6 +300,20 @@ export function updateStoryCommentarySlideFromEvent(event) {
         item.appendChild(trailing);
         list.appendChild(item);
     });
+
+    if (entries.length > COMMENTARY_COLLAPSE_AFTER) {
+        const toggle = document.createElement('button');
+        toggle.type = 'button';
+        toggle.className = 'event-commentary-more-toggle';
+        toggle.textContent = 'Show more';
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.addEventListener('click', () => {
+            const open = section.classList.toggle('event-commentary-section--expanded');
+            toggle.textContent = open ? 'Show less' : 'Show more';
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+        list.appendChild(toggle);
+    }
 
     wireCommentaryBioArchiveNav(section);
     requestAnimationFrame(() => {

@@ -146,8 +146,9 @@ function buildFlatSubgroup(key, labelText, cards) {
     return group;
 }
 
-/** Intel select uses 3 shared rows (Filters stays at 2 for the chip strip). */
+/** Factions stay on 3 rows. NPCs use 4 so each line is shorter. */
 const INTEL_FLAT_ROW_COUNT = 3;
+const INTEL_NPC_ROW_COUNT = 4;
 
 /**
  * @typedef {{ key?: string, category?: string, label?: string, chips: unknown[] }} IntelFlatSegment
@@ -204,6 +205,124 @@ function packSegmentsIntoRows(segments, rowCount = INTEL_FLAT_ROW_COUNT) {
 }
 
 /**
+ * Split groups into `rowCount` rows with the most even pixel widths.
+ * Categories stay whole. Order is unchanged.
+ * @param {HTMLElement[]} subgroups
+ * @param {number[]} widths
+ * @param {number} gap
+ * @param {number} rowCount
+ * @returns {HTMLElement[][]}
+ */
+function packSubgroupsIntoBalancedRows(subgroups, widths, gap, rowCount) {
+    const n = subgroups.length;
+    const k = Math.max(1, Math.min(rowCount, n));
+    const prefix = [0];
+    for (let i = 0; i < n; i += 1) prefix.push(prefix[i] + widths[i]);
+    const span = (start, end) => {
+        if (end <= start) return 0;
+        return (prefix[end] - prefix[start]) + gap * (end - start - 1);
+    };
+
+    const dp = Array.from({ length: k + 1 }, () => Array(n + 1).fill(Infinity));
+    const choice = Array.from({ length: k + 1 }, () => Array(n + 1).fill(-1));
+    dp[0][0] = 0;
+    for (let r = 1; r <= k; r += 1) {
+        for (let i = r; i <= n; i += 1) {
+            for (let j = r - 1; j < i; j += 1) {
+                const cost = Math.max(dp[r - 1][j], span(j, i));
+                if (cost < dp[r][i]) {
+                    dp[r][i] = cost;
+                    choice[r][i] = j;
+                }
+            }
+        }
+    }
+
+    /** @type {HTMLElement[][]} */
+    const packed = [];
+    let end = n;
+    for (let r = k; r >= 1; r -= 1) {
+        const start = choice[r][end];
+        if (start < 0) break;
+        packed.push(subgroups.slice(start, end));
+        end = start;
+    }
+    packed.reverse();
+    return packed.filter((row) => row.length > 0);
+}
+
+/**
+ * Repack labeled groups. NPCs target four even rows; other boards fill the width.
+ * @param {HTMLElement | null} board
+ */
+function reflowFlatBoardToWidth(board) {
+    const body = board?.querySelector('.intel-entity-select__rows');
+    if (!body) return;
+    const available = body.clientWidth;
+    if (available < 40) return;
+
+    const subgroups = [...body.querySelectorAll(
+        ':scope > .intel-entity-select__subrow > .intel-entity-select__subgroup',
+    )];
+    if (subgroups.length < 2) return;
+
+    const sampleRow = body.querySelector('.intel-entity-select__subrow');
+    const gap = sampleRow
+        ? Number.parseFloat(getComputedStyle(sampleRow).columnGap) || 0
+        : 0;
+    const widths = subgroups.map((el) => el.offsetWidth);
+    if (widths.some((w) => w < 1)) return;
+
+    const targetRows = Number(board.dataset.flatRowCount) || 0;
+    /** @type {HTMLElement[][]} */
+    let packed;
+    if (targetRows > 1) {
+        packed = packSubgroupsIntoBalancedRows(subgroups, widths, gap, targetRows);
+    } else {
+        packed = [];
+        /** @type {HTMLElement[]} */
+        let row = [];
+        let used = 0;
+        for (let i = 0; i < subgroups.length; i += 1) {
+            const width = widths[i];
+            const next = row.length ? used + gap + width : width;
+            if (row.length > 0 && next > available - 2) {
+                packed.push(row);
+                row = [subgroups[i]];
+                used = width;
+            } else {
+                row.push(subgroups[i]);
+                used = next;
+            }
+        }
+        if (row.length) packed.push(row);
+    }
+
+    const current = [...body.children].map((rowEl) => [...rowEl.children]);
+    const same = current.length === packed.length
+        && current.every((groups, index) =>
+            groups.length === packed[index].length
+            && groups.every((el, groupIndex) => el === packed[index][groupIndex]));
+    if (same) return;
+
+    const nextRows = packed.map((groups, index) => {
+        const rowEl = createFlatSubrow(index);
+        for (const group of groups) rowEl.appendChild(group);
+        return rowEl;
+    });
+    body.replaceChildren(...nextRows);
+}
+
+function reflowVisibleIntelFlatBoards() {
+    const root = rootEl;
+    if (!root) return;
+    root.querySelectorAll('.intel-entity-select__panel:not([hidden]) .intel-entity-select__flat')
+        .forEach((board) => {
+            if (board instanceof HTMLElement) reflowFlatBoardToWidth(board);
+        });
+}
+
+/**
  * Flatten Filters top/bottom packs back into display order.
  * @param {{ top: IntelFlatSegment[], bottom: IntelFlatSegment[] }} packed
  * @returns {IntelFlatSegment[]}
@@ -233,6 +352,7 @@ function buildFlatSharedRowBoard(kind, rows, onSelect) {
     const board = document.createElement('div');
     board.className = 'intel-entity-select__flat';
     board.setAttribute('aria-label', kind === 'factions' ? 'Factions' : 'NPCs');
+    if (kind === 'npcs') board.dataset.flatRowCount = String(INTEL_NPC_ROW_COUNT);
 
     const body = document.createElement('div');
     body.className = 'intel-entity-select__rows';
@@ -304,7 +424,7 @@ async function buildFactionsBoard(onSelect) {
 async function buildNpcsBoard(onSelect) {
     const npcs = /** @type {string[]} */ (await loadBioFilterManifestEntries('npcs'));
     const filterRows = await buildNpcBiographyFlatChipRowSegments(npcs);
-    const rows = packSegmentsIntoRows(flattenFilterRows(filterRows), INTEL_FLAT_ROW_COUNT);
+    const rows = packSegmentsIntoRows(flattenFilterRows(filterRows), INTEL_NPC_ROW_COUNT);
     return buildFlatSharedRowBoard('npcs', rows, onSelect);
 }
 
@@ -323,13 +443,15 @@ function bindCardSizeSync(root) {
 
     const apply = () => {
         const width = probe.getBoundingClientRect().width;
-        if (!Number.isFinite(width) || width < 8) return;
-        /* Convert screen px → layout px under body desktop-scale */
-        const scale = Number.parseFloat(
-            getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale'),
-        ) || Number.parseFloat(getComputedStyle(document.body).getPropertyValue('--desktop-scale')) || 1;
-        const layoutPx = scale > 0 && scale < 1 ? width / scale : width;
-        root.style.setProperty('--intel-entity-card', `${Math.round(layoutPx * 100) / 100}px`);
+        if (Number.isFinite(width) && width >= 8) {
+            /* Convert screen px → layout px under body desktop-scale */
+            const scale = Number.parseFloat(
+                getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale'),
+            ) || Number.parseFloat(getComputedStyle(document.body).getPropertyValue('--desktop-scale')) || 1;
+            const layoutPx = scale > 0 && scale < 1 ? width / scale : width;
+            root.style.setProperty('--intel-entity-card', `${Math.round(layoutPx * 100) / 100}px`);
+        }
+        reflowVisibleIntelFlatBoards();
     };
 
     syncCardSize = apply;
@@ -421,6 +543,9 @@ export async function mountIntelHeroesSelect(host) {
         }
         if (id === 'heroes') {
             requestAnimationFrame(() => syncCardSize?.());
+        } else {
+            const board = panelById[id]?.querySelector('.intel-entity-select__flat');
+            if (board instanceof HTMLElement) reflowFlatBoardToWidth(board);
         }
     };
 

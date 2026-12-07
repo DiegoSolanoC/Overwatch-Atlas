@@ -7,7 +7,7 @@ import {
     ensureAutocompleteAnchor,
     mountAnchoredAutocompleteList,
 } from '../interface-left-panel/event-system/form/autocomplete/autocompleteListAnchor.js';
-import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js?v=105';
+import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js';
 import {
     listStoryCommentaryTheaterOptions,
     stampCommentaryTheaterIds,

@@ -17,6 +17,7 @@
  */
 
 let _thumbnailHoverCameraState = null;
+let _hoverFocusToken = null;
 
 /**
  * Smoothly center the camera on a marker (hover preview).
@@ -69,8 +70,13 @@ export function centerCameraOnMarker(marker) {
     const startPosition = camera.position.clone();
     const startTime = Date.now();
     const duration = 600;
+    const cameraService = window.globeController?.interactionController?.cameraService;
+    _hoverFocusToken = cameraService?.beginEventCameraFocus?.() ?? null;
 
     function animateCamera() {
+        if (_hoverFocusToken != null && cameraService && !cameraService.isEventCameraFocusLive?.(_hoverFocusToken)) {
+            return;
+        }
         const elapsed = Date.now() - startTime;
         const progress = Math.min(elapsed / duration, 1);
         const ease = 1 - Math.pow(1 - progress, 3);
@@ -95,6 +101,11 @@ export function centerCameraOnMarker(marker) {
  * mid-hover. Re-arms auto-rotate after a short delay if it was enabled.
  */
 export function restoreCameraFromThumbnailHover() {
+    const cameraService = window.globeController?.interactionController?.cameraService;
+    if (_hoverFocusToken != null && cameraService?.isEventCameraFocusLive?.(_hoverFocusToken)) {
+        cameraService.endEventCameraFocus();
+    }
+    _hoverFocusToken = null;
     if (!_thumbnailHoverCameraState) return;
 
     const sceneModel = window.globeController?.sceneModel;

@@ -34,8 +34,8 @@ export const HERO_BIOGRAPHY_SUBROLE_ROWS = Object.freeze({
         bottom: Object.freeze(['Stalwart']),
     },
     Damage: {
-        top: Object.freeze(['Flanker', 'Recon']),
-        bottom: Object.freeze(['Specialist', 'Sharpshooter']),
+        top: Object.freeze(['Flanker', 'Sharpshooter']),
+        bottom: Object.freeze(['Specialist', 'Recon']),
     },
     Support: {
         top: Object.freeze(['Tactician', 'Medic']),
@@ -58,9 +58,9 @@ export const HERO_BIOGRAPHY_SUBROLE_SEGMENT_ORDER = Object.freeze([
     'Bruiser',
     'Stalwart',
     'Flanker',
-    'Recon',
-    'Specialist',
     'Sharpshooter',
+    'Specialist',
+    'Recon',
     'Tactician',
     'Medic',
     'Survivor',

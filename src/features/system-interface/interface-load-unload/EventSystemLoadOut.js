@@ -50,7 +50,7 @@ import {
   setupDockEraMenu,
   teardownDockEraMenu,
 } from "../interface-bottom-dock/dockEraMenu.js";
-import { installAtlasNewsChrome } from "../interface-platform-input/news-ticker/mountAtlasNewsChrome.js?v=8";
+import { installAtlasNewsChrome } from "../interface-platform-input/news-ticker/mountAtlasNewsChrome.js?v=9";
 import { refreshDockTimelinePagination } from "../interface-bottom-dock/refreshDockTimelinePagination.js";
 
 installEventSlidePlainPasteGuard();

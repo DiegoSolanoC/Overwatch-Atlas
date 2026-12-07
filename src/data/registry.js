@@ -32,6 +32,10 @@ export const FILES = {
     dialogueTheater: {
         conversations: publicPath('dialogue-theater', 'conversations.json'),
     },
+    gallery: {
+        mediaCovers: publicPath('gallery', 'media-covers.json'),
+        mediaOrder: publicPath('gallery', 'media-order.json'),
+    },
 };
 
 export const ARCHIVE_FILE_PATHS = {

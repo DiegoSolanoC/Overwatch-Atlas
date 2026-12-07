@@ -1695,10 +1695,17 @@ footer.timeline-loaded .footer-atlas-news,
     height: var(--atlas-news-height, 88px) !important;
     left: 0 !important;
     right: auto !important;
-    bottom: 0 !important;
+    /*
+     * Not flush with the viewport. Body is scale()'d and overflow:hidden, so a
+     * bottom:0 plate loses its lower edge (logo + red trapezoid) on the clip.
+     */
+    bottom: 8px !important;
     top: auto !important;
-    /* Independent layer above footer (800), ticker (705), dock (620). */
-    z-index: 2500 !important;
+    /*
+     * Above footer (800), dock (2200), and tweaks-open dock/zoom (2600–2620).
+     * Loading overlay (3000) still covers it via entry-boot.css.
+     */
+    z-index: 2700 !important;
     /* Extra right pad offsets trapezoid slant so logo reads centered. */
     padding: 4px 14px 4px 6px !important;
     margin: 0 !important;

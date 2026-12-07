@@ -113,11 +113,16 @@ export async function runDisplaySlide(slide, eventName, imagePath, description, 
             relSectionClear.style.display = 'none';
         }
         const commentarySectionClear = document.getElementById('eventCommentarySection');
+        const commentaryPaneClear = document.getElementById('eventSlideCommentaryPane');
         const commentaryListClear = document.getElementById('eventSlideCommentary');
         if (commentaryListClear) commentaryListClear.innerHTML = '';
         if (commentarySectionClear) {
             commentarySectionClear.style.display = 'none';
             commentarySectionClear.setAttribute('hidden', 'hidden');
+        }
+        if (commentaryPaneClear) {
+            commentaryPaneClear.style.display = 'none';
+            commentaryPaneClear.setAttribute('hidden', 'hidden');
         }
         window.LocationFlagHelpers?.clearBioConnectionsSlideDom?.();
         clearEventSlideBioConnectionsDisplay();
@@ -422,13 +427,12 @@ export async function runDisplaySlide(slide, eventName, imagePath, description, 
                 eventSlide.classList.remove('open');
                 slide.hideImageOverlay();
                 
-                // Reset camera when closing event slide
+                // Reset camera when closing event slide. The globe controller
+                // exposes this on interactionController (cameraControlService
+                // is not wired), so the event aim is actually cleared.
                 if (window.globeController?.interactionController) {
-                    window.globeController.interactionController.stopFollowingStation();
                     window.globeController.interactionController.restorePlanesVisibility?.();
-                }
-                if (window.globeController?.cameraControlService) {
-                    window.globeController.cameraControlService.resetCameraToDefault();
+                    window.globeController.interactionController.releaseEventCameraFocus?.();
                 }
                 
                 if (window.SoundEffectsManager?.play) {

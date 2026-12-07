@@ -63,6 +63,7 @@ function ensureBackButton() {
     });
     backBtn.addEventListener('click', () => {
         if (backBtn?.disabled) return;
+        window.SoundEffectsManager?.play?.('eventClick');
         showIntelHeroesSelect();
     });
     return backBtn;

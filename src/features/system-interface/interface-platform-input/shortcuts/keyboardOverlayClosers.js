@@ -71,8 +71,8 @@ export function hideEventSlideIfOpen() {
             window.globeController.interactionController.stopFollowingStation();
             window.globeController.interactionController.restorePlanesVisibility?.();
         }
-        if (window.globeController?.cameraControlService) {
-            window.globeController.cameraControlService.resetCameraToDefault();
+        if (window.globeController?.interactionController?.releaseEventCameraFocus) {
+            window.globeController.interactionController.releaseEventCameraFocus();
         }
         window.globeController?.requestStageLayoutSync?.();
     }

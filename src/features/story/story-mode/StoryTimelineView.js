@@ -31,6 +31,8 @@ const DOCK_EVENTS_PER_PAGE = 10;
 const TIMELINE_CARD_BATCH_SIZE = 24;
 /** How far connector stems tuck under the main era bar (masks rounded caps). */
 const CONNECTOR_LINE_OVERLAP_PX = 10;
+/** How far a stem slides under the near edge of its thumbnail, not through the art. */
+const CONNECTOR_THUMB_TUCK_PX = 14;
 
 /** @type {(() => void) | null} */
 let panTeardown = null;
@@ -42,7 +44,7 @@ let resizeTeardown = null;
 let connectorStemTeardown = null;
 
 /**
- * Extend each connector stem from the main line to the center of its preview thumb.
+ * Extend each connector stem from the main line to just under the near edge of its preview thumb.
  *
  * @param {HTMLElement} track
  */
@@ -84,10 +86,12 @@ function syncTimelineConnectorStems(track) {
             continue;
         }
 
-        const thumbCenterY = thumbRect.top + thumbRect.height / 2;
+        const targetY = isAbove
+            ? thumbRect.bottom - CONNECTOR_THUMB_TUCK_PX
+            : thumbRect.top + CONNECTOR_THUMB_TUCK_PX;
         const span = isAbove
-            ? lineRect.top - thumbCenterY
-            : thumbCenterY - lineRect.bottom;
+            ? lineRect.top - targetY
+            : targetY - lineRect.bottom;
 
         connector.style.marginTop = isAbove
             ? `${CONNECTOR_LINE_OVERLAP_PX}px`

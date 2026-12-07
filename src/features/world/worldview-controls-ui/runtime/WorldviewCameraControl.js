@@ -6,6 +6,74 @@ class WorldviewCameraControl {
     constructor(sceneModel, uiView) {
         this.sceneModel = sceneModel;
         this.uiView = uiView;
+        /** True while an event/thumbnail fly-to owns the camera aim. */
+        this._eventFocusActive = false;
+        /** Bumped to cancel an in-flight fly-to so it cannot re-aim after release. */
+        this._focusAnimToken = 0;
+    }
+
+    /**
+     * Mark the camera as aimed at an event. Returns a token the fly-to
+     * animation must keep; releaseEventCameraFocus invalidates it.
+     */
+    beginEventCameraFocus() {
+        this._eventFocusActive = true;
+        this._focusAnimToken += 1;
+        return this._focusAnimToken;
+    }
+
+    /** @param {number} token */
+    isEventCameraFocusLive(token) {
+        return this._eventFocusActive && token === this._focusAnimToken;
+    }
+
+    /** Drop the event aim without moving the camera (hover restore animates itself). */
+    endEventCameraFocus() {
+        this._eventFocusActive = false;
+        this._focusAnimToken += 1;
+    }
+
+    /**
+     * Leave event framing and park the globe camera on the +Z axis at the
+     * current distance, looking at the origin. Zoom then changes Z and the
+     * globe stays centered. Map view is left to its own pan/zoom.
+     */
+    releaseEventCameraFocus() {
+        this.endEventCameraFocus();
+        const camera = this.sceneModel.getCamera();
+        if (!camera) return;
+        const isMapView = this.sceneModel.getMapViewEnabled ? this.sceneModel.getMapViewEnabled() : !!this.sceneModel.isMapView;
+        if (isMapView) return;
+
+        const { minZ, maxZ } = this._getGlobeZoomLimits();
+        const dist = camera.position.length() || camera.position.z;
+        const z = Math.max(minZ, Math.min(maxZ, dist));
+        camera.up.set(0, 1, 0);
+        camera.position.set(0, 0, z);
+        camera.lookAt(0, 0, 0);
+        if (this.uiView) {
+            this.uiView.originalCameraPosition = null;
+            this.uiView.originalGlobeRotation = null;
+        }
+    }
+
+    /**
+     * Apply a globe-camera distance. While an event focus is active the camera
+     * stays on its current radial so that side of the globe stays centered.
+     * After the focus is released, zoom uses the default +Z axis.
+     */
+    _applyGlobeZoomDistance(distance) {
+        const camera = this.sceneModel.getCamera();
+        if (!camera) return;
+        if (this._eventFocusActive) {
+            const dir = camera.position.clone();
+            if (dir.lengthSq() < 1e-8) dir.set(0, 0, 1);
+            camera.position.copy(dir.normalize().multiplyScalar(distance));
+        } else {
+            camera.position.set(0, 0, distance);
+        }
+        camera.up.set(0, 1, 0);
+        camera.lookAt(0, 0, 0);
     }
 
     _getMapPanClampForZ(z) {
@@ -94,6 +162,8 @@ class WorldviewCameraControl {
             clearTimeout(this.sceneModel.autoRotateTimeout);
             this.sceneModel.autoRotateTimeout = null;
         }
+
+        const focusToken = this.beginEventCameraFocus();
         
         // Get world position of marker (accounting for globe rotation)
         const markerWorldPosition = new THREE.Vector3();
@@ -125,6 +195,7 @@ class WorldviewCameraControl {
         const startTime = Date.now();
         
         const animate = () => {
+            if (!this.isEventCameraFocusLive(focusToken)) return;
             const elapsed = Date.now() - startTime;
             const progress = Math.min(elapsed / duration, 1);
             
@@ -255,8 +326,9 @@ class WorldviewCameraControl {
             window.globeController?.interactionController?.restorePlanesVisibility?.();
         }
         
-        // Disable auto-rotate
+        // Disable auto-rotate and drop any event aim so the reset is not overwritten.
         console.log('[WorldviewCameraControl.resetCameraToDefault] Disabling auto-rotate');
+        this.endEventCameraFocus();
         this.sceneModel.setAutoRotate(false);
         if (this.sceneModel.autoRotateTimeout) {
             clearTimeout(this.sceneModel.autoRotateTimeout);
@@ -390,8 +462,14 @@ class WorldviewCameraControl {
             maxZoom = Math.min(maxZoom, Math.max(1.6, Math.min(maxDistH, maxDistW) * 0.98));
         }
         
-        camera.position.z += delta;
-        camera.position.z = Math.max(minZoom, Math.min(maxZoom, camera.position.z));
+        if (!isMapView) {
+            const current = this._eventFocusActive ? camera.position.length() : camera.position.z;
+            const next = Math.max(minZoom, Math.min(maxZoom, current + delta));
+            this._applyGlobeZoomDistance(next);
+        } else {
+            camera.position.z += delta;
+            camera.position.z = Math.max(minZoom, Math.min(maxZoom, camera.position.z));
+        }
 
         // Map view: after zoom changes, clamp pan to boundaries.
         if (isMapView && camera && earthMapPlane && renderer) {
@@ -452,7 +530,11 @@ class WorldviewCameraControl {
         if (!camera) return 0;
         const { minZ, maxZ } = this._getGlobeZoomLimits();
         if (maxZ <= minZ) return 0;
-        return Math.max(0, Math.min(1, (maxZ - camera.position.z) / (maxZ - minZ)));
+        const isMapView = this.sceneModel.getMapViewEnabled ? this.sceneModel.getMapViewEnabled() : !!this.sceneModel.isMapView;
+        const distance = (!isMapView && this._eventFocusActive)
+            ? camera.position.length()
+            : camera.position.z;
+        return Math.max(0, Math.min(1, (maxZ - distance) / (maxZ - minZ)));
     }
 
     /** @param {number} t 0..1 */
@@ -461,15 +543,20 @@ class WorldviewCameraControl {
         if (!camera) return;
         const { minZ, maxZ } = this._getGlobeZoomLimits();
         const clamped = Math.max(0, Math.min(1, Number(t) || 0));
-        camera.position.z = maxZ - clamped * (maxZ - minZ);
+        const nextZ = maxZ - clamped * (maxZ - minZ);
         const earthMapPlane = this.sceneModel.getEarthMapPlane ? this.sceneModel.getEarthMapPlane() : this.sceneModel.earthMapPlane;
         const isMapView = this.sceneModel.getMapViewEnabled ? this.sceneModel.getMapViewEnabled() : !!this.sceneModel.isMapView;
         const renderer = this.sceneModel.getRenderer();
         if (isMapView && earthMapPlane && renderer) {
+            camera.position.z = nextZ;
             const clampedXY = this._clampMapXY(camera.position.x, camera.position.y, camera.position.z);
             camera.position.x = clampedXY.x;
             camera.position.y = clampedXY.y;
             camera.lookAt(camera.position.x, camera.position.y, 0);
+        } else if (!isMapView) {
+            this._applyGlobeZoomDistance(nextZ);
+        } else {
+            camera.position.z = nextZ;
         }
         if (this.uiView) {
             this.uiView.originalCameraPosition = null;

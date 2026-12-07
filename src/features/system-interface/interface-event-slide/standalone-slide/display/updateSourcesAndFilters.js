@@ -19,11 +19,12 @@
 import { isYouTubeSourceUrl, parseYouTubeVideoId } from '../sources/youtubeSourceUtils.js';
 import { resolveEventSlideArchiveSource } from '../resolveEventSlideArchiveSource.js';
 
-import { isPdfSourceUrl, pdfSourceKey } from '../sources/pdfSourceUtils.js';
+import { isPdfSourceUrl, panelPdfUrlForSource, pdfSourceKey } from '../sources/pdfSourceUtils.js';
+import { isWebtoonSourceUrl, openWebtoonEpisode } from '../sources/webtoonSourceUtils.js';
 
 import { getSourcePrimaryUrl, getSourceUrls } from '../sources/sourceUrlUtils.js';
 
-import { renderSourceMediaPlayButtonFace } from '../sources/sourceMediaPlayButton.js?v=2';
+import { renderSourceMediaPlayButtonFace } from '../sources/sourceMediaPlayButton.js?v=4';
 
 import {
 
@@ -51,7 +52,7 @@ import {
 
  * @param {string} label
 
- * @param {'youtube'|'pdf'} mediaKind
+ * @param {'youtube'|'pdf'|'webtoon'} mediaKind
 
  * @param {string} mediaKey
 
@@ -70,6 +71,7 @@ function createSourceMediaPlayButton(slide, label, mediaKind, mediaKey, onPlay) 
     playBtn.className = 'event-source-media-play';
 
     if (mediaKind === 'pdf') playBtn.classList.add('event-source-media-play--pdf');
+    if (mediaKind === 'webtoon') playBtn.classList.add('event-source-media-play--webtoon');
 
     playBtn.dataset.mediaKind = mediaKind;
 
@@ -77,11 +79,14 @@ function createSourceMediaPlayButton(slide, label, mediaKind, mediaKey, onPlay) 
 
     playBtn.dataset.mediaLabel = label;
 
-    playBtn.setAttribute('aria-label', `View ${label} in panel`);
+    playBtn.setAttribute(
+        'aria-label',
+        mediaKind === 'webtoon' ? `Open ${label} on WEBTOON` : `View ${label} in panel`,
+    );
 
     playBtn.setAttribute('aria-pressed', 'false');
 
-    playBtn.title = 'View in panel';
+    playBtn.title = mediaKind === 'webtoon' ? 'Open on WEBTOON' : 'View in panel';
 
     renderSourceMediaPlayButtonFace(playBtn, mediaKind, false);
 
@@ -193,9 +198,13 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
                         });
 
-                        const hasPdfView = urls.some((url) => isPdfSourceUrl(url));
+                        const panelPdf = panelPdfUrlForSource(source);
 
-                        const hasMediaPlay = hasYouTubePlay || hasPdfView;
+                        const hasPdfView = Boolean(panelPdf);
+
+                        const hasWebtoonView = urls.some((url) => isWebtoonSourceUrl(url));
+
+                        const hasMediaPlay = hasYouTubePlay || hasPdfView || hasWebtoonView;
 
 
 
@@ -221,7 +230,7 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
                                 link.className = 'event-source-link';
 
-                                link.textContent = source.text || primaryUrl;
+                                link.appendChild(document.createTextNode(source.text || primaryUrl));
 
                                 link.addEventListener('click', () => {
 
@@ -253,6 +262,8 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
 
 
+                                let pdfButtonAdded = false;
+
                                 urls.forEach((url) => {
 
                                     const videoId = parseYouTubeVideoId(url);
@@ -281,7 +292,41 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
                                     }
 
+                                    if (isWebtoonSourceUrl(url)) {
+
+                                        const label = String(source.text || 'Overwatch Undivided');
+
+                                        playGroup.appendChild(
+
+                                            createSourceMediaPlayButton(
+
+                                                slide,
+
+                                                label,
+
+                                                'webtoon',
+
+                                                url,
+
+                                                () => {
+
+                                                    if (!openWebtoonEpisode(url)) {
+
+                                                        window.open(url, '_blank', 'noopener,noreferrer');
+
+                                                    }
+
+                                                },
+
+                                            ),
+
+                                        );
+
+                                    }
+
                                     if (isPdfSourceUrl(url)) {
+
+                                        pdfButtonAdded = true;
 
                                         const label = String(source.text || 'PDF document');
 
@@ -306,6 +351,30 @@ export async function runUpdateSourcesAndFilters(slide, event) {
                                     }
 
                                 });
+
+                                if (!pdfButtonAdded && panelPdf) {
+
+                                    const label = String(source.text || 'PDF document');
+
+                                    playGroup.appendChild(
+
+                                        createSourceMediaPlayButton(
+
+                                            slide,
+
+                                            label,
+
+                                            'pdf',
+
+                                            pdfSourceKey(panelPdf),
+
+                                            () => slide.showPdfOverlay?.(panelPdf),
+
+                                        ),
+
+                                    );
+
+                                }
 
 
 

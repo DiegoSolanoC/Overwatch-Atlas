@@ -21,7 +21,7 @@ import {
     destroyYouTubeEmbedPlayer,
     mountYouTubeEmbedPlayer,
 } from './eventYouTubePlayer.js';
-import { renderSourceMediaPlayButtonFace } from '../sources/sourceMediaPlayButton.js?v=2';
+import { renderSourceMediaPlayButtonFace } from '../sources/sourceMediaPlayButton.js?v=4';
 
 const YOUTUBE_HOST_ID = 'eventYouTubeEmbed';
 const PDF_HOST_ID = 'eventPdfEmbed';
@@ -153,6 +153,13 @@ export function syncSourceMediaPlayButtons(active = {}) {
             isActive = Boolean(activeYoutube && key === activeYoutube);
         } else if (kind === 'pdf') {
             isActive = Boolean(activePdf && key === activePdf);
+        } else if (kind === 'webtoon') {
+            renderSourceMediaPlayButtonFace(btn, 'webtoon', false);
+            btn.classList.remove('event-source-media-play--active', 'event-source-media-play--close');
+            btn.title = 'Open on WEBTOON';
+            btn.setAttribute('aria-label', `Open ${label} on WEBTOON`);
+            btn.setAttribute('aria-pressed', 'false');
+            return;
         }
 
         btn.classList.toggle('event-source-media-play--active', isActive);
@@ -265,7 +272,6 @@ function mountPdfEmbed(host, sourceUrl) {
     frame.className = 'event-source-media-embed__frame event-pdf-embed__frame';
     frame.src = buildPdfViewerEmbedUrl(sourceUrl);
     frame.title = 'PDF document';
-    frame.setAttribute('loading', 'lazy');
     frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
     host.appendChild(frame);
 }

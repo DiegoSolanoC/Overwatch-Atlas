@@ -1,16 +1,16 @@
 /**
- * Gallery hub — Coming Soon placeholder (distinct from Intel / entity browser).
+ * Gallery hub — source media library (novels, webtoon, stories, comics, cinematics).
  */
 
 import {
-    mountEmptyModeShell,
-    unmountEmptyModeShell,
-} from '../../universal-features/atlas-mode-shell/EmptyModeShell.js';
+    mountGalleryMediaHub,
+    unmountGalleryMediaHub,
+} from '../gallery-hub/mountGalleryMediaHub.js';
 
 export async function mountGalleryHubMode() {
-    mountEmptyModeShell();
+    await mountGalleryMediaHub();
 }
 
 export async function unmountGalleryHubMode() {
-    unmountEmptyModeShell();
+    unmountGalleryMediaHub();
 }

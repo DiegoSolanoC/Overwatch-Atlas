@@ -6,7 +6,7 @@
 /** Subrole order by role */
 export const HERO_ARCHIVE_SUBROLE_ORDER_BY_ROLE = {
     Tank: ['Initiator', 'Bruiser', 'Stalwart'],
-    Damage: ['Flanker', 'Recon', 'Specialist', 'Sharpshooter'],
+    Damage: ['Flanker', 'Sharpshooter', 'Specialist', 'Recon'],
     Support: ['Tactician', 'Medic', 'Survivor', 'Unassigned'],
     Unassigned: ['Unassigned'],
 };

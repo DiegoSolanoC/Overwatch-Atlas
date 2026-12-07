@@ -171,7 +171,7 @@
         } catch (e) {}
     })();
     </script>
-    <link rel="stylesheet" href="src/styles/app.css?v=225">
+    <link rel="stylesheet" href="src/styles/app.css?v=238">
     <link rel="stylesheet" href="src/styles/entry.css?v=42">
 </head>
 <body class="app-timeline-default">
@@ -316,6 +316,7 @@
                         <p id="eventSlideTimelineMeta" class="event-slide-timeline-meta" style="display: none;" aria-live="polite"></p>
                         <div class="event-slide-section-jumps" id="eventSlideSectionJumps" role="group" aria-label="Jump to section">
                             <button type="button" class="event-slide-section-jump" id="eventSlideJumpStory" data-event-section="story">Story</button>
+                            <button type="button" class="event-slide-section-jump" id="eventSlideJumpCommentary" data-event-section="commentary" hidden>Commentary</button>
                             <button type="button" class="event-slide-section-jump" id="eventSlideJumpDetails" data-event-section="details">Details</button>
                         </div>
                     </div>
@@ -420,13 +421,19 @@
                     <section id="eventSlideStorySection" class="event-slide-pane event-slide-pane--story" data-event-section="story" aria-labelledby="eventSlideStoryHeading">
                         <h3 id="eventSlideStoryHeading" class="event-slide-pane__heading">Story</h3>
                         <p id="eventSlideText">Placeholder text for event information.</p>
+                        <div class="event-sources-section" id="eventSourcesSection" style="display: none;">
+                            <h4 class="event-filter-header">Sources</h4>
+                            <div class="event-sources-list" id="eventSourcesList"></div>
+                        </div>
+                    </section>
+                    <section id="eventSlideCommentaryPane" class="event-slide-pane event-slide-pane--commentary" data-event-section="commentary" aria-labelledby="eventSlideCommentaryHeading" hidden style="display: none;">
+                        <h3 id="eventSlideCommentaryHeading" class="event-slide-pane__heading">Commentary</h3>
+                        <div id="eventCommentarySection" class="event-relevant-locations-section event-commentary-section">
+                            <div class="event-sources-list event-commentary-list" id="eventSlideCommentary" aria-live="polite"></div>
+                        </div>
                     </section>
                     <section id="eventSlideDetails" class="event-slide-pane event-slide-pane--details" data-event-section="details" aria-labelledby="eventSlideDetailsHeading">
                         <h3 id="eventSlideDetailsHeading" class="event-slide-pane__heading">Details</h3>
-                        <div id="eventCommentarySection" class="event-relevant-locations-section event-commentary-section" style="display: none;" hidden>
-                            <h4 class="event-filter-header">Commentary</h4>
-                            <div class="event-sources-list event-commentary-list" id="eventSlideCommentary" aria-live="polite"></div>
-                        </div>
                         <div id="eventRelevantLocationsSection" class="event-relevant-locations-section" style="display: none;">
                             <h4 class="event-filter-header event-filter-header--category">
                                 <img class="event-filter-header-icon" src="src/assets/images/Icons/Filter%20Icons/Location%20Icon.png" alt="" width="36" height="36" decoding="async" />
@@ -439,10 +446,6 @@
                             <div id="eventSlideBioConnections" class="event-slide-bio-connections"></div>
                         </div>
                         <div id="eventStoryFilterPlacesSection" class="event-relevant-locations-section event-story-filter-places-section" style="display: none;" aria-live="polite"></div>
-                        <div class="event-sources-section" id="eventSourcesSection" style="display: none;">
-                            <h4 class="event-filter-header">Sources</h4>
-                            <div class="event-sources-list" id="eventSourcesList"></div>
-                        </div>
                         <div class="event-filters-section" id="eventFiltersSection" style="display: none;">
                             <div class="event-filters-list" id="eventFiltersList"></div>
                         </div>

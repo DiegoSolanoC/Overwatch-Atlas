@@ -3,6 +3,7 @@
  * Handles custom routes and serves static files
  */
 const http = require('http');
+const https = require('https');
 const fs = require('fs');
 const path = require('path');
 const url = require('url');
@@ -44,7 +45,8 @@ const mimeTypes = {
     '.woff': 'font/woff',
     '.woff2': 'font/woff2',
     '.ttf': 'font/ttf',
-    '.eot': 'application/vnd.ms-fontobject'
+    '.eot': 'application/vnd.ms-fontobject',
+    '.pdf': 'application/pdf',
 };
 
 /**
@@ -357,6 +359,78 @@ function writeUiTweaksJson(body, res) {
     }
 }
 
+
+function isAllowedRemotePdfHost(hostname) {
+    const host = String(hostname || '').toLowerCase();
+    return host === 'static.playoverwatch.com'
+        || host === 'playoverwatch.com'
+        || host.endsWith('.playoverwatch.com')
+        || host.endsWith('.akamaized.net')
+        || host.endsWith('.blizzard.com');
+}
+
+/**
+ * Same-origin PDF proxy. Blizzard CDNs support range reads but do not expose
+ * Accept-Ranges / Content-Range to browser scripts, so PDF.js downloads the
+ * whole comic before page 1. This forwards Range and lets the viewer start early.
+ * @param {import('http').IncomingMessage} req
+ * @param {import('http').ServerResponse} res
+ * @param {string} src
+ * @param {number} [redirectsLeft]
+ */
+function proxyRemotePdf(req, res, src, redirectsLeft = 3) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') {
+        sendJson(res, 405, { error: 'Method not allowed' });
+        return;
+    }
+    let target;
+    try {
+        target = new URL(src);
+    } catch {
+        sendJson(res, 400, { error: 'Invalid PDF url' });
+        return;
+    }
+    if (target.protocol !== 'https:' || !isAllowedRemotePdfHost(target.hostname)) {
+        sendJson(res, 403, { error: 'PDF host is not allowed' });
+        return;
+    }
+
+    const headers = {
+        'User-Agent': 'Overwatch-Atlas',
+        Accept: 'application/pdf,*/*',
+    };
+    if (req.headers.range) headers.Range = req.headers.range;
+
+    const upstreamReq = https.request(target, { method: req.method, headers }, (upstream) => {
+        const status = upstream.statusCode || 502;
+        const location = upstream.headers.location;
+        if ((status === 301 || status === 302 || status === 307 || status === 308) && location && redirectsLeft > 0) {
+            upstream.resume();
+            proxyRemotePdf(req, res, new URL(location, target).href, redirectsLeft - 1);
+            return;
+        }
+        const out = {
+            'Content-Type': upstream.headers['content-type'] || 'application/pdf',
+            'Accept-Ranges': upstream.headers['accept-ranges'] || 'bytes',
+            'Cache-Control': 'public, max-age=86400',
+        };
+        if (upstream.headers['content-length']) out['Content-Length'] = upstream.headers['content-length'];
+        if (upstream.headers['content-range']) out['Content-Range'] = upstream.headers['content-range'];
+        res.writeHead(status, out);
+        if (req.method === 'HEAD') {
+            upstream.resume();
+            res.end();
+            return;
+        }
+        upstream.pipe(res);
+    });
+    upstreamReq.on('error', () => {
+        if (!res.headersSent) sendJson(res, 502, { error: 'PDF fetch failed' });
+        else res.end();
+    });
+    upstreamReq.end();
+}
+
 const server = http.createServer((req, res) => {
     // Parse URL and decode it to handle spaces and special characters
     const parsedUrl = url.parse(req.url, true);
@@ -365,6 +439,13 @@ const server = http.createServer((req, res) => {
     console.log(`[${new Date().toLocaleTimeString()}] ${req.method} ${decodedPath}`);
     
     // Handle custom routes
+
+    if (decodedPath === '/api/remote-pdf') {
+        const src = typeof parsedUrl.query.src === 'string' ? parsedUrl.query.src : '';
+        proxyRemotePdf(req, res, src);
+        return;
+    }
+
     // Local API: persist events to data/events.json (works only when running this server)
     if (decodedPath === '/api/events') {
         if (req.method === 'GET') {
@@ -395,6 +476,54 @@ const server = http.createServer((req, res) => {
         if (req.method === 'POST' || req.method === 'PUT') {
             readJsonBody(req, res, (body) => {
                 writeStoryArchiveJson(body, res);
+            });
+            return;
+        }
+        sendJson(res, 405, { error: 'Method not allowed' });
+        return;
+    }
+
+    if (decodedPath === '/api/gallery-order') {
+        const orderPath = absFromPublic(FILES.gallery.mediaOrder);
+        if (req.method === 'GET') {
+            try {
+                const data = JSON.parse(fs.readFileSync(orderPath, 'utf8'));
+                sendJson(res, 200, data);
+            } catch (e) {
+                sendJson(res, 200, { order: {}, released: {} });
+            }
+            return;
+        }
+        if (req.method === 'POST' || req.method === 'PUT') {
+            readJsonBody(req, res, (body) => {
+                const sections = ['novels', 'shortStories', 'comics', 'cinematics', 'webtoon'];
+                const incoming = body?.order && typeof body.order === 'object' ? body.order : null;
+                if (!incoming) {
+                    sendJson(res, 400, { error: 'Expected { order }' });
+                    return;
+                }
+                let existing = { order: {}, released: {} };
+                try {
+                    existing = JSON.parse(fs.readFileSync(orderPath, 'utf8'));
+                } catch (_) { /* first save */ }
+                const order = { ...(existing.order || {}) };
+                for (const id of sections) {
+                    const list = incoming[id];
+                    if (!Array.isArray(list)) continue;
+                    order[id] = list
+                        .filter((key) => typeof key === 'string' && key.length > 0 && key.length < 500)
+                        .slice(0, 500);
+                }
+                const next = {
+                    order,
+                    released: existing.released && typeof existing.released === 'object' ? existing.released : {},
+                };
+                try {
+                    writeJsonFileAtomic(orderPath, JSON.stringify(next, null, 2) + '\n');
+                    sendJson(res, 200, { ok: true });
+                } catch (err) {
+                    sendJson(res, 500, { error: err?.message || 'Failed to write gallery order' });
+                }
             });
             return;
         }
@@ -842,6 +971,7 @@ server.listen(PORT, () => {
     console.log(`  - http://localhost:${PORT}/test.html → test.html`);
     console.log(`  - http://localhost:${PORT}/api/events → GET/POST events.json`);
     console.log(`  - http://localhost:${PORT}/api/story-archive → POST story-archive-*.json (Heroes/Factions/NPCs/Locations)`);
+    console.log(`  - http://localhost:${PORT}/api/gallery-order → GET/POST gallery media order`);
     console.log(`  - http://localhost:${PORT}/api/gallery-entity-kind → POST promote NPC↔Hero / demote`);
     console.log(`  - http://localhost:${PORT}/api/dialogue-theater → POST conversations.json`);
     console.log(`  - http://localhost:${PORT}/api/dialogue-theater/assets → GET theater asset catalog`);
@@ -849,4 +979,5 @@ server.listen(PORT, () => {
     console.log(`  - http://localhost:${PORT}/api/ui-tweaks → GET/POST atlas-ui-tweaks.json`);
     console.log(`\nPress Ctrl+C to stop the server\n`);
 });
+
 

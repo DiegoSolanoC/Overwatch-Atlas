@@ -5,6 +5,8 @@
  * only junction (“break”) hops — no other portrait/faction/npc node in between.
  * Metadata (direction, ranges, showInCodex, pruned) lives in the codex JSON
  * `connections` array; archives no longer store connection rows.
+ * Relationship wording is shared: saving it on one character writes the swapped
+ * directions onto the other character's row.
  */
 
 import { findCodexNodeIdForBioEntity } from '../codex-edge-cords/topology/CodexBioEntityMatching.js';
@@ -14,7 +16,11 @@ import {
     bioConnectionRowIsDisplayable,
     bioConnectionRowIsPruned,
 } from '../../system-interface/interface-shared/bio-archive/bioArchiveConnectionRows.js';
-import { normalizeBioArchiveConnectionRow } from '../../system-interface/interface-shared/bio-archive/bioArchiveConnectionRanges.js';
+import {
+    mirrorBioConnectionRange,
+    normalizeBioArchiveConnectionRow,
+    syncLegacyReasoningFieldsFromRanges,
+} from '../../system-interface/interface-shared/bio-archive/bioArchiveConnectionRanges.js';
 
 /**
  * @param {string} kind
@@ -256,9 +262,10 @@ export function resolveCodexConnectionsForSubject(subjectKind, subjectName, node
                 hideInIntel: effectivelyHiddenInIntel,
             };
 
+        const shared = borrowSharedNarrativeFromReverse(row, sk, sn, metaRows, !!stored);
         if (!forEdit && effectivelyPruned) continue;
-        if (!forEdit && !bioConnectionRowIsDisplayable(row)) continue;
-        out.push(row);
+        if (!forEdit && !bioConnectionRowIsDisplayable(shared)) continue;
+        out.push(shared);
     }
 
     for (const row of metaRows || []) {
@@ -292,6 +299,181 @@ export function resolveCodexConnectionsForSubject(subjectKind, subjectName, node
     }
 
     return out;
+}
+
+/**
+ * @param {object[]} rows
+ * @param {string} subjectKind
+ * @param {string} subjectName
+ * @param {string} linkedKind
+ * @param {string} linkedName
+ * @returns {number}
+ */
+function findCodexMetaRowIndex(rows, subjectKind, subjectName, linkedKind, linkedName) {
+    const key = codexConnectionSubjectLinkedKey(subjectKind, subjectName, linkedKind, linkedName);
+    for (let i = 0; i < (rows || []).length; i += 1) {
+        const row = rows[i];
+        if (!metaRowMatchesSubject(row, subjectKind, subjectName)) continue;
+        const lk = String(row.linkedKind || row.kind || 'hero').toLowerCase();
+        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
+        if (codexConnectionSubjectLinkedKey(subjectKind, subjectName, lk, ln) === key) return i;
+    }
+    return -1;
+}
+
+/**
+ * Faction ↔ hero/npc uses one relationship line. Hero ↔ hero keeps both directions.
+ * @param {string} kindA
+ * @param {string} kindB
+ */
+function isFactionHeroNpcMixedPair(kindA, kindB) {
+    const a = String(kindA || 'hero').toLowerCase();
+    const b = String(kindB || 'hero').toLowerCase();
+    if (a === b) return false;
+    const faction = a === 'faction' || b === 'faction';
+    const person = a === 'hero' || a === 'npc' || b === 'hero' || b === 'npc';
+    return faction && person;
+}
+
+/**
+ * Swap directional wording so the other character's editor shows the same lines
+ * on the matching arrows.
+ * @param {object} sourceRow
+ * @param {string} reverseSubjectKind character the mirrored row belongs to
+ * @param {string} reverseLinkedKind the other character, as seen from that row
+ */
+function buildMirroredNarrative(sourceRow, reverseSubjectKind, reverseLinkedKind) {
+    let toLinked = String(sourceRow?.reasoningLinkedToSubject || '').trim();
+    let toSubject = String(sourceRow?.reasoningSubjectToLinked || '').trim();
+    let ranges = (Array.isArray(sourceRow?.ranges) ? sourceRow.ranges : [])
+        .map((range) => mirrorBioConnectionRange(range))
+        .filter((range) => range && String(range.startEvent || '').trim());
+
+    if (isFactionHeroNpcMixedPair(reverseSubjectKind, reverseLinkedKind)) {
+        const reverseIsFaction = String(reverseSubjectKind || '').toLowerCase() === 'faction';
+        if (reverseIsFaction) {
+            const text = (toLinked || toSubject).trim();
+            toLinked = text;
+            toSubject = '';
+            ranges = ranges.map((range) => ({
+                ...range,
+                reasoningSubjectToLinked: String(
+                    range.reasoningSubjectToLinked || range.reasoningLinkedToSubject || '',
+                ).trim(),
+                reasoningLinkedToSubject: '',
+            }));
+        } else {
+            const text = (toSubject || toLinked).trim();
+            toSubject = text;
+            toLinked = '';
+            ranges = ranges.map((range) => ({
+                ...range,
+                reasoningLinkedToSubject: String(
+                    range.reasoningLinkedToSubject || range.reasoningSubjectToLinked || '',
+                ).trim(),
+                reasoningSubjectToLinked: '',
+            }));
+        }
+    }
+
+    const lane = isFactionHeroNpcMixedPair(reverseSubjectKind, reverseLinkedKind)
+        ? (String(reverseSubjectKind || '').toLowerCase() === 'faction' ? 'A' : 'B')
+        : (String(sourceRow?.thisEntryLane || 'A').toUpperCase() === 'B' ? 'B' : 'A');
+
+    /** @type {Record<string, unknown>} */
+    const out = {
+        reasoningSubjectToLinked: toLinked,
+        reasoningLinkedToSubject: toSubject,
+        thisEntryLane: lane,
+    };
+    if (ranges.length) {
+        out.ranges = ranges;
+        syncLegacyReasoningFieldsFromRanges(out);
+    }
+    return out;
+}
+
+/**
+ * Connection exists on both characters, but wording may have been saved on only one.
+ * Fill an empty row from the other character's line, with directions swapped.
+ * @param {object} row
+ * @param {string} subjectKind
+ * @param {string} subjectName
+ * @param {object[]} metaRows
+ * @param {boolean} hadStored
+ */
+function borrowSharedNarrativeFromReverse(row, subjectKind, subjectName, metaRows, hadStored) {
+    if (!row || bioConnectionRowHasNarrativeText(row)) return row;
+    const linkedKind = String(row.kind || 'hero').toLowerCase();
+    const linkedName = String(row.name || '').trim();
+    if (!linkedName) return row;
+    const idx = findCodexMetaRowIndex(metaRows, linkedKind, linkedName, subjectKind, subjectName);
+    if (idx < 0) return row;
+    const rev = metaRows[idx];
+    if (!bioConnectionRowHasNarrativeText(rev)) return row;
+    const narrative = buildMirroredNarrative(rev, subjectKind, linkedKind);
+    const next = {
+        ...row,
+        reasoningSubjectToLinked: narrative.reasoningSubjectToLinked ?? '',
+        reasoningLinkedToSubject: narrative.reasoningLinkedToSubject ?? '',
+    };
+    if (!hadStored) next.thisEntryLane = narrative.thisEntryLane;
+    if (Array.isArray(narrative.ranges) && narrative.ranges.length) next.ranges = narrative.ranges;
+    return next;
+}
+
+/**
+ * Write this character's relationship text onto the other character's row.
+ * @param {object[]} rows
+ * @param {string} subjectKind
+ * @param {string} subjectName
+ * @param {object} sourceRow
+ */
+function mirrorCodexConnectionNarrativeOnReverseSubject(rows, subjectKind, subjectName, sourceRow) {
+    const sk = String(subjectKind || 'hero').toLowerCase();
+    const sn = String(subjectName || '').trim();
+    const rsk = String(sourceRow?.linkedKind || sourceRow?.kind || 'hero').toLowerCase();
+    const rsn = String(sourceRow?.linkedName || sourceRow?.name || '').trim();
+    if (!sn || !rsn) return;
+    if (
+        codexConnectionSubjectLinkedKey(sk, sn, rsk, rsn)
+        === codexConnectionSubjectLinkedKey(rsk, rsn, sk, sn)
+    ) {
+        return;
+    }
+
+    const narrative = buildMirroredNarrative(sourceRow, rsk, sk);
+    const hasText = bioConnectionRowHasNarrativeText(narrative);
+    const idx = findCodexMetaRowIndex(rows, rsk, rsn, sk, sn);
+
+    if (idx >= 0) {
+        const prev = rows[idx];
+        const nextRow = {
+            ...prev,
+            reasoningSubjectToLinked: narrative.reasoningSubjectToLinked ?? '',
+            reasoningLinkedToSubject: narrative.reasoningLinkedToSubject ?? '',
+        };
+        if (Array.isArray(narrative.ranges) && narrative.ranges.length) nextRow.ranges = narrative.ranges;
+        else delete nextRow.ranges;
+        rows[idx] = nextRow;
+        return;
+    }
+
+    if (!hasText) return;
+
+    const mirror = normalizeCodexConnectionMetaRow(
+        {
+            kind: sk,
+            name: sn,
+            reasoningSubjectToLinked: narrative.reasoningSubjectToLinked,
+            reasoningLinkedToSubject: narrative.reasoningLinkedToSubject,
+            thisEntryLane: narrative.thisEntryLane,
+            ranges: narrative.ranges,
+        },
+        rsk,
+        rsn,
+    );
+    if (mirror) rows.push(mirror);
 }
 
 /**
@@ -410,6 +592,7 @@ export function mergeCodexConnectionMetaForSubject(metaRows, subjectKind, subjec
             normalized.linkedName,
             normalized.hideInIntel === true,
         );
+        mirrorCodexConnectionNarrativeOnReverseSubject(next, sk, sn, normalized);
     }
 
     for (const row of metaRows || []) {

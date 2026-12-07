@@ -149,6 +149,7 @@ export class WorldviewCameraViews {
      * Reset zoom and camera centering to default (camera at default distance, globe rotation 0,0,0).
      */
     resetToDefault() {
+        window.globeController?.interactionController?.cameraService?.endEventCameraFocus?.();
         const camera = this.sceneModel.getCamera();
         const globe = this.sceneModel.getGlobe();
         const isMapView = this.sceneModel.getMapViewEnabled ? this.sceneModel.getMapViewEnabled() : !!this.sceneModel.isMapView;

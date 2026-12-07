@@ -11,7 +11,7 @@
  */
 
 import { CHATTER_COMMENTARY_SEP, stampCommentaryTheaterIds } from './storyEventCommentaryTheater.js';
-import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js?v=105';
+import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js';
 
 /**
  * @typedef {{

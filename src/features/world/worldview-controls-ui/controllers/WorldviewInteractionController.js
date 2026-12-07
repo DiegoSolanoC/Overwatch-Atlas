@@ -292,6 +292,12 @@ export class WorldviewInteractionController {
         this.cameraService.resetCameraToDefault(() => this.restorePlanesVisibility());
     }
 
+    /** Drop an event camera aim and return the globe to the centered zoom axis. */
+    releaseEventCameraFocus() {
+        this.stopFollowingStation();
+        this.cameraService.releaseEventCameraFocus?.();
+    }
+
     /**
      * Handle marker click
      * @param {MouseEvent} event - Mouse event

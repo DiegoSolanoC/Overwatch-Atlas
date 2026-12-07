@@ -378,6 +378,11 @@ export function runSetupStandalonePagination(slide) {
                 return;
             }
 
+            const slideStillOpen = document.getElementById('eventSlide')?.classList.contains('open');
+            if (!slideStillOpen) {
+                window.globeController?.interactionController?.releaseEventCameraFocus?.();
+            }
+
             setCurrentPage(validPage);
             lastSliderPage = validPage;
             if (force) {
