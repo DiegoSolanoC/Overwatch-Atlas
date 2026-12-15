@@ -230,7 +230,7 @@ export function updateStoryCommentarySlideFromEvent(event) {
             entry,
             dialogueTheaterDataService.conversations || [],
         );
-        const speakers = speakersForCommentaryTheaterTarget(target);
+        const speakers = speakersForCommentaryTheaterTarget(target, entry.pathName);
         if (speakers.length) {
             const chipRow = document.createElement('span');
             chipRow.className =

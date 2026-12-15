@@ -30,6 +30,7 @@ import {
 } from '../../dialogue-theater/dialogue-theater-stage/dialogueTheaterStageOverlay.js';
 import {
     isActiveChatterLineForCommentary,
+    matchCommentaryPathByName,
     resolveStoryCommentaryTheaterTarget,
 } from './storyEventCommentaryTheater.js';
 
@@ -74,6 +75,16 @@ async function resolveCommentaryTheaterTargetOrWarn(interactionNameOrEntry) {
         );
         return null;
     }
+
+    const pathName = String(entry?.pathName || '').trim();
+    if (pathName && target.kind === 'dialogue') {
+        const path = matchCommentaryPathByName(target.conversation.paths, pathName);
+        if (!path?.id) {
+            updateStatus(`Path “${pathName}” was not found on this dialogue.`, 'warning');
+            return null;
+        }
+        target.pathId = path.id;
+    }
     return target;
 }
 
@@ -111,6 +122,8 @@ function buildStoryCommentaryPlaybackConversation(target) {
                 __pinPlaybackLines: true,
             };
         }
+    } else if (target.pathId) {
+        playback = { ...playback, selectedPathId: target.pathId };
     } else if ((base.paths || []).length > 1) {
         const pathId = pickRandomConversationPathId(base);
         if (pathId) {
@@ -138,8 +151,9 @@ export async function openDialogueTheaterFromStoryCommentary(interactionName) {
         return false;
     }
 
-    /** @type {{ playLineId?: string }} */
+    /** @type {{ playLineId?: string, selectedPathId?: string }} */
     const openOptions = {};
+    if (target.pathId) openOptions.selectedPathId = target.pathId;
     if (target.kind === 'chatter-line' && target.line?.id) {
         openOptions.playLineId = target.line.id;
     } else if (target.kind === 'chatter-hub') {

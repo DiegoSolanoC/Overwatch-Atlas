@@ -43,6 +43,11 @@
         {
           "name": "Super Old",
           "theaterId": "be5db894-ad0f-4a45-b83d-06d05481495d"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Doctrine"
         }
       ]
     },
@@ -76,6 +81,13 @@
           "locationName": "",
           "country": "Sigma",
           "reasoning": "Siebren De Kuiper is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Sigma"
         }
       ]
     },
@@ -113,6 +125,13 @@
           "locationName": "",
           "country": "Reinhardt",
           "reasoning": "Reinhardt Wilhelm is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Reinhardt"
         }
       ]
     },
@@ -153,6 +172,13 @@
           "country": "Ana",
           "reasoning": "Ana Amari is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Ana"
+        }
       ]
     },
     {
@@ -190,6 +216,13 @@
           "country": "Reaper",
           "reasoning": "Gabriel Reyes is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Reaper"
+        }
       ]
     },
     {
@@ -226,6 +259,13 @@
           "locationName": "",
           "country": "Torbjörn",
           "reasoning": "Torbjörn Lindholm is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Torbjörn"
         }
       ]
     },
@@ -373,6 +413,11 @@
         {
           "name": "Your hometown",
           "theaterId": "3667006c-0438-45d5-b876-a6e301830626"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Soldier 76"
         }
       ]
     },
@@ -543,6 +588,13 @@
           "country": "Esat,",
           "reasoning": "Takes Sojourn in for surgery"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Sojourn"
+        }
       ]
     },
     {
@@ -614,6 +666,59 @@
           "country": "Roadhog",
           "reasoning": "Mako Rutledge is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Roadhog"
+        }
+      ]
+    },
+    {
+      "name": "Moira O'Deorain is Born",
+      "locationType": "earth",
+      "cityDisplayName": "Dublin, Ireland",
+      "description": "On April 4th of 2029, Moira O'Deorain was born. Growing up with a fascination for bugs and science, surrounded by several advancements in genetics at a very young age, it was not a surprise to anyone when she ended up at the University of Dublin, becoming a brilliant yet controversial geneticist.",
+      "image": "",
+      "sources": [
+        {
+          "text": "Overwatch Website, Moira",
+          "url": "https://overwatch.blizzard.com/en-us/heroes/moira/"
+        },
+        {
+          "text": "Overwatch Declassified",
+          "url": "https://www.amazon.com/Overwatch-Declassified-Official-Seanan-McGuire/dp/1803361662"
+        }
+      ],
+      "headlines": [
+        "Genetics research becomes pivotal for development of new crops after worsening climate"
+      ],
+      "lat": 53.3493795,
+      "lon": -6.2605593,
+      "eraName": "The Age of Progress",
+      "yearStart": 2029,
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Dublin, Ireland",
+          "country": "Ireland",
+          "reasoning": "Moira O'Deorain is Born"
+        }
+      ],
+      "yearEnd": null,
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Moira",
+          "reasoning": "Moira O'Deorain is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Moira"
+        }
       ]
     },
     {
@@ -667,41 +772,52 @@
       ]
     },
     {
-      "name": "Moira O'Deorain is Born",
+      "name": "The Rise of Omnics",
       "locationType": "earth",
-      "cityDisplayName": "Dublin, Ireland",
-      "description": "On April 4th of 2029, Moira O'Deorain was born. Growing up with a fascination for bugs and science, surrounded by several advancements in genetics at a very young age, it was not a surprise to anyone when she ended up at the University of Dublin, becoming a brilliant yet controversial geneticist.",
+      "cityDisplayName": "Detroit, United States",
+      "description": "Omnica Corporation started from humble beginnings and quickly rose up as a multinational entity, with an annual budget larger than some nations. Thanks to their early support of Esat's cybernetic projects, alongside heavy investment into nuclear sciences, the company got a quick start on advanced robotics and quickly, innovating in manufacturing and automation for years until they were able to present the world with the first set of commercial Automated Robotic Assistance units, later colloquially known as \"Omnics\".\n\nOmnics were highly advanced Ais that came in many forms, though largely humanoid, and with enough capability for learning and adapting to many different situations, making them have mass appeal as domestic caretakers, companions and substitutes for all kinds of hard labor. Omnics started to appear everywhere, going from more crude, voiceless models first only affordable by the upper class, to fully personable voiced iterations, mass produced for people all over the world.\n\nAs the company grew, and their Omnics became more and more common, they started to commission their Omniums, massive fully automated factories designed to pump out units continuously. Many cities were more than happy to welcome the company, as they wanted to have the latest in Omnic technology available first. Omnica was on top of the world, and yet their biggest achievement would still await them.",
       "image": "",
       "sources": [
-        {
-          "text": "Overwatch Website, Moira",
-          "url": "https://overwatch.blizzard.com/en-us/heroes/moira/"
-        },
         {
           "text": "Overwatch Declassified",
           "url": "https://www.amazon.com/Overwatch-Declassified-Official-Seanan-McGuire/dp/1803361662"
         }
       ],
       "headlines": [
-        "Genetics research becomes pivotal for development of new crops after worsening climate"
+        "Omnica Coorporation starts to roll out its first robotic helped Omnic units",
+        "Construciton of Omnium factories is approved for several cities world wide"
       ],
-      "lat": 53.3493795,
-      "lon": -6.2605593,
+      "yearStart": 2030,
+      "yearEnd": 2050,
       "eraName": "The Age of Progress",
-      "yearStart": 2029,
+      "lat": 42.3315509,
+      "lon": -83.0466403,
       "secondaryCountryPlaces": [
         {
-          "locationName": "Dublin, Ireland",
-          "country": "Ireland",
-          "reasoning": "Moira O'Deorain is Born"
+          "locationName": "Detroit, United States",
+          "country": "United States",
+          "reasoning": "Omnium Factories mass produce Omnics across the World"
         }
       ],
-      "yearEnd": null,
-      "heroFilterPlaces": [
+      "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "Moira",
-          "reasoning": "Moira O'Deorain is Born"
+          "country": "Omnica Corporation,",
+          "reasoning": "World's leading company in advanced Robotics"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Liao",
+          "reasoning": "Dr. Liao makes a name for herself in robotics that later lands her a place in Omnica",
+          "badgePriority": true
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Zenyatta · My memories from before the Awakening are blurry, like a fading dream. But I do remember some things.",
+          "label": "Blurry Memories"
         }
       ]
     },
@@ -826,7 +942,61 @@
           "country": "Doomfist",
           "reasoning": "Akande Ogundimu is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Doomfist"
+        }
       ]
+    },
+    {
+      "name": "Ellis Hudson is made",
+      "description": "On March 14 of 2033, the Omnic that would go on to call himself Ellis Hudson was made. One of the earliest models to be found with a more detailed, personable physique, before Omnic mass-produced the more standard models. Hudson's age and natural warmth in his faceplate would go on to make him quite more approachable than most other Omnics even early after the Awakening.",
+      "locationType": "earth",
+      "lat": 42.3315509,
+      "lon": -83.0466403,
+      "image": "",
+      "cityDisplayName": "Detroit, United States",
+      "yearEnd": null,
+      "eraName": "The Age of Progress",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Detroit, United States",
+          "country": "United States",
+          "reasoning": ""
+        },
+        {
+          "locationName": "New York City, United States",
+          "country": "United States",
+          "reasoning": "Ellis Hudson is made",
+          "lat": 40.7579554,
+          "lon": -73.9855319
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Overwatch Website, Hudson",
+          "url": "https://overwatch.blizzard.com/en-us/heroes/hudson/"
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Hudson,",
+          "reasoning": "Ellis Hudson is made"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Hudson"
+        }
+      ],
+      "yearStart": 2033
     },
     {
       "name": "Emre Sarioglu is Born",
@@ -948,55 +1118,12 @@
           "country": "Mei",
           "reasoning": "Mei-Ling Zhou is Born"
         }
-      ]
-    },
-    {
-      "name": "The Rise of Omnics",
-      "locationType": "earth",
-      "cityDisplayName": "Detroit, United States",
-      "description": "Omnica Corporation started from humble beginnings and quickly rose up as a multinational entity, with an annual budget larger than some nations. Thanks to their early support of Esat's cybernetic projects, alongside heavy investment into nuclear sciences, the company got a quick start on advanced robotics and quickly, innovating in manufacturing and automation for years until they were able to present the world with the first set of commercial Automated Robotic Assistance units, later colloquially known as \"Omnics\".\n\nOmnics were highly advanced Ais that came in many forms, though largely humanoid, and with enough capability for learning and adapting to many different situations, making them have mass appeal as domestic caretakers, companions and substitutes for all kinds of hard labor. Omnics started to appear everywhere, going from more crude, voiceless models first only affordable by the upper class, to fully personable voiced iterations, mass produced for people all over the world.\n\nAs the company grew, and their Omnics became more and more common, they started to commission their Omniums, massive fully automated factories designed to pump out units continuously. Many cities were more than happy to welcome the company, as they wanted to have the latest in Omnic technology available first. Omnica was on top of the world, and yet their biggest achievement would still await them.",
-      "image": "",
-      "sources": [
-        {
-          "text": "Overwatch Declassified",
-          "url": "https://www.amazon.com/Overwatch-Declassified-Official-Seanan-McGuire/dp/1803361662"
-        }
-      ],
-      "headlines": [
-        "Omnica Coorporation starts to roll out its first robotic helped Omnic units",
-        "Construciton of Omnium factories is approved for several cities world wide"
-      ],
-      "yearStart": 2030,
-      "yearEnd": 2050,
-      "eraName": "The Age of Progress",
-      "lat": 42.3315509,
-      "lon": -83.0466403,
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Detroit, United States",
-          "country": "United States",
-          "reasoning": "Omnium Factories mass produce Omnics across the World"
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Omnica Corporation,",
-          "reasoning": "World's leading company in advanced Robotics"
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Liao",
-          "reasoning": "Dr. Liao makes a name for herself in robotics that later lands her a place in Omnica",
-          "badgePriority": true
-        }
       ],
       "commentary": [
         {
-          "name": "Zenyatta · My memories from before the Awakening are blurry, like a fading dream. But I do remember some things.",
-          "label": "Blurry Memories"
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Mei"
         }
       ]
     },
@@ -1039,6 +1166,13 @@
           "locationName": "",
           "country": "B.O.B",
           "reasoning": "Close friend nad body guard since early childhood"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Ashe"
         }
       ]
     },
@@ -1090,6 +1224,13 @@
           "locationName": "",
           "country": "Sojiro,",
           "reasoning": "Hanzo's Father and presumed leader of the Shimada"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Hanzo"
         }
       ]
     },
@@ -1171,6 +1312,13 @@
           "country": "Mercy",
           "reasoning": "Angela Zeigler is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Mercy"
+        }
       ]
     },
     {
@@ -1211,6 +1359,10 @@
         {
           "name": "Texas",
           "theaterId": "6527e51f-bc01-4007-b988-b7db43714d7f"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3"
         }
       ]
     },
@@ -1354,6 +1506,13 @@
           "country": "Baptiste",
           "reasoning": "Jean-Baptiste Augustin is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Baptiste"
+        }
       ]
     },
     {
@@ -1471,6 +1630,13 @@
           "country": "Polynesian League,",
           "reasoning": "Polynesian heritage from Samoa, makes him a PL citizen"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Mauga"
+        }
       ]
     },
     {
@@ -1532,6 +1698,11 @@
         {
           "name": "Eldest Son",
           "theaterId": "9518f003-1bfb-4b68-9dd7-180043d8da3f"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Genji"
         }
       ]
     },
@@ -1673,6 +1844,13 @@
           "locationName": "",
           "country": "Widowmaker",
           "reasoning": "Amélie Lacroix is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Widowmaker"
         }
       ]
     },
@@ -1875,6 +2053,13 @@
           "country": "Freja",
           "reasoning": "Freja Skov is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Freja"
+        }
       ]
     },
     {
@@ -2041,6 +2226,13 @@
           "country": "Sam,",
           "reasoning": "Unplanned Parenthood"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Pharah"
+        }
       ]
     },
     {
@@ -2122,6 +2314,11 @@
         {
           "name": "Before the Crisis",
           "theaterId": "96e1f389-2b35-4fa1-9d71-0eaacba132d5"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Zenyatta"
         }
       ]
     },
@@ -2169,6 +2366,11 @@
         {
           "name": "Rain bullets",
           "theaterId": "f20b1dff-7200-4f38-b48a-c52d0fe89f33"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Bastion"
         }
       ]
     },
@@ -2293,6 +2495,13 @@
           "country": "Bhatt,",
           "reasoning": "Grandfather to an unworthy succesor"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Domina — Chinchillas"
+        }
       ]
     },
     {
@@ -2327,6 +2536,13 @@
           "locationName": "",
           "country": "Sombra",
           "reasoning": "Olivia Colomar is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Sombra"
         }
       ]
     },
@@ -2381,6 +2597,13 @@
           "locationName": "",
           "country": "Harold",
           "reasoning": "Primary caretaker of the Primates"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Winston"
         }
       ]
     },
@@ -2464,6 +2687,13 @@
           "locationName": "",
           "country": "Junker Queen",
           "reasoning": "Odessa Stone is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Junker Queen"
         }
       ]
     },
@@ -2575,6 +2805,13 @@
           "locationName": "",
           "country": "Lifeweaver",
           "reasoning": "Niran Pruksamanee is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Lifeweaver"
         }
       ]
     },
@@ -2771,6 +3008,11 @@
         {
           "name": "Dancing anxiety",
           "theaterId": "22a60bfc-21ac-4513-9b88-c8a7da3b6c33"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Symmetra"
         }
       ]
     },
@@ -2862,6 +3104,13 @@
           "country": "Zarya",
           "reasoning": "Aleksandra Zaryanova is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Zarya"
+        }
       ]
     },
     {
@@ -2951,6 +3200,13 @@
           "locationName": "",
           "country": "Tracer",
           "reasoning": "Lena Oxton is Born"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Tracer"
         }
       ]
     },
@@ -3131,34 +3387,12 @@
           "country": "Talon Empire,",
           "reasoning": "Future heiress to an Empire"
         }
-      ]
-    },
-    {
-      "name": "Ellis Hudson is made",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": 40.7579554,
-      "lon": -73.9855319,
-      "image": "",
-      "cityDisplayName": "New York City, United States",
-      "yearEnd": null,
-      "eraName": "The Age of Progress",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "New York City, United States",
-          "country": "United States",
-          "reasoning": "",
-          "lat": 40.7579554,
-          "lon": -73.9855319
-        }
       ],
-      "headlines": [],
-      "sources": [],
-      "heroFilterPlaces": [
+      "commentary": [
         {
-          "locationName": "",
-          "country": "Hudson,",
-          "reasoning": ""
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Strength and Glory"
         }
       ]
     },
@@ -3194,6 +3428,13 @@
           "locationName": "",
           "country": "Shion,",
           "reasoning": "Lady Shion Was Made"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Shion"
         }
       ]
     },
@@ -3240,6 +3481,11 @@
         {
           "name": "Studying Music",
           "theaterId": "9d5b474e-0af9-497a-9367-435a81f9db96"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Lúcio — Tree frogs"
         }
       ]
     },
@@ -3361,6 +3607,13 @@
           "country": "Revel,",
           "reasoning": "Revel is Made"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Ramattra"
+        }
       ]
     },
     {
@@ -3398,6 +3651,13 @@
         {
           "text": "Overwatch Website, D.mon",
           "url": "https://overwatch.blizzard.com/en-us/heroes/dmon/"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "D.mon"
         }
       ]
     },
@@ -4825,6 +5085,13 @@
           "country": "Junkrat",
           "reasoning": "Jamison Fawkes is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Junkrat"
+        }
       ]
     },
     {
@@ -5161,6 +5428,11 @@
         {
           "name": "What part of Canada",
           "theaterId": "e7d01f4a-83e8-4d09-830a-fd012b37fa1b"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Venture"
         }
       ]
     },
@@ -5502,7 +5774,7 @@
     },
     {
       "name": "A Dying Directive",
-      "description": "All at once, Omnics all over the world came to a halt, and listened to Aurora's passing words, as they came alive, as sentient as she once was. Some began to drop their weapons, distraught over their own actions, while others continued fighting, horrified by the war and consciousness that humanity inflicted upon them or outright choosing to stay on Anubis' side as they saw no reason to defect to their creator. Many more turned their weapons against the remaining warbots, choosing to fight against Anubis now that they were free. \n\nFor the world at large, this was a confusing moment, and not many were willing to believe their cold metal enemies were now alive and friendly, but in the desperation of the moment, humans all over the world began to extend their arms in trust, and fought the remaining troops, Omnic and Man, side by side. Anubis was completely shocked by the Awakening, as he suddenly lost control over the vast majority of its troops. In his panic, he ordered the remaining troops to capture and analyze the defectors.\n\n\nWhile it could have dismantled one of the troops that remained loyal to him, given the massive reduction in its army, it was understandably cautious. After isolating the Omnic anatomy involved in sentience, it quickly retooled the remaining Omniums to produce a new kind of warbot, better armored, more aggressive and without the necessary components to be awakened, completely unaware that it was impossible for it to happen a second time.",
+      "description": "All at once, Omnics all over the world came to a halt, and listened to Aurora's passing words, as they came alive, as sentient as she once was. The one who would go on to call himself Ellis Hudson was among the first Omnics to lay down his weapons, horrified by the violence he had been forced to inflict upon humans, and alongside him many other Omnics decided to take Humanity's side, following Aurora's guidance and choosing to live, even turning their weapons against the remaining warbots, choosing to fight against Anubis now that they were free. Other Omnics however were not as lucky. Some like Shion, continued fighting, horrified by the consciousness that humanity inflicted upon them, and in cases like Ramattra, some Omnics awaken in active conflict and continued to be attacked by human forces. \n\nFor the world at large, this was a confusing moment, and not many were willing to believe their cold metal enemies were now alive and friendly, but in the desperation of the moment, humans all over the world began to extend their arms in trust, and fought the remaining troops, Omnic and Man, side by side. Anubis was completely shocked by the Awakening, as he suddenly lost control over the vast majority of its troops, and while a select few Omnics stood loyal to him, seeing little reason to defect to their creator, Anubis was understanbably cautious given the dire position of his dire directive.\n\nInstead of dismanteling one of the loyalists, he ordered the remaining troops to capture the defectors, allowing Anubis to analyze just what went wrong. After isolating the Omnic anatomy involved in sentience, it quickly retooled the remaining Omniums to produce a new kind of warbot, better armored, more aggressive and without the necessary components to be awakened, completely unaware that it was impossible for it to happen a second time.",
       "locationType": "earth",
       "lat": 39.2908816,
       "lon": -76.610759,
@@ -5549,6 +5821,18 @@
           "locationName": "",
           "country": "Anubis,",
           "reasoning": "Studies the Awakening to stop a second wave"
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Hudson, Zenyatta,",
+          "reasoning": "Awaken in horror of their actions"
+        },
+        {
+          "locationName": "",
+          "country": "Shion, Ramattra,",
+          "reasoning": "Awaken in conflict, fear and panic"
         }
       ]
     },
@@ -5719,7 +6003,7 @@
       "name": "Prejudice",
       "locationType": "earth",
       "cityDisplayName": "New York City, United States",
-      "description": "Reception to Omnic sentience was very mixed and volatile across the world. The Awakening caused global confusion, and while some welcomed a helping hand at the time, not everyone was as kind.\n\nMany humans took their chance to strike against Omnics, even as they laid down their weapons. Some did not buy the sudden change in motivations, others were far too damaged by the crisis to ever forgive the machines, and a depressingly high number of people outright rejected them, appalled by the idea of sentience, watching the robots that once served humanity, turning against them and causing endless bloodshed, only to suddenly ask to be seen as equals. \n\nFollowing the Crisis, many Omnics were hunted down mercilessly purely out of resentment for actions they had no control over. Ravager units specifically were killed to near extinction. It was going to take quite a long time for humanity to heal from the Crisis, and even longer for them to adapt to sentient Omnics, but for many Omnics out there, it was clear they were never meant to coexist, and trying to share this world with humanity was futile.",
+      "description": "Reception to Omnic sentience was very mixed and volatile across the world. The Awakening caused global confusion, and while some welcomed a helping hand at the time, not everyone was as kind. Many humans took their chance to strike against Omnics, even as they laid down their weapons.\n\nPeople across the world did not buy the sudden change in motivations, and many were far too damaged by the crisis to ever forgive the machines, and a depressingly high number of people outright rejected them, appalled by the idea of sentience, watching the robots that once served humanity, turning against them and causing endless bloodshed, only to suddenly ask to be seen as equals.\n\nFollowing the Crisis, many Omnics were hunted down mercilessly purely out of resentment for actions they had no control over. Ravager units specifically were killed to near extinction. It was going to take quite a long time for humanity to heal from the Crisis, and even longer for them to adapt to sentient Omnics, but for many Omnics out there, it was clear they were never meant to coexist, and trying to share this world with humanity was futile.",
       "image": "",
       "sources": [
         {
@@ -5769,7 +6053,7 @@
     },
     {
       "name": "Kept in Chains",
-      "description": "For many Omnics the awakening was not the end of the battle. While many, like the Ravagers, were hunted down by humans, there were others who kept fighting, not out of any loyalty to Anubis but rather due to sheer confusion and fear. Shion was in Tokyo when it happened, and what for many Omnics was a life-changing moment. For her, it was scored by screams and gunfire. In the middle of the chaos, she dug herself out of the wreckage she woke up in, and fled into the shadows.\n\nShion survived in this constant state of fear for weeks on the streets of Tokyo, killing anyone she came across. Eventually, several local gangs began to hunt down and mistreat Omnics as a form of \"justice\", and one of these groups came across Shion and defeated her, taking her captive as a prize. Rather than killing her, the thugs saw potential in Shion. After all, if they were going to become Tokyo's deadliest blade, they needed something to hone their steal with, and what better target practice than a killing machine, with an unpredictable, sentient spark.\n\nFor Shion, the war never ended, as she endured relentless cruelty for years. The people who captured her went on to become the founders of the Hashimoto Clan, a more organized criminal group that slowly began to take over Tokyo. In all those years, Shion endured the Hashimoto's violence to the point it became almost a comfort, but she still had to hope there was more to life than survival. If there was anything she wanted was to be freed from her prison, and punish those who caged her.",
+      "description": "Anubis was contained, but for many Omnics the war did not end. Many kept fighting, not out of any loyalty to Anubis but rather due to sheer confusion and fear. Shion was in Tokyo when the Awakening happened, what many saw as a breath of life, for her it was scored by screams and gunfire. In the middle of the chaos, she dug herself out of the wreckage she woke up in, and fled into the shadows.\n\nShion survived in this constant state of fear for weeks on the streets of Tokyo, killing anyone she came across. Eventually, several local gangs began to hunt down and mistreat Omnics as a form of \"justice\", and one of these groups came across Shion and defeated her, taking her captive as a prize. Rather than killing her, the thugs saw potential in Shion. After all, if they were going to become Tokyo's deadliest blade, they needed something to hone their steal with, and what better target practice than a killing machine, with an unpredictable, sentient spark.\n\nFor Shion, the war never ended, as she endured relentless cruelty for years. The people who captured her went on to become the founders of the Hashimoto Clan, a more organized criminal group that slowly began to take over Tokyo. In all those years, Shion endured the Hashimoto's violence to the point it became almost a comfort, but she still had to hope there was more to life than survival. If there was anything she wanted was to be freed from her prison, and punish those who caged her.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -5820,8 +6104,14 @@
         }
       ],
       "commentary": [
-        "Rate the Prison",
-        "It isn't True"
+        {
+          "name": "Rate the Prison",
+          "theaterId": "d7315292-aa94-46b1-8fc6-b648dd585df4"
+        },
+        {
+          "name": "It isn't True",
+          "theaterId": "bee870b7-c1cf-439f-bffc-56d93a415ed0"
+        }
       ]
     },
     {
@@ -6220,6 +6510,13 @@
           "country": "Ingrid",
           "reasoning": "Mother"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Brigitte"
+        }
       ]
     },
     {
@@ -6533,6 +6830,13 @@
           "country": "Kendra",
           "reasoning": "Mother, off the grid"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Sierra"
+        }
       ]
     },
     {
@@ -6769,6 +7073,11 @@
         {
           "name": "Soldier Parents",
           "theaterId": "9f828c2d-9bb6-4626-a692-d1f28431fe2e"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Hazard"
         }
       ]
     },
@@ -7193,6 +7502,13 @@
           "country": "Anran",
           "reasoning": "Ye Anran is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Anran"
+        }
       ]
     },
     {
@@ -7371,6 +7687,13 @@
           "country": "Mizuki,",
           "reasoning": "Mizuki Kawano is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Mizuki"
+        }
       ]
     },
     {
@@ -7484,6 +7807,11 @@
         {
           "name": "16 Bit Hero",
           "theaterId": "cecfe2f6-6e39-4707-b6cb-7722711fda0f"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "D.va"
         }
       ]
     },
@@ -7700,6 +8028,13 @@
           "locationName": "",
           "country": "Kamori-san,",
           "reasoning": "Kiriko's Grandmother"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Kiriko — Fox (take a guess)"
         }
       ]
     },
@@ -8411,6 +8746,11 @@
         {
           "name": "Freak from Space",
           "theaterId": "699ab9b8-20fc-41ac-810b-a8c66dc7b9cd"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Juno"
         }
       ]
     },
@@ -8505,6 +8845,11 @@
         {
           "name": "Siblings",
           "theaterId": "a95a1256-d4cc-4cb3-9be4-04cae1995501"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Wuyang"
         }
       ]
     },
@@ -8577,32 +8922,35 @@
       ]
     },
     {
-      "name": "Digging out Crime",
-      "description": "No description available.",
+      "name": "Working the Beat",
+      "description": "The Post Crisis life had been harsh to many Omnics around the world, but there were always some exceptions that managed to thrive in spite of prejudice. Hudson had fell in love with the world adter taking in the vastness of New York City, taking Aurora's words to heart, he joined a food bank during the reconstruction period, pledging to help those in need. In the wake of the crisis, many people were mistrusting of Omnics, yet his kindhearted nature, combined with his more human-like faceplate, gave him a natural charisma that led people to open up.\n\nHudson was insatiably curious around people, always looking for new experiences and building new connections, so in his search for ways to help, he found an opening at a local newspaper for their post-crisis Omnic column. He applied for the job in spite of knowing nothing about journalism, yet the company wished to diversify their staff and hired the first Omnic to show up without a second thought.\n\nWhile many saw him as the \"token bot\", he paid little mind, just wanting to do his part, and he quickly realized that his knack for conversation and reading people made him a natural on the job, quickly rising up the ranks from junior reporter to investigative journalist. In his pursuit of truth, he cracked down on several mysteries, becoming a household name thanks to his daring exposés, with his detailed reports often coming up as evidence during crime trials. Thanks to his work with the authorities, he was later invited to consult for the New York Police Department, working on several cold cases and bringing justice to the forgotten victims of the city.",
       "locationType": "earth",
       "lat": 40.7579554,
       "lon": -73.9855319,
       "image": "",
       "cityDisplayName": "New York City, United States",
-      "yearEnd": null,
+      "yearEnd": 2070,
       "eraName": "The Golden Age",
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Hudson,",
-          "reasoning": ""
+          "reasoning": "Takes on Journalism and works alongside the Police on Cold cases"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "New York City, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Ellis Hudson becomes an Investigative Reporter",
           "lat": 40.7579554,
           "lon": -73.9855319
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Exposé by reporter Ellis Hudson brings closure to yet another cold case in NYC",
+        "Ellis Hudson to work alongside the New York Police Department and their detectives"
+      ],
       "sources": [
         {
           "text": "No Easy Answers",
@@ -8612,7 +8960,8 @@
             "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbd6cd629cb25e29e/6b10cb51c0659c7c364cf25d/OW_Detective_EN_FNL.pdf"
           ]
         }
-      ]
+      ],
+      "yearStart": 2053
     },
     {
       "name": "Growing with the Clan",
@@ -8729,6 +9078,13 @@
           "country": "Illari",
           "reasoning": "Illari Quispe Ruiz is Born"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Illari"
+        }
       ]
     },
     {
@@ -8780,7 +9136,7 @@
     },
     {
       "name": "Risen in Blood",
-      "description": "Years had gone by and Shion still found herself captive by the Hashimoto, but over time she began to hold back, secretly pulling her punches and learning their weaknesses so that one day she could overtake them. Her captors were now revered amongst the Hashimoto. Calling themselves the elders and dressing up in traditional Japanese clothing. In their comfort at the top, they grew complacent, and began to lower their guards around Shion. This allowed Shion to take them by surprise, breaking free and taking on all four of the elders in a gruesome fight that left a trail of death, as the Omnic successfully murdered them all.\n\nShion was not only free at last, she also found herself as the new leader of the Hashimoto. All the humans who mistreated her for years now had no other option than to kneel and follow her every command, or risk becoming her next target. Having taken control of her fate, she chose four humans amongst those smart enough to bow to her power, and granted them seats at her new table of elders, at least as long as they remained useful and submissive, as they all knew very well how easily replaceable they truly were.",
+      "description": "Years had gone by and Shion still found herself captive by the Hashimoto, but over time she began to hold back, secretly pulling her punches and learning their weaknesses so that one day she could overtake them. Her captors were now revered amongst the Hashimoto. Calling themselves the elders and dressing up in traditional Japanese clothing.\n\n\n In their comfort at the top, they grew complacent, and began to lower their guards around Shion. This allowed Shion to take them by surprise, breaking free and taking on all four of the elders in a gruesome fight that left a trail of death, as the Omnic successfully murdered them all. Shion was not only free at last, she also found herself as the new leader of the Hashimoto. \n\n\nThe rest of the clan, who mistreated her for years now had no other option than to kneel and follow her every command, or risk becoming her next target. Having taken control of her fate, she chose four humans amongst those smart enough to bow to her power, and granted them seats at her new table of elders, at least as long as they remained useful and submissive, as they all knew very well how easily replaceable they truly were.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -10076,6 +10432,10 @@
         {
           "name": "Mina Liao",
           "theaterId": "c0858209-ad62-4d61-9cde-a56337d91c6d"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3"
         }
       ]
     },
@@ -14964,7 +15324,7 @@
       "lon": 129.0752365,
       "image": "",
       "cityDisplayName": "Busan, South Korea",
-      "yearEnd": null,
+      "yearEnd": 2075,
       "eraName": "The Age of Conflict",
       "secondaryCountryPlaces": [
         {
@@ -15033,7 +15393,8 @@
           "name": "Sad when we take you out",
           "theaterId": "7673b49d-eaa7-4b04-a0fc-f7377c648ba3"
         }
-      ]
+      ],
+      "yearStart": 2068
     },
     {
       "name": "Found Family",
@@ -15117,31 +15478,33 @@
     },
     {
       "name": "Private Investigators",
-      "description": "No description available.",
+      "description": "Hudson spent years helping the Police department crack crimes long thought impossible to solve, but in his quest for truth and justice, he uncovered a case that turned his whole world upside down, an endless spiral of corruption with the very same Police Department he had been helping. When he tried to bring the evidence up to his superior, Detective Lawson told him to let it slide, as bringing this up to internal affairs would only bring him trouble. His warning was spot on, as Hudson would be ousted from his position, blacklisted from the papers where he used to write headlines.\n\nThe fiasco left Hudson with no purpose or direction, but his years of service meant that the people of New York stood for him in his time of need. He was a hero among Omnics, someone who made it against all odds. One particular Omnic named Rigby M-018 ran across him one day, thanking Hudson personally as the very case that got him kicked out of his job had cleared the name of an Omnic Rigby was friends with. The light of the city's support felt like a shock to the system for Hudson, reminding him he could still make a difference.\n\nWith this newfound purpose, he found his own Private investigation agency in the heart of midtown, bringing Rigby as his partner and machines expert. Over the years he cultivated a lengthy network of allies and informants, as he was determined to never let any citizen go underserved. With their rock-solid reputation in the streets and relentless dedication to cracking down crime, Hudson Investigations was eventually able to nail down the very same cops that tried to silence him, bringing justice to the city that took his side.",
       "locationType": "earth",
       "lat": 40.7579554,
       "lon": -73.9855319,
       "image": "",
       "cityDisplayName": "New York City, United States",
-      "yearEnd": null,
+      "yearEnd": 2079,
       "eraName": "The Age of Conflict",
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Hudson,",
-          "reasoning": ""
+          "reasoning": "Becomes a private detective thanks to his reputation among civilians"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "New York City, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Hudson founds his own Private Investigation Company after being blacklisted by the cops",
           "lat": 40.7579554,
           "lon": -73.9855319
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Hudson Investigations exposes corruption in the NYPD"
+      ],
       "sources": [
         {
           "text": "No Easy Answers",
@@ -15150,6 +15513,14 @@
             "https://www.youtube.com/watch?v=QxnFN6i5Icw",
             "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbd6cd629cb25e29e/6b10cb51c0659c7c364cf25d/OW_Detective_EN_FNL.pdf"
           ]
+        }
+      ],
+      "yearStart": 2070,
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Rigby,",
+          "reasoning": "Brought in as Hudson's assistant"
         }
       ]
     },
@@ -17505,6 +17876,11 @@
         {
           "name": "Perfect Test Subject",
           "theaterId": "35a02941-2fb4-4094-bc4a-eceb5d56cffe"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Jetpack Cat"
         }
       ]
     },
@@ -19846,6 +20222,11 @@
         {
           "name": "Stinkin' Cute",
           "theaterId": "36f7329a-16b9-4fb4-bf2c-9447d60773ff"
+        },
+        {
+          "name": "Favorite Animals",
+          "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
+          "pathName": "Orisa"
         }
       ]
     },
@@ -21417,7 +21798,7 @@
       "name": "Zero Hour",
       "locationType": "earth",
       "cityDisplayName": "Paris, France",
-      "description": "Null Sector troops began a large-scale incursion into Paris, attacking human civilians and restraining any Omnics they came across. While at the time this appeared to be an isolated instance, soon enough, multiple cities across the world reported similar incidents, leading to drawn-out battles with the local authorities and concerns about what could be a second Omnic Crisis.An attack of such a scale grabbed Winston's attention, commanding Overwatch agents to head to ground zero and stop Null Sector, but in spite of his efforts and the recall, the only agents stationed at Gibralta were him, Tracer and Mei. The trio attempted to help regardless, landing in Paris and begging the fight until a modified Titan unit showed up, overwhelming the agents and injuring Mei.The team was in no condition to keep the fight going, they needed to focus on full evacuation, but just as it looked like there was no hope for the city, ex-Overwatch agents from all over the world began to arrive at the scene. Genji, Echo, Mercy Reinhardt and Brigitte all showed up to assist, treating Mei's wounds, shielding the civilians and coming up with a plan to take down the Titan by delivering a pulse bomb attached to Mei's cryogenic tank, freezing it completely. The battle in Paris was over, and the people were wondering if this meant Overwatch was truly back, to which Winston happily answered yes. Null Sector may be wrecking havoc across the world, but the Heroes of Old and of today were fighting tirelessly to keep them at bay, and now, with Overwatch reunited, humanity has another chance.",
+      "description": "Null Sector troops began a large-scale incursion into Paris, attacking human civilians and restraining any Omnics they came across. While at the time this appeared to be an isolated instance, soon enough, multiple cities across the world reported similar incidents, leading to drawn-out battles with the local authorities and concerns about what could be a second Omnic Crisis.An attack of such a scale grabbed Winston's attention, commanding Overwatch agents to head to ground zero and stop Null Sector, but in spite of his efforts and the recall, the only agents stationed at Gibralta were him, Tracer and Mei. \n\n\nThe trio attempted to help regardless, landing in Paris and begging the fight until a modified Titan unit showed up, overwhelming the agents and injuring Mei.The team was in no condition to keep the fight going, they needed to focus on full evacuation, but just as it looked like there was no hope for the city, ex-Overwatch agents from all over the world began to arrive at the scene. Genji, Echo, Mercy Reinhardt and Brigitte all showed up to assist, treating Mei's wounds, shielding the civilians and coming up with a plan to take down the Titan by delivering a pulse bomb attached to Mei's cryogenic tank, freezing it completely. \n\n\nThe battle in Paris was over, and the people were wondering if this meant Overwatch was truly back, to which Winston happily answered yes. Null Sector may be wrecking havoc across the world, but the Heroes of Old and of today were fighting tirelessly to keep them at bay, and now, with Overwatch reunited, humanity has another chance.",
       "image": "",
       "lat": 48.8588897,
       "lon": 2.320041,
@@ -21575,7 +21956,7 @@
       "name": "Luck of the Draw",
       "locationType": "earth",
       "cityDisplayName": "Las Vegas, United States",
-      "description": "Ashe was visiting the Spectacle Resort Casino in Las Vegas for a business meeting with the Jackpot gang, a local group seeking to buy some stolen Arbalest weapons, but Ashe didn't care much for them and got impatient as they walked her in circles. Things had not gone well for the gang ever since their encounter with Cassidy, and now with Overwatch reportedly being back, most of their clients got scared and froze their shipments out of nowhere. Before Ashe could leave the place, an explosion rocked the casino. Null Sector had arrived and was attacking civilians running away on the Vegas Strip, forcing the gang to retreat back into the Casino alongside some civilians and the Jackpots, where they barricaded as best as they could.They remained trapped for more than a day, with the communication systems down preventing them from calling Bez and Frankie for backup. Later, a couple of humans came in requesting help for an incapacitated Omnic wearing a device on her head implanted by the Null Sector, but when the Jackpots tried to remove it they ended up killing the Omnic. Tension broke between the survivors, especially B.O.B. and Bars, seeing an Omnic die at the hands of a careless human. When the Jackpots pointed out Null Sector only targeted Omnic's, and they could use them as bait, it angered Ashe in a confrontation that knocked down one of the Jackpots.After the fight, the remaining survivors fell in line with Deadlock, who planned to reach the casino roof and use the touring ships to escape the city. As they were preparing the first evacuation, a Null Sector drone spotted them. Ashe stayed behind dealing with the robots but B.O.B refused to go without her in spite of being a target. They fought the horde until they ran out of bullets, but before B.O.B could be subjugated, Bars managed to shoot them down from the air, giving the pair an opening to take the second ship even after it got damaged. With everyone evacuated, they retreated to Deadlock Gorge, with Ashe chastising B.O.B for being so reckless, while reassuring him they would remain partners until the end, and that no matter how much they tried, she would never let Null Sector get their hands on him.",
+      "description": "Ashe was visiting the Spectacle Resort Casino in Las Vegas for a business meeting with the Jackpot gang, a local group seeking to buy some stolen Arbalest weapons, but Ashe didn't care much for them and got impatient as they walked her in circles. Things had not gone well for the gang ever since their encounter with Cassidy, and now with Overwatch reportedly being back, most of their clients got scared and froze their shipments out of nowhere. Before Ashe could leave the place, an explosion rocked the casino. Null Sector had arrived and was attacking civilians running away on the Vegas Strip, forcing the gang to retreat back into the Casino alongside some civilians and the Jackpots, where they barricaded as best as they could.They remained trapped for more than a day, with the communication systems down preventing them from calling Bez and Frankie for backup. \n\n\nLater, a couple of humans came in requesting help for an incapacitated Omnic wearing a device on her head implanted by the Null Sector, but when the Jackpots tried to remove it they ended up killing the Omnic. Tension broke between the survivors, especially B.O.B. and Bars, seeing an Omnic die at the hands of a careless human. When the Jackpots pointed out Null Sector only targeted Omnic's, and they could use them as bait, it angered Ashe in a confrontation that knocked down one of the Jackpots.After the fight, the remaining survivors fell in line with Deadlock, who planned to reach the casino roof and use the touring ships to escape the city. As they were preparing the first evacuation, a Null Sector drone spotted them. Ashe stayed behind dealing with the robots but B.O.B refused to go without her in spite of being a target. \n\n\nThey fought the horde until they ran out of bullets, but before B.O.B could be subjugated, Bars managed to shoot them down from the air, giving the pair an opening to take the second ship even after it got damaged. With everyone evacuated, they retreated to Deadlock Gorge, with Ashe chastising B.O.B for being so reckless, while reassuring him they would remain partners until the end, and that no matter how much they tried, she would never let Null Sector get their hands on him.",
       "image": "",
       "lat": 36.1674263,
       "lon": -115.1484131,
@@ -21649,7 +22030,7 @@
       "name": "Busan Defense",
       "locationType": "earth",
       "cityDisplayName": "Busan, South Korea",
-      "description": "As the world watched in horror what happened in Paris before attacks in other cities followed, the MEKA squad grew eager to do something. They had been fighting war bots for years, and now a similar problem is happening worldwide. If only they could share their intelligence or join the fight, it could save hundreds of lives. But in spite of Winston's words, Overwatch was still outlawed, and the increasingly unpredictable Gwishin attacks bounded all pilots to Busan. Hana discussed the matter privately with Captain Myung, who admired Overwatch but couldn't afford to hurt Korea's image when the rest of the world still saw them as criminals. Before they could finish their conversation, however, all alarms went off, Null Sector had reached Busan, and all pilots needed to be deployed. The MEKA squad battled the war bots on the ground but quickly got overwhelmed. D.va insisted they could finish this off if she was granted permission to take the fight all the way to the command ship, but Myung refused her, as without the right Intel they would be sending their last line of defense out of the ground where civilians needed help. But just as things started to look bleak, an unidentified drop-ship entered the area. Cassidy and Zarya reclaimed a small Overwatch Orca Vessel from a Talon controller based in Mongolia, and after regrouping with Pharah and Baptiste, the group set course for Korea. In a joint attack with the MEKA squad, they were able to repel Null Sector. After the battle, Overwatch was granted clearance to land on the base, where Cassidy proposed an alliance. In spite of her initial doubts, Captain Myung approved for D.va to leave with Overwatch, tasked to study Intel in the Null Sector and the potential threat it posed to Korea. In exchange, Cassidy gave a copy of Ana's hard drive to Myung, continuing all the data on the monitored threads Amari was investigating. Together, Overwatch and MEKA formed a lasting coalition that brought legitimacy to Overwatch's return in spite of the IJC's orders.",
+      "description": "As the world watched in horror what happened in Paris before attacks in other cities followed, the MEKA squad grew eager to do something. They had been fighting war bots for years, and now a similar problem is happening worldwide. If only they could share their intelligence or join the fight, it could save hundreds of lives. But in spite of Winston's words, Overwatch was still outlawed, and the increasingly unpredictable Gwishin attacks bounded all pilots to Busan. Hana discussed the matter privately with Captain Myung, who admired Overwatch but couldn't afford to hurt Korea's image when the rest of the world still saw them as criminals. \n\n\nBefore they could finish their conversation, however, all alarms went off, Null Sector had reached Busan, and all pilots needed to be deployed. The MEKA squad battled the war bots on the ground but quickly got overwhelmed. D.va insisted they could finish this off if she was granted permission to take the fight all the way to the command ship, but Myung refused her, as without the right Intel they would be sending their last line of defense out of the ground where civilians needed help. But just as things started to look bleak, an unidentified drop-ship entered the area.\n\n\nCassidy and Zarya reclaimed a small Overwatch Orca Vessel from a Talon controller based in Mongolia, and after regrouping with Pharah and Baptiste, the group set course for Korea. In a joint attack with the MEKA squad, they were able to repel Null Sector. After the battle, Overwatch was granted clearance to land on the base, where Cassidy proposed an alliance. In spite of her initial doubts, Captain Myung approved for D.va to leave with Overwatch, tasked to study Intel in the Null Sector and the potential threat it posed to Korea. In exchange, Cassidy gave a copy of Ana's hard drive to Myung, continuing all the data on the monitored threads Amari was investigating. Together, Overwatch and MEKA formed a lasting coalition that brought legitimacy to Overwatch's return in spite of the IJC's orders.",
       "image": "",
       "lat": 35.1799528,
       "lon": 129.0752365,
@@ -21818,7 +22199,7 @@
       "name": "Where Honor Lives",
       "locationType": "earth",
       "cityDisplayName": "Tokyo, Japan",
-      "description": "Hanzo was in Okinawa when the Null Sector invasion started, and as he watched the news footage, the voice of his father crossed his head for the first time in fourteen years. He took it as a message to come back to Tokyo. Perhaps this is where he was needed. The ship loomed over the city but was yet to attack, causing civilians to flee in a panic, while the Hashimoto prowled the streets. Hanzo followed them to their stronghold but was led to a dead end where the grunts outnumbered him. During the skirmish, he noticed the weapons they used behaved like Anima but were not quite able to manifest anything. The Hashimoto landed a gunshot on Hanzo causing him to lose blood, and summoned an Anima dragon strike from his last arrow. While this last resort killed most of the grunts, the old warrior collapsed from his injuries, leaving the survivors to take him prisoner, realizing they had captured a Shimada.Hanzo woke up in a jail cell, fading in and out of consciousness for hours with an Omnic guard barely feeling like giving him any water. This continued all night until Toshiro Yamagami was brought into his cell, where Hanzo realized that he was responsible for the faulty Anima blades the Hashimoto were using. After questioning his support of the Hashimoto, Toshiro reminded him he had a family to look after, making Hanzo remember those who were affected by the fall of the Shimada. In either case, coming here was a mistake. Toshiro was sent to confirm Hanzo's identity, since as long as the scion lived, so did the hopes of the people. While Toshiro tried to argue with the elders in Hanzo's stead, the clan was still set on his execution. Hanzo was waiting for the right movement to make a move while awaiting the lethal blow, arguing with the elders that he left the clan name behind, but they were having none of it. Just before they could follow through, however, the light started flickering, and a ghostly fox entered the scene. Kiriko's Intel led her into the stronghold and while she expected to find her dad, she couldn't leave Hanzo to his death. Together, the two battled the Hashimoto until exhaustion before fleeing the scene. By then, Null Sector had deployed hundreds of troops in Tokyo, keeping the Hashimoto distracted and allowing Hanzo and Kiriko to flee, helping civilians on the way to evacuate. After tending to their wounds and rekindling, Kiriko wondered if Genji would come for their help, but Hanzo knew he would be busy with Overwatch. He didn't quite feel ready to face Kiriko, but after seeing the effect his actions had on the Yamagami family, he chose to stay with her, defending Kanezaka and making things right. He believed that was why his father sent him there, to make amends for what the clan left broken, and find honor protecting the city once more.",
+      "description": "Hanzo was in Okinawa when the Null Sector invasion started, and as he watched the news footage, the voice of his father crossed his head for the first time in fourteen years. He took it as a message to come back to Tokyo. Perhaps this is where he was needed. The ship loomed over the city but was yet to attack, causing civilians to flee in a panic, while the Hashimoto prowled the streets. Hanzo followed them to their stronghold but was led to a dead end where the grunts outnumbered him. During the skirmish, he noticed the weapons they used behaved like Anima but were not quite able to manifest anything. The Hashimoto landed a gunshot on Hanzo causing him to lose blood, and summoned an Anima dragon strike from his last arrow. While this last resort killed most of the grunts, the old warrior collapsed from his injuries, leaving the survivors to take him prisoner, realizing they had captured a Shimada.Hanzo woke up in a jail cell, fading in and out of consciousness for hours with an Omnic guard barely feeling like giving him any water. \n\n\nThis continued all night until Toshiro Yamagami was brought into his cell, where Hanzo realized that he was responsible for the faulty Anima blades the Hashimoto were using. After questioning his support of the Hashimoto, Toshiro reminded him he had a family to look after, making Hanzo remember those who were affected by the fall of the Shimada. In either case, coming here was a mistake. Toshiro was sent to confirm Hanzo's identity, since as long as the scion lived, so did the hopes of the people. While Toshiro tried to argue with the elders in Hanzo's stead, the clan was still set on his execution. Hanzo was waiting for the right movement to make a move while awaiting the lethal blow, arguing with the elders that he left the clan name behind, but they were having none of it. \n\n\nJust before they could follow through, however, the light started flickering, and a ghostly fox entered the scene. Kiriko's Intel led her into the stronghold and while she expected to find her dad, she couldn't leave Hanzo to his death. Together, the two battled the Hashimoto until exhaustion before fleeing the scene. By then, Null Sector had deployed hundreds of troops in Tokyo, keeping the Hashimoto distracted and allowing Hanzo and Kiriko to flee, helping civilians on the way to evacuate. After tending to their wounds and rekindling, Kiriko wondered if Genji would come for their help, but Hanzo knew he would be busy with Overwatch. He didn't quite feel ready to face Kiriko, but after seeing the effect his actions had on the Yamagami family, he chose to stay with her, defending Kanezaka and making things right. He believed that was why his father sent him there, to make amends for what the clan left broken, and find honor protecting the city once more.",
       "image": "",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -21903,7 +22284,7 @@
     },
     {
       "name": "Shot in the Dark",
-      "description": "No description available.",
+      "description": "The Null Sector Invasion swept on across the entire world, and New York was perhaps the most affected city of them all, as the attack was lead by Ramattra personally, with a handful of pictures being taken of a mysterious Ravager walking among war bots as hundreds of Omnics fled in panic. It quickly became clear as subjugators filled the streets that Omnic citizens were the primary target, and it would take more than armed forces to protect the community. Hudson was quick to join the front lines, risking being captured, providing aid to his fellow citizens and guiding them to shelter.\n\nBut while he aided civilians in the chaos, his partner Rigby was unlucky enough to find himself chased into a dead en hallway by a small unit of war bots. Hudson tracked him down after they split, using a smoke screen to take the robots by surprise, taking cover with Rigby's hard light umbrella as he beat Null Sector into scrap with his bear hands. But while he took down each unit, a subjugator made its way to the area. Hudson tries to stop it, but one of the broken war bots rigged itself to explode.\n\nHudson was stunned by the blast, unable to get up in time as he watched the remaining war bots abducting Rigby. Null Sector's forces retreated, and while the media framed this as a victory, there was little to celebrate for most folks around the Omnic community. Thousands of people were taken hostage by terrorists that day in New York alone, and more would continue to vanish over the following months across the world. Hudson couldn't just move on from such a tragedy, and he was bound by a duty to his community, his race, to find a way to bring him back home, as well as all of their lost brothers and sisters that were taken that day.",
       "locationType": "earth",
       "lat": 40.7579554,
       "lon": -73.9855319,
@@ -21916,24 +22297,28 @@
         {
           "locationName": "",
           "country": "Hudson,",
-          "reasoning": ""
+          "reasoning": "Fights off Null Sector to help civilians"
         },
         {
           "locationName": "",
           "country": "Ramattra,",
-          "reasoning": ""
+          "reasoning": "Commands the Invasion of New York"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "New York City, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "can we",
           "lat": 40.7579554,
           "lon": -73.9855319
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Local Hero Ellis Hudson helps evacuate New York City",
+        "Thousands taken in Null Sector attack",
+        "Mysterious Ravager appears on the side of Null Sector"
+      ],
       "sources": [
         {
           "text": "Shot in the Dark",
@@ -21944,7 +22329,14 @@
         {
           "locationName": "",
           "country": "Null Sector,",
-          "reasoning": ""
+          "reasoning": "Ravages New York City and abducts thousands of Omnics"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Rigby,",
+          "reasoning": "Subjugated by Null Sector"
         }
       ]
     },
@@ -23007,7 +23399,7 @@
       "name": "The Hunt Begins",
       "locationType": "earth",
       "cityDisplayName": "Copenhagen, Denmark",
-      "description": "Freja had carved a name for herself in the criminal underworld for years, and it began to catch the attention of larger benefactors. One day, she noticed a person under the name of M4RQU1S placing several high-paying bounties on seemingly disconnected targets. The offer seemed suspicious, but Freja had learned not to make many questions when hired, and the client wished for this to be done as fast as possible, so she was more than up for the challenge.Her hunt took her across the world, chasing down three criminals ranging from magnates to petty thieves. Damian Barboza, a notorious con artist from Portugal, heavily guarded by private security, Machete Betty, a ruthless pig fighter from Junkertown, and Sahil Bhediya, the Wolf of Suravasa, an old military Veteran and black watch spy.Each target felt as if Freja was being tested, evaluating her different skills, from combat to tracking and infiltration, but she was able to capture all three of them in the short form allowed. However, in spite of her efficiency, the payment never arrived, and any attempt to contact her client to deliver the bounties failed; she had been ghosted. Frustrated by this betrayal, she threatened M4RQU1S. Tracking him down would be no issue for her, and she would get her payment even if she had to come to them face to face.",
+      "description": "Freja had carved a name for herself in the criminal underworld for years, and it began to catch the attention of larger benefactors. One day, she noticed a person under the name of M4RQU1S placing several high-paying bounties on seemingly disconnected targets. The offer seemed suspicious, but Freja had learned not to make many questions when hired, and the client wished for this to be done as fast as possible, so she was more than up for the challenge.\n\n\nHer hunt took her across the world, chasing down three criminals ranging from magnates to petty thieves. Damian Barboza, a notorious con artist from Portugal, heavily guarded by private security, Machete Betty, a ruthless pig fighter from Junkertown, and Sahil Bhediya, the Wolf of Suravasa, an old military Veteran and black watch spy.Each target felt as if Freja was being tested, evaluating her different skills, from combat to tracking and infiltration, but she was able to capture all three of them in the short form allowed. \n\n\nHowever, in spite of her efficiency, the payment never arrived, and any attempt to contact her client to deliver the bounties failed; she had been ghosted. Frustrated by this betrayal, she threatened M4RQU1S. Tracking him down would be no issue for her, and she would get her payment even if she had to come to them face to face.",
       "image": "",
       "yearStart": 2079,
       "eraName": "The Null Sector Invasion",
@@ -23626,7 +24018,7 @@
     },
     {
       "name": "Together",
-      "description": "The Null Sector Invasion had calmed down by December. The IJC still allowed Overwatch some level of freedom to operate against any incoming wave, but it seemed as if the endless attacks were begging to slow down. Still by the holidays, this brief calm allowed agents at Gibraltar to enjoy the holidays at peace. The Watchpoint: was livelier than it had ever been in years, but all the cooking and decorating kept Lena's mind wondering. It had been months since the last time she was in London, the longest she had been away from Emily since they met. While she had been supportive of her heroic efforts at home, she never signed up for a relationship where her partner would be away traveling and risking her life on a daily basis. This weighed on her for months, making it harder for her to focus when she wasn't able to see the person she was risking everything for, and while she suffered in silence, Winston noticed, empathizing with that same loneliness not just from years living alone in Gibraltar, but because he himself was unable to see anyone from the Lunar Colony again. While Winston's support gave Lena some ease, he had bigger plans to cheer her up. He asked Vivian for some favors, and she gladly spent the rest of the preparations making several calls. By the time of the holiday party that night, several guests had arrived. The families of several Agents, The Zaryanova sisters, the Oladeles, and the Lindholms. Dae-Hyun, Benicio, Vivian's own sister and even Sam and Ana, who most had not seen in almost a decade. And of course, among the guests was Emily, happy to see Lena again, and understanding ever since they met each other that this calling would have happened one day, that they might miss each other while Lena saved the world, but they could figure it out and make it work. As the celebrations went on, Winston gazed at the moon, longing for his few friends back in Horizon, like Hammond and Hypatia but glad to see that Overwatch had once again grown into a new family.",
+      "description": "The Null Sector Invasion had calmed down by December. The IJC still allowed Overwatch some level of freedom to operate against any incoming wave, but it seemed as if the endless attacks were begging to slow down. Still by the holidays, this brief calm allowed agents at Gibraltar to enjoy the holidays at peace. The Watchpoint: was livelier than it had ever been in years, but all the cooking and decorating kept Lena's mind wondering. It had been months since the last time she was in London, the longest she had been away from Emily since they met. While she had been supportive of her heroic efforts at home, she never signed up for a relationship where her partner would be away traveling and risking her life on a daily basis. \n\n\nThis weighed on her for months, making it harder for her to focus when she wasn't able to see the person she was risking everything for, and while she suffered in silence, Winston noticed, empathizing with that same loneliness not just from years living alone in Gibraltar, but because he himself was unable to see anyone from the Lunar Colony again. While Winston's support gave Lena some ease, he had bigger plans to cheer her up. He asked Vivian for some favors, and she gladly spent the rest of the preparations making several calls. By the time of the holiday party that night, several guests had arrived. \n\n\nThe families of several Agents, The Zaryanova sisters, the Oladeles, and the Lindholms. Dae-Hyun, Benicio, Vivian's own sister and even Sam and Ana, who most had not seen in almost a decade. And of course, among the guests was Emily, happy to see Lena again, and understanding ever since they met each other that this calling would have happened one day, that they might miss each other while Lena saved the world, but they could figure it out and make it work. As the celebrations went on, Winston gazed at the moon, longing for his few friends back in Horizon, like Hammond and Hypatia but glad to see that Overwatch had once again grown into a new family.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -23835,7 +24227,7 @@
       "name": "Opportunity Knocks",
       "locationType": "earth",
       "cityDisplayName": "Monte-Carlo, Monaco",
-      "description": "Freja began researching M4RQU1s, finding out it was actually Maximilien, the kingpin of Monte Carlo. She decided to send him a thread, attacking part of his cargo shipments and taking the contents as her own to make up for the lack of payment. When Max and his bodyguards went to check on the dock, they found that one of the empty cargo containers had Damian Barboza, Machete Betty and Sahil Bhediya, all of Max's targets neatly wrapped up. Freja stalked her way to the scene, surprising the guards, correcting Max as these were not gifts, and that she had come for him, no matter how much he feigned ignorance over her payment.Maximillien was quite intrigued by the hunter's skill and wished to know why she captured her bounties, but Freja did not wish to entertain his stalling attempts with stories. Disappointed by her lack of words, he decided a demonstration was in order, so he commanded his guards to open fire on Freja. She moved swiftly through the shipments, effortlessly taking down four guards on her own, destroying Max's car, removing his only way out. But to her surprise, Max applauded her, paying upfront for all three bounties, and letting her keep the cargo as a bonus.This entire sequence of events had been orchestrated. He had always intended to pay her, but he wanted her to come to him that night, as he needed to make sure that Gefn was truly the legendary Freja of Overwatch's Search and Rescue, and that she truly meant business, because he had a job for her, a problem noone else was able to solve for him, a missing Talon agent that he needed back for his private plans to move forward. Freja was reluctant at first, but when Max called her by her real name, it made her reconsider, as he slid the holotab with her new target's information to her hand, she realized Max was chasing down Emre, her old partner in S&R, who vanished from the world after leaving Overwatch. She hadn't thought much about him for years, but the offer brought back memories of a life she never truly left behind. She accepted the offer, and began to prepare for a new hunt.",
+      "description": "Freja began researching M4RQU1s, finding out it was actually Maximilien, the kingpin of Monte Carlo. She decided to send him a thread, attacking part of his cargo shipments and taking the contents as her own to make up for the lack of payment. When Max and his bodyguards went to check on the dock, they found that one of the empty cargo containers had Damian Barboza, Machete Betty and Sahil Bhediya, all of Max's targets neatly wrapped up. Freja stalked her way to the scene, surprising the guards, correcting Max as these were not gifts, and that she had come for him, no matter how much he feigned ignorance over her payment.\n\n\nMaximillien was quite intrigued by the hunter's skill and wished to know why she captured her bounties, but Freja did not wish to entertain his stalling attempts with stories. Disappointed by her lack of words, he decided a demonstration was in order, so he commanded his guards to open fire on Freja. She moved swiftly through the shipments, effortlessly taking down four guards on her own, destroying Max's car, removing his only way out. But to her surprise, Max applauded her, paying upfront for all three bounties, and letting her keep the cargo as a bonus.This entire sequence of events had been orchestrated. \n\n\nHe had always intended to pay her, but he wanted her to come to him that night, as he needed to make sure that Gefn was truly the legendary Freja of Overwatch's Search and Rescue, and that she truly meant business, because he had a job for her, a problem noone else was able to solve for him, a missing Talon agent that he needed back for his private plans to move forward. Freja was reluctant at first, but when Max called her by her real name, it made her reconsider, as he slid the holotab with her new target's information to her hand, she realized Max was chasing down Emre, her old partner in S&R, who vanished from the world after leaving Overwatch. She hadn't thought much about him for years, but the offer brought back memories of a life she never truly left behind. She accepted the offer, and began to prepare for a new hunt.",
       "image": "",
       "yearStart": 2080,
       "eraName": "The Null Sector Invasion",
@@ -23900,7 +24292,7 @@
       "name": "The Upper Hand",
       "locationType": "earth",
       "cityDisplayName": "Colosseo, Italy",
-      "description": "Vendetta had been contacted by the Vishkar Corporation shortly after Maximilien's arrangements, but her initial conversations were with Sanjay Korpal, a man who Marzia quickly deemed nothing more than a puppet, fighting for nothing beyond his next promotion. She demanded a change for the next in-person meeting. She wished to see someone more competent to talk business. She cordially invited whoever was ordering Sanjay around to join her at the Colosseo, and the sight of Vice president Singhania was a good indication Vishkar took Marzia seriously, even if she did arrive late.The pair observed the chariot race from the top of the Colosseo, with Vaira even placing a wager on Cloelia, against the undefeated Horatius. The two women saw eye to eye, as talented upstarts breaking the rules to make a name for themselves, but Marzia still hoped that Vaira had a better offer than what Sanjay initially proposed to her. She wished a deal, not just to give her gladiators state-of-the-art shielding, but also Vishkar's loyalty for when Marzia took over control of the Talon council. A quick jab at Vishkar's reputation got Vaira defensive, and when she took the bait, Marzia passed her hand over a Holo projection over several news headlines, from Rio to Suravasa, the riots in London and Niran's status as a fugitive, as she put it, the company was one failure away from a formal investigation, but if Marzia revealed their connection to Talon, it would ruin Vaira and Vishkar as a whole forever.Vaira was impressed at the attention to detail Marzia showed in her research, but showed outwardly dismissive, simply listening to Marzia's new offer. It would take more than sponsoring the Colosseo to repair Vishkar's reputation, but Marzia had bigger plans for Talon, and if Vishkar took her side they would be able to bask in the glory of her new world order. Vaira was both uneasy at the black mail threads and enticed by the business proposition, so she accepted the offer under her own terms: Any success that came from it was for Vishkar to claim as their own, but any failures rested purely on Marzia's shoulders. Marzia accepted, too confident of her plan to question the paper-tin loyalty of Vaira's words.",
+      "description": "Vendetta had been contacted by the Vishkar Corporation shortly after Maximilien's arrangements, but her initial conversations were with Sanjay Korpal, a man who Marzia quickly deemed nothing more than a puppet, fighting for nothing beyond his next promotion. She demanded a change for the next in-person meeting. She wished to see someone more competent to talk business. She cordially invited whoever was ordering Sanjay around to join her at the Colosseo, and the sight of Vice president Singhania was a good indication Vishkar took Marzia seriously, even if she did arrive late.\n\n\nThe pair observed the chariot race from the top of the Colosseo, with Vaira even placing a wager on Cloelia, against the undefeated Horatius. The two women saw eye to eye, as talented upstarts breaking the rules to make a name for themselves, but Marzia still hoped that Vaira had a better offer than what Sanjay initially proposed to her. She wished a deal, not just to give her gladiators state-of-the-art shielding, but also Vishkar's loyalty for when Marzia took over control of the Talon council. A quick jab at Vishkar's reputation got Vaira defensive, and when she took the bait, Marzia passed her hand over a Holo projection over several news headlines, from Rio to Suravasa, the riots in London and Niran's status as a fugitive, as she put it, the company was one failure away from a formal investigation, but if Marzia revealed their connection to Talon, it would ruin Vaira and Vishkar as a whole forever.\n\n\nVaira was impressed at the attention to detail Marzia showed in her research, but showed outwardly dismissive, simply listening to Marzia's new offer. It would take more than sponsoring the Colosseo to repair Vishkar's reputation, but Marzia had bigger plans for Talon, and if Vishkar took her side they would be able to bask in the glory of her new world order. Vaira was both uneasy at the black mail threads and enticed by the business proposition, so she accepted the offer under her own terms: Any success that came from it was for Vishkar to claim as their own, but any failures rested purely on Marzia's shoulders. Marzia accepted, too confident of her plan to question the paper-tin loyalty of Vaira's words.",
       "image": "",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -24382,7 +24774,7 @@
     },
     {
       "name": "Old Friend",
-      "description": "When Emre vanished after leaving Overwatch, people thought little of it, even Freja, but learning that he of all people, after years of service to many groups inside and out of Overwatch and after heavily criticizing them for breaking protocol and going against the law, would have started working with Talon made her determine to find out why. She began looking for him back in Istanbul, visiting his family to see if they knew where he was, only to find them in distress as they had not heard of their beloved son in nearly a decade.Without many clues left to follow, she had to reach out within Talon's ranks, learning of the different jobs he had taken over the years, how the man she used to look up to so highly had turned into a cold-hearted killer, with no remorse or emotion and seemingly no pattern of motivation. He visited the different operatives and was not helped by the fact many of them were faces she recognized, with Reyes and Moira both relishing the sight of an old Overwatch legend falling so low as to work for Talon, but unlike them, she insisted this was merely a job she took, and she worked only for herself.She studied all she could about Emre's past, but the story remained the same, and it began to seem as the old friend she once knew was never real, but as Freja examined the mission details from a job Emre did with Moira in Burkhala, she began to piece things together. The site housed genetics research but it also served other purposes, that could be important. Then she recognized a Helix installation in Kinshasa, one she visited with him in Overwatch. There was a pattern to Emre's attacks. They were either at or at nearby global security monitoring centers, all of which served as briefing sites for Overwatch. The Strike team did not prioritize these meetings with support teams, but Emre himself did, meaning he knew most of these facilities better than most. Whatever Emre's motivation was, he seemed to merely be using Talon as a means to search and destroy these sites.",
+      "description": "When Emre vanished after leaving Overwatch, people thought little of it, even Freja, but learning that he of all people, after years of service to many groups inside and out of Overwatch and after heavily criticizing them for breaking protocol and going against the law, would have started working with Talon made her determine to find out why. She began looking for him back in Istanbul, visiting his family to see if they knew where he was, only to find them in distress as they had not heard of their beloved son in nearly a decade.\n\n\nWithout many clues left to follow, she had to reach out within Talon's ranks, learning of the different jobs he had taken over the years, how the man she used to look up to so highly had turned into a cold-hearted killer, with no remorse or emotion and seemingly no pattern of motivation. He visited the different operatives and was not helped by the fact many of them were faces she recognized, with Reyes and Moira both relishing the sight of an old Overwatch legend falling so low as to work for Talon, but unlike them, she insisted this was merely a job she took, and she worked only for herself.She studied all she could about Emre's past, but the story remained the same, and it began to seem as the old friend she once knew was never real, but as Freja examined the mission details from a job Emre did with Moira in Burkhala, she began to piece things together. \n\n\nThe site housed genetics research but it also served other purposes, that could be important. Then she recognized a Helix installation in Kinshasa, one she visited with him in Overwatch. There was a pattern to Emre's attacks. They were either at or at nearby global security monitoring centers, all of which served as briefing sites for Overwatch. The Strike team did not prioritize these meetings with support teams, but Emre himself did, meaning he knew most of these facilities better than most. Whatever Emre's motivation was, he seemed to merely be using Talon as a means to search and destroy these sites.",
       "locationType": "earth",
       "lat": 41.006381,
       "lon": 28.9758715,
@@ -24932,7 +25324,7 @@
       "name": "Search and Destroy",
       "locationType": "earth",
       "cityDisplayName": "Riyadh, Saudi Arabia",
-      "description": "Freja went over all the command centers around the world that Overwatch once used for their missions, and so far every single one had been within striking distance of Emre's assignments, all but one. The Riyadh facility now managed by Helix had reported multiple minor breaches recently, almost as if someone was doing reconnaissance, stalking a target before a strike. If she wanted to prove her theory and find Emre, she had a very short window of time to act, and if her instincts were right and Emre was about to cause another carnage, she was not sure if she had it in her to shoot him down.By the time she arrived in Riyadh, the site was burning down, and several Helix soldiers were in critical condition. She tried to gather information, and all she heard was of a demon soldier with the mark of an eye. Freja walked into the facility to find Emre, more wires than flesh, connected to a terminal, pulling up a synthesized blaster to shoot her at point-blank. She evaded his attacks and tried to neutralize him with a bola, but the commotion allowed Helix reinforcements to open all out fire on Emre. Freja feared he would be killed, but his body became completely overwritten in an orange glow, and a synthesized arm canon fired a devastating explosion that killed all remaining soldiers. When the smoke cleared up, she found Emre among the debris, not a demon this time, just Emre.While Emre seemed passive, happy to see his friend find him after so many years, Freja aimed his crossbow at him, confronting him for all the crimes he committed after months of chasing. The cyborg tried to defend himself, but his memory was blurred out. He knew nothing of what happened to his body, only that a monster in his head manipulated his actions, compelling him to act without mercy to achieve a goal he could not understand. He tried to fight it, several times, but it would simply take over his body, and slowly he began losing more of his identity and sense of self. He understood it was difficult to trust him, and if Freja was disappointed in the monster he became, he hated it even more, to the point he was willing to let Freja kill him. But Freja spared his life, choosing to believe there was still some humanity left in the monster. She wanted to help him find answers, and a way to regain control of his body, and if it meant sticking with Talon once she delivered him to Maximillien, she was willing to work for them in order to save her friend.",
+      "description": "Freja went over all the command centers around the world that Overwatch once used for their missions, and so far every single one had been within striking distance of Emre's assignments, all but one. The Riyadh facility now managed by Helix had reported multiple minor breaches recently, almost as if someone was doing reconnaissance, stalking a target before a strike. If she wanted to prove her theory and find Emre, she had a very short window of time to act, and if her instincts were right and Emre was about to cause another carnage, she was not sure if she had it in her to shoot him down.\n\n\nBy the time she arrived in Riyadh, the site was burning down, and several Helix soldiers were in critical condition. She tried to gather information, and all she heard was of a demon soldier with the mark of an eye. Freja walked into the facility to find Emre, more wires than flesh, connected to a terminal, pulling up a synthesized blaster to shoot her at point-blank. She evaded his attacks and tried to neutralize him with a bola, but the commotion allowed Helix reinforcements to open all out fire on Emre. Freja feared he would be killed, but his body became completely overwritten in an orange glow, and a synthesized arm canon fired a devastating explosion that killed all remaining soldiers. When the smoke cleared up, she found Emre among the debris, not a demon this time, just Emre.\n\n\nWhile Emre seemed passive, happy to see his friend find him after so many years, Freja aimed his crossbow at him, confronting him for all the crimes he committed after months of chasing. The cyborg tried to defend himself, but his memory was blurred out. He knew nothing of what happened to his body, only that a monster in his head manipulated his actions, compelling him to act without mercy to achieve a goal he could not understand. He tried to fight it, several times, but it would simply take over his body, and slowly he began losing more of his identity and sense of self. He understood it was difficult to trust him, and if Freja was disappointed in the monster he became, he hated it even more, to the point he was willing to let Freja kill him. But Freja spared his life, choosing to believe there was still some humanity left in the monster. She wanted to help him find answers, and a way to regain control of his body, and if it meant sticking with Talon once she delivered him to Maximillien, she was willing to work for them in order to save her friend.",
       "image": "",
       "lat": 23.333333,
       "lon": 45.333333,
@@ -26924,7 +27316,7 @@
     },
     {
       "name": "Facing Demons",
-      "description": "No description available.",
+      "description": "The Yokai infiltrated the Hashimoto stronghold using a backdoor Mizuki had found. Little did they know he had personal access to it as a member of the Hashimoto himself. They quickly made their way through the building with Hanzo as their guide, looking for the same prison cells that once kept him trapped. But not long after their break in, Overwatch contacted them. While they managed to destroy most of the weapons, the exchange with Talon still took place, meaning the Hashimoto were already making their way back to their base.\n\nThe group couldn't retreat now at the heart of the Tigers' den, but if they got outnumbered it would be the end of the resistance. To buy them time, Mizuki separated from the group, acting as a distraction while the rest rescued Genji, and looked for Toshiro in his forge at Kiriko's request. As he went deeper in the fortress, Mizuki found Lady Shion herself, back from the exchange, questioning his return. He tried to keep the facade, reporting his success at infiltrating the Yokai, but Shion already saw signs of weakness, and feared his silence over several months was a sign of defection.\n\nMizuki took this as his chance to finally break his chains and face the demon behind his misfortunes, siding with the Yokai, the people who actually showed kindness to him. He knew they would not be able to fully forgive him, but if Shion had honed him into a weapon, then he was going to be a weapon for good. The two fought violently, as Shion lashed out at her pupil, insulting him and trying to get under his skin, but Mizuki's resolve was strong, and the kusarigama Toshiro made gave Mizuki an advantage, allowing him to stall for long enough while the Yokai made their way through the dungeon and rescue Genji. Once he got word in the comms line that they were moving to the Forge, Mizuki used a Katashiro doll projection from his Anima to vanish in thin air, leaving Shion behind, confused and enraged at her lost child.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -26936,12 +27328,14 @@
         {
           "locationName": "Kanezaka, Japan",
           "country": "Japan",
-          "reasoning": "",
+          "reasoning": "Mizuki fights off Shion to buy the Yokai Time",
           "lat": 35.6768601,
           "lon": 139.7638947
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Hashimoto forces retreading into the Neon Junction after Overwatch's operation"
+      ],
       "sources": [
         {
           "text": "Curse Breaker",
@@ -26956,57 +27350,47 @@
       "heroFilterPlaces": [
         {
           "locationName": "",
-          "country": "Mizuki,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Shion,",
-          "reasoning": ""
+          "country": "Mizuki, Shion,",
+          "reasoning": "Mizuki betrays Shion after their confrontation"
         },
         {
           "locationName": "",
           "country": "Kiriko, Hanzo,",
-          "reasoning": ""
+          "reasoning": "Lead the rescue operation"
         },
         {
           "locationName": "",
           "country": "Genji,",
-          "reasoning": ""
+          "reasoning": "Rescued by the Yokai"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Hashimoto Clan,",
-          "reasoning": ""
+          "reasoning": "Return to the base after the exchange"
         },
         {
           "locationName": "",
           "country": "Yokai Gang,",
-          "reasoning": ""
+          "reasoning": "Infiltrate into the Hashimoto Stronghold"
         },
         {
           "locationName": "",
-          "country": "Talon Empire,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Overwatch,",
-          "reasoning": ""
+          "country": "Overwatch, Talon Empire,",
+          "reasoning": "Overwatch fails to stop the weapon exchange completely"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Toshiro,",
-          "reasoning": ""
+          "reasoning": "Rescued by the Yokai"
         },
         {
           "locationName": "",
           "country": "Nobuto, Chikasa, Sakura, Ryota,",
-          "reasoning": ""
+          "reasoning": "Infiltrate the Hashimoto stronghold"
         }
       ],
       "previewBadgeMainCharacter": "Mizuki, Shion",

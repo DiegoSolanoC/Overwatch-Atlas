@@ -10,6 +10,7 @@ import {
 import { dialogueTheaterDataService } from '../../dialogue-theater/data/DialogueTheaterDataService.js';
 import {
     listStoryCommentaryTheaterOptions,
+    resolveStoryCommentaryTheaterTarget,
     stampCommentaryTheaterIds,
 } from './storyEventCommentaryTheater.js';
 import { buildCommentaryNameMatches } from './storyEventCommentaryMatch.js';
@@ -33,6 +34,7 @@ export async function syncCommentaryChatterLabelVisibility(nameInput) {
     const row = nameInput?.closest?.('.event-slide-inline-editor__commentary-row');
     if (!row) return;
     const labelInput = row.querySelector('[data-role="commentary-label"]');
+    const pathInput = row.querySelector('[data-role="commentary-path"]');
     if (!(labelInput instanceof HTMLInputElement)) return;
     const isChatter = looksLikeChatterCommentaryName(nameInput.value);
     row.classList.toggle('event-slide-inline-editor__commentary-row--chatter', isChatter);
@@ -56,11 +58,32 @@ export async function syncCommentaryChatterLabelVisibility(nameInput) {
         }
     }
 
+    const conversations = dialogueTheaterDataService?.conversations || [];
     const stamped = stampCommentaryTheaterIds(
-        [{ name, theaterId, lineId }],
-        dialogueTheaterDataService?.conversations || [],
+        [{ name, theaterId, lineId, pathName: pathInput instanceof HTMLInputElement ? pathInput.value : '' }],
+        conversations,
     )[0];
     applyCommentaryEntryToNameInput(nameInput, stamped || null);
+
+    const target = resolveStoryCommentaryTheaterTarget(
+        stamped || { name, theaterId, lineId },
+        conversations,
+    );
+    const multi = target?.kind === 'dialogue' && (target.conversation.paths || []).length > 1;
+    row.classList.toggle('event-slide-inline-editor__commentary-row--multipath', multi);
+    if (pathInput instanceof HTMLInputElement) {
+        if (multi) {
+            pathInput.hidden = false;
+            if (stamped?.pathName) pathInput.value = stamped.pathName;
+        } else if (target) {
+            pathInput.hidden = true;
+            pathInput.value = '';
+        } else {
+            const hasPath = Boolean(pathInput.value.trim());
+            pathInput.hidden = !hasPath;
+            row.classList.toggle('event-slide-inline-editor__commentary-row--multipath', hasPath);
+        }
+    }
 }
 
 /**
@@ -105,6 +128,103 @@ export function clearDialogueTheaterInteractionNamesCache() {
 }
 
 /**
+ * Path labels for the dialogue currently named on this commentary row.
+ * @param {HTMLInputElement} nameInput
+ * @returns {string[]}
+ */
+function commentaryPathLabels(nameInput) {
+    const conversations = dialogueTheaterDataService?.conversations || [];
+    const target = resolveStoryCommentaryTheaterTarget(
+        {
+            name: nameInput.value.trim(),
+            theaterId: nameInput.dataset.theaterId || undefined,
+            lineId: nameInput.dataset.lineId || undefined,
+        },
+        conversations,
+    );
+    if (target?.kind !== 'dialogue') return [];
+    const paths = target.conversation?.paths || [];
+    if (paths.length <= 1) return [];
+    return paths.map((path) => String(path?.label || '').trim()).filter(Boolean);
+}
+
+/**
+ * Same anchored predictor as the commentary name, limited to this dialogue's path labels.
+ * @param {HTMLInputElement} pathInput
+ * @param {HTMLInputElement} nameInput
+ */
+function wireCommentaryPathAutocomplete(pathInput, nameInput) {
+    if (!pathInput || pathInput.dataset.storyEventCommentaryPathAutocomplete === 'true') return;
+    pathInput.dataset.storyEventCommentaryPathAutocomplete = 'true';
+    pathInput.setAttribute('autocomplete', 'off');
+    ensureAutocompleteAnchor(pathInput);
+
+    /** @type {HTMLElement|null} */
+    let listEl = null;
+    /** @type {string[]} */
+    let currentMatches = [];
+    const removeList = () => {
+        listEl?.remove();
+        listEl = null;
+        currentMatches = [];
+    };
+
+    /**
+     * @param {string} label
+     */
+    const commitLabel = (label) => {
+        const next = String(label || '').trim();
+        if (!next) return;
+        pathInput.value = next;
+        removeList();
+        pathInput.dispatchEvent(new Event('change', { bubbles: true }));
+        window.SoundEffectsManager?.play?.('filterPick');
+    };
+
+    const renderSuggestions = () => {
+        removeList();
+        const labels = buildCommentaryNameMatches(pathInput.value, commentaryPathLabels(nameInput), 8);
+        currentMatches = labels;
+        if (!currentMatches.length) return;
+
+        listEl = document.createElement('div');
+        listEl.className = 'filter-autocomplete-list';
+        currentMatches.forEach((label) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'filter-autocomplete-item';
+            btn.textContent = label;
+            btn.addEventListener('mousedown', (event) => {
+                event.preventDefault();
+                commitLabel(label);
+            });
+            listEl.appendChild(btn);
+        });
+        mountAnchoredAutocompleteList(pathInput, listEl);
+    };
+
+    pathInput.addEventListener('focus', () => {
+        renderSuggestions();
+    });
+    pathInput.addEventListener('input', () => {
+        renderSuggestions();
+    });
+    pathInput.addEventListener('blur', () => {
+        window.setTimeout(removeList, 120);
+    });
+    pathInput.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            removeList();
+            return;
+        }
+        if (event.key === 'Enter' && currentMatches.length) {
+            event.preventDefault();
+            commitLabel(currentMatches[0]);
+        }
+    });
+}
+
+/**
  * @param {HTMLInputElement} nameInput
  */
 export function wireStoryEventCommentaryAutocomplete(nameInput) {
@@ -114,6 +234,13 @@ export function wireStoryEventCommentaryAutocomplete(nameInput) {
     nameInput.setAttribute('autocomplete', 'off');
     nameInput.setAttribute('spellcheck', 'true');
     ensureAutocompleteAnchor(nameInput);
+
+    const pathInput = nameInput
+        .closest('.event-slide-inline-editor__commentary-row')
+        ?.querySelector('[data-role="commentary-path"]');
+    if (pathInput instanceof HTMLInputElement) {
+        wireCommentaryPathAutocomplete(pathInput, nameInput);
+    }
 
     /** @type {HTMLElement|null} */
     let listEl = null;
@@ -197,6 +324,7 @@ export function wireStoryEventCommentaryAutocomplete(nameInput) {
             commitOption(currentMatches[0]);
         }
     });
+    void syncCommentaryChatterLabelVisibility(nameInput);
 }
 
 /**

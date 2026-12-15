@@ -48,6 +48,14 @@ import {
     intelPerfEnd,
     intelPerfMark,
 } from './intelEntitySwapPerfProbe.js';
+import {
+    chaptersForIntel,
+    chaptersForSave,
+    createEmptyChapter,
+    readIntelChapterEditor,
+    renderIntelChapterEditor,
+    renderIntelChapterView,
+} from './heroBiographyChapters.js';
 
 /** @type {HTMLElement | null} */
 let intelPanelEl = null;
@@ -98,6 +106,12 @@ let birthdayFields = null;
 let viewBodyEl = null;
 
 /** @type {HTMLElement | null} */
+let viewChaptersEl = null;
+
+/** @type {HTMLElement | null} */
+let editChaptersEl = null;
+
+/** @type {HTMLElement | null} */
 let connectionsViewEl = null;
 
 /** @type {HTMLElement | null} */
@@ -109,8 +123,17 @@ let connectionsEditEl = null;
 /** @type {HTMLElement | null} */
 let connectionsEditMount = null;
 
-/** @type {HTMLElement | null} */
-let editBodyEl = null;
+/** @type {'one' | 'all'} */
+let chapterViewMode = 'one';
+
+/** @type {number} */
+let selectedChapterIndex = 0;
+
+/** @type {string} */
+let chapterViewKey = '';
+
+/** @type {{ id: string, title: string, body: string }[]} */
+let editingChapters = [];
 
 /** @type {HTMLElement | null} */
 let intelScrollEl = null;
@@ -216,12 +239,19 @@ function setIntelEditingMode(editing) {
     }
     setBirthdayFieldsEnabled(editing && isHero);
     categoryControls?.setVisible(editing);
-    if (editBodyEl) editBodyEl.hidden = !editing;
     if (intelEditBtn) intelEditBtn.hidden = editing;
     if (intelSaveBtn) intelSaveBtn.hidden = !editing;
     if (intelCancelBtn) intelCancelBtn.hidden = !editing;
-    if (viewBodyEl) viewBodyEl.hidden = editing;
+    refreshIntelViewVisibility();
     if (intelEmptyEl) intelEmptyEl.hidden = editing;
+}
+
+function refreshIntelViewVisibility() {
+    const showingEditor = isIntelEditing;
+    const hasChapters = !!(viewChaptersEl && viewChaptersEl.childElementCount > 0);
+    if (editChaptersEl) editChaptersEl.hidden = !showingEditor;
+    if (viewChaptersEl) viewChaptersEl.hidden = showingEditor || !hasChapters;
+    if (viewBodyEl) viewBodyEl.hidden = showingEditor || hasChapters;
 }
 
 function setConnectionsEditingMode(editing) {
@@ -461,16 +491,77 @@ function applyConnectionsEmptyState(viewEntry = currentEntry) {
 }
 
 function applyIntelEmptyState() {
-    if (!intelEmptyEl || !viewBodyEl) return;
-    const hasDescription = !!(viewBodyEl.textContent || '').trim();
+    if (!intelEmptyEl || !viewBodyEl || isIntelEditing) return;
+    const hasChapters = !!(viewChaptersEl && !viewChaptersEl.hidden);
+    const hasDescription = !viewBodyEl.hidden && !!(viewBodyEl.textContent || '').trim();
     const hasBirthday = viewBirthdayMetaEl && !viewBirthdayMetaEl.hidden;
-    intelEmptyEl.hidden = hasDescription || hasBirthday;
+    intelEmptyEl.hidden = hasChapters || hasDescription || hasBirthday;
 }
 
 function renderIntelBody(description) {
     if (!viewBodyEl) return;
     viewBodyEl.textContent = description || '';
+    refreshIntelViewVisibility();
     applyIntelEmptyState();
+}
+
+function renderIntelChapters(chapters) {
+    renderIntelChapterView(viewChaptersEl, chapters, {
+        mode: chapterViewMode,
+        index: selectedChapterIndex,
+    }, {
+        onSelect: (index) => {
+            selectedChapterIndex = index;
+            chapterViewMode = 'one';
+            renderIntelChapters(chapters);
+        },
+        onToggleAll: () => {
+            chapterViewMode = chapterViewMode === 'all' ? 'one' : 'all';
+            renderIntelChapters(chapters);
+        },
+    });
+    refreshIntelViewVisibility();
+    applyIntelEmptyState();
+}
+
+function paintChapterEditor() {
+    renderIntelChapterEditor(
+        editChaptersEl,
+        editingChapters,
+        {
+            onMove: (index, delta) => {
+                const next = readIntelChapterEditor(editChaptersEl);
+                const target = index + delta;
+                if (target < 0 || target >= next.length) return;
+                const [moved] = next.splice(index, 1);
+                next.splice(target, 0, moved);
+                editingChapters = next;
+                paintChapterEditor();
+                const cards = editChaptersEl?.querySelectorAll('.gallery-mode__chapter-card');
+                const title = cards?.[target]?.querySelector('.gallery-mode__chapter-title-input');
+                if (title instanceof HTMLElement) title.focus();
+            },
+            onDelete: (index) => {
+                const next = readIntelChapterEditor(editChaptersEl);
+                const chapter = next[index];
+                const label = String(chapter?.title || '').trim() || `Chapter ${index + 1}`;
+                const hasText = !!(chapter && (String(chapter.title || '').trim() || String(chapter.body || '').trim()));
+                if (hasText && !window.confirm(`Delete “${label}”?`)) return;
+                next.splice(index, 1);
+                editingChapters = next;
+                paintChapterEditor();
+            },
+            onAdd: () => {
+                const next = readIntelChapterEditor(editChaptersEl);
+                next.push(createEmptyChapter());
+                editingChapters = next;
+                paintChapterEditor();
+                const titles = editChaptersEl?.querySelectorAll('.gallery-mode__chapter-title-input');
+                const title = titles?.[titles.length - 1];
+                if (title instanceof HTMLElement) title.focus();
+            },
+        },
+    );
 }
 
 /**
@@ -569,9 +660,8 @@ function renderCategoryMeta(entry) {
 async function populateIntelEditFields(entry, descriptionText) {
     const raw = entry ? getHeroBirthdayRawFromEntry(entry) : '';
     birthdayFields?.populate(raw);
-    if (editBodyEl) {
-        editBodyEl.textContent = descriptionText || '';
-    }
+    editingChapters = chaptersForIntel(entry, descriptionText);
+    paintChapterEditor();
     let events = [];
     try {
         events = await loadBioArchiveEvents(currentCategory);
@@ -615,7 +705,8 @@ async function beginIntelEditMode(entry, descriptionText) {
     };
     await populateIntelEditFields(entry, descriptionText);
     setIntelEditingMode(true);
-    editBodyEl?.focus();
+    editChaptersEl?.querySelector('.gallery-mode__chapter-title-input, .gallery-mode__chapter-add')
+        ?.focus();
 }
 
 async function beginConnectionsEditMode() {
@@ -654,7 +745,7 @@ async function handleIntelSave() {
         || !currentFilterKey
         || (cat !== 'heroes' && cat !== 'factions' && cat !== 'npcs')
         || intelSaveInFlight
-        || !editBodyEl
+        || !editChaptersEl
     ) {
         return;
     }
@@ -668,12 +759,18 @@ async function handleIntelSave() {
         return;
     }
 
-    const description = (editBodyEl.innerText ?? editBodyEl.textContent ?? '')
-        .replace(/\r\n/g, '\n')
-        .trim();
     const categoryPatch = categoryControls?.read(cat) || {};
-    /** @type {Record<string, string>} */
-    const patch = { description, ...categoryPatch };
+    const editedChapters = readIntelChapterEditor(editChaptersEl);
+    const chapters = chaptersForSave(editedChapters);
+    /** @type {Record<string, unknown>} */
+    const patch = {
+        chapters,
+        description: editedChapters
+            .map((chapter) => String(chapter.body || '').trim())
+            .filter(Boolean)
+            .join('\n\n'),
+        ...categoryPatch,
+    };
     if (cat === 'heroes' && birthdayFields) {
         patch.birthday = birthdayFields.readNormalized();
     }
@@ -771,7 +868,7 @@ function handleIntelCancel() {
         return;
     }
     birthdayFields?.populate(intelEditDraft.birthdayRaw);
-    if (editBodyEl) editBodyEl.textContent = intelEditDraft.description;
+    editingChapters = [];
     exitIntelEditMode();
 }
 
@@ -1162,12 +1259,14 @@ export function initHeroBiographyArchiveDescription(hostEl) {
     viewBodyEl = document.createElement('div');
     viewBodyEl.className = 'gallery-mode__archive-description-body';
 
-    editBodyEl = document.createElement('div');
-    editBodyEl.className = 'gallery-mode__archive-description-body gallery-mode__archive-description-body--edit';
-    editBodyEl.hidden = true;
-    editBodyEl.contentEditable = 'true';
-    editBodyEl.setAttribute('spellcheck', 'true');
-    editBodyEl.setAttribute('aria-label', 'Biography description');
+    viewChaptersEl = document.createElement('div');
+    viewChaptersEl.className = 'gallery-mode__chapter-view';
+    viewChaptersEl.hidden = true;
+
+    editChaptersEl = document.createElement('div');
+    editChaptersEl.className = 'gallery-mode__chapter-editor';
+    editChaptersEl.hidden = true;
+    editChaptersEl.setAttribute('aria-label', 'Biography chapters');
 
     intelEmptyEl = document.createElement('p');
     intelEmptyEl.className = 'gallery-mode__archive-description-empty';
@@ -1182,8 +1281,9 @@ export function initHeroBiographyArchiveDescription(hostEl) {
         viewBirthdayMetaEl,
         categoryControls.root,
         editBirthdayEl,
+        viewChaptersEl,
         viewBodyEl,
-        editBodyEl,
+        editChaptersEl,
         intelEmptyEl,
     );
 
@@ -1314,6 +1414,10 @@ export async function setBioBiographyArchiveDescription(category, filterKey, dis
 
     if (!key || cat === 'locations') {
         renderBirthdayMeta(null);
+        chapterViewMode = 'one';
+        selectedChapterIndex = 0;
+        chapterViewKey = '';
+        renderIntelChapters([]);
         renderIntelBody('');
         clearHeroBiographyConnectionsView(connectionsBodyEl);
         intelEmptyEl.hidden = cat !== 'locations';
@@ -1352,6 +1456,7 @@ export async function setBioBiographyArchiveDescription(category, filterKey, dis
     }
 
     let description = null;
+    let chapters = [];
     let birthdayDisplay = null;
     let entry = null;
     try {
@@ -1366,6 +1471,7 @@ export async function setBioBiographyArchiveDescription(category, filterKey, dis
         entry = findBioArchiveEntryByFilterKey(cat, key, events);
         currentEntry = entry;
         description = getHeroArchiveBioDescription(entry);
+        chapters = chaptersForIntel(entry, description);
         birthdayDisplay = isHero ? getHeroArchiveBirthdayAgeDisplay(entry) : null;
     } catch (err) {
         console.warn('[gallery] Could not load archive description:', err);
@@ -1377,14 +1483,23 @@ export async function setBioBiographyArchiveDescription(category, filterKey, dis
         return;
     }
 
+    const viewKey = `${cat}:${key}`;
+    if (viewKey !== chapterViewKey) {
+        chapterViewKey = viewKey;
+        chapterViewMode = 'one';
+        selectedChapterIndex = 0;
+    }
+    if (selectedChapterIndex >= chapters.length) selectedChapterIndex = 0;
+
     renderCategoryMeta(entry);
     renderBirthdayMeta(birthdayDisplay);
+    renderIntelChapters(chapters);
     renderIntelBody(description || '');
     await renderConnectionsBody(entry, cat);
 
     const hasCategory =
         !!(entry?.heroRole || entry?.heroSubRole || entry?.factionType || entry?.npcCategory);
-    const hasIntel = !!(description || birthdayDisplay || hasCategory);
+    const hasIntel = !!(description || chapters.length || birthdayDisplay || hasCategory);
 
     setIntelPanelVisible(hasIntel || canEditGalleryArchive() || !isHero);
     setConnectionsPanelVisible(supportsConnections);
@@ -1396,7 +1511,7 @@ export async function setBioBiographyArchiveDescription(category, filterKey, dis
         intelEditBtn.hidden = !canIntel;
         intelEditBtn.disabled = !canIntel;
         intelEditBtn.title = canIntel
-            ? 'Edit biography and categorization'
+            ? 'Edit chapters and categorization'
             : 'Editing unavailable';
     }
     if (connectionsEditBtn) {
@@ -1446,6 +1561,12 @@ export function destroyHeroBiographyArchiveDescription() {
     birthdayFields = null;
     categoryControls = null;
     viewBodyEl = null;
+    viewChaptersEl = null;
+    editChaptersEl = null;
+    chapterViewMode = 'one';
+    selectedChapterIndex = 0;
+    chapterViewKey = '';
+    editingChapters = [];
     connectionsViewEl = null;
     connectionsBodyEl = null;
     connectionsEditEl = null;
@@ -1457,7 +1578,6 @@ export function destroyHeroBiographyArchiveDescription() {
     connectionsViewMode = 'list';
     connectionsCanvasController?.destroy();
     connectionsCanvasController = null;
-    editBodyEl = null;
     intelScrollEl = null;
     intelEmptyEl = null;
     connectionsEmptyEl = null;

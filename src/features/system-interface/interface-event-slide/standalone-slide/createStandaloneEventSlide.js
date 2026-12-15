@@ -170,18 +170,19 @@ function createInlineSourceRow() {
 }
 
 /**
- * @param {{ name?: string, label?: string, theaterId?: string, lineId?: string } | string} [entry]
+ * @param {{ name?: string, label?: string, theaterId?: string, lineId?: string, pathName?: string } | string} [entry]
  * @returns {HTMLDivElement}
  */
 function createInlineCommentaryRow(entry = '') {
     const parsed =
         typeof entry === 'string'
-            ? { name: entry, label: '' }
+            ? { name: entry, label: '', pathName: '' }
             : {
                 name: String(entry?.name || ''),
                 label: String(entry?.label || ''),
                 theaterId: String(entry?.theaterId || '').trim() || undefined,
                 lineId: String(entry?.lineId || '').trim() || undefined,
+                pathName: String(entry?.pathName || ''),
             };
 
     const row = document.createElement('div');
@@ -210,6 +211,20 @@ function createInlineCommentaryRow(entry = '') {
     labelInput.value = parsed.label || '';
     labelInput.title = 'Short display name for this Hero Chatter on the story slide';
 
+    const pathInput = document.createElement('input');
+    pathInput.className = 'event-slide-inline-editor__input event-slide-inline-editor__commentary-path';
+    pathInput.dataset.role = 'commentary-path';
+    pathInput.type = 'text';
+    pathInput.spellcheck = true;
+    pathInput.autocomplete = 'off';
+    pathInput.placeholder = 'Path name';
+    pathInput.title = 'Play only this path. Leave empty to pick a path at random.';
+    pathInput.value = parsed.pathName || '';
+    pathInput.hidden = !parsed.pathName;
+    if (parsed.pathName) {
+        row.classList.add('event-slide-inline-editor__commentary-row--multipath');
+    }
+
     const syncLabelVisibility = () => {
         const isChatter = looksLikeChatterCommentaryName(textInput.value);
         row.classList.toggle('event-slide-inline-editor__commentary-row--chatter', isChatter);
@@ -220,7 +235,7 @@ function createInlineCommentaryRow(entry = '') {
     textInput.addEventListener('input', syncLabelVisibility);
     textInput.addEventListener('change', syncLabelVisibility);
 
-    fields.append(textInput, labelInput);
+    fields.append(textInput, pathInput, labelInput);
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
@@ -445,12 +460,20 @@ export function createStandaloneEventSlide() {
                     else {
                         const input = row.querySelector('[data-role="commentary-name"]');
                         const label = row.querySelector('[data-role="commentary-label"]');
+                        const path = row.querySelector('[data-role="commentary-path"]');
                         if (input instanceof HTMLInputElement) input.value = '';
                         if (label instanceof HTMLInputElement) {
                             label.value = '';
                             label.hidden = true;
                         }
-                        row.classList.remove('event-slide-inline-editor__commentary-row--chatter');
+                        if (path instanceof HTMLInputElement) {
+                            path.value = '';
+                            path.hidden = true;
+                        }
+                        row.classList.remove(
+                            'event-slide-inline-editor__commentary-row--chatter',
+                            'event-slide-inline-editor__commentary-row--multipath',
+                        );
                     }
                 });
                 container.appendChild(row);
@@ -471,12 +494,20 @@ export function createStandaloneEventSlide() {
                 else {
                     const input = row.querySelector('[data-role="commentary-name"]');
                     const label = row.querySelector('[data-role="commentary-label"]');
+                    const path = row.querySelector('[data-role="commentary-path"]');
                     if (input instanceof HTMLInputElement) input.value = '';
                     if (label instanceof HTMLInputElement) {
                         label.value = '';
                         label.hidden = true;
                     }
-                    row.classList.remove('event-slide-inline-editor__commentary-row--chatter');
+                    if (path instanceof HTMLInputElement) {
+                        path.value = '';
+                        path.hidden = true;
+                    }
+                    row.classList.remove(
+                        'event-slide-inline-editor__commentary-row--chatter',
+                        'event-slide-inline-editor__commentary-row--multipath',
+                    );
                 }
             });
             container.appendChild(row);

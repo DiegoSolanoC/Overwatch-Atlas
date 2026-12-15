@@ -520,11 +520,36 @@ function buildConversationThumb(row, duplicateLookup, conversations, unfinished 
 }
 
 /**
- * @param {HTMLElement} item
- * @param {import('../data/DialogueTheaterDataService.js').DialogueConversation} row
- * @param {Map<string, string[]>} duplicateLookup
- * @param {Map<string, boolean>} [unfinished]
+ * Rebuild one card's portrait and title from the live row.
+ * A soft list pass only toggles classes, so speaker art stayed stale until the
+ * mode Save button rebuilt every thumbnail.
+ * @param {string[]} ids
  */
+function refreshConversationCards(ids) {
+    const wanted = [...new Set((ids || []).map((id) => String(id || '').trim()).filter(Boolean))];
+    modeConversationsCache = null;
+    const all = getModeConversations();
+    const mode = getDialogueTheaterEntryMode();
+    const duplicates = getDuplicateLookup(all);
+    const voiceSet = getVoicelineSet();
+    let unfinished = unfinishedCacheByMode.get(mode);
+    if (!unfinished) unfinished = getUnfinishedCache(all);
+    const byId = new Map(all.map((row) => [row.id, row]));
+    for (const id of wanted) {
+        const row = byId.get(id) || dialogueTheaterDataService.getConversationById(id);
+        if (!row) continue;
+        unfinished.set(id, conversationHasUnfinishedIssues(row, voiceSet, duplicates));
+        const item = listItemPool.get(id);
+        if (!(item instanceof HTMLElement)) continue;
+        const nextThumb = buildConversationThumb(row, duplicates, all, unfinished);
+        const oldThumb = item.querySelector(':scope > .event-item__thumb-block');
+        if (oldThumb) oldThumb.replaceWith(nextThumb);
+        else item.appendChild(nextThumb);
+        syncConversationListItemState(item, row, duplicates, unfinished);
+    }
+    syncSaveButtonState(document.getElementById('dialogueTheaterListHost'));
+}
+
 function syncConversationListItemState(item, row, duplicateLookup, unfinished = null) {
     item.classList.toggle('unsaved', dialogueTheaterDataService.isConversationUnsaved(row.id));
     const isUnfinished = unfinished
@@ -863,7 +888,8 @@ function renderList(root) {
  * @param {HTMLElement} root
  */
 function syncSaveButtonState(root) {
-    const saveBtn = root.querySelector(`#${SAVE_BTN_ID}`);
+    const saveBtn = document.getElementById(SAVE_BTN_ID)
+        || root?.querySelector?.(`#${SAVE_BTN_ID}`);
     if (!(saveBtn instanceof HTMLButtonElement)) return;
     const hasUnsaved = dialogueTheaterDataService.isDirty;
     saveBtn.classList.toggle('save-btn--unsaved', hasUnsaved);
@@ -1063,9 +1089,11 @@ function wireToolbar(root) {
     });
 
     saveBtn?.addEventListener('click', () => {
-        void dialogueTheaterDataService.save().then(() => {
+        const ids = dialogueTheaterDataService.getDirtyConversationIds();
+        void dialogueTheaterDataService.save({ patch: true }).then(() => {
             showSaveSuccessFeedback(SAVE_BTN_ID);
-            onListChange?.();
+            if (ids.length) onListChange?.({ cards: ids });
+            else syncSaveButtonState(document.body);
         });
     });
 
@@ -1188,10 +1216,10 @@ export async function mountDialogueTheaterListView(container) {
                 <div id="dialogueTheaterList" class="events-list" role="list"></div>
                 <div id="dialogueTheaterBottomBar" class="story-archive-bottom-bar">
                     <div class="events-manage-actions">
-                        <button type="button" id="dialogueTheaterAddBtn" class="events-manage-action-btn story-viewer-action-btn">+ Add</button>
-                        <button type="button" id="${SAVE_BTN_ID}" class="events-manage-action-btn save-btn story-viewer-action-btn">ðŸ’¾ Save</button>
-                        <button type="button" id="dialogueTheaterExportBtn" class="events-manage-action-btn export-btn story-viewer-action-btn">ðŸ“¥ Export</button>
-                        <button type="button" id="dialogueTheaterImportBtn" class="events-manage-action-btn import-btn story-viewer-action-btn">ðŸ“¤ Import</button>
+                        <button type="button" id="dialogueTheaterAddBtn" class="events-manage-action-btn">+ Add</button>
+                        <button type="button" id="${SAVE_BTN_ID}" class="events-manage-action-btn save-btn">${'\u{1F4BE}'} Save</button>
+                        <button type="button" id="dialogueTheaterExportBtn" class="events-manage-action-btn export-btn">${'\u{1F4E5}'} Export</button>
+                        <button type="button" id="dialogueTheaterImportBtn" class="events-manage-action-btn import-btn">${'\u{1F4E4}'} Import</button>
                         <input type="file" id="dialogueTheaterImportFile" accept="application/json,.json" aria-hidden="true" tabindex="-1" class="dialogue-theater-list__import-input" />
                     </div>
                 </div>
@@ -1212,6 +1240,10 @@ export async function mountDialogueTheaterListView(container) {
     pairSearchControls = null;
     invalidateListCaches({ fullRebuild: true });
     onListChange = (options = {}) => {
+        if (Array.isArray(options.cards)) {
+            refreshConversationCards(options.cards);
+            return;
+        }
         // Soft refresh after single-entry edits — sync card chrome without remounting ~1k thumbs.
         if (options.soft) {
             invalidateListCaches({ soft: true });

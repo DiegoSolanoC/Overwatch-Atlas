@@ -193,7 +193,7 @@ async function refreshPanelContent(mode) {
             const name = row.name || 'Untitled conversation';
             if (!window.confirm(`Delete conversation "${name}"? This cannot be undone.`)) return;
             dialogueTheaterDataService.removeConversation(activeConversationId);
-            void dialogueTheaterDataService.save().then(() => {
+            void dialogueTheaterDataService.save({ patch: true }).then(() => {
                 closeDialogueTheaterInfoPanel();
                 onListRefresh?.();
                 updateStatus('Conversation deleted.', 'success');
@@ -303,7 +303,7 @@ async function saveDialogueTheaterEdit() {
     }
 
     try {
-        await dialogueTheaterDataService.save({ skipNormalize: true });
+        await dialogueTheaterDataService.save({ patch: true });
     } catch {
         // Status already shown by DataService; stay in edit mode.
         if (saveBtn) {
@@ -329,7 +329,7 @@ async function saveDialogueTheaterEdit() {
     if (titleEl) titleEl.contentEditable = 'false';
 
     await refreshPanelContent('view');
-    onListRefresh?.({ soft: true });
+    onListRefresh?.({ cards: activeConversationId ? [activeConversationId] : [] });
 
     if (previousName && previousName !== nextName) {
         void import('../dialogue-theater-list/dialogueTheaterStoryCommentaryRefs.js')
@@ -480,7 +480,7 @@ async function prepareEventSlideForConversation(row, options = {}) {
 
 /**
  * @param {string} conversationId
- * @param {{ startEditing?: boolean, characterFilters?: string[], playLineId?: string }} [options]
+ * @param {{ startEditing?: boolean, characterFilters?: string[], playLineId?: string, selectedPathId?: string }} [options]
  */
 export async function openDialogueTheaterInfoPanel(conversationId, options = {}) {
     let row = dialogueTheaterDataService.getConversationById(conversationId);
@@ -502,8 +502,16 @@ export async function openDialogueTheaterInfoPanel(conversationId, options = {})
             ? window.FilterService.heroes
             : [];
 
+    const pinnedPathId = String(options.selectedPathId || '').trim();
+    const pinnedPath = pinnedPathId && (row.paths || []).some((path) => path.id === pinnedPathId)
+        ? pinnedPathId
+        : '';
+
     // Path picks stay in memory only — do not POST the full 6MB corpus on every open.
-    if (!options.startEditing && pathCount > 1 && characterFilters.length > 0) {
+    if (!options.startEditing && pinnedPath) {
+        dialogueTheaterDataService.updateConversation(conversationId, { selectedPathId: pinnedPath });
+        row = dialogueTheaterDataService.getConversationById(conversationId) || row;
+    } else if (!options.startEditing && pathCount > 1 && characterFilters.length > 0) {
         const pathId = pickConversationPathForCharacterFilters(row, characterFilters, manifestHeroes);
         if (pathId) {
             dialogueTheaterDataService.updateConversation(conversationId, { selectedPathId: pathId });
@@ -515,7 +523,7 @@ export async function openDialogueTheaterInfoPanel(conversationId, options = {})
         row = dialogueTheaterDataService.getConversationById(conversationId) || row;
     }
 
-    if (!options.startEditing && !playLineId && isPeriodicTableConversation(row) && characterFilters.length === 0) {
+    if (!options.startEditing && !playLineId && !pinnedPath && isPeriodicTableConversation(row) && characterFilters.length === 0) {
         const pathId = pickRandomPeriodicTablePathId(row);
         dialogueTheaterDataService.updateConversation(conversationId, { selectedPathId: pathId });
         row = dialogueTheaterDataService.getConversationById(conversationId) || row;
@@ -544,9 +552,9 @@ export async function openDialogueTheaterInfoPanel(conversationId, options = {})
         await refreshDialogueTheaterStage(row);
     } else {
         void autoStartDialogueTheaterViewPlayAll(row, {
-            masterPlay: isFavoriteAnimalConversation(row) || isBeforeTheCrisisConversation(row),
-            randomRoutePlay: usesStandardRandomRoutePlay(row),
-            periodicTablePlay: isPeriodicTableConversation(row),
+            masterPlay: !pinnedPath && (isFavoriteAnimalConversation(row) || isBeforeTheCrisisConversation(row)),
+            randomRoutePlay: !pinnedPath && usesStandardRandomRoutePlay(row),
+            periodicTablePlay: !pinnedPath && isPeriodicTableConversation(row),
         });
     }
 }

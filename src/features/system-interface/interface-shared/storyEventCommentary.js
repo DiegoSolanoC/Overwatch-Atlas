@@ -3,11 +3,12 @@
  *
  * Stored as `commentary` array entries:
  * - string — legacy theater resolve name (dialogue or chatter line label)
- * - `{ name, label?, theaterId?, lineId? }` — preferred:
+ * - `{ name, label?, theaterId?, lineId?, pathName? }` — preferred:
  *   - `theaterId` = conversation.id (survives dialogue renames)
  *   - `lineId` = chatter line id when targeting a specific line
  *   - `name` = display / legacy fallback resolve key
  *   - `label` = optional simplified display title (chatters)
+ *   - `pathName` = variation path label; empty keeps random route play
  */
 
 import { CHATTER_COMMENTARY_SEP, stampCommentaryTheaterIds } from './storyEventCommentaryTheater.js';
@@ -19,6 +20,7 @@ import { dialogueTheaterDataService } from '../../dialogue-theater/data/Dialogue
  *   label?: string,
  *   theaterId?: string,
  *   lineId?: string,
+ *   pathName?: string,
  * }} CommentaryEntry
  */
 
@@ -40,6 +42,8 @@ export function parseCommentaryEntry(raw) {
             theaterId?: unknown,
             conversationId?: unknown,
             lineId?: unknown,
+            pathName?: unknown,
+            path?: unknown,
         }} */ (raw);
         const name = String(obj.name ?? obj.theater ?? '').trim();
         const theaterId = String(obj.theaterId ?? obj.conversationId ?? '').trim();
@@ -51,6 +55,8 @@ export function parseCommentaryEntry(raw) {
         if (theaterId) entry.theaterId = theaterId;
         const lineId = String(obj.lineId ?? '').trim();
         if (lineId) entry.lineId = lineId;
+        const pathName = String(obj.pathName ?? obj.path ?? '').trim();
+        if (pathName) entry.pathName = pathName;
         return entry;
     }
     return null;
@@ -68,9 +74,10 @@ export function normalizeCommentaryEntries(value) {
     for (const raw of value) {
         const entry = parseCommentaryEntry(raw);
         if (!entry) continue;
+        const pathKey = String(entry.pathName || '').trim().toLowerCase();
         const key = entry.theaterId
-            ? `id:${entry.theaterId}:${entry.lineId || ''}`
-            : `name:${entry.name.toLowerCase()}`;
+            ? `id:${entry.theaterId}:${entry.lineId || ''}:${pathKey}`
+            : `name:${entry.name.toLowerCase()}:${pathKey}`;
         if (seen.has(key)) continue;
         seen.add(key);
         out.push(entry);
@@ -90,19 +97,21 @@ export function normalizeCommentaryList(value) {
 /**
  * Compact form for JSON: string when no extras, object when label / ids set.
  * @param {CommentaryEntry[]} entries
- * @returns {Array<string | { name: string, label?: string, theaterId?: string, lineId?: string }>}
+ * @returns {Array<string | { name: string, label?: string, theaterId?: string, lineId?: string, pathName?: string }>}
  */
 export function serializeCommentaryEntries(entries) {
     return normalizeCommentaryEntries(entries).map((e) => {
         const hasLabel = Boolean(e.label);
         const hasTheaterId = Boolean(e.theaterId);
         const hasLineId = Boolean(e.lineId);
-        if (!hasLabel && !hasTheaterId && !hasLineId) return e.name;
-        /** @type {{ name: string, label?: string, theaterId?: string, lineId?: string }} */
+        const hasPathName = Boolean(e.pathName);
+        if (!hasLabel && !hasTheaterId && !hasLineId && !hasPathName) return e.name;
+        /** @type {{ name: string, label?: string, theaterId?: string, lineId?: string, pathName?: string }} */
         const obj = { name: e.name };
         if (hasLabel) obj.label = e.label;
         if (hasTheaterId) obj.theaterId = e.theaterId;
         if (hasLineId) obj.lineId = e.lineId;
+        if (hasPathName) obj.pathName = e.pathName;
         return obj;
     });
 }
@@ -187,7 +196,7 @@ export function readCommentaryIdsFromNameInput(nameInput) {
  * Collect commentary entries from inline editor rows.
  * Stamps theaterId/lineId from Dialogue Theater when available so renames stay linked.
  * @param {ParentNode | null | undefined} container
- * @returns {Array<string | { name: string, label?: string, theaterId?: string, lineId?: string }>}
+ * @returns {Array<string | { name: string, label?: string, theaterId?: string, lineId?: string, pathName?: string }>}
  */
 export function collectCommentaryFromEditor(container) {
     if (!container) return [];
@@ -197,15 +206,21 @@ export function collectCommentaryFromEditor(container) {
     rows.forEach((row) => {
         const nameEl = row.querySelector('[data-role="commentary-name"]');
         const labelEl = row.querySelector('[data-role="commentary-label"]');
+        const pathEl = row.querySelector('[data-role="commentary-path"]');
         const name = nameEl instanceof HTMLInputElement ? nameEl.value.trim() : '';
         if (!name) return;
         const label =
             labelEl instanceof HTMLInputElement && !labelEl.hidden
                 ? labelEl.value.trim()
                 : '';
+        const pathName =
+            pathEl instanceof HTMLInputElement && !pathEl.hidden
+                ? pathEl.value.trim()
+                : '';
         /** @type {CommentaryEntry} */
         const entry = { name };
         if (label) entry.label = label;
+        if (pathName) entry.pathName = pathName;
         if (nameEl instanceof HTMLInputElement) {
             Object.assign(entry, readCommentaryIdsFromNameInput(nameEl));
         }

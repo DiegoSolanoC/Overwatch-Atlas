@@ -1880,6 +1880,7 @@ function refreshRenderPicker(grid, heroName, selectedRender, onSelect) {
         empty.textContent = trimmedHero
             ? `No renders found for ${trimmedHero} yet.`
             : 'Pick a hero to see render previews.';
+        grid.appendChild(empty);
         return;
     }
     renderPreviewPicker(grid, items, selectedRender, onSelect);

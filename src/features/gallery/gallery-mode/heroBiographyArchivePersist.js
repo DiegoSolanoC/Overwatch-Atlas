@@ -178,6 +178,11 @@ function applyIntelPatchFields(next, patch, cat) {
     if (patch.description !== undefined) {
         next.description = String(patch.description ?? '').trim();
     }
+    if (patch.chapters !== undefined) {
+        const chapters = Array.isArray(patch.chapters) ? patch.chapters : [];
+        if (chapters.length) next.chapters = chapters;
+        else delete next.chapters;
+    }
     if (cat === 'heroes') {
         if (patch.birthday !== undefined) {
             next.birthday = String(patch.birthday ?? '').trim();
@@ -207,6 +212,7 @@ function applyIntelPatchFields(next, patch, cat) {
  * @param {string} displayName
  * @param {{
  *   description?: string,
+ *   chapters?: { id: string, title: string, body: string }[],
  *   birthday?: string,
  *   heroRole?: string,
  *   heroSubRole?: string,

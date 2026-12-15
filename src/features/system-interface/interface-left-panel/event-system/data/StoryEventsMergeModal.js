@@ -278,9 +278,11 @@ function renderCommentaryRowHtml(entry) {
     const label = escapeHtml(String(parsed.label || ''));
     const theaterId = escapeHtml(String(parsed.theaterId || ''));
     const lineId = escapeHtml(String(parsed.lineId || ''));
+    const pathName = escapeHtml(String(parsed.pathName || ''));
     const isChatter = looksLikeChatterCommentaryName(parsed.name);
+    const showPath = Boolean(parsed.pathName);
     return `
-        <div class="event-slide-inline-editor__source-row event-slide-inline-editor__commentary-row${isChatter ? ' event-slide-inline-editor__commentary-row--chatter' : ''}">
+        <div class="event-slide-inline-editor__source-row event-slide-inline-editor__commentary-row${isChatter ? ' event-slide-inline-editor__commentary-row--chatter' : ''}${showPath ? ' event-slide-inline-editor__commentary-row--multipath' : ''}">
             <div class="event-slide-inline-editor__commentary-fields">
                 <input
                     class="event-slide-inline-editor__input"
@@ -292,6 +294,17 @@ function renderCommentaryRowHtml(entry) {
                     autocomplete="off"
                     ${theaterId ? `data-theater-id="${theaterId}"` : ''}
                     ${lineId ? `data-line-id="${lineId}"` : ''}
+                />
+                <input
+                    class="event-slide-inline-editor__input event-slide-inline-editor__commentary-path"
+                    type="text"
+                    data-role="commentary-path"
+                    placeholder="Path name"
+                    value="${pathName}"
+                    spellcheck="true"
+                    autocomplete="off"
+                    title="Play only this path. Leave empty to pick a path at random."
+                    ${showPath ? '' : 'hidden'}
                 />
                 <input
                     class="event-slide-inline-editor__input event-slide-inline-editor__commentary-label"
@@ -1244,6 +1257,7 @@ export function openStoryEventsMergeModal(plan) {
                         } else if (row) {
                             const nameInput = row.querySelector('[data-role="commentary-name"]');
                             const labelInput = row.querySelector('[data-role="commentary-label"]');
+                            const pathInput = row.querySelector('[data-role="commentary-path"]');
                             if (nameInput instanceof HTMLInputElement) {
                                 nameInput.value = '';
                                 delete nameInput.dataset.theaterId;
@@ -1253,7 +1267,14 @@ export function openStoryEventsMergeModal(plan) {
                                 labelInput.value = '';
                                 labelInput.hidden = true;
                             }
-                            row.classList.remove('event-slide-inline-editor__commentary-row--chatter');
+                            if (pathInput instanceof HTMLInputElement) {
+                                pathInput.value = '';
+                                pathInput.hidden = true;
+                            }
+                            row.classList.remove(
+                                'event-slide-inline-editor__commentary-row--chatter',
+                                'event-slide-inline-editor__commentary-row--multipath',
+                            );
                         }
                         commitCommentaryEdit(commentaryRoot);
                     }

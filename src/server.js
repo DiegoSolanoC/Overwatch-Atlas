@@ -166,7 +166,227 @@ function mergeDialogueTheaterConversations(incoming, existing) {
     return merged;
 }
 
+/**
+ * Raw conversations.json text kept in memory so a one-entry save splices that
+ * row instead of parsing and pretty-printing the whole file. Dropped when mtime changes.
+ * @type {{ mtimeMs: number, raw: string } | null}
+ */
+let dialogueTheaterFileCache = null;
+
+function dialogueTheaterFilePath() {
+    return absFromPublic(FILES.dialogueTheater.conversations);
+}
+
+function readDialogueTheaterFileCache() {
+    const outPath = dialogueTheaterFilePath();
+    let mtimeMs = 0;
+    try {
+        if (fs.existsSync(outPath)) mtimeMs = fs.statSync(outPath).mtimeMs;
+    } catch (_) {
+        mtimeMs = 0;
+    }
+    if (dialogueTheaterFileCache && dialogueTheaterFileCache.mtimeMs === mtimeMs && dialogueTheaterFileCache.raw) {
+        return dialogueTheaterFileCache;
+    }
+    let raw = '{\n  "conversations": [\n  ]\n}\n';
+    try {
+        if (mtimeMs && fs.existsSync(outPath)) {
+            raw = fs.readFileSync(outPath, 'utf8');
+        }
+    } catch (e) {
+        console.warn('[server] dialogue-theater read failed:', e?.message || e);
+    }
+    dialogueTheaterFileCache = { mtimeMs, raw };
+    return dialogueTheaterFileCache;
+}
+
+function matchJsonObjectEnd(raw, start) {
+    let depth = 0;
+    let inStr = false;
+    let esc = false;
+    for (let i = start; i < raw.length; i += 1) {
+        const c = raw[i];
+        if (inStr) {
+            if (esc) {
+                esc = false;
+                continue;
+            }
+            if (c === '\\') {
+                esc = true;
+                continue;
+            }
+            if (c === '"') inStr = false;
+            continue;
+        }
+        if (c === '"') {
+            inStr = true;
+            continue;
+        }
+        if (c === '{') depth += 1;
+        else if (c === '}') {
+            depth -= 1;
+            if (depth === 0) return i + 1;
+        }
+    }
+    return -1;
+}
+
+function conversationBounds(raw, id) {
+    const needle = `"id": ${JSON.stringify(String(id || ''))}`;
+    const idAt = raw.indexOf(needle);
+    if (idAt < 0) return null;
+    const start = raw.lastIndexOf('{', idAt);
+    if (start < 0) return null;
+    const end = matchJsonObjectEnd(raw, start);
+    if (end < 0) return null;
+    return { start, end };
+}
+
+function indentConversationJson(row) {
+    return JSON.stringify(row, null, 2)
+        .split('\n')
+        .map((line, index) => (index === 0 ? line : `    ${line}`))
+        .join('\n');
+}
+
+function conversationsArrayEnd(raw) {
+    const withMeta = raw.indexOf('\n  ],\n  "_meta"');
+    if (withMeta >= 0) return withMeta;
+    return raw.lastIndexOf('\n  ]\n}');
+}
+
+/**
+ * @param {string} raw
+ * @param {object} row
+ * @returns {string|null}
+ */
+function upsertConversationText(raw, row) {
+    const id = String(row?.id || '').trim();
+    if (!id) return null;
+    const pretty = indentConversationJson(row);
+    const bounds = conversationBounds(raw, id);
+    if (bounds) {
+        return raw.slice(0, bounds.start) + pretty + raw.slice(bounds.end);
+    }
+    const at = conversationsArrayEnd(raw);
+    if (at < 0) return null;
+    const prev = raw[at - 1];
+    const insert = (prev === '[' ? '\n    ' : ',\n    ') + pretty;
+    return raw.slice(0, at) + insert + raw.slice(at);
+}
+
+/**
+ * @param {string} raw
+ * @param {string} id
+ * @returns {string|null}
+ */
+function removeConversationText(raw, id) {
+    const bounds = conversationBounds(raw, id);
+    if (!bounds) return raw;
+    let from = bounds.start;
+    while (from > 0 && raw[from - 1] === ' ') from -= 1;
+    let to = bounds.end;
+    if (raw[to] === ',') {
+        to += 1;
+        if (raw[to] === '\n') to += 1;
+    } else {
+        let cursor = from - 1;
+        while (cursor >= 0 && (raw[cursor] === ' ' || raw[cursor] === '\n')) cursor -= 1;
+        if (raw[cursor] === ',') from = cursor;
+    }
+    return raw.slice(0, from) + raw.slice(to);
+}
+
+function writeDialogueTheaterRaw(raw, res, count) {
+    const outPath = dialogueTheaterFilePath();
+    const tmpPath = `${outPath}.tmp`;
+    fs.promises.mkdir(path.dirname(outPath), { recursive: true })
+        .then(() => fs.promises.writeFile(tmpPath, raw, 'utf8'))
+        .then(() => fs.promises.rename(tmpPath, outPath).catch((err) => {
+            try {
+                if (fs.existsSync(tmpPath)) fs.unlinkSync(tmpPath);
+            } catch (_) { /* ignore */ }
+            if (err && (err.code === 'EPERM' || err.code === 'EACCES' || err.code === 'EBUSY')) {
+                return fs.promises.writeFile(outPath, raw, 'utf8');
+            }
+            throw err;
+        }))
+        .then(() => fs.promises.stat(outPath))
+        .then((stat) => {
+            dialogueTheaterFileCache = { mtimeMs: stat.mtimeMs, raw };
+            sendJson(res, 200, { ok: true, conversationsCount: count });
+        })
+        .catch((e) => {
+            sendJson(res, 500, { ok: false, error: 'Write failed', detail: e?.message || String(e) });
+        });
+}
+
+function writeDialogueTheaterPayload(conversations, meta, res) {
+    const outPath = dialogueTheaterFilePath();
+    const payload = { conversations };
+    if (meta && typeof meta === 'object' && Object.keys(meta).length) {
+        payload._meta = meta;
+    }
+    const json = JSON.stringify(payload, null, 2) + '\n';
+    try {
+        fs.mkdirSync(path.dirname(outPath), { recursive: true });
+        writeJsonFileAtomic(outPath, json);
+        let mtimeMs = 0;
+        try {
+            mtimeMs = fs.statSync(outPath).mtimeMs;
+        } catch (_) {
+            mtimeMs = Date.now();
+        }
+        dialogueTheaterFileCache = {
+            mtimeMs,
+            conversations,
+            meta: meta && typeof meta === 'object' ? meta : {},
+        };
+        sendJson(res, 200, { ok: true, conversationsCount: conversations.length });
+    } catch (e) {
+        sendJson(res, 500, { ok: false, error: 'Write failed', detail: e?.message || String(e) });
+    }
+}
+
+/**
+ * One-entry (or a handful of dirty rows) update. Avoids shipping and
+ * re-parsing the full theater corpus on every Save.
+ * @param {object} body
+ * @param {import('http').ServerResponse} res
+ */
+function patchDialogueTheaterJson(body, res) {
+    const cache = readDialogueTheaterFileCache();
+    const removeIds = (Array.isArray(body?.removeIds) ? body.removeIds : [])
+        .map((id) => String(id || '').trim())
+        .filter(Boolean);
+    const upserts = (Array.isArray(body?.upserts) ? body.upserts : [])
+        .filter((row) => row && row.id && !removeIds.includes(String(row.id)));
+    let raw = cache.raw || '';
+    for (const id of removeIds) {
+        const next = removeConversationText(raw, id);
+        if (typeof next !== 'string') {
+            sendJson(res, 500, { ok: false, error: 'Could not update conversations.json' });
+            return;
+        }
+        raw = next;
+    }
+    for (const row of upserts) {
+        const next = upsertConversationText(raw, row);
+        if (!next) {
+            sendJson(res, 500, { ok: false, error: 'Could not update conversations.json' });
+            return;
+        }
+        raw = next;
+    }
+    writeDialogueTheaterRaw(raw, res, upserts.length);
+}
+
 function writeDialogueTheaterJson(body, res) {
+    if (body && body.patch === true) {
+        patchDialogueTheaterJson(body, res);
+        return;
+    }
+
     const conversations = Array.isArray(body?.conversations)
         ? body.conversations
         : Array.isArray(body)
@@ -177,7 +397,7 @@ function writeDialogueTheaterJson(body, res) {
         return;
     }
 
-    const outPath = absFromPublic(FILES.dialogueTheater.conversations);
+    const outPath = dialogueTheaterFilePath();
     // Client posts the full in-memory list. Default: trust it (skip 6MB re-read +
     // merge — that was the main per-save stall under OneDrive). Opt into legacy
     // merge with `{ replace: false }`.
@@ -205,21 +425,12 @@ function writeDialogueTheaterJson(body, res) {
         }
     }
 
-    const payload = {
-        conversations: mergedConversations,
-        _meta: { ...existingMeta, ...bodyMeta },
-    };
-    if (!Object.keys(payload._meta).length) {
-        delete payload._meta;
-    }
-    const json = JSON.stringify(payload, null, 2) + '\n';
-    try {
-        fs.mkdirSync(path.dirname(outPath), { recursive: true });
-        writeJsonFileAtomic(outPath, json);
-        sendJson(res, 200, { ok: true, conversationsCount: mergedConversations.length });
-    } catch (e) {
-        sendJson(res, 500, { ok: false, error: 'Write failed', detail: e?.message || String(e) });
-    }
+    const mergedMeta = { ...existingMeta, ...bodyMeta };
+    writeDialogueTheaterPayload(
+        mergedConversations,
+        Object.keys(mergedMeta).length ? mergedMeta : {},
+        res,
+    );
 }
 
 const THEATER_ASSET_ROOT = path.join(__dirname, 'assets');

@@ -487,6 +487,20 @@ export function listStoryCommentaryTheaterOptions(conversations) {
  * @param {import('../../dialogue-theater/data/DialogueTheaterDataService.js').DialogueConversation[]} conversations
  * @returns {string[]}
  */
+/**
+ * Match a commentary path name to a variation path label (or id).
+ * @param {import('../../dialogue-theater/data/DialogueTheaterDataService.js').DialoguePath[] | undefined} paths
+ * @param {unknown} pathName
+ * @returns {import('../../dialogue-theater/data/DialogueTheaterDataService.js').DialoguePath | null}
+ */
+export function matchCommentaryPathByName(paths, pathName) {
+    const needle = String(pathName || '').trim().toLowerCase();
+    if (!needle || !Array.isArray(paths)) return null;
+    return paths.find((path) => String(path?.label || '').trim().toLowerCase() === needle)
+        || paths.find((path) => String(path?.id || '').trim().toLowerCase() === needle)
+        || null;
+}
+
 export function listStoryCommentaryTheaterNames(conversations) {
     return listStoryCommentaryTheaterOptions(conversations).map((opt) => opt.listLabel);
 }
@@ -678,6 +692,13 @@ export function stampCommentaryTheaterIds(entries, conversations) {
         if (target.kind === 'dialogue') {
             next.name = String(target.conversation.name || entry.name || '').trim() || entry.name;
             delete next.lineId;
+            const paths = target.conversation.paths || [];
+            if (paths.length <= 1) {
+                delete next.pathName;
+            } else if (next.pathName) {
+                const match = matchCommentaryPathByName(paths, next.pathName);
+                if (match?.label) next.pathName = String(match.label).trim();
+            }
         } else if (target.kind === 'chatter-line' && target.line?.id) {
             next.lineId = String(target.line.id);
             next.name = buildChatterCommentaryLabel(
@@ -688,7 +709,9 @@ export function stampCommentaryTheaterIds(entries, conversations) {
         } else if (target.kind === 'chatter-hub') {
             next.name = String(target.conversation.name || entry.name || '').trim() || entry.name;
             delete next.lineId;
+            delete next.pathName;
         }
+        if (target.kind === 'chatter-line') delete next.pathName;
         return next;
     });
 }
@@ -717,14 +740,43 @@ export function commentaryLiveDisplayTitle(entry, conversations) {
 }
 
 /**
- * Speakers to chip on the story slide for a commentary target.
- * Multipath dialogues: prefer heroes present in the most paths (then most lines);
- * ties for remaining chip slots are filled at random (seeded per conversation).
- * Hard cap: {@link COMMENTARY_SPEAKER_CHIP_LIMIT}.
- * @param {StoryCommentaryTheaterTarget | null} target
+ * Unique speakers on one variation path, in line order.
+ * @param {import('../../dialogue-theater/data/DialogueTheaterDataService.js').DialoguePath} path
+ * @param {Map<string, { hero?: string }>} byId
  * @returns {string[]}
  */
-export function speakersForCommentaryTheaterTarget(target) {
+function speakersOnCommentaryPath(path, byId) {
+    /** @type {string[]} */
+    const heroes = [];
+    const seen = new Set();
+    const push = (raw) => {
+        const hero = String(raw ?? '').trim();
+        if (!hero) return;
+        const key = hero.toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        heroes.push(hero);
+    };
+    const lineIds = Array.isArray(path?.lineIds) ? path.lineIds : [];
+    if (lineIds.length) {
+        for (const lineId of lineIds) push(byId.get(lineId)?.hero);
+    } else if (Array.isArray(path?.lines)) {
+        for (const line of path.lines) push(line?.hero);
+    }
+    return heroes;
+}
+
+/**
+ * Speakers to chip on the story slide for a commentary target.
+ * A named path shows only the heroes who speak on that path, in line order.
+ * Otherwise multipath dialogues prefer heroes present in the most paths (then most lines);
+ * ties for remaining chip slots are filled at random (seeded per conversation).
+ * Hard cap: {@link COMMENTARY_SPEAKER_CHIP_LIMIT}, except a named path, which lists its own cast.
+ * @param {StoryCommentaryTheaterTarget | null} target
+ * @param {unknown} [pathName]
+ * @returns {string[]}
+ */
+export function speakersForCommentaryTheaterTarget(target, pathName = '') {
     if (!target?.conversation) return [];
     if (target.kind === 'chatter-line' && target.line?.hero) {
         return [String(target.line.hero).trim()].filter(Boolean);
@@ -740,6 +792,9 @@ export function speakersForCommentaryTheaterTarget(target) {
     const byId = new Map(allLines.map((line) => [line.id, line]));
 
     if (hasConversationVariationPaths(conversation)) {
+        const pinned = matchCommentaryPathByName(conversation.paths, pathName);
+        if (pinned) return speakersOnCommentaryPath(pinned, byId);
+        if (String(pathName || '').trim()) return [];
         /** @type {Map<string, { hero: string, pathCount: number, lineCount: number }>} */
         const stats = new Map();
         const bump = (raw, { path = false, line = false } = {}) => {

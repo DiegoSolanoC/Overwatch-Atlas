@@ -209,18 +209,30 @@ export function getCachedManifestHeroes() {
     return cachedManifestHeroes;
 }
 
+/**
+ * Theater speakers who are not roster heroes. Athena only — not a general NPC line system.
+ * She has a filter icon and no stage renders yet.
+ */
+export const THEATER_NPC_SPEAKERS = Object.freeze(['Athena']);
+
 export async function loadDialogueTheaterHeroes() {
     try {
         const manifest = await fetchJsonWithTimeout('src/data/platform/manifest.json');
         if (Array.isArray(manifest?.heroes)) {
-            cachedManifestHeroes = manifest.heroes.map((h) => String(h).trim()).filter(Boolean);
+            const heroes = manifest.heroes.map((h) => String(h).trim()).filter(Boolean);
+            for (const speaker of THEATER_NPC_SPEAKERS) {
+                if (!heroes.some((id) => id.toLowerCase() === speaker.toLowerCase())) {
+                    heroes.push(speaker);
+                }
+            }
+            cachedManifestHeroes = heroes;
             return cachedManifestHeroes;
         }
     } catch (err) {
         console.warn('Dialogue Theater: hero manifest load failed:', err);
     }
-    cachedManifestHeroes = [];
-    return [];
+    cachedManifestHeroes = [...THEATER_NPC_SPEAKERS];
+    return cachedManifestHeroes;
 }
 
 export function sceneImageUrl(filename) {
@@ -249,6 +261,9 @@ export function voicelineAudioUrl(filename) {
 export function heroFilterIconUrl(heroName) {
     const trimmed = String(heroName || '').trim();
     if (!trimmed) return '';
+    if (normalizeHeroKey(trimmed) === 'athena') {
+        return `src/assets/images/Filters/NPCs/${encodeURIComponent('Athena')}.png`;
+    }
     const filterKey = resolveManifestHeroId(trimmed, cachedManifestHeroes);
     // resolveManifestHeroId falls back to the raw string — ignore unresolved type-in
     // prefixes so Filters/Heroes/yo.png (etc.) does not 404 while editing.

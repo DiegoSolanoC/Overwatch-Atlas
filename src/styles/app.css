@@ -36,7 +36,7 @@
 @import url('features/story/hero.css?v=9');
 @import url('features/story/story-viewer.css?v=88');
 @import url('features/shared/hero-role-select.css?v=4');
-@import url('features/gallery/gallery-mode.css?v=137');
+@import url('features/gallery/gallery-mode.css?v=139');
 @import url('features/gallery/gallery-media-hub.css?v=7');
 @import url('features/dialogue-theater/dialogue-theater-list.css?v=39');
 @import url('features/dialogue-theater/dialogue-theater-stage.css?v=23');
@@ -53,7 +53,7 @@
 @import url('features/event-system/news-ticker.css?v=12');
 
 /* Event system panels */
-@import url('features/event-system/panels/event-slide.css?v=53');
+@import url('features/event-system/panels/event-slide.css?v=54');
 @import url('features/event-system/panels/filters.css?v=36');
 @import url('features/music/panels/music.css?v=58');
 @import url('features/event-system/panels/events-manage.css?v=31');

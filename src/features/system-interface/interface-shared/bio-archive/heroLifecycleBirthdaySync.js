@@ -11,16 +11,19 @@ import { writeBirthdayToArchiveRow } from './heroArchiveRowBirthday.js';
 
 const LIFECYCLE_SUFFIX_RE = / (is Born|is Made|Goes Online|was Made|Was Made)$/i;
 
-/** @type {Readonly<Record<string, string>>} */
+/**
+ * Bastion's story event only gives the year (unknown day).
+ * Jetpack Cat's story event has no date.
+ * Every other hero birthday comes from a lifecycle story event.
+ * @type {Readonly<Record<string, string>>}
+ */
 const MANUAL_CHIP_BIRTHDAYS = Object.freeze({
-    Orisa: '9 May 2078',
     Bastion: '2046',
-    Shion: HERO_BIRTHDAY_DATE_UNKNOWN_VALUE,
     'Jetpack Cat': HERO_BIRTHDAY_DATE_UNKNOWN_VALUE,
 });
 
-/** Timeline rows exist but canon date is not written yet — keep manual placeholder. */
-const SKIP_TIMELINE_CHIP_BIRTHDAYS = new Set(['Shion', 'Jetpack Cat']);
+/** These two stay on the manual dates above instead of a parsed story line. */
+const SKIP_TIMELINE_CHIP_BIRTHDAYS = new Set(['Bastion', 'Jetpack Cat']);
 
 /**
  * @param {unknown} raw

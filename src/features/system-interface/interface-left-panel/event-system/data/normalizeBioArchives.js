@@ -14,6 +14,7 @@ import { resolveNpcCategoryFromArchiveRow } from '../../../../data-workshop/arch
  *   - `lifetimeRange`: optional `{ startEvent?, endEvent? }` — when the entry existed on the story timeline.
  *   - `normalizeSatelliteArchiveEntry`: slim `{ name, description, ... }` shape used by every satellite entry.
  *     Heroes get `heroRole`/`heroSubRole`, factions get `factionType`.
+ *     Optional `chapters` (`{ id, title, body }[]`) are kept and are not derived from `description`.
  *
  * Output is filtered to drop fully-empty entries so the UI doesn't have to.
  */
@@ -134,6 +135,34 @@ export function normalizeBioArchiveConnections(raw) {
 }
 
 /**
+ * Intel chapters. Empty rows are dropped. Existing `description` text is left alone.
+ * @param {unknown} raw
+ * @returns {{ id: string, title: string, body: string }[] | null}
+ */
+export function normalizeArchiveChapters(raw) {
+    if (!raw || typeof raw !== 'object') return null;
+    const variants = raw.variants;
+    const source =
+        Array.isArray(variants) && variants.length > 0 && Array.isArray(variants[0]?.chapters)
+            ? variants[0].chapters
+            : raw.chapters;
+    if (!Array.isArray(source)) return null;
+    const chapters = [];
+    for (let i = 0; i < source.length; i += 1) {
+        const item = source[i];
+        if (!item || typeof item !== 'object') continue;
+        const title = String(item.title || '').trim();
+        const body = String(item.body != null ? item.body : item.text || '')
+            .replace(/\r\n/g, '\n')
+            .trim();
+        if (!title && !body) continue;
+        const id = String(item.id || '').trim() || `ch-${i + 1}`;
+        chapters.push({ id, title, body });
+    }
+    return chapters.length ? chapters : null;
+}
+
+/**
  * Non-story archives (Heroes / Factions / NPCs / Locations): title + description.
  * Heroes/Factions/NPCs additionally carry `relevantLocations` + `connections`.
  * Heroes get `heroRole` / `heroSubRole`; factions get `factionType`; NPCs get `npcCategory`.
@@ -197,5 +226,7 @@ export function normalizeSatelliteArchiveEntry(raw, archiveSource) {
     if (raw.connectionCanvas && typeof raw.connectionCanvas === 'object') {
         base.connectionCanvas = raw.connectionCanvas;
     }
+    const chapters = normalizeArchiveChapters(raw);
+    if (chapters) base.chapters = chapters;
     return base;
 }

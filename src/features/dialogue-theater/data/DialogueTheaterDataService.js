@@ -92,6 +92,8 @@ class DialogueTheaterDataService {
         this.isDirty = false;
         /** @type {Set<string>} */
         this.unsavedConversationIds = new Set();
+        /** Bumps when a row is edited again, so a slow save cannot clear a newer edit. */
+        this.unsavedEpoch = new Map();
         /** @type {Set<string>} */
         this.deletedConversationIds = new Set();
         /** @type {Record<string, unknown>} */
@@ -129,7 +131,13 @@ class DialogueTheaterDataService {
     markConversationUnsaved(id) {
         if (!id) return;
         this.unsavedConversationIds.add(id);
+        this.unsavedEpoch.set(id, (this.unsavedEpoch.get(id) || 0) + 1);
         this.isDirty = true;
+    }
+
+    /** @returns {string[]} */
+    getDirtyConversationIds() {
+        return [...this.unsavedConversationIds, ...this.deletedConversationIds];
     }
 
     clearUnsavedMarkers() {
@@ -653,10 +661,98 @@ class DialogueTheaterDataService {
     }
 
     /**
-     * @param {{ silent?: boolean, skipNormalize?: boolean }} [opts]
+     * Write only dirty rows. A full-corpus stringify of conversations.json
+     * (~7MB) on the main thread was hitching every entry save, commentary or not.
+     * @param {{ silent?: boolean }} [opts]
+     * @returns {Promise<void>}
+     */
+    saveDirtyPatch(opts = {}) {
+        const upserts = [];
+        /** @type {Map<string, number>} */
+        const epochs = new Map();
+        for (const id of this.unsavedConversationIds) {
+            const row = this.getConversationById(id);
+            if (!row) continue;
+            upserts.push(row);
+            epochs.set(id, this.unsavedEpoch.get(id) || 0);
+        }
+        const removeIds = [...this.deletedConversationIds];
+        if (!upserts.length && !removeIds.length) {
+            this.clearUnsavedMarkers();
+            return Promise.resolve();
+        }
+
+        try {
+            localStorage.removeItem(DIALOGUE_THEATER_LOCALSTORAGE_KEY);
+        } catch (_) { /* ignore */ }
+
+        if (!this.canPersistToRepo()) {
+            if (!opts.silent) {
+                updateStatus(
+                    `Could not write conversations.json (dev API unavailable). Use Export or run the local server.`,
+                    'warning',
+                );
+            }
+            return Promise.reject(new Error('dev API unavailable'));
+        }
+
+        const apiUrl =
+            typeof window.resolveDevApiUrl === 'function'
+                ? window.resolveDevApiUrl('api/dialogue-theater')
+                : '/api/dialogue-theater';
+        let body = '';
+        try {
+            body = JSON.stringify({ patch: true, upserts, removeIds });
+        } catch (err) {
+            console.warn('DialogueTheaterDataService: patch serialize failed:', err);
+            return Promise.reject(err);
+        }
+
+        return fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body,
+        })
+            .then((res) => {
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                for (const id of removeIds) this.deletedConversationIds.delete(id);
+                this.persistDeletedConversationIds();
+                for (const [id, epoch] of epochs) {
+                    if ((this.unsavedEpoch.get(id) || 0) === epoch) {
+                        this.unsavedConversationIds.delete(id);
+                    }
+                }
+                this.isDirty = this.unsavedConversationIds.size > 0 || this.deletedConversationIds.size > 0;
+                if (!opts.silent) {
+                    const n = upserts.length + removeIds.length;
+                    updateStatus(
+                        `Saved ${n} theater entr${n === 1 ? 'y' : 'ies'} to src/data`,
+                        'success',
+                    );
+                }
+            })
+            .catch((err) => {
+                console.warn('DialogueTheaterDataService: patch save failed:', err);
+                if (!opts.silent) {
+                    updateStatus(
+                        `Save failed — edits are still unsaved. Is the local server running? (${err?.message || err})`,
+                        'warning',
+                    );
+                }
+                throw err;
+            });
+    }
+
+    /**
+     * @param {{ silent?: boolean, skipNormalize?: boolean, patch?: boolean }} [opts]
      * @returns {Promise<void>}
      */
     save(opts = {}) {
+        // Both the entry Save and the mode Save persist dirty rows only.
+        if (opts.patch) {
+            return this.saveDirtyPatch(opts);
+        }
+
         // Rows are already normalized on updateConversation / import; skip a full
         // pass unless callers ask for it (toolbar Save still normalizes once).
         if (!opts.skipNormalize) {

@@ -31,10 +31,18 @@ function getMainBatchResponseLineId(conversation, path) {
     const pathLines = (path.lineIds || []).map((id) => byId.get(id)).filter(Boolean);
     if (pathLines.length === 0) return null;
 
-    const openHero = String(pathLines[0]?.hero || '').trim();
-    const closeHero = String(pathLines[pathLines.length - 1]?.hero || '').trim();
-    if (openHero === 'Lúcio' && pathLines.length === 3 && closeHero === 'Lúcio') {
-        return pathLines[1]?.id || null;
+    const heroes = pathLines.map((line) => String(line?.hero || '').trim());
+    const counts = new Map();
+    for (const hero of heroes) {
+        if (!hero) continue;
+        counts.set(hero, (counts.get(hero) || 0) + 1);
+    }
+    const singles = [...counts.entries()].filter(([, count]) => count === 1);
+    const repeated = [...counts.values()].filter((count) => count > 1);
+    if (repeated.length === 1 && singles.length === 1) {
+        const speaker = singles[0][0];
+        const line = pathLines.find((row) => String(row?.hero || '').trim() === speaker);
+        if (line?.id) return line.id;
     }
 
     return pathLines[1]?.id || pathLines[0]?.id || null;

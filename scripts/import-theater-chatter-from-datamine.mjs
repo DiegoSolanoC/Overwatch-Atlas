@@ -201,6 +201,40 @@ function preserveNonCoreLines(lines) {
 }
 
 /**
+ * Core lines are rebuilt from the extract. Reuse ids when the theater filename
+ * matches so story commentary lineIds keep pointing at the same take.
+ * @param {object[]} lines
+ * @returns {Map<string, string[]>}
+ */
+function reusableCoreIdPools(lines) {
+    const preservedIds = new Set(
+        preserveNonCoreLines(lines)
+            .map((line) => String(line?.id || '').trim())
+            .filter(Boolean),
+    );
+    /** @type {Map<string, string[]>} */
+    const pools = new Map();
+    for (const line of Array.isArray(lines) ? lines : []) {
+        const id = String(line?.id || '').trim();
+        const voice = String(line?.voice || '').trim().toLowerCase();
+        if (!id || !voice || preservedIds.has(id)) continue;
+        if (!pools.has(voice)) pools.set(voice, []);
+        pools.get(voice).push(id);
+    }
+    return pools;
+}
+
+/**
+ * @param {Map<string, string[]>} pools
+ * @param {string} voice
+ */
+function takeReusableId(pools, voice) {
+    const bucket = pools.get(String(voice || '').trim().toLowerCase());
+    if (bucket?.length) return bucket.shift();
+    return randomUUID();
+}
+
+/**
  * Dedupe key: prefer voice filename so Bastion beep variants stay distinct;
  * fall back to spoken text for wiki-specific overlays of the same line.
  * @param {object} line
@@ -312,6 +346,10 @@ async function rebuildHeroChatter(heroId, conversationsData) {
     }
 
     const prefix = voicePrefixForHero(heroId);
+    const chatterId = chatterIdForHero(heroId);
+    let row = (conversationsData.conversations || []).find((c) => c.id === chatterId);
+    const idPools = reusableCoreIdPools(Array.isArray(row?.lines) ? row.lines : []);
+    let reusedIds = 0;
     /** @type {object[]} */
     const coreLines = [];
     /** @type {Set<string>} */
@@ -329,10 +367,14 @@ async function rebuildHeroChatter(heroId, conversationsData) {
 
             const voice = atlasVoiceName(prefix, clip.label, clip.variantIndex);
             await copyTheaterVoice(voice, clip.source);
+            const priorId = idPools.get(voice.toLowerCase())?.length
+                ? takeReusableId(idPools, voice)
+                : '';
+            if (priorId) reusedIds += 1;
 
             /** @type {Record<string, unknown>} */
             const line = {
-                id: randomUUID(),
+                id: priorId || randomUUID(),
                 hero: heroId,
                 voice,
                 voicePrefix: '',
@@ -348,8 +390,6 @@ async function rebuildHeroChatter(heroId, conversationsData) {
         }
     }
 
-    const chatterId = chatterIdForHero(heroId);
-    let row = (conversationsData.conversations || []).find((c) => c.id === chatterId);
     if (!row) {
         row = {
             id: chatterId,
@@ -369,7 +409,7 @@ async function rebuildHeroChatter(heroId, conversationsData) {
     const nextLines = mergeCoreWithPreserved(coreLines, preserved);
 
     console.log(
-        `\n[${heroId}] extract=${extractName} core=${coreLines.length} preserved=${preserved.length} (${before} → ${nextLines.length})`,
+        `\n[${heroId}] extract=${extractName} core=${coreLines.length} preserved=${preserved.length} reusedIds=${reusedIds} (${before} → ${nextLines.length})`,
     );
     const top = [...byDisclaimer.entries()].sort((a, b) => b[1] - a[1]).slice(0, 8);
     for (const [k, v] of top) console.log(`  ${v}\t${k}`);

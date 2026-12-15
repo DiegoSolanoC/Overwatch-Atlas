@@ -6,7 +6,7 @@
  *
  * Key dispatch order in `onKeyDown`:
  *   1. Escape / Q -> stacked dismiss (still works while focus is inside our
- *      panels for Escape).
+ *      panels for Escape). If nothing else closes, the same keys press Intel Back.
  *   2. If typing in a regular text field, bail out — let the field have the key.
  *   3. Single-letter toggles (E eras, H hero roster / H image, I info, X, F filters, G, V, T, C, M, R, Z).
  *   4. Enter -> zoom reset (unless a button/link has focus).
@@ -272,7 +272,12 @@ function onKeyDown(e) {
         if (isTypingContext(target)) {
             if (key !== 'Escape' || !escapeOkWhileTypingInTarget(target)) return;
         }
-        if (closeAllOverlayLayers()) consumeEvent(e);
+        if (closeAllOverlayLayers()) {
+            consumeEvent(e);
+            return;
+        }
+        /* Intel entity view: Back shares the exit hotkey. Disabled on the select screen. */
+        if (clickIfEnabled('intelDockBackBtn')) consumeEvent(e);
         return;
     }
 

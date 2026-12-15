@@ -7,7 +7,7 @@ import { summarizeDialogueLine, resolveSelectedPathId } from '../data/dialogueTh
 import { normalizeHeroKey } from '../data/theaterVoicelineParsing.js';
 import { shouldUseTieredPathPicker } from './beforeTheCrisisPathConfig.js';
 import { shouldUsePeriodicTablePathPicker } from './periodicTablePathConfig.js';
-import { conversationUsesHeroPathLabels } from './dialogueTheaterHeroPathLabels.js';
+import { conversationUsesHeroPathLabels, isPureHeroPathLabel } from './dialogueTheaterHeroPathLabels.js';
 
 /** @typedef {{ id: string, label: string, lineIds: string[] }} DialoguePath */
 /** @typedef {{ id: string, hero?: string, subtitles?: string }} DialogueLine */
@@ -65,16 +65,31 @@ function parseHeroFromPathLabel(label) {
 }
 
 /**
- * @param {DialoguePath} path
- * @param {import('../data/DialogueTheaterDataService.js').DialogueConversation} conversation
+ * Bookend paths (Lúcio asks, hero answers, Lúcio closes) stay on the hero who speaks once,
+ * even when a save reorders the answer after the closer.
+ * @param {DialogueLine[]} pathLines
  * @returns {string}
  */
+function loneSpeakerAmongRepeated(pathLines) {
+    const heroes = pathLines.map((line) => String(line?.hero || '').trim()).filter(Boolean);
+    if (heroes.length < 3) return '';
+    /** @type {Map<string, number>} */
+    const counts = new Map();
+    for (const hero of heroes) counts.set(hero, (counts.get(hero) || 0) + 1);
+    const repeated = [...counts.values()].filter((count) => count > 1);
+    const singles = [...counts.entries()].filter(([, count]) => count === 1);
+    if (repeated.length !== 1 || singles.length !== 1) return '';
+    return singles[0][0];
+}
+
 function getPathChipHero(path, conversation) {
     const labelHero = parseHeroFromPathLabel(path.label);
     const lines = Array.isArray(conversation?.lines) ? conversation.lines : [];
     const byId = new Map(lines.map((line) => [line.id, line]));
     const pathLines = (path.lineIds || []).map((id) => byId.get(id)).filter(Boolean);
     if (pathLines.length === 0) return labelHero;
+    const loneSpeaker = loneSpeakerAmongRepeated(pathLines);
+    if (loneSpeaker) return loneSpeaker;
 
     if (pathLines.length === 2) {
         const opener = String(pathLines[0]?.hero || '').trim();
@@ -121,6 +136,8 @@ function getPathVariantLabel(path, conversation) {
     const label = String(path.label || '').trim();
     const sep = label.indexOf(' — ');
     if (sep >= 0) return label.slice(sep + 3).trim();
+    // A custom name (Strength and Glory) is the button. A bare hero name falls through to the line.
+    if (label && !isPureHeroPathLabel(label)) return label;
 
     const lines = Array.isArray(conversation?.lines) ? conversation.lines : [];
     const byId = new Map(lines.map((line) => [line.id, line]));

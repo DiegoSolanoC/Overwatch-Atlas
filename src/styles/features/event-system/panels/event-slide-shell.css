@@ -657,6 +657,11 @@ body.color-palette-gray .event-slide-inline-editor__section {
     display: none;
 }
 
+.event-slide-inline-editor__commentary-row:not(.event-slide-inline-editor__commentary-row--multipath)
+    .event-slide-inline-editor__commentary-path {
+    display: none;
+}
+
 .event-slide-inline-editor__source-links {
     display: flex;
     flex-direction: column;
