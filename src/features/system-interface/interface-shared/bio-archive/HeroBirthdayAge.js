@@ -45,8 +45,8 @@ export const HERO_BIRTHDAY_MONTH_NAMES = [
     'December'
 ];
 
-/** November 1st, 2080 (UTC). */
-export const HERO_AGE_REFERENCE_DATE_UTC = new Date(Date.UTC(2080, 10, 1));
+/** December 25th, 2080 (UTC). */
+export const HERO_AGE_REFERENCE_DATE_UTC = new Date(Date.UTC(2080, 11, 25));
 
 /** Stored when activation/birth year or day is not yet known. */
 export const HERO_BIRTHDAY_DATE_UNKNOWN_VALUE = 'date unknown';

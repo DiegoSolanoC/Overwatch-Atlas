@@ -3446,6 +3446,11 @@
       "name": "Rigby",
       "description": "",
       "npcCategory": "Civilians"
+    },
+    {
+      "name": "Mansour",
+      "description": "",
+      "npcCategory": "Influential Players"
     }
   ]
 }

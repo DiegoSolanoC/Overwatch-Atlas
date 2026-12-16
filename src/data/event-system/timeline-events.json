@@ -1173,6 +1173,10 @@
           "name": "Favorite Animals",
           "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
           "pathName": "Ashe"
+        },
+        {
+          "name": "One of a Kind",
+          "theaterId": "dc2e5d82-dae9-42c1-96f1-931627448a00"
         }
       ]
     },
@@ -2000,8 +2004,8 @@
       "yearEnd": null,
       "commentary": [
         {
-          "name": "Twins",
-          "theaterId": "ad676d5d-d4f6-4022-9e5b-b142a0d4c3c0"
+          "name": "Elaine's Design",
+          "theaterId": "f2b83609-4275-44aa-91b6-70539fb2d46c"
         },
         {
           "name": "Ask to Change",
@@ -2319,6 +2323,10 @@
           "name": "Favorite Animals",
           "theaterId": "8974246a-ee27-4a5b-a5ec-132a459895a3",
           "pathName": "Zenyatta"
+        },
+        {
+          "name": "Old Function",
+          "theaterId": "cd9789b8-fb35-4380-854e-541fee239e11"
         }
       ]
     },
@@ -5597,6 +5605,10 @@
         {
           "name": "Skincare Line",
           "theaterId": "fdd5bddf-6b82-474c-b189-b55ff109bd78"
+        },
+        {
+          "name": "Free to Live",
+          "theaterId": "dc9593ce-613c-4ad8-b66c-e27b9b836aa5"
         }
       ]
     },
@@ -6597,6 +6609,14 @@
         {
           "name": "Quieter Times",
           "theaterId": "2eb6c544-b6af-4c97-9982-575f934817ec"
+        },
+        {
+          "name": "Watching you",
+          "theaterId": "23c49e77-cf33-42ef-bda6-e65650b39f60"
+        },
+        {
+          "name": "Lost Count",
+          "theaterId": "51187b1a-6c59-44e8-88e2-5cc3ac71fa2e"
         }
       ]
     },
@@ -6888,8 +6908,8 @@
       ],
       "commentary": [
         {
-          "name": "Magical Healing",
-          "theaterId": "6fb1a4c9-db00-43e6-b819-2808d4baa240"
+          "name": "Greater Unifier",
+          "theaterId": "cbefaf17-7d5a-4af8-9281-efe1a47a0243"
         },
         {
           "name": "Lifeweaver · Shambali Monastery — Nepal is mistakenly not included and awaits a fix. — The home of the Iris. So inspiring to be in the presence of a force that defines the limits of our understanding.",
@@ -6902,6 +6922,10 @@
           "label": "Faith",
           "theaterId": "chatter-moira",
           "lineId": "7f130b62-0124-4116-8073-fea5a2253f46"
+        },
+        {
+          "name": "Magical Healing",
+          "theaterId": "6fb1a4c9-db00-43e6-b819-2808d4baa240"
         }
       ]
     },
@@ -8580,6 +8604,10 @@
         {
           "name": "Mars Rocks",
           "theaterId": "aba32b73-1ff0-48bb-9f92-c84298a5f365"
+        },
+        {
+          "name": "Favorite Phrases",
+          "theaterId": "8b2d1f3e-5c70-4b22-ad44-2e9f601b3c75"
         }
       ]
     },
@@ -9582,9 +9610,22 @@
       ],
       "yearStart": 2064,
       "commentary": [
-        "Captivating",
-        "At my Induction",
-        "Gérard spoke of you"
+        {
+          "name": "Captivating",
+          "theaterId": "3bfd6261-573a-4c17-b120-c486b5765833"
+        },
+        {
+          "name": "At my Induction",
+          "theaterId": "ac2f490a-5994-4ed8-b3fa-3337b42cb0c7"
+        },
+        {
+          "name": "Gérard spoke of you",
+          "theaterId": "b802395a-0717-4347-b650-412b11ae2696"
+        },
+        {
+          "name": "Luna's Performances",
+          "theaterId": "7655356e-9a52-46c9-a1bc-258a3d85f1eb"
+        }
       ]
     },
     {
@@ -9688,6 +9729,10 @@
         {
           "name": "Good with Cards",
           "theaterId": "aeb81498-dea9-44fe-b4b0-1e872e75cc2a"
+        },
+        {
+          "name": "Making Headlines",
+          "theaterId": "b54fd9d1-6d28-40d6-a4cc-5a297d7ee08a"
         }
       ]
     },
@@ -9980,9 +10025,22 @@
         }
       ],
       "commentary": [
-        "Kicking off a party",
-        "Strenght in Struggle",
-        "Changed much"
+        {
+          "name": "Kicking off a party",
+          "theaterId": "45da2c86-9cc6-48c8-8042-f8ed5572902a"
+        },
+        {
+          "name": "Strenght in Struggle",
+          "theaterId": "1712174e-206d-4593-84be-c72e6a8675b0"
+        },
+        {
+          "name": "Changed much",
+          "theaterId": "e133764e-b5c0-4583-89c0-77e998610d1c"
+        },
+        {
+          "name": "Birthday Party",
+          "theaterId": "8162e78e-b6e1-48b3-a986-3745f8e53414"
+        }
       ]
     },
     {
@@ -10844,8 +10902,8 @@
       ],
       "commentary": [
         {
-          "name": "Expected of a Child",
-          "theaterId": "cca1ff02-a885-4e89-a1f3-92e4eb2096c8"
+          "name": "Blasphemous",
+          "theaterId": "b7e80130-30a3-4640-84de-fbccad301063"
         },
         {
           "name": "Turned In by Family",
@@ -10858,6 +10916,10 @@
         {
           "name": "Body Counts",
           "theaterId": "9b9936f8-9bc5-41a1-987e-21829b09ad4d"
+        },
+        {
+          "name": "Expected of a Child",
+          "theaterId": "cca1ff02-a885-4e89-a1f3-92e4eb2096c8"
         }
       ]
     },
@@ -11886,6 +11948,10 @@
         {
           "name": "Rough on Ears",
           "theaterId": "d6eb9f68-4910-4c12-b28a-4fd99db895e4"
+        },
+        {
+          "name": "Cryptographs",
+          "theaterId": "0fc6fc73-45b7-47d9-9ad9-771b373b0ab8"
         }
       ]
     },
@@ -15588,6 +15654,10 @@
         {
           "name": "Frankie and Bez",
           "theaterId": "8bc41ec0-e352-416b-8b21-8ccc04da2602"
+        },
+        {
+          "name": "Rap Sheet",
+          "theaterId": "ab64ccdb-b146-4e6e-a390-eacad4070044"
         }
       ]
     },
@@ -16486,6 +16556,10 @@
         {
           "name": "Gimmicky",
           "theaterId": "7eff5b2a-8883-4baa-b472-930161d39788"
+        },
+        {
+          "name": "Sticking Noses",
+          "theaterId": "90ee21ef-1d7f-48b3-9611-273db3b7bcd5"
         }
       ]
     },
@@ -21561,6 +21635,12 @@
           "text": "New Blood 3",
           "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt696432fe3af2dc73/61d8981ede959148b4b2eac0/OW_2.3_EN_FINAL.pdf"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Favorite Traitors",
+          "theaterId": "241c5243-6b56-4d2e-94e2-adc38d7231a9"
+        }
       ]
     },
     {
@@ -21679,6 +21759,14 @@
         {
           "name": "Feeling Remorse",
           "theaterId": "3b781d57-8854-49a1-a2f7-c1608d3828be"
+        },
+        {
+          "name": "Inner Conflict",
+          "theaterId": "26d6cadd-cae9-46d4-98cd-38c687e73528"
+        },
+        {
+          "name": "Anyone Suspicious",
+          "theaterId": "a42d7d0e-e187-4b3d-bed6-82d6c763157a"
         }
       ]
     },
@@ -21956,7 +22044,7 @@
       "name": "Luck of the Draw",
       "locationType": "earth",
       "cityDisplayName": "Las Vegas, United States",
-      "description": "Ashe was visiting the Spectacle Resort Casino in Las Vegas for a business meeting with the Jackpot gang, a local group seeking to buy some stolen Arbalest weapons, but Ashe didn't care much for them and got impatient as they walked her in circles. Things had not gone well for the gang ever since their encounter with Cassidy, and now with Overwatch reportedly being back, most of their clients got scared and froze their shipments out of nowhere. Before Ashe could leave the place, an explosion rocked the casino. Null Sector had arrived and was attacking civilians running away on the Vegas Strip, forcing the gang to retreat back into the Casino alongside some civilians and the Jackpots, where they barricaded as best as they could.They remained trapped for more than a day, with the communication systems down preventing them from calling Bez and Frankie for backup. \n\n\nLater, a couple of humans came in requesting help for an incapacitated Omnic wearing a device on her head implanted by the Null Sector, but when the Jackpots tried to remove it they ended up killing the Omnic. Tension broke between the survivors, especially B.O.B. and Bars, seeing an Omnic die at the hands of a careless human. When the Jackpots pointed out Null Sector only targeted Omnic's, and they could use them as bait, it angered Ashe in a confrontation that knocked down one of the Jackpots.After the fight, the remaining survivors fell in line with Deadlock, who planned to reach the casino roof and use the touring ships to escape the city. As they were preparing the first evacuation, a Null Sector drone spotted them. Ashe stayed behind dealing with the robots but B.O.B refused to go without her in spite of being a target. \n\n\nThey fought the horde until they ran out of bullets, but before B.O.B could be subjugated, Bars managed to shoot them down from the air, giving the pair an opening to take the second ship even after it got damaged. With everyone evacuated, they retreated to Deadlock Gorge, with Ashe chastising B.O.B for being so reckless, while reassuring him they would remain partners until the end, and that no matter how much they tried, she would never let Null Sector get their hands on him.",
+      "description": "Ashe was visiting the Spectacle Resort Casino in Las Vegas for a business meeting with the Jackpot gang, a local group seeking to buy some stolen Arbalest weapons, but Ashe didn't care much for them and got impatient as they walked her in circles. Things had not gone well for the gang ever since their encounter with Cassidy, and now with Overwatch reportedly being back, most of their clients got scared and froze their shipments out of nowhere. Before Ashe could leave the place, an explosion rocked the casino. Null Sector had arrived and was attacking civilians running away on the Vegas Strip, forcing the gang to retreat back into the Casino alongside some civilians and the Jackpots, where they barricaded as best as they could.They remained trapped for more than a day, with the communication systems down preventing them from calling Bez and Frankie for backup. \n\nLater, a couple of humans came in requesting help for an incapacitated Omnic wearing a device on her head implanted by the Null Sector, but when the Jackpots tried to remove it they ended up killing the Omnic. Tension broke between the survivors, especially B.O.B. and Bars, seeing an Omnic die at the hands of a careless human. When the Jackpots pointed out Null Sector only targeted Omnic's, and they could use them as bait, it angered Ashe in a confrontation that knocked down one of the Jackpots.After the fight, the remaining survivors fell in line with Deadlock, who planned to reach the casino roof and use the touring ships to escape the city. As they were preparing the first evacuation, a Null Sector drone spotted them. Ashe stayed behind dealing with the robots but B.O.B refused to go without her in spite of being a target. \n\nThey fought the horde until they ran out of bullets, but before B.O.B could be subjugated, Bars managed to shoot them down from the air, giving the pair an opening to take the second ship even after it got damaged. With everyone evacuated, they retreated to Deadlock Gorge, with Ashe chastising B.O.B for being so reckless, while reassuring him they would remain partners until the end, and that no matter how much they tried, she would never let Null Sector get their hands on him.",
       "image": "",
       "lat": 36.1674263,
       "lon": -115.1484131,
@@ -22023,6 +22111,10 @@
         {
           "name": "Through thick and Thin",
           "theaterId": "804d05e1-9d53-4d8e-8154-2be64ba92373"
+        },
+        {
+          "name": "Promise of the Future",
+          "theaterId": "a2f74ad9-70a1-4ffd-ba2a-6f9998a3682d"
         }
       ]
     },
@@ -22602,6 +22694,10 @@
         {
           "name": "Junies",
           "theaterId": "2da40d4d-e8e2-4511-8cc0-7f54a88e9004"
+        },
+        {
+          "name": "Not wanted",
+          "theaterId": "1db7a7a1-2ce0-46a7-b7e1-d9f11109f459"
         }
       ]
     },
@@ -26548,6 +26644,10 @@
         {
           "name": "Switching Sides",
           "theaterId": "d1c2c606-e011-4f9b-86d4-c9d1751bdee8"
+        },
+        {
+          "name": "Never too Late",
+          "theaterId": "af800fa7-d7e6-4bd0-9c0f-1e6dedaa692f"
         }
       ]
     },
@@ -26724,6 +26824,10 @@
         {
           "name": "Kingdom of wreckage",
           "theaterId": "81fe664a-af5e-4aa0-8da5-2e0f015bf18b"
+        },
+        {
+          "name": "Best Tyrant",
+          "theaterId": "8fc82d2c-689a-4336-9849-79e85ef8a8f1"
         }
       ]
     },
@@ -27425,7 +27529,7 @@
     },
     {
       "name": "Ambush",
-      "description": "No description available.",
+      "description": "At the worst time possible, the Hashimoto elders called Shion for an emergency meeting, not aware that the Yokai were running around the stronghold. The frustration at their incompetence barely touched Shion, as her mind was too focused on Mizuki's betrayal, and she just wanted the meeting to be over so she could chase him, burning down the city if that's what it took to make him come out.\n\nOnce in the conference room, the Elders walked around their points, trying to guide and direct Shion towards their opinion without stroking the fires of her rage too much, a song and dance they knew all too well from years of complaints about her indulgences. The deal with Talon had fallen through due to Overwatch's interference, and Vendetta was pulling her troops out of Tokyo as they spoke. It would be hard for the Hashimoto to protect their gains without backup, and the Elders worried about retribution by the usurper wolf.\n\nHowever, any argument they gave was met with a threat, as Shion was more than willing to kill any of them on the spot and fill their seats with someone quieter. Shion was the one leading the charge against Overwatch while the rest of the elders just sat around, and she ensured the most important part of the shipment got delivered. What's more, the contracted cargo was only a fraction of the mass-produced Anima, and the Hashimoto kept the rest. With their empowered forces and crushed opposition, they would be able to keep control over Tokyo and face anyone who dared confront them, be it Overwatch, Talon or the Yokai.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -27438,30 +27542,41 @@
         {
           "locationName": "Akihabara, Japan",
           "country": "Japan",
-          "reasoning": "",
+          "reasoning": "Thw Hashimoto Confront Shion over Talon's deal",
           "lat": 35.6768601,
           "lon": 139.7638947
         }
       ],
-      "headlines": [],
-      "sources": [],
+      "headlines": [
+        "Talon Troops retreat from Tokyo after Overwatch's response"
+      ],
+      "sources": [
+        {
+          "text": "Ambush",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt1f045c78ab440de9/6a45646e970e6f7b7eb75d8a/Ha$H_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt1f045c78ab440de9/6a45646e970e6f7b7eb75d8a/Ha$H_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=VPxX7W5Dj_0"
+          ]
+        }
+      ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Shion,",
-          "reasoning": ""
+          "reasoning": "Confronts the Elders over their incompetence"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Hashimoto Clan,",
-          "reasoning": ""
+          "reasoning": "Retains control of Tokyo thanks to their Anima weapons"
         },
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Abandons Japan following the broken deal"
         }
       ],
       "commentary": [
@@ -28090,6 +28205,14 @@
         {
           "name": "Welcome Resistance",
           "theaterId": "6a3e99bd-19b7-4292-81b9-c89ebc8f1e09"
+        },
+        {
+          "name": "Fireworks Display",
+          "theaterId": "eec94c50-2023-4c16-abad-f2165a19a129"
+        },
+        {
+          "name": "Not in front of Tokki",
+          "theaterId": "55e27615-9a1d-48f6-b70d-33dc72e98a2a"
         }
       ]
     },
@@ -28610,6 +28733,14 @@
         {
           "name": "Swimming Lessons",
           "theaterId": "31bcb7a2-7799-46e5-b588-0182ae82ef66"
+        },
+        {
+          "name": "Her Feelings First",
+          "theaterId": "2aa52531-9622-487e-ae09-9847bf69e005"
+        },
+        {
+          "name": "Another Date",
+          "theaterId": "703db8aa-2393-49c2-97a1-126fce6ee8f8"
         }
       ]
     },
@@ -28724,6 +28855,14 @@
         {
           "name": "Asking Around",
           "theaterId": "f172c15b-ad9d-40a2-8640-d2f461def162"
+        },
+        {
+          "name": "Back to Gibraltar",
+          "theaterId": "5f81b0d3-749d-4ff6-b791-85c35bf77b74"
+        },
+        {
+          "name": "Thank you Echo",
+          "theaterId": "6c973886-95af-49d9-90f2-b70cc4b626ca"
         }
       ]
     },
@@ -28811,6 +28950,14 @@
         {
           "name": "Can not Hold Together",
           "theaterId": "6eb27b78-ae6e-4fd4-bb25-d8b4b4ce27b0"
+        },
+        {
+          "name": "Beyond the Unseen",
+          "theaterId": "4d7e2b09-654c-4986-97a3-03989715a2a1"
+        },
+        {
+          "name": "Back to Bounty Hunting",
+          "theaterId": "fb04255a-48c1-4188-98ba-6b0213bc66b9"
         }
       ]
     },
@@ -29079,7 +29226,14 @@
         }
       ],
       "commentary": [
-        "Helping in Rome"
+        {
+          "name": "Helping in Rome",
+          "theaterId": "ec641988-e649-405e-b828-af34d4f074d7"
+        },
+        {
+          "name": "Should have been Stronger",
+          "theaterId": "a3c9471a-5386-45bb-a2c7-8164a0c3e57d"
+        }
       ]
     },
     {
@@ -29159,6 +29313,10 @@
         {
           "name": "Contemptible farce",
           "theaterId": "6371a584-2754-4b52-983e-37fc23155f97"
+        },
+        {
+          "name": "Helpful cat",
+          "theaterId": "8aec8d96-7d86-4a03-b978-e45eeb8aabcc"
         }
       ]
     },
@@ -29260,6 +29418,18 @@
         {
           "name": "Letting Doomfist free",
           "theaterId": "755813ed-8478-4543-a69a-ca7ff7bd1a9b"
+        },
+        {
+          "name": "Cut Sojourn slack",
+          "theaterId": "9e94051d-e1c5-40a1-bd1d-623ab7656652"
+        },
+        {
+          "name": "Touched",
+          "theaterId": "1686606a-d9df-4287-88a3-548b05530c16"
+        },
+        {
+          "name": "New Battle Ahead",
+          "theaterId": "9de9ceee-f808-4682-ad00-b09ce5158ec0"
         }
       ]
     },
@@ -29451,6 +29621,58 @@
         {
           "name": "Equal Partnership",
           "theaterId": "5ba5766d-c7f3-4afc-96f6-869232937690"
+        },
+        {
+          "name": "Crucible",
+          "theaterId": "6fa849d6-2a8f-46ea-b3b6-f899deccbdb7"
+        },
+        {
+          "name": "No Hard Feelings",
+          "theaterId": "c0d975a8-05a9-48ee-9103-ce150ef3230a"
+        },
+        {
+          "name": "Grand Ambitions",
+          "theaterId": "ee92ce7f-cf4a-47d8-b206-89b6082899dd"
+        },
+        {
+          "name": "Nowhere is Safe",
+          "theaterId": "43882feb-ce90-43e5-9012-9c75d9d6b07f"
+        },
+        {
+          "name": "Not Lab Rats",
+          "theaterId": "3d0439ae-579c-4321-a73e-12becd413403"
+        },
+        {
+          "name": "Quieter Universe",
+          "theaterId": "1b0fcb2a-a595-49ef-8073-422207d7c8e2"
+        },
+        {
+          "name": "Old Steps",
+          "theaterId": "39223ee1-7175-4932-9f4c-160855994763"
+        },
+        {
+          "name": "Mocking Monk",
+          "theaterId": "51af71fe-abc5-4abd-aca9-cbd6f9075c22"
+        },
+        {
+          "name": "Interesting Life",
+          "theaterId": "15834e7a-bb43-4f5a-8663-1fc78a45a80f"
+        },
+        {
+          "name": "Missed me",
+          "theaterId": "92e77794-d27f-4546-bad4-db161e683f6d"
+        },
+        {
+          "name": "Made to kill",
+          "theaterId": "bd59a064-ade6-4d17-8021-dca2b14b62f6"
+        },
+        {
+          "name": "Very Independent",
+          "theaterId": "5f68abed-11f9-4a93-9a46-6fb1c6852d5e"
+        },
+        {
+          "name": "Further Procedures",
+          "theaterId": "c5eb693c-75a8-47dd-84e9-a386c2e5079f"
         }
       ]
     },
@@ -29537,6 +29759,38 @@
         {
           "name": "Shore Leave",
           "theaterId": "d97e6046-a7df-40d7-a3dc-dab7a4ac64b0"
+        },
+        {
+          "name": "No Rush",
+          "theaterId": "ab7f132a-1478-43ea-86ea-8cbdf492d0dd"
+        },
+        {
+          "name": "Working with Helix",
+          "theaterId": "17377af7-a396-4705-9a1d-437f53579cce"
+        },
+        {
+          "name": "Really Back",
+          "theaterId": "74bfb0ec-aaf1-40cd-9386-b3c8de2be69b"
+        },
+        {
+          "name": "Back up and Running",
+          "theaterId": "f4017086-c76b-4c18-9a91-162bad45fd03"
+        },
+        {
+          "name": "Stopping Criminals",
+          "theaterId": "857a958f-4e25-4104-bcdb-e3f4756590a0"
+        },
+        {
+          "name": "It will sink in",
+          "theaterId": "12cb300c-1370-4f5c-8b10-c6c1460c2b08"
+        },
+        {
+          "name": "Fine Craftsmanship",
+          "theaterId": "9faef9f1-be96-4432-a741-7d081dc3b41b"
+        },
+        {
+          "name": "Taking a Break",
+          "theaterId": "47fe6870-8b74-49ec-ad4f-57444e2602b0"
         }
       ]
     },
@@ -29616,6 +29870,152 @@
           "locationName": "",
           "country": "Maximillien,",
           "reasoning": ""
+        }
+      ]
+    },
+    {
+      "name": "Reformation",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 39.8963997,
+      "lon": -4.4974366,
+      "image": "",
+      "cityDisplayName": "Iberian Peninsula, Spain",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Sierra, Pharah,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Torbjörn,",
+          "reasoning": ""
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Helix Securities, Overwatch,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Ironclad Guild,",
+          "reasoning": ""
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Efi,",
+          "reasoning": ""
+        }
+      ],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Iberian Peninsula, Spain",
+          "country": "Spain,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "Watchpoint: Gibraltar",
+          "country": "Gibraltar",
+          "reasoning": "",
+          "lat": 36.1407517,
+          "lon": -5.345374
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "The Leap",
+          "url": "https://www.youtube.com/watch?v=_p_cy8OYXcc",
+          "urls": [
+            "https://www.youtube.com/watch?v=_p_cy8OYXcc",
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt51a3a79c41f35cce/6b1c875ef4b51a5e28ea9bb5/OW_Holiday_EN_FNL.pdf"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "The Leap",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 36.1407517,
+      "lon": -5.345374,
+      "image": "",
+      "cityDisplayName": "Watchpoint: Gibraltar",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Tracer,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "Overwatch",
+          "country": "Sojourn, Cassidy, Reinhardt, Ana, Bastion, Brigitte, Winston, Lúcio,  Echo, Juno, Anran, Wuyang, Jetpack Cat, Mizuki, Baptiste, Mei, Zarya, Mercy, Sierra, Orisa",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Genji,",
+          "reasoning": ""
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Overwatch,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "M.E.K.A Squad,",
+          "reasoning": ""
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Emily,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Efi, Athena,",
+          "reasoning": ""
+        },
+        {
+          "locationName": "",
+          "country": "Benicio, Sam,",
+          "reasoning": ""
+        }
+      ],
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Watchpoint: Gibraltar",
+          "country": "Gibraltar",
+          "reasoning": "",
+          "lat": 36.1407517,
+          "lon": -5.345374
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "The Leap",
+          "url": "https://www.youtube.com/watch?v=_p_cy8OYXcc",
+          "urls": [
+            "https://www.youtube.com/watch?v=_p_cy8OYXcc",
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt51a3a79c41f35cce/6b1c875ef4b51a5e28ea9bb5/OW_Holiday_EN_FNL.pdf"
+          ]
         }
       ]
     }
