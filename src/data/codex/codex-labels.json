@@ -15259,6 +15259,39 @@
       "y": 5142.724296452108,
       "scale": 3,
       "bgColor": null
+    },
+    {
+      "id": "cn-1797780775339-hor277si",
+      "kind": "npc",
+      "npcName": "Mansour",
+      "x": 8850.758980240285,
+      "y": 6542.968980240285,
+      "scale": 1.5,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1797780937074-4jy3r1f6",
+      "kind": "junction",
+      "x": 8729.43351575456,
+      "y": 6518.52,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1797780941828-j7x3xr67",
+      "kind": "junction",
+      "x": 8402.935,
+      "y": 6518.52,
+      "scale": 3,
+      "bgColor": null
+    },
+    {
+      "id": "cn-1797781210593-brkxgu8d",
+      "kind": "junction",
+      "x": 9129.500318866147,
+      "y": 6821.708846067741,
+      "scale": 3,
+      "bgColor": null
     }
   ],
   "edges": [
@@ -24345,6 +24378,26 @@
     {
       "fromId": "cn-1796511322090-wuqpv0ax",
       "toId": "cn-1796479810120-1i9pyoks"
+    },
+    {
+      "fromId": "cn-1776188753741-063ofkct",
+      "toId": "cn-1797781210593-brkxgu8d"
+    },
+    {
+      "fromId": "cn-1797781210593-brkxgu8d",
+      "toId": "cn-1797780775339-hor277si"
+    },
+    {
+      "fromId": "cn-1797780937074-4jy3r1f6",
+      "toId": "cn-1797780775339-hor277si"
+    },
+    {
+      "fromId": "cn-1776188391402-t41oq8ia",
+      "toId": "cn-1797780941828-j7x3xr67"
+    },
+    {
+      "fromId": "cn-1797780941828-j7x3xr67",
+      "toId": "cn-1797780937074-4jy3r1f6"
     }
   ],
   "connections": [

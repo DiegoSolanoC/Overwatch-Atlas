@@ -49,18 +49,53 @@
     gap: 10px;
 }
 
+.codex-toolbar__row--overlays {
+    width: 100%;
+    flex-wrap: nowrap;
+}
+
+.codex-toolbar__overlay-btn {
+    flex: 1;
+    min-width: 0;
+    font-family: var(--font-control-bold, var(--font-default));
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid rgba(var(--accent-primary-rgb, 33, 150, 243), 0.55);
+    background: rgba(var(--accent-primary-rgb, 33, 150, 243), 0.28);
+    color: rgba(255, 255, 255, 0.98);
+    cursor: pointer;
+    transform: skewX(var(--codex-tb-chip-skew));
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.codex-toolbar__overlay-btn:hover {
+    background: rgba(var(--accent-primary-rgb, 33, 150, 243), 0.4);
+    border-color: rgba(var(--accent-primary-rgb, 33, 150, 243), 0.7);
+}
+
+.codex-toolbar__overlay-btn.toggle-off {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.72);
+    box-shadow: none;
+    opacity: 0.7;
+}
+
+.codex-toolbar__overlay-btn.toggle-off:hover {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(var(--accent-primary-rgb, 33, 150, 243), 0.45);
+    opacity: 0.9;
+}
+
 .codex-toolbar__hint {
     font-size: 15px;
     font-weight: 700;
     color: rgba(255, 200, 120, 0.92);
     letter-spacing: 0.02em;
-}
-
-.codex-toolbar__network-hint {
-    font-size: 14px;
-    line-height: 1.45;
-    color: rgba(255, 255, 255, 0.62);
-    padding: 0 2px;
 }
 
 .codex-toolbar__row--selection-preview {
@@ -78,7 +113,7 @@
     align-items: flex-end;
     justify-content: center;
     gap: 8px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     width: 100%;
 }
 
@@ -135,6 +170,33 @@
     object-position: center center;
     display: block;
     pointer-events: none;
+}
+
+.codex-toolbar__connect-pair {
+    flex-shrink: 0;
+    min-width: 52px;
+    height: 40px;
+    margin-bottom: 8px;
+    padding: 0 8px;
+    border-radius: 8px;
+    border: 1px solid rgba(100, 200, 255, 0.5);
+    background: rgba(30, 50, 80, 0.65);
+    color: rgba(200, 235, 255, 0.95);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: 0.02em;
+    cursor: pointer;
+}
+
+.codex-toolbar__connect-pair:hover:not(:disabled) {
+    background: rgba(45, 75, 115, 0.85);
+    border-color: rgba(140, 210, 255, 0.65);
+}
+
+.codex-toolbar__connect-pair:disabled {
+    opacity: 0.35;
+    cursor: default;
 }
 
 .codex-toolbar__edge-reverse {

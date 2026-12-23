@@ -380,34 +380,6 @@ export function initCodexCanvas(rootElement) {
 
     api.attachCodexViewGestures();
 
-    s.onCodexGlobalKeydown = (ev) => {
-        if (!s.root) return;
-        if (ev.code !== 'CapsLock' || ev.repeat) return;
-        const t = ev.target;
-        if (t instanceof Element) {
-            if (t.closest('input, textarea, select, [contenteditable="true"]')) return;
-            if (t.isContentEditable) return;
-        }
-        if (s.pickerEl) return;
-        
-        // Prevent mode toggle in view mode
-        if (s.codexMode === 'view') return;
-        
-        try {
-            ev.preventDefault();
-        } catch (_) { /* ignore */ }
-        if (s.codexInteractionMode === 'drag') {
-            s.codexInteractionMode = 'network';
-            s.networkLinkSourceId = null;
-            api.selectCodexNode(null);
-        } else {
-            s.codexInteractionMode = 'drag';
-            s.networkLinkSourceId = null;
-        }
-        api.updateCodexToolbar();
-    };
-    document.addEventListener('keydown', s.onCodexGlobalKeydown, true);
-
     s.onWindowResizeRedraw = () => {
         redrawCodexEdges();
     };

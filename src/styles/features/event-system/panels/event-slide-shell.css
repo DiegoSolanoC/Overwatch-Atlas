@@ -429,33 +429,40 @@
  * Use one scroll on the content column; description no longer uses a nested scroll while editing.
  *
  * View mode scrolls .event-slide-scrollable *inside* the lip padding, so its scrollbar clears
- * the inward line. Edit mode scrolls this column instead — keep lip clearance as margin-right
- * so the scrollbar sits left of the inward line rather than painting over it.
+ * the inward line. Edit mode scrolls this column instead. panel-resize pins open content to
+ * width:100%, so a margin-right inset would overflow into the border. Narrow the column by
+ * the same lip inset and keep the slim view scrollbar so edit matches view proportions.
  */
 .event-slide.event-slide--inline-editing .event-slide-content {
     overflow-y: auto !important;
     overflow-x: hidden !important;
     min-height: 0;
     -webkit-overflow-scrolling: touch;
-    padding-right: 12px;
-    margin-right: max(20px, var(--panel-side-content-inset-px, 36px));
     scrollbar-width: var(--scrollbar-firefox-width);
     scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
 }
 
+@media (min-width: 769px) {
+    .event-slide.open.event-slide--inline-editing .event-slide-content {
+        width: calc(100% - max(20px, var(--panel-side-content-inset-px, 36px)));
+        max-width: calc(100% - max(20px, var(--panel-side-content-inset-px, 36px)));
+        margin-right: 0;
+        padding-right: 10px;
+    }
+}
+
 .event-slide.event-slide--inline-editing .event-slide-content::-webkit-scrollbar {
-    width: var(--scrollbar-width);
+    width: var(--scrollbar-width-slim);
 }
 
 .event-slide.event-slide--inline-editing .event-slide-content::-webkit-scrollbar-track {
     background: rgba(0, 0, 0, 0.2);
-    border-radius: var(--scrollbar-radius);
+    border-radius: var(--scrollbar-radius-slim);
 }
 
 .event-slide.event-slide--inline-editing .event-slide-content::-webkit-scrollbar-thumb {
     background: var(--scrollbar-thumb);
-    border-radius: var(--scrollbar-radius);
-    border: 2px solid var(--scrollbar-track);
+    border-radius: var(--scrollbar-radius-slim);
 }
 
 .event-slide.event-slide--inline-editing .event-slide-content::-webkit-scrollbar-thumb:hover {

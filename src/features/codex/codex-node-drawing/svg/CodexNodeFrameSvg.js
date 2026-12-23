@@ -236,7 +236,12 @@ export function appendCodexEdgeNodeMaskForElement(mask, ns, el, maskWorldRect, c
     const r = getNodeFrameWorldRect(el);
     if (!r || r.width < 1 || r.height < 1) return false;
     const frameVariant = el.dataset.codexFrameVariant || '1';
+    const before = mask.lastElementChild;
     appendPortraitAlphaMaskImage(mask, ns, r, frameVariant, codexNodeAlphaPath, 1);
+    const added = mask.lastElementChild;
+    if (added && added !== before && el.dataset.codexNodeId) {
+        added.setAttribute('data-codex-mask-node', el.dataset.codexNodeId);
+    }
     return true;
 }
 

@@ -12,6 +12,8 @@ export const MAX_SUGGEST = 8;
 export const CODEX_DEBUG_UI_PREF_KEY = 'timelineCodexShowDebugging';
 /** @deprecated read for migration only */
 export const CODEX_DEBUG_UI_PREF_KEY_LEGACY = 'timelineCodexShowJunctionControls';
+export const CODEX_ANGLES_PREF_KEY = 'timelineCodexShowAngles';
+export const CODEX_BREAKS_PREF_KEY = 'timelineCodexShowBreaks';
 export const CODEX_PACKET_ANIM_PREF_KEY = 'timelineCodexPacketAnim';
 export const CODEX_TARGETED_LINK_PREF_KEY = 'timelineCodexTargetedLinkSelections';
 export const CODEX_LINK_FILTERS_PREF_KEY = 'timelineCodexLinkFilters';

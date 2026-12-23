@@ -1,7 +1,8 @@
 /**
  * Official WEBTOON episode pages for Overwatch: Undivided.
- * The reader sends X-Frame-Options: SAMEORIGIN, so the page cannot sit in
- * the image panel the way a PDF can. The view control opens it on WEBTOON.
+ * Saved episode PDFs open in the image panel. Series-list links, and any
+ * episode without a local PDF, still open on WEBTOON because the reader
+ * sends X-Frame-Options: SAMEORIGIN.
  */
 
 export const WEBTOON_ICON_PATH = 'src/assets/images/Icons/Utility%20Icons/WebToon%20Icon.png';

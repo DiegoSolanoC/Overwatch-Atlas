@@ -43,6 +43,15 @@ const mediaSlide = {
     currentImagePath: '',
 };
 
+const CLOSE_ICON = 'src/assets/images/Icons/Utility%20Icons/Close%20Icon.png';
+const COMICS_ICON = 'src/assets/images/Icons/Gallery%20Icons/Comics%20Icon.png';
+const SHORT_STORIES_ICON = 'src/assets/images/Icons/Gallery%20Icons/Short%20Stories%20Icon.png';
+const VIDEO_ICON = 'src/assets/images/Icons/Gallery%20Icons/Cinematics%20Icon.png';
+
+let activeMediaItem = null;
+let activeMediaKind = '';
+let activeMediaSection = '';
+
 const lazyHost = { _eventManagerImgObserver: null };
 
 function hideMenuAndGlobe() {
@@ -55,10 +64,19 @@ function hideMenuAndGlobe() {
     if (globeContainer) globeContainer.style.display = 'none';
 }
 
+function hideGalleryMediaChrome() {
+    document.getElementById('galleryMediaCloseBtn')?.remove();
+    document.getElementById('galleryMediaFormatToggle')?.remove();
+    activeMediaItem = null;
+    activeMediaKind = '';
+}
+
 function dismissMediaOverlay() {
     clearEventSourceMediaEmbed();
     mediaSlide.activePdfSourceUrl = '';
     mediaSlide.activeYouTubeVideoId = '';
+    hideGalleryMediaChrome();
+    activeMediaSection = '';
     const overlay = document.getElementById('eventImageOverlay');
     if (!overlay) return;
     overlay.classList.remove('open', 'slide-open', 'fade-in', 'fade-out');
@@ -67,24 +85,112 @@ function dismissMediaOverlay() {
     delete overlay.dataset.mediaMode;
 }
 
-function openPdf(url) {
-    const key = pdfSourceKey(url);
-    if (isEventPdfOverlayActive() && mediaSlide.activePdfSourceUrl === key) {
-        dismissMediaOverlay();
-        return;
-    }
-    dismissMediaOverlay();
-    runShowPdfOverlay(mediaSlide, url);
+function itemHasDualFormat(item) {
+    return Boolean(item?.url && item?.videoUrl && item.coverKind === 'pdf');
 }
 
-function openVideo(url) {
-    const videoId = parseYouTubeVideoId(url);
-    if (isEventYouTubeOverlayActive() && mediaSlide.activeYouTubeVideoId === videoId) {
+function readIconForActiveMedia() {
+    return activeMediaSection === 'shortStories' ? SHORT_STORIES_ICON : COMICS_ICON;
+}
+
+function syncGalleryMediaChrome() {
+    const overlay = document.getElementById('eventImageOverlay');
+    if (!overlay || !isEventSourceMediaOverlayActive()) {
+        hideGalleryMediaChrome();
+        return;
+    }
+
+    let closeBtn = document.getElementById('galleryMediaCloseBtn');
+    if (!(closeBtn instanceof HTMLButtonElement)) {
+        closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.id = 'galleryMediaCloseBtn';
+        closeBtn.title = 'Close';
+        closeBtn.setAttribute('aria-label', 'Close');
+        const icon = document.createElement('img');
+        icon.src = CLOSE_ICON;
+        icon.alt = '';
+        closeBtn.appendChild(icon);
+        closeBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            dismissMediaOverlay();
+        });
+        overlay.appendChild(closeBtn);
+    }
+
+    const dual = itemHasDualFormat(activeMediaItem);
+    let formatBtn = document.getElementById('galleryMediaFormatToggle');
+    if (!dual) {
+        formatBtn?.remove();
+        return;
+    }
+    if (!(formatBtn instanceof HTMLButtonElement)) {
+        formatBtn = document.createElement('button');
+        formatBtn.type = 'button';
+        formatBtn.id = 'galleryMediaFormatToggle';
+        formatBtn.innerHTML = `
+            <span id="galleryMediaFormatToggleIcon" aria-hidden="true"><img alt="" /></span>
+            <span id="galleryMediaFormatToggleLabel"></span>
+        `;
+        formatBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            if (!itemHasDualFormat(activeMediaItem)) return;
+            if (activeMediaKind === 'video') openPdf(activeMediaItem.url, activeMediaItem, false);
+            else openVideo(activeMediaItem.videoUrl, activeMediaItem, false);
+        });
+        overlay.appendChild(formatBtn);
+    }
+
+    const viewingVideo = activeMediaKind === 'video';
+    const label = formatBtn.querySelector('#galleryMediaFormatToggleLabel');
+    const icon = formatBtn.querySelector('#galleryMediaFormatToggleIcon img');
+    if (label) label.textContent = viewingVideo ? 'Video' : 'Read';
+    if (icon) icon.src = viewingVideo ? VIDEO_ICON : readIconForActiveMedia();
+    formatBtn.title = viewingVideo ? 'Read the pages' : 'Watch the video reading';
+    formatBtn.setAttribute('aria-label', formatBtn.title);
+    formatBtn.setAttribute('aria-pressed', viewingVideo ? 'true' : 'false');
+}
+
+function openPdf(url, item = activeMediaItem, allowToggle = true) {
+    const key = pdfSourceKey(url);
+    if (allowToggle && isEventPdfOverlayActive() && mediaSlide.activePdfSourceUrl === key) {
         dismissMediaOverlay();
         return;
     }
-    dismissMediaOverlay();
+    const keepSection = activeMediaSection;
+    if (allowToggle) dismissMediaOverlay();
+    else {
+        clearEventSourceMediaEmbed();
+        mediaSlide.activePdfSourceUrl = '';
+        mediaSlide.activeYouTubeVideoId = '';
+    }
+    activeMediaSection = keepSection;
+    activeMediaItem = item || null;
+    activeMediaKind = 'pdf';
+    runShowPdfOverlay(mediaSlide, url);
+    syncGalleryMediaChrome();
+}
+
+function openVideo(url, item = activeMediaItem, allowToggle = true) {
+    const videoId = parseYouTubeVideoId(url);
+    if (allowToggle && isEventYouTubeOverlayActive() && mediaSlide.activeYouTubeVideoId === videoId) {
+        dismissMediaOverlay();
+        return;
+    }
+    const keepSection = activeMediaSection;
+    if (allowToggle) dismissMediaOverlay();
+    else {
+        clearEventSourceMediaEmbed();
+        mediaSlide.activePdfSourceUrl = '';
+        mediaSlide.activeYouTubeVideoId = '';
+    }
+    activeMediaSection = keepSection;
+    activeMediaItem = item || null;
+    activeMediaKind = 'video';
     runShowYouTubeOverlay(mediaSlide, url);
+    syncGalleryMediaChrome();
 }
 
 function escapeHtml(value) {
@@ -96,6 +202,7 @@ function escapeHtml(value) {
 }
 
 function openItem(item, sectionId) {
+    activeMediaSection = sectionId || '';
     if (sectionId === 'novels') {
         void openExternalUrlAfterConfirm(item.url, {
             title: 'Open this book?',
@@ -104,11 +211,15 @@ function openItem(item, sectionId) {
         return;
     }
     if (sectionId === 'webtoon') {
+        if (item.coverKind === 'pdf' && item.url) {
+            openPdf(item.url, item);
+            return;
+        }
         void openExternalUrlAfterConfirm(item.url, {
             title: item.released ? 'Open this episode?' : 'This episode is not out yet',
             body: item.released
                 ? 'WEBTOON cannot play inside Atlas. This opens the official episode.'
-                : 'Episodes 41–43 are not published yet. This opens the series list.',
+                : 'Episode 43 is not published yet. This opens the series list.',
         });
         return;
     }
@@ -120,14 +231,14 @@ function openItem(item, sectionId) {
         return;
     }
     if (sectionId === 'cinematics') {
-        openVideo(item.url);
+        openVideo(item.url, item);
         return;
     }
     if (item.coverKind === 'pdf' && item.url) {
-        openPdf(item.url);
+        openPdf(item.url, item);
         return;
     }
-    if (item.videoUrl) openVideo(item.videoUrl);
+    if (item.videoUrl) openVideo(item.videoUrl, item);
 }
 
 function renderThumbMedia(item) {

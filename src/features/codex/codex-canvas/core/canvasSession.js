@@ -59,6 +59,8 @@ export const s = {
     codexToolbarEl: /** @type {HTMLElement|null} */ (null),
     codexVisualPanelEl: /** @type {HTMLElement|null} */ (null),
     codexDebugUiVisible: false,
+    codexAnglesVisible: false,
+    codexBreaksVisible: false,
     codexPacketAnimEnabled: true,
     /** @type {{ countMin: number, countMax: number, maxEdges: number }} */
     codexPacketEdgePlan: { countMin: 3, countMax: 6, maxEdges: 0 },
@@ -151,6 +153,8 @@ export function resetCanvasSession() {
     s.codexTargetedSelectionVisibleEdgeKeys = new Set();
     s.codexTargetedSelectionLinkSeeds = false;
     s.codexDebugUiVisible = false;
+    s.codexAnglesVisible = false;
+    s.codexBreaksVisible = false;
     s.codexPacketAnimEnabled = true;
     s.codexPacketEdgePlan = { countMin: 3, countMax: 6, maxEdges: 0 };
     s.onWindowResizeRedraw = null;

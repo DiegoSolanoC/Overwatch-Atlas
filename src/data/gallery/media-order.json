@@ -9,7 +9,9 @@
     "shortStories": [
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blte733a6fae5ac79c2/5d043324486d1c3d0af734e7/ana-bastet_en-us.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt0194921f5024bf0c/5d5ef7f33471931c451d2bce/what-you-left-behind_en-us.pdf",
+      "https://overwatch.blizzard.com/en-us/media/short-story/valkyrie/",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt6b41d4e0dab2e218/5fbd6088ae5aee5796129682/OW_2020_Symmetra_Stone-By-Stone_enUS_revised.pdf",
+      "https://overwatch.blizzard.com/en-us/media/short-story/code-of-violence/",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt1f939c5127a99742/60d240e5ad189d64efcc9ff0/AsheChpt1_EN_BS.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt7e01beb57eafac48/632d2de05f39a30d9cedbe53/OW_Yokai-Kiriiko_EN_Final.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltc08ef1227df73769/638db09da056f810486e240e/OW_LoreBite-Ramattra_FINAL_EN.pdf",
@@ -42,9 +44,7 @@
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltfc19f544712bf4b7/6a0f9efdc0a6ac557097ace3/JPCollab_LOC_EN_Final.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta26b70b5ed0d3bf2/6a21ff2dc4516506486841bb/OW_Ravine_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8de40d749d9dbeb2/6ad7cebc626f24ec2dfb147a/Talon_EN_FNL.pdf",
-      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5922e9ee92723f32/6ad7ccf568dfc97b279615a4/LastCall_EN_FNL.pdf",
-      "https://overwatch.blizzard.com/en-us/media/short-story/code-of-violence/",
-      "https://overwatch.blizzard.com/en-us/media/short-story/valkyrie/"
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5922e9ee92723f32/6ad7ccf568dfc97b279615a4/LastCall_EN_FNL.pdf"
     ],
     "comics": [
       "https://static.playoverwatch.com/media/comics/2/en-us/comic-overwatch-dragon-slayer.pdf",
@@ -69,6 +69,7 @@
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt696432fe3af2dc73/61d8981ede959148b4b2eac0/OW_2.3_EN_FINAL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltd491d56e1606d412/61fdc39da6bb9250d3e44a53/OW_2.4_Final_EN.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltafcb62fe756a3879/622fa71cda5a7125ed751adf/OW_2.5_Final_EN.pdf",
+      "src/assets/comics/Protector of Kanezaka.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltc802641f64a99128/6658ed88566a79a760a0ee04/OW_Venture_EN_FINAL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt4245a9312c310c5e/668ef097c02e3c210b574412/OW_SpaceRanger_EN_Final.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt38dadd74e6ddafe8/6720166c3288a83f32e29fcf/OW_Hazard_EN.pdf",
@@ -79,16 +80,18 @@
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltd9cb1632b3fda9e8/696ae5fcc8f27714f043ae30/OW_Emre_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt230509ca48e4a621/697d4fa37a42448b0868c853/OW_Talon_EN_FNL_121825.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt7acf0897ea322390/69ab437d654060000881e0d5/OW_Gibraltar_EN_FNL_022726.pdf",
-      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt01b7f1d9004dc8f1/69e2a51316fb8a479d69a5a5/OW_Cassidy_EN_FNL_FULL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta7f7666a3004415e/69e94ab3518b9cd9974c3adb/OW_Sierra_8P_EN.pdf",
-      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt23f2b796c0af589d/6a19e55cc45165db3668410b/OW_Mizuki_EN_FULL_FNL.pdf",
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt01b7f1d9004dc8f1/69e2a51316fb8a479d69a5a5/OW_Cassidy_EN_FNL_FULL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt574ce45285b28c88/6a0e5cddd39aa3279ccedd07/OW_Pride_EN_FULL.pdf",
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt23f2b796c0af589d/6a19e55cc45165db3668410b/OW_Mizuki_EN_FULL_FNL.pdf",
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltb10f75f19fa46128/6a4bdfec3b280ac7d97e45d8/OW_KIRIKO_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta0d4ccfad228785e/6a6a8af58cf0369022d4176c/OW_D.Mon_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blte3c66b9a14750de5/6ac821a64b66aa4b2591da0d/OW_Bomb_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2d7de75525d55005/6a7b7bc46cec0dae03b13f1a/OW_Junkers_FNL_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta86aa83bc3687adf/6aab21212c0580c09c274054/OW_PrisonBreak_EN_FNL.pdf",
       "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltb2f9e1a01694a8e4/6acd3ce955641d7063f35eef/Endgame_EN_FNL.pdf",
-      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbd6cd629cb25e29e/6b10cb51c0659c7c364cf25d/OW_Detective_EN_FNL.pdf"
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbd6cd629cb25e29e/6b10cb51c0659c7c364cf25d/OW_Detective_EN_FNL.pdf",
+      "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt51a3a79c41f35cce/6b1c875ef4b51a5e28ea9bb5/OW_Holiday_EN_FNL.pdf"
     ],
     "cinematics": [
       "https://www.youtube.com/watch?v=FqnKB22pOC0",
@@ -198,6 +201,8 @@
     ]
   },
   "released": {
+    "webtoon:42": "2026-12-15",
+    "webtoon:41": "2026-12-08",
     "webtoon:40": "2026-12-01",
     "webtoon:39": "2026-11-24",
     "webtoon:38": "2026-11-17",
@@ -400,6 +405,7 @@
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltafcb62fe756a3879/622fa71cda5a7125ed751adf/OW_2.5_Final_EN.pdf": "2022-02-21",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta7f7666a3004415e/69e94ab3518b9cd9974c3adb/OW_Sierra_8P_EN.pdf": "2026-04-13",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltbd6cd629cb25e29e/6b10cb51c0659c7c364cf25d/OW_Detective_EN_FNL.pdf": "2026-11-18",
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt51a3a79c41f35cce/6b1c875ef4b51a5e28ea9bb5/OW_Holiday_EN_FNL.pdf": "2026-12-15",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5d511b5298932950/5d02e2dd425980470abcb446/comic-overwatch-old-soldiers_en-us.pdf": "2016-07-21",
     "src/assets/comics/Protector of Kanezaka.pdf": "2024-01-13",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt2b6d074ccdc0f692/68c0582d5ab1736d29987ea9/OW_Ramattra_EN.pdf": "2025-07-07",
@@ -419,6 +425,8 @@
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta4fe7d836404538f/5f84cabdebec920d7046f8a5/OVRWTR_i2_ENG.pdf": "2020-10-14",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltb10f75f19fa46128/6a4bdfec3b280ac7d97e45d8/OW_KIRIKO_EN_FNL.pdf": "2026-07-14",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta608baba3bb4fb7b/5dd464f1a5d2cf498cbbad0b/valkyrie_en-us.pdf": "2019-11-11",
-    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt950086cc417359fa/6210201304503350d255b9fe/OW_REAPER-COV_ShortStory_enUS.pdf": "2022-02-22"
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt950086cc417359fa/6210201304503350d255b9fe/OW_REAPER-COV_ShortStory_enUS.pdf": "2022-02-22",
+    "https://overwatch.blizzard.com/en-us/media/short-story/valkyrie/": "2019-11-11",
+    "https://overwatch.blizzard.com/en-us/media/short-story/code-of-violence/": "2022-02-22"
   }
 }

@@ -223,10 +223,16 @@ function buildMatches(query) {
     return { heroes: hMatch, factions: fMatch, countries: countries.slice(0, MAX_SUGGEST), npcs: nMatch };
 }
 
-function appendSuggestionRow(list, kind, heroName, faction, onPick, countryMeta = null) {
+function appendSuggestionRow(list, kind, heroName, faction, onPick, countryMeta = null, alreadyOnBoard = false) {
     const row = document.createElement('button');
     row.type = 'button';
-    row.className = 'filter-autocomplete-item';
+    row.className = alreadyOnBoard
+        ? 'filter-autocomplete-item filter-autocomplete-item--repeat'
+        : 'filter-autocomplete-item';
+    if (alreadyOnBoard) {
+        row.setAttribute('aria-disabled', 'true');
+        row.title = 'Already on the Codex board';
+    }
 
     const img = document.createElement('img');
     img.className = 'filter-autocomplete-item-icon';
@@ -267,7 +273,7 @@ function appendSuggestionRow(list, kind, heroName, faction, onPick, countryMeta 
 
     const detailSpan = document.createElement('span');
     detailSpan.className = 'filter-autocomplete-item-detail';
-    detailSpan.textContent = detailText;
+    detailSpan.textContent = alreadyOnBoard ? 'Already on board' : detailText;
 
     row.appendChild(img);
     row.appendChild(labelSpan);
@@ -275,6 +281,13 @@ function appendSuggestionRow(list, kind, heroName, faction, onPick, countryMeta 
     row.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
+        if (alreadyOnBoard) {
+            updateAppStatus(
+                'A Codex node already exists for this hero, faction, NPC, or country. Each entity can only appear once.',
+                'warning'
+            );
+            return;
+        }
         onPick();
     });
     list.appendChild(row);
@@ -301,22 +314,27 @@ function syncSuggestionList(input) {
     };
 
     heroes.forEach((h) => {
-        appendSuggestionRow(s.listEl, 'hero', h, null, () => runPick('hero', h, null));
+        const taken = !!api.findCodexDuplicatePortraitNodeId?.('hero', h, null, null);
+        appendSuggestionRow(s.listEl, 'hero', h, null, () => runPick('hero', h, null), null, taken);
     });
     factions.forEach((f) => {
-        appendSuggestionRow(s.listEl, 'faction', null, f, () => runPick('faction', null, f));
+        const taken = !!api.findCodexDuplicatePortraitNodeId?.('faction', null, f, null);
+        appendSuggestionRow(s.listEl, 'faction', null, f, () => runPick('faction', null, f), null, taken);
     });
     npcs.forEach((n) => {
-        appendSuggestionRow(s.listEl, 'npc', n, null, () => runPick('npc', n, null));
+        const taken = !!api.findCodexDuplicatePortraitNodeId?.('npc', n, null, null);
+        appendSuggestionRow(s.listEl, 'npc', n, null, () => runPick('npc', n, null), null, taken);
     });
     countries.forEach((c) => {
+        const taken = !!api.findCodexDuplicatePortraitNodeId?.('country', null, null, c.key);
         appendSuggestionRow(
             s.listEl,
             'country',
             null,
             null,
             () => runPick('country', null, null, { countryKey: c.key }),
-            c
+            c,
+            taken
         );
     });
 

@@ -41,7 +41,7 @@ function onPointerUpMaybeSelect(ev) {
     document.removeEventListener('pointercancel', onPointerUpMaybeSelect, capOpts);
     s.pointerPending = null;
     api.selectCodexNode(p.el, { mode: p.shiftKey ? 'toggle' : 'replace' });
-    // Dev mode: do not open info panels on click — selection/drag/network tooling only.
+    // Dev mode: do not open info panels on click — selection/drag tooling only.
     // View mode opens the panel from the dedicated pointerdown branch, not here.
 }
 

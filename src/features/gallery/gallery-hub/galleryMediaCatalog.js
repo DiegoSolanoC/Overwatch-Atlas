@@ -3,12 +3,18 @@
  * Written PDFs are the micro stories, lore bites, transcripts, and single-page
  * pieces. The other PDFs are the illustrated comics. A YouTube URL that shares
  * a source row with a PDF is that work's video, not its own cinematic.
+ * Protector of Kanezaka still cites MangaDex in the timeline; the gallery
+ * lists the saved local PDF, the same file the story source opens.
  */
 
 import { FILES } from '../../../data/registry.js';
+import {
+    panelPdfUrlForSource,
+    undividedEpisodePdfPath,
+} from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js';
 
 const WEBTOON_LIST = 'https://www.webtoons.com/en/action/overwatch/list?title_no=9843';
-const WEBTOON_RELEASED = 40;
+const WEBTOON_RELEASED = 42;
 const WEBTOON_TOTAL = 43;
 
 /** Story novels. Overwatch Declassified is a reference book, not one of these. */
@@ -32,6 +38,11 @@ function sourceUrls(source) {
 
 function isPdf(url) {
     return /\.pdf(\?|#|$)/i.test(url);
+}
+
+/** Undivided lives in the Webtoon section, even when a local PDF is saved. */
+function isUndividedComicPdf(url) {
+    return /(?:^|\/)comics\/Undivided\//i.test(String(url || '').replace(/\\/g, '/'));
 }
 
 function isVideo(url) {
@@ -153,6 +164,10 @@ export function buildGalleryMediaCatalog(data, covers = {}, saved = {}) {
             const title = String(source?.text || '').trim();
             const urls = sourceUrls(source);
             const pdfUrls = urls.filter(isPdf);
+            const panelPdf = panelPdfUrlForSource(source);
+            if (panelPdf && !pdfUrls.includes(panelPdf) && !isUndividedComicPdf(panelPdf)) {
+                pdfUrls.push(panelPdf);
+            }
             const videoUrls = urls.filter(isVideo);
             if (pdfUrls.length && videoUrls.length) {
                 videoUrls.forEach((url) => bundledVideos.add(url));
@@ -214,12 +229,14 @@ export function buildGalleryMediaCatalog(data, covers = {}, saved = {}) {
 
     const webtoon = [];
     for (let n = 1; n <= WEBTOON_TOTAL; n += 1) {
-        const released = n <= WEBTOON_RELEASED;
+        const pdf = undividedEpisodePdfPath(n);
+        const released = Boolean(pdf) || n <= WEBTOON_RELEASED;
         webtoon.push({
             key: `webtoon:${n}`,
             title: `Episode ${n}`,
-            url: released ? episodeUrl(n) : WEBTOON_LIST,
+            url: pdf || (released ? episodeUrl(n) : WEBTOON_LIST),
             released,
+            coverKind: pdf ? 'pdf' : '',
             coverUrl: covers.webtoon?.[String(n)] || '',
         });
     }

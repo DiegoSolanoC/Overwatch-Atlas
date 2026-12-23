@@ -2,8 +2,11 @@
 import { api } from '../../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../../codex-canvas/core/canvasSession.js';
 import { DRAG_THRESHOLD_PX } from '../viewport/CodexCanvasTuning.js';
-import { clearCodexEdgeRedrawSchedule, redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { scheduleUpdateCodexVirtualScroll } from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { clearCodexEdgeRedrawSchedule } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import {
+    cancelCodexEditViewportSettle,
+    scheduleCodexEditViewportSettle,
+} from '../viewport/CodexEditViewportSettle.js';
 import {
     applyCodexCordPacketAnimPref,
     codexStopCordAnimRafOnly,
@@ -196,11 +199,6 @@ function onBackgroundPanUpMaybe(ev) {
     if (ev.button === 2 && s.codexMode === 'view') {
         s.codexViewRightPanSuppressContextMenu = true;
     }
-    if (s.codexInteractionMode === 'network') {
-        s.networkLinkSourceId = null;
-        api.selectCodexNode(null);
-        api.updateCodexToolbar();
-    }
 }
 
 function beginActualBackgroundPan(prep, firstMoveEv) {
@@ -218,6 +216,7 @@ function beginActualBackgroundPan(prep, firstMoveEv) {
     // Portraits keep hydrating — pausing them left nodes looking blank mid-pan.
     s.codexSkipAllEdgeRedraws = true;
     s.codexSkipEdgeRedraw = true;
+    cancelCodexEditViewportSettle();
     if (s.codexZoomDebounceTimer) {
         clearTimeout(s.codexZoomDebounceTimer);
         s.codexZoomDebounceTimer = null;
@@ -290,23 +289,8 @@ function beginActualBackgroundPan(prep, firstMoveEv) {
             return;
         }
 
-        // Dev mode: virtual-scroll mount/unmount + cull after the gesture.
-        s.codexSkipAllEdgeRedraws = true;
-        s.codexSkipEdgeRedraw = true;
-        scheduleUpdateCodexVirtualScroll();
-        s.codexZoomDebounceTimer = setTimeout(() => {
-            requestAnimationFrame(() => {
-                api.syncCodexNodeDomCullFromView();
-                hydrateCodexPortraitImagesInViewport(s.root);
-                requestAnimationFrame(() => {
-                    s.codexSkipAllEdgeRedraws = false;
-                    s.codexSkipEdgeRedraw = false;
-                    redrawCodexEdges();
-                    applyCodexCordPacketAnimPref();
-                    s.codexZoomDebounceTimer = null;
-                });
-            });
-        }, 48);
+        // Dev mode: remount in short turns so the next pan is not blocked.
+        scheduleCodexEditViewportSettle({ delayMs: 0 });
     };
 
     const onMove = (ev) => {

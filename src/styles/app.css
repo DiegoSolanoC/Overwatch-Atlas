@@ -14,7 +14,7 @@
 
 /* World + Codex */
 @import url('features/world/globe.css?v=81');
-@import url('features/codex/codex.css?v=14');
+@import url('features/codex/codex.css?v=19');
 @import url('features/world/map-2d-lite.css?v=41');
 @import url('features/event-system/preview-badge-icons.css?v=14');
 
@@ -24,7 +24,7 @@
 @import url('themes/nulled-palette.css?v=21');
 
 /* Mobile */
-@import url('mobile.css?v=47');
+@import url('mobile.css?v=49');
 
 /* Shared UI */
 @import url('ui/modals.css?v=9');
@@ -34,10 +34,10 @@
 
 /* Story */
 @import url('features/story/hero.css?v=9');
-@import url('features/story/story-viewer.css?v=88');
+@import url('features/story/story-viewer.css?v=89');
 @import url('features/shared/hero-role-select.css?v=4');
 @import url('features/gallery/gallery-mode.css?v=139');
-@import url('features/gallery/gallery-media-hub.css?v=7');
+@import url('features/gallery/gallery-media-hub.css?v=9');
 @import url('features/dialogue-theater/dialogue-theater-list.css?v=39');
 @import url('features/dialogue-theater/dialogue-theater-stage.css?v=23');
 @import url('features/dialogue-theater/dialogue-theater-edit-panel.css?v=22');
@@ -53,10 +53,10 @@
 @import url('features/event-system/news-ticker.css?v=12');
 
 /* Event system panels */
-@import url('features/event-system/panels/event-slide.css?v=54');
+@import url('features/event-system/panels/event-slide.css?v=55');
 @import url('features/event-system/panels/filters.css?v=36');
 @import url('features/music/panels/music.css?v=58');
 @import url('features/event-system/panels/events-manage.css?v=31');
 @import url('features/event-system/panels/story-events-merge.css?v=7');
 @import url('features/event-system/panels/panel-pattern-overlay.css?v=32');
-@import url('features/event-system/panels/panel-resize.css?v=82');
+@import url('features/event-system/panels/panel-resize.css?v=84');

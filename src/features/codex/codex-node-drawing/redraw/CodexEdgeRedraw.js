@@ -1271,6 +1271,287 @@ export function redrawCodexEdges(opts = {}) {
     }, opts);
 }
 
+/** @param {string} id */
+function escapeCodexEdgeIdForSelector(id) {
+    if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
+        return CSS.escape(String(id));
+    }
+    return String(id).replace(/\\/g, '\\\\').replace(/"/g, '\\"');
+}
+
+/**
+ * @param {SVGGElement} degLabelsG
+ * @param {string} ns
+ * @param {{ pts: { x: number, y: number }[] }[]} edgePolys
+ */
+function rebuildCodexEditDegreeLabels(degLabelsG, ns, edgePolys) {
+    while (degLabelsG.firstChild) degLabelsG.removeChild(degLabelsG.firstChild);
+    edgePolys.forEach(({ pts }) => {
+        for (let seg = 0; seg < pts.length - 1; seg++) {
+            const p0 = pts[seg];
+            const p1 = pts[seg + 1];
+            const dx = p1.x - p0.x;
+            const dy = p1.y - p0.y;
+            const len = Math.hypot(dx, dy);
+            if (len < 48) continue;
+            const actualDeg = _rt.cordSegmentDegreesLabel(p0, p1);
+            if (actualDeg == null) continue;
+            const onOctilinearLane = _rt.cordSegmentWithinOctilinearToleranceDegrees(p0, p1);
+            const mx = (p0.x + p1.x) / 2;
+            const my = (p0.y + p1.y) / 2;
+            const ux = dx / len;
+            const uy = dy / len;
+            const nx = -uy;
+            const ny = ux;
+            const off = 36;
+            const ax = mx + nx * off;
+            const ay = my + ny * off;
+            const fsD = CODEX_EDGE_DEGREE_FONT_PX;
+
+            const stackG = document.createElementNS(ns, 'g');
+            stackG.classList.add('codex-edge-degree-stack');
+            const stackTitle = document.createElementNS(ns, 'title');
+            stackTitle.textContent = `Bearing ${actualDeg}° (0° = east → 90° = south, world y down), node-center to node-center. `
+                + `Green when within ±${CODEX_OCT_SOFT_SNAP_TOL_DEG}° of a 45° direction. `
+                + 'Coordinates under nodes are world centers.';
+            stackG.appendChild(stackTitle);
+
+            const t = document.createElementNS(ns, 'text');
+            t.classList.add('codex-edge-degree');
+            if (onOctilinearLane) t.classList.add('codex-edge-degree--octilinear');
+            t.setAttribute('font-size', String(fsD));
+            t.setAttribute('x', String(ax));
+            t.setAttribute('y', String(ay));
+            t.setAttribute('text-anchor', 'middle');
+            t.setAttribute('dominant-baseline', 'middle');
+            t.textContent = `${actualDeg}°`;
+            stackG.appendChild(t);
+
+            degLabelsG.appendChild(stackG);
+        }
+    });
+}
+
+/**
+ * Collect currently painted edit-mode cord polylines from the live edge list.
+ * @param {SVGSVGElement} svg
+ * @returns {{ edge: object, pts: { x: number, y: number }[] }[]}
+ */
+function collectPaintedCodexEditEdgePolys(svg) {
+    const edges = resolveVisibleRedrawEdges();
+    const nodeCount = _rt.getRoot()?.querySelectorAll('.codex-node').length ?? 0;
+    const useViewportCull = nodeCount >= CODEX_VIEWPORT_CULL_MIN_NODES
+        || edges.length >= CODEX_VIEWPORT_CULL_MIN_EDGES;
+    const visibleRect = useViewportCull
+        ? _rt.getCodexVisibleWorldBoundsExpanded(CODEX_EDGE_CULL_MARGIN_PX)
+        : null;
+    /** @type {{ edge: object, pts: { x: number, y: number }[] }[]} */
+    const edgePolys = [];
+    for (let i = 0; i < edges.length; i += 1) {
+        const edge = edges[i];
+        const pts = _rt.buildPolylineForEdge(edge);
+        if (!pts || pts.length < 2) continue;
+        if (visibleRect && !_rt.codexEdgePolyIntersectsRect(pts, visibleRect)) continue;
+        edgePolys.push({ edge, pts });
+    }
+    void svg;
+    return edgePolys;
+}
+
+function codexEditEdgeDomKey(fromId, toId) {
+    return `${fromId}\x1e${toId}`;
+}
+
+/**
+ * @param {SVGSVGElement} svg
+ * @returns {Set<string>}
+ */
+function collectPaintedCodexEditEdgeKeys(svg) {
+    const keys = new Set();
+    svg.querySelectorAll('g.codex-edge-segment-group[data-codex-edge-from][data-codex-edge-to]').forEach((group) => {
+        const fromId = group.getAttribute('data-codex-edge-from');
+        const toId = group.getAttribute('data-codex-edge-to');
+        if (fromId && toId) keys.add(codexEditEdgeDomKey(fromId, toId));
+    });
+    return keys;
+}
+
+function removeCodexEditEdgeDom(svg, fromId, toId) {
+    const fromEsc = escapeCodexEdgeIdForSelector(fromId);
+    const toEsc = escapeCodexEdgeIdForSelector(toId);
+    svg.querySelectorAll(
+        `[data-codex-edge-from="${fromEsc}"][data-codex-edge-to="${toEsc}"]`,
+    ).forEach((el) => el.remove());
+}
+
+function syncCodexEditMaskToMountedNodes(mask, root, removedNodeIds) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const removed = new Set((removedNodeIds || []).filter(Boolean));
+    removed.forEach((id) => {
+        const esc = escapeCodexEdgeIdForSelector(id);
+        mask.querySelectorAll(`[data-codex-mask-node="${esc}"]`).forEach((el) => el.remove());
+    });
+
+    const tagged = mask.querySelector('[data-codex-mask-node]');
+    if (!tagged && mask.querySelector('image')) {
+        // Older masks were not tagged; rebuild once so later deletes stay local.
+        _rt.syncCodexEdgeNodeMaskDom?.();
+        return;
+    }
+
+    root.querySelectorAll('.codex-node').forEach((el) => {
+        const id = el.dataset.codexNodeId;
+        if (!id || el.dataset.codexKind === 'junction') return;
+        const esc = escapeCodexEdgeIdForSelector(id);
+        if (mask.querySelector(`[data-codex-mask-node="${esc}"]`)) return;
+        appendCodexEdgeNodeMaskForElement(mask, ns, el, null);
+    });
+}
+
+function refreshCodexEditElbows(contentRoot, ns, visibleRect, edges) {
+    contentRoot.querySelectorAll('g[data-codex-elbow-junction]').forEach((group) => group.remove());
+    _rt.appendCodexJunctionElbowParallelograms(contentRoot, ns, visibleRect, edges);
+    const elbowAnchor = contentRoot.querySelector('.codex-edge-segment-group')
+        || contentRoot.querySelector('.codex-edge-packets');
+    if (!elbowAnchor) return;
+    contentRoot.querySelectorAll(':scope > g[data-codex-elbow-junction]').forEach((group) => {
+        contentRoot.insertBefore(group, elbowAnchor);
+    });
+}
+
+/**
+ * Edit-mode local cord update. Leaves unrelated segments in place, same idea as drag sync.
+ * @param {{
+ *   addedNodeIds?: string[],
+ *   removedNodeIds?: string[],
+ *   removedEdges?: { fromId: string, toId: string }[],
+ *   addedEdges?: { fromId: string, toId: string }[],
+ *   syncViewport?: boolean,
+ * }} [change]
+ * @returns {boolean}
+ */
+export function patchCodexEditEdgeLayer(change = {}) {
+    if (!_rt || _rt.getMode() !== 'dev') return false;
+    const root = _rt.getRoot();
+    const svg = root?.querySelector('.codex-edges-layer');
+    const contentRoot = svg?.querySelector('.codex-edges-masked');
+    const hitPickRoot = svg?.querySelector('.codex-edges-hit-pick');
+    const defs = svg?.querySelector('defs');
+    if (!svg || !contentRoot || !hitPickRoot || !defs) return false;
+    if (contentRoot.querySelector('.codex-edge-batches')) return false;
+
+    const ns = 'http://www.w3.org/2000/svg';
+    const visualPrefs = _rt.getVisualPrefs();
+    const removedEdges = Array.isArray(change.removedEdges) ? change.removedEdges : [];
+    const addedEdges = Array.isArray(change.addedEdges) ? change.addedEdges : [];
+    const addedNodeIds = Array.isArray(change.addedNodeIds) ? change.addedNodeIds : [];
+    const removedNodeIds = Array.isArray(change.removedNodeIds) ? change.removedNodeIds : [];
+    const syncViewport = change.syncViewport === true;
+    const nodeOnly = addedNodeIds.length > 0
+        && removedNodeIds.length === 0
+        && removedEdges.length === 0
+        && addedEdges.length === 0
+        && !syncViewport;
+
+    const mask = defs.querySelector(`#${CODEX_EDGES_NODE_ALPHA_MASK_ID}`);
+    if ((addedNodeIds.length || removedNodeIds.length || syncViewport) && !mask) return false;
+
+    if (nodeOnly) {
+        for (let i = 0; i < addedNodeIds.length; i += 1) {
+            const el = _rt.codexNodeElById?.(addedNodeIds[i]);
+            if (el && mask) appendCodexEdgeNodeMaskForElement(mask, ns, el, null);
+        }
+        return true;
+    }
+
+    for (let i = 0; i < removedEdges.length; i += 1) {
+        const edge = removedEdges[i];
+        if (!edge?.fromId || !edge?.toId) continue;
+        removeCodexEditEdgeDom(svg, edge.fromId, edge.toId);
+    }
+
+    if (removedNodeIds.length) {
+        const removed = new Set(removedNodeIds);
+        svg.querySelectorAll('[data-codex-edge-from][data-codex-edge-to]').forEach((el) => {
+            const fromId = el.getAttribute('data-codex-edge-from');
+            const toId = el.getAttribute('data-codex-edge-to');
+            if ((fromId && removed.has(fromId)) || (toId && removed.has(toId))) el.remove();
+        });
+    }
+
+    const edges = resolveVisibleRedrawEdges();
+    const nodeCount = root.querySelectorAll('.codex-node').length;
+    const useViewportCull = nodeCount >= CODEX_VIEWPORT_CULL_MIN_NODES
+        || edges.length >= CODEX_VIEWPORT_CULL_MIN_EDGES;
+    const visibleRect = useViewportCull
+        ? _rt.getCodexVisibleWorldBoundsExpanded(CODEX_EDGE_CULL_MARGIN_PX)
+        : null;
+
+    const painted = collectPaintedCodexEditEdgeKeys(svg);
+    const liveVisible = new Set();
+    const edgesToPaint = syncViewport || removedNodeIds.length
+        ? edges
+        : addedEdges;
+
+    for (let i = 0; i < edgesToPaint.length; i += 1) {
+        const edge = edgesToPaint[i];
+        if (!edge?.fromId || !edge?.toId) continue;
+        const live = _rt.findEdge(edge.fromId, edge.toId) || edge;
+        const pts = _rt.buildPolylineForEdge(live);
+        if (!pts || pts.length < 2) continue;
+        if (visibleRect && !_rt.codexEdgePolyIntersectsRect(pts, visibleRect)) continue;
+        liveVisible.add(codexEditEdgeDomKey(live.fromId, live.toId));
+        if (painted.has(codexEditEdgeDomKey(live.fromId, live.toId))) continue;
+        appendEdgeCordPoly(contentRoot, ns, visualPrefs, live, pts, 'dev');
+        appendEdgeHitPoly(hitPickRoot, ns, 'dev', live, pts);
+        painted.add(codexEditEdgeDomKey(live.fromId, live.toId));
+    }
+
+    if (syncViewport) {
+        painted.forEach((key) => {
+            if (liveVisible.has(key)) return;
+            const split = key.indexOf('\x1e');
+            if (split < 0) return;
+            removeCodexEditEdgeDom(svg, key.slice(0, split), key.slice(split + 1));
+        });
+    }
+
+    if (mask) syncCodexEditMaskToMountedNodes(mask, root, removedNodeIds);
+
+    refreshCodexEditElbows(contentRoot, ns, useViewportCull ? visibleRect : null, edges);
+
+    const debugUiOn = !root.classList.contains('codex--angles-hidden');
+    if (debugUiOn) {
+        const degLabelsG = svg.querySelector('.codex-edge-degree-labels');
+        if (degLabelsG) rebuildCodexEditDegreeLabels(degLabelsG, ns, collectPaintedCodexEditEdgePolys(svg));
+    }
+
+    return true;
+}
+
+/**
+ * After edit-mode pan/zoom, add cords that entered view and drop cords that left.
+ * @returns {boolean}
+ */
+export function syncCodexEditEdgeLayerToViewport() {
+    return patchCodexEditEdgeLayer({ syncViewport: true });
+}
+
+/**
+ * Prefer a local edit-mode cord patch; fall back to a full redraw.
+ * @param {{
+ *   addedNodeIds?: string[],
+ *   removedNodeIds?: string[],
+ *   removedEdges?: { fromId: string, toId: string }[],
+ *   addedEdges?: { fromId: string, toId: string }[],
+ *   syncViewport?: boolean,
+ * }} [change]
+ */
+export function refreshCodexEdgesAfterLocalEdit(change = {}) {
+    if (patchCodexEditEdgeLayer(change)) return;
+    redrawCodexEdges();
+}
+
 /**
  * Initial Codex open: plan connection geometry in idle slices, then paint with live progress.
  * @param {{ force?: boolean, onProgress?: (info: { phase: string, done: number, total: number, fraction: number }) => void, onStatusLine?: (line: string) => void }} [opts]

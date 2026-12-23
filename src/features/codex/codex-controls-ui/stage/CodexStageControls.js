@@ -15,7 +15,7 @@ function removeCodexStageControlsPanel() {
 }
 
 function syncCodexStageControlInputs() {
-    /* Dock toggles own packet + info state; no stage panel inputs to sync. */
+    /* Toolbar overlay toggles own packet / angles / breaks state. */
 }
 
 function ensureCodexStageControls() {

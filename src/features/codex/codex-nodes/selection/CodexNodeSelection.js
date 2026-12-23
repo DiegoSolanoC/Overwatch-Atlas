@@ -2,9 +2,8 @@
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { CODEX_WORLD_H, CODEX_WORLD_W } from '../../codex-data/persistence/CodexLayoutConstants.js';
-import { hasCodexConnectionBetween } from '../../codex-edge-cords/topology/CodexGraphTopology.js';
-import { updateAppStatus, userConfirms } from '../../codex-canvas/bridge/CodexAppBridge.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { playSoundEffect, updateAppStatus, userConfirms } from '../../codex-canvas/bridge/CodexAppBridge.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
 import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
 import {
@@ -54,16 +53,6 @@ function selectCodexNode(el, opts = {}) {
     }
     if (hexInput) {
         hexInput.value = savedBgColor;
-    }
-
-    if (opts.network) {
-        s.codexSelectedNodeEls.clear();
-        s.codexSelectedNodeEls.add(el);
-        s.codexPrimarySelectedNodeEl = el;
-        applyCodexSelectionToDom();
-        api.clearPendingCodexDeleteStateAndRefreshEdgesIfNeeded();
-        api.updateCodexToolbar();
-        return;
     }
 
     const mode = opts.mode || 'replace';
@@ -320,7 +309,7 @@ function deleteCodexToolbarSelectedNodes() {
     for (const id of ids) unregisterCodexNodeRenderTracking(id);
     toRemove.forEach((n) => n.remove());
     applyCodexSelectionToDom();
-    redrawCodexEdges();
+    refreshCodexEdgesAfterLocalEdit({ removedNodeIds: ids });
     api.updateCodexToolbar();
     scheduleUpdateCodexVirtualScroll();
     updateAppStatus(ids.length === 1 ? 'Deleted 1 node.' : `Deleted ${ids.length} nodes.`, 'success');
@@ -349,46 +338,31 @@ function codexNodeKindById(id) {
     return n && n.kind ? n.kind : null;
 }
 
-function handleNetworkNodeActivate(el) {
-    const id = el.dataset.codexNodeId;
-    if (!id) return;
-
-    if (!s.networkLinkSourceId) {
-        s.networkLinkSourceId = id;
-        selectCodexNode(el, { network: true });
-        api.updateCodexToolbar();
-        return;
-    }
-    if (s.networkLinkSourceId === id) {
-        s.networkLinkSourceId = null;
-        selectCodexNode(el, { network: true });
-        api.updateCodexToolbar();
-        return;
-    }
-    const fromId = s.networkLinkSourceId;
-    const toId = id;
-    s.networkLinkSourceId = null;
-
-    let created = false;
-    if (!api.hasCodexConnectionBetween(fromId, toId)) {
-        s.codexEdges.push({ fromId, toId });
-        api.markCodexEdgeUnsaved(fromId, toId);
-        markCodexLayoutDirty();
-        redrawCodexEdges();
-        created = true;
-    } else {
+function connectCodexSelectedPair() {
+    if (s.codexMode !== 'dev' || !s.root) return;
+    const selected = getSelectedCodexNodesInRoot();
+    if (selected.length !== 2) return;
+    const elFrom = selected[0];
+    const elTo = selected[1];
+    const fromId = elFrom?.dataset?.codexNodeId;
+    const toId = elTo?.dataset?.codexNodeId;
+    if (!fromId || !toId || fromId === toId) return;
+    if (api.hasCodexConnectionBetween(fromId, toId)) {
         updateAppStatus('Those Codex nodes are already linked.', 'warning');
+        return;
     }
-
-    const elFrom = codexNodeElById(fromId);
-    const elTo = codexNodeElById(toId);
-    if (created) {
-        s.codexInteractionMode = 'drag';
-        if (elFrom && elTo) {
-            markNodeVisualUnsaved(elTo);
-        }
+    const added = api.addDirectedCodexEdge(fromId, toId);
+    if (!added) {
+        updateAppStatus('Could not add that link.', 'warning');
+        return;
     }
+    markNodeVisualUnsaved(elFrom);
+    markNodeVisualUnsaved(elTo);
+    markCodexLayoutDirty();
+    refreshCodexEdgesAfterLocalEdit({ addedEdges: [{ fromId, toId }] });
+    playSoundEffect('eventClick');
     selectCodexNodesPair(elFrom, elTo, elTo);
+    updateAppStatus('Linked A → B.', 'success');
 }
 
 api.markCodexLayoutDirty = markCodexLayoutDirty;
@@ -411,5 +385,5 @@ api.unregisterCodexNodeRenderTracking = unregisterCodexNodeRenderTracking;
 api.codexNodeElById = codexNodeElById;
 api.codexNodeIsJunctionWaypoint = codexNodeIsJunctionWaypoint;
 api.codexNodeKindById = codexNodeKindById;
-api.handleNetworkNodeActivate = handleNetworkNodeActivate;
+api.connectCodexSelectedPair = connectCodexSelectedPair;
 

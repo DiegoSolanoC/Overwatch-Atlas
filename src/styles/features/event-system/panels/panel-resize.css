@@ -1002,4 +1002,60 @@ body.color-palette-nulled .filters-panel .panel-resize-handle--inner-left .panel
         cursor: ew-resize;
     }
 
+    /*
+     * Open/close animates panel width while the panel itself stays overflow:visible
+     * so the seam trapezium can protrude. Flex content defaults to min-width:auto,
+     * so it keeps its open intrinsic width and paints past the still-narrow panel.
+     * Pin content to the current panel width and clip it; the trapezium stays outside.
+     */
+    .filters-panel,
+    .event-slide {
+        container-type: inline-size;
+    }
+
+    .filters-panel.open .filters-panel-content,
+    .filters-panel.open .music-panel-content,
+    .filters-panel.panel--closing .filters-panel-content,
+    .filters-panel.panel--closing .music-panel-content,
+    .event-slide.open .event-slide-content {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    /*
+     * A border-box panel cannot shrink below its horizontal padding. The closed
+     * peek is narrower than that padding, so the content box stayed wider than
+     * the panel and painted past it. Drop the padding until the panel is wider.
+     */
+    @container (max-width: 90px) {
+        .filters-panel-content,
+        .music-panel-content,
+        .event-slide-content {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    }
+
+    /*
+     * Close / Edit sit at a fixed inset from the panel's outer edge. While the
+     * panel is still the closed peek, that inset puts them outside the panel.
+     * Keep them hidden until the sliding panel is wide enough to hold them.
+     */
+    @container (max-width: 120px) {
+        .filters-panel-close {
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    }
+
+    @container (max-width: 340px) {
+        .event-slide-close-cluster,
+        .event-slide-action-btn {
+            visibility: hidden !important;
+            pointer-events: none !important;
+        }
+    }
+
 }

@@ -1,23 +1,52 @@
 /** CodexToolbarSelectionPreview — Codex toolbar slice. */
 import { api } from '../../../codex-canvas/core/codexCanvasApi.js';
-import { s } from '../../../codex-canvas/core/canvasSession.js';
+
+function createCodexToolbarConnectPairButton() {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'codex-toolbar__connect-pair';
+    btn.textContent = 'Link';
+    btn.setAttribute('aria-label', 'Link A to B');
+    btn.title = 'Link A → B using selection order (first → second).';
+    btn.disabled = true;
+    btn.addEventListener('click', (ev) => {
+        ev.preventDefault();
+        ev.stopPropagation();
+        api.connectCodexSelectedPair();
+    });
+    return btn;
+}
+
+function ensureCodexToolbarConnectPairButton(dual) {
+    if (!dual || dual.querySelector('.codex-toolbar__connect-pair')) return;
+    const btn = createCodexToolbarConnectPairButton();
+    const rev = dual.querySelector('.codex-toolbar__edge-reverse');
+    if (rev) {
+        rev.insertAdjacentElement('beforebegin', btn);
+        return;
+    }
+    const wrapA = dual.querySelector('.codex-toolbar__selection-preview--from');
+    if (wrapA) wrapA.insertAdjacentElement('afterend', btn);
+    else dual.appendChild(btn);
+}
 
 function ensureCodexToolbarSelectionPreviewRow(bar) {
     if (!bar) return;
     let rowPreview = bar.querySelector('.codex-toolbar__row--selection-preview');
-    const netHint = bar.querySelector('.codex-toolbar__network-hint');
     if (!rowPreview) {
         rowPreview = document.createElement('div');
         rowPreview.className = 'codex-toolbar__row codex-toolbar__row--selection-preview';
         rowPreview.style.display = 'none';
-        if (netHint) {
-            bar.insertBefore(rowPreview, netHint);
+        const rowScale = bar.querySelector('.codex-toolbar__row--scale');
+        if (rowScale) {
+            bar.insertBefore(rowPreview, rowScale);
         } else {
             bar.appendChild(rowPreview);
         }
     }
     const dualPre = rowPreview.querySelector('.codex-toolbar__endpoint-preview-dual');
     if (dualPre) {
+        ensureCodexToolbarConnectPairButton(dualPre);
         if (!dualPre.querySelector('.codex-toolbar__insert-break')) {
             const rev = dualPre.querySelector('.codex-toolbar__edge-reverse');
             if (rev) {
@@ -88,6 +117,8 @@ function ensureCodexToolbarSelectionPreviewRow(bar) {
     wrapA.appendChild(lblA);
     wrapA.appendChild(thumbA);
 
+    const btnConnect = createCodexToolbarConnectPairButton();
+
     const btnRev = document.createElement('button');
     btnRev.type = 'button';
     btnRev.className = 'codex-toolbar__edge-reverse';
@@ -144,6 +175,7 @@ function ensureCodexToolbarSelectionPreviewRow(bar) {
     wrapB.appendChild(thumbB);
 
     dual.appendChild(wrapA);
+    dual.appendChild(btnConnect);
     dual.appendChild(btnRev);
     dual.appendChild(btnInsertBreak);
     dual.appendChild(btnMergeJunctions);

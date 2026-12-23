@@ -4,7 +4,7 @@
  * Dates stay in `released` so newly added works can be appended later.
  *
  * Novels: Amazon publication date.
- * Webtoon: the series list dates (episodes 41–43 are not out, so they stay last).
+ * Webtoon: the series list dates (episode 43 is not out, so it stays last).
  * Cinematics: YouTube publish date.
  * Stories and comics: the earlier of the PDF creation date and a bundled video's publish date.
  */

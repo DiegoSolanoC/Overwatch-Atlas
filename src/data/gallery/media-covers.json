@@ -45,7 +45,9 @@
     "37": "src/assets/images/Gallery/Webtoon/Episode 37.jpg",
     "38": "src/assets/images/Gallery/Webtoon/Episode 38.jpg",
     "39": "src/assets/images/Gallery/Webtoon/Episode 39.jpg",
-    "40": "src/assets/images/Gallery/Webtoon/Episode 40.jpg"
+    "40": "src/assets/images/Gallery/Webtoon/Episode 40.jpg",
+    "41": "src/assets/images/Gallery/Webtoon/Episode 41.jpg",
+    "42": "src/assets/images/Gallery/Webtoon/Episode 42.jpg"
   },
   "pdfs": {
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt669f91e345f75fc5/69e2a520d002ee7055eb56f7/OW_Sierra_Micro_LOC_EN_FNL.pdf": "src/assets/images/Gallery/Short Stories/A Rare Power.jpg",
@@ -114,6 +116,7 @@
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltc802641f64a99128/6658ed88566a79a760a0ee04/OW_Venture_EN_FINAL.pdf": "src/assets/images/Gallery/Comics/Tangle With Talon.jpg",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt38dadd74e6ddafe8/6720166c3288a83f32e29fcf/OW_Hazard_EN.pdf": "src/assets/images/Gallery/Comics/Tear it Down.jpg",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5922e9ee92723f32/6ad7ccf568dfc97b279615a4/LastCall_EN_FNL.pdf": "src/assets/images/Gallery/Comics/Terms of Justice.jpg",
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt51a3a79c41f35cce/6b1c875ef4b51a5e28ea9bb5/OW_Holiday_EN_FNL.pdf": "src/assets/images/Gallery/Comics/The Leap.jpg",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltfc19f544712bf4b7/6a0f9efdc0a6ac557097ace3/JPCollab_LOC_EN_Final.pdf": "src/assets/images/Gallery/Comics/The Fall of the Sparrow.jpg",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt42f4baf211e3c801/665e404aa310e4e5a2a48c1d/OW_Heroes_Hammond_EN_FINAL_Rev.pdf": "src/assets/images/Gallery/Comics/Thoughless Gods.jpg",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blte4a278e1a0fe4bf4/67620028893a4f305fbb2fb2/OW_Reflections2_EN.pdf": "src/assets/images/Gallery/Comics/Together.jpg",
@@ -193,5 +196,8 @@
     "https://www.youtube.com/watch?v=ZEnC_N06Uxc": "src/assets/images/Gallery/Cinematics/Wrecking Ball Origin Story.jpg",
     "https://www.youtube.com/watch?v=GKXS_YA9s7E": "src/assets/images/Gallery/Cinematics/Zero Hour.jpg"
   },
-  "links": {}
+  "links": {
+    "https://overwatch.blizzard.com/en-us/media/short-story/code-of-violence/": "src/assets/images/Gallery/Short Stories/Code of Violence.jpg",
+    "https://overwatch.blizzard.com/en-us/media/short-story/valkyrie/": "src/assets/images/Gallery/Short Stories/Valkyrie.jpg"
+  }
 }

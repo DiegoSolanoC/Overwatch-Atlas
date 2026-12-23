@@ -5,7 +5,8 @@ import { computeCodexPanForNodeBounds, computeCodexPanForWorldCenter } from './C
 import { CODEX_ZOOM_FACTOR, CODEX_ZOOM_INITIAL, CODEX_ZOOM_MAX, CODEX_ZOOM_MIN } from '../viewport/CodexCanvasTuning.js';
 import { clearCodexEdgeRedrawSchedule, redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
 import { syncCodexPacketAnimForViewZoom } from '../../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { scheduleUpdateCodexVirtualScroll, updateCodexVirtualScroll } from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { scheduleUpdateCodexVirtualScroll } from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { scheduleCodexEditViewportSettle } from '../viewport/CodexEditViewportSettle.js';
 import { hydrateCodexPortraitImagesInViewport } from '../../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../../codex-canvas/core/canvasConstants.js';
 
@@ -32,7 +33,9 @@ function applyCodexViewTransform() {
     }
     s.codexZoomDebounceTimer = setTimeout(() => {
         if (s.codexMode !== 'view') {
-            scheduleUpdateCodexVirtualScroll();
+            s.codexZoomDebounceTimer = null;
+            scheduleCodexEditViewportSettle({ delayMs: 0 });
+            return;
         }
         s.codexSkipAllEdgeRedraws = false;
         s.codexSkipEdgeRedraw = false;

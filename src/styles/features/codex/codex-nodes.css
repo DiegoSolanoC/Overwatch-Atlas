@@ -109,21 +109,37 @@
     z-index: 25;
 }
 
-/* Toggle off via toolbar: hide debug overlays (waypoints, angles, coords, Break picker); data unchanged. */
-.codex--debug-ui-hidden .codex-node--junction {
+.codex-picker .filter-autocomplete-item--repeat,
+.codex-picker .filter-autocomplete-item--repeat .filter-autocomplete-item-label,
+.codex-picker .filter-autocomplete-item--repeat .filter-autocomplete-item-detail {
+    color: #f87171;
+}
+
+.codex-picker .filter-autocomplete-item--repeat {
+    cursor: not-allowed;
+    opacity: 0.92;
+}
+
+.codex-picker .filter-autocomplete-item--repeat:hover {
+    background: rgba(248, 113, 113, 0.14);
+}
+
+/* Breaks toggle: hide waypoint nodes and the picker Break button; data unchanged. */
+.codex--breaks-hidden .codex-node--junction {
     visibility: hidden;
     pointer-events: none;
 }
 
-.codex--debug-ui-hidden .codex-picker__junction {
+.codex--breaks-hidden .codex-picker__junction {
     display: none !important;
 }
 
-.codex--debug-ui-hidden .codex-node__coord-label {
+/* Angles toggle: hide cord bearings and node coordinate labels. */
+.codex--angles-hidden .codex-node__coord-label {
     visibility: hidden;
 }
 
-.codex--debug-ui-hidden .codex-edge-degree-labels {
+.codex--angles-hidden .codex-edge-degree-labels {
     display: none;
 }
 

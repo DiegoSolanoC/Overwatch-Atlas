@@ -58,6 +58,7 @@ import { stopStoryCommentaryDirectPlay } from '../../../interface-shared/openDia
 import { clearEventSourceMediaEmbed, resetSourceMediaMusicDuckState } from '../image-overlay/eventSourceMediaOverlay.js';
 import { resolveEventSlideArchiveSource } from '../resolveEventSlideArchiveSource.js';
 import {
+    resetEventSlideInfoScroll,
     syncEventSlidePaneHeadingsMode,
     syncEventSlideSectionJumpsMode,
     wireEventSlideSectionJumps,
@@ -214,6 +215,7 @@ export async function runDisplaySlide(slide, eventName, imagePath, description, 
         wireEventSlideSectionJumps();
         syncEventSlideSectionJumpsMode(isBioArchiveChrome ? 'bio' : 'story');
         syncEventSlidePaneHeadingsMode(isBioArchiveChrome ? 'bio' : 'story');
+        resetEventSlideInfoScroll();
         eventSlide.classList.toggle('event-slide--bio-archive', isBioArchiveChrome);
         syncEventSlideSeeMoreInGallery(archiveSourceSlide, eventName);
 

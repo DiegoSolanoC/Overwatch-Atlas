@@ -25,7 +25,7 @@ import {
     appendCodexJunctionElbowParallelogramsChunked as appendCodexJunctionElbowParallelogramsChunkedCore,
 } from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js';
 import { deleteCodexCordPacketStateForKey } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { redrawCodexEdges, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
 import {
     buildCodexUndirectedAdjacency,
     buildCodexNodeKindMapFromSession,
@@ -70,7 +70,7 @@ function markIncidentCodexEdgesUnsaved(nodeId) {
     });
 }
 
-function removeCodexEdgeDirected(fromId, toId) {
+function removeCodexEdgeDirected(fromId, toId, opts = {}) {
     const next = s.codexEdges.filter((e) => !(e.fromId === fromId && e.toId === toId));
     if (next.length === s.codexEdges.length) return;
     s.codexEdges = next;
@@ -79,7 +79,8 @@ function removeCodexEdgeDirected(fromId, toId) {
     s.cordDoubleRightLastTs.delete(pk);
     if (s.cordPendingDeletePairKey === pk) s.cordPendingDeletePairKey = null;
     api.markCodexLayoutDirty();
-    redrawCodexEdges();
+    if (opts.skipRedraw) return;
+    refreshCodexEdgesAfterLocalEdit({ removedEdges: [{ fromId, toId }] });
 }
 
 function reverseCodexDirectedEdge(edge) {
@@ -94,7 +95,10 @@ function reverseCodexDirectedEdge(edge) {
     markCodexEdgeUnsaved(edge.fromId, edge.toId);
 
     api.markCodexLayoutDirty();
-    redrawCodexEdges();
+    refreshCodexEdgesAfterLocalEdit({
+        removedEdges: [{ fromId: oldFrom, toId: oldTo }],
+        addedEdges: [{ fromId: edge.fromId, toId: edge.toId }],
+    });
 }
 
 function reverseCodexEdgeForSelectedPair() {
@@ -125,7 +129,6 @@ function removeEdgesTouchingNodeId(nodeId) {
     const next = s.codexEdges.filter((e) => e.fromId !== nodeId && e.toId !== nodeId);
     if (next.length !== s.codexEdges.length) {
         s.codexEdges = next;
-        redrawCodexEdges();
     }
 }
 
@@ -140,7 +143,6 @@ function removeEdgesTouchingNodeIds(nodeIds) {
     const next = s.codexEdges.filter((e) => !idSet.has(e.fromId) && !idSet.has(e.toId));
     if (next.length !== s.codexEdges.length) {
         s.codexEdges = next;
-        redrawCodexEdges();
     }
 }
 

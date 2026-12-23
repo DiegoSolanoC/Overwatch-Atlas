@@ -1,10 +1,10 @@
 /** CodexJunctionOps — Codex canvas slice. */
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { updateAppStatus } from '../../codex-canvas/bridge/CodexAppBridge.js';
+import { playSoundEffect, updateAppStatus } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { edgeDirectedKey, generateNodeId } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { CODEX_JUNCTION_BASE_PX, resolveCodexNodeScale } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
 import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
 
 
@@ -41,7 +41,7 @@ function insertCodexBreakBetweenSelectedPair() {
         elFrom = s.codexNodeElements.get(fromId);
         elTo = s.codexNodeElements.get(toId);
         if (!elFrom || !elTo) return;
-        api.removeCodexEdgeDirected(fromId, toId);
+        api.removeCodexEdgeDirected(fromId, toId, { skipRedraw: true });
     } else {
         fromId = ida;
         toId = idb;
@@ -66,9 +66,17 @@ function insertCodexBreakBetweenSelectedPair() {
     }
     if (elTo) api.markNodeVisualUnsaved(elTo);
     api.markCodexLayoutDirty();
-    redrawCodexEdges();
+    refreshCodexEdgesAfterLocalEdit({
+        addedNodeIds: [jId],
+        removedEdges: existing ? [{ fromId, toId }] : [],
+        addedEdges: [
+            { fromId, toId: jId },
+            { fromId: jId, toId },
+        ],
+    });
     scheduleUpdateCodexVirtualScroll();
     api.selectCodexNodesPair(elFrom, elJ, elJ);
+    playSoundEffect('filterConfirm');
     updateAppStatus('Inserted break waypoint between the two nodes.', 'success');
 }
 

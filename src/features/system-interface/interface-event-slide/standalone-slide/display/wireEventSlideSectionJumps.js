@@ -8,7 +8,8 @@
  * Theatre mode remaps the same buttons to Info / Dialogue|Chatter anchors
  * inside `#dialogueTheaterEditHost`.
  *
- * An end spacer (one viewport tall) lets mid-pane sections pin flush to the top.
+ * An end spacer lets a jumped section pin flush to the top. It stays at 0
+ * until that jump, so short entries do not grow a viewport of empty scroll.
  */
 
 const SECTION_JUMP_IDS = ['eventSlideJumpStory', 'eventSlideJumpCommentary', 'eventSlideJumpDetails'];
@@ -16,6 +17,8 @@ const PIN_SPACER_ID = 'eventSlideScrollPinSpacer';
 
 /** @type {ResizeObserver | null} */
 let pinSpacerObserver = null;
+/** Section currently pinned to the top of the scrollport, or null at rest. */
+let pinnedSection = null;
 
 /**
  * @param {HTMLElement} host
@@ -47,10 +50,36 @@ function ensurePinSpacer(host) {
   }
   spacer.hidden = false;
 
-  const next = Math.max(0, Math.round(host.clientHeight));
+  const spacerHeight = spacer.offsetHeight;
+  const contentHeight = Math.max(0, host.scrollHeight - spacerHeight);
+  let next = 0;
+  if (pinnedSection) {
+    const pane = resolveSectionPane(pinnedSection);
+    if (pane && host.contains(pane) && !pane.hasAttribute('hidden')) {
+      const paneTop = Math.max(0, Math.round(offsetTopInHost(pane, host)));
+      next = Math.max(0, paneTop + host.clientHeight - contentHeight);
+    }
+  }
+  next = Math.max(0, Math.round(next));
   if (Math.abs(spacer.offsetHeight - next) > 1) {
     spacer.style.height = `${next}px`;
   }
+
+  const maxScroll = Math.max(0, host.scrollHeight - host.clientHeight);
+  if (host.scrollTop > maxScroll + 1) host.scrollTop = maxScroll;
+}
+
+/**
+ * Drop pin room and return the info scrollport to the top of the entry.
+ * A leftover viewport spacer is what leaves a collapsed-dock panel looking empty.
+ */
+export function resetEventSlideInfoScroll() {
+  pinnedSection = null;
+  const host = document.getElementById('eventSlideScrollable');
+  if (!host) return;
+  host.scrollTop = 0;
+  ensurePinSpacer(host);
+  host.scrollTop = 0;
 }
 
 /**
@@ -219,21 +248,18 @@ export function scrollEventSlideSectionIntoView(section) {
   if (!host || !pane || !host.contains(pane)) return;
 
   ensurePinSpacerObserver(host);
-  ensurePinSpacer(host);
-
-  const top =
-    (section === 'story' || section === 'theater-info') &&
-    (pane.id === 'eventSlideStorySection' ||
-      pane.id === 'eventSlideText' ||
-      pane.id === 'dialogueTheaterInfoSection')
-      ? Math.max(0, Math.round(offsetTopInHost(pane, host)))
-      : Math.max(0, Math.round(offsetTopInHost(pane, host)));
 
   if (section === 'story' && pane.id === 'eventSlideStorySection') {
+    pinnedSection = null;
+    ensurePinSpacer(host);
     host.scrollTo({ top: 0, behavior: 'auto' });
     return;
   }
 
+  pinnedSection = section === 'theater-info' || section === 'theater-lines' ? null : section;
+  ensurePinSpacer(host);
+
+  const top = Math.max(0, Math.round(offsetTopInHost(pane, host)));
   host.scrollTo({ top, behavior: 'auto' });
 }
 

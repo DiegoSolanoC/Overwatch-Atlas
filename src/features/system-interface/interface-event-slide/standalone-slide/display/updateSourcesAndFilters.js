@@ -202,7 +202,7 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
                         const hasPdfView = Boolean(panelPdf);
 
-                        const hasWebtoonView = urls.some((url) => isWebtoonSourceUrl(url));
+                        const hasWebtoonView = !panelPdf && urls.some((url) => isWebtoonSourceUrl(url));
 
                         const hasMediaPlay = hasYouTubePlay || hasPdfView || hasWebtoonView;
 
@@ -292,7 +292,7 @@ export async function runUpdateSourcesAndFilters(slide, event) {
 
                                     }
 
-                                    if (isWebtoonSourceUrl(url)) {
+                                    if (!panelPdf && isWebtoonSourceUrl(url)) {
 
                                         const label = String(source.text || 'Overwatch Undivided');
 

@@ -113,7 +113,7 @@ function ensureCodexNodeCoordLabel(el) {
 }
 
 function syncCodexNodeCoordLabels(nodeList) {
-    if (!s.root || !s.codexDebugUiVisible) return;
+    if (!s.root || !s.codexAnglesVisible) return;
     // Skip in View Mode for performance
     if (s.codexMode === 'view') return;
     const list = nodeList || s.root.querySelectorAll('.codex-node');

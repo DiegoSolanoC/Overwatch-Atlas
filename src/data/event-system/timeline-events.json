@@ -273,7 +273,7 @@
       "name": "Medical Miracles",
       "locationType": "earth",
       "cityDisplayName": "Toronto, Canada",
-      "description": "During the early years of the 21st century, rapid climate change and growing populations led to a series of pandemics across the World. From yellow fever to dengue, pathogens are becoming an ever evolving problem, and the population that spread further into previously untouched regions was the most prone to these diseases. While these emergencies could have thrown the world into collapse, with hardship and challenges comes progress. Humanity was able to collaborate in speeding up vaccine development, bringing in significant nonprofit funding for disease treatment of innovations, allowing for research to be shared without locking it behind placeholder interests. This era is defined by the massive leaps in the medical field that followed, creating a brief period of utopian levels of health and life expectancy.  One of the most notorious advancements of the early medical revolution came in the field of prosthetics. The Canadian Doctor Elaine Esat would introduce the world to the marvels of cybernetics, empowering humans with mechanical organs and limbs that were able to aid any kind of disability. From ocular implants to improved peacemakers and full-on exoskeletons, and even implants capable of curing some forms of dementia and memory loss. Esat's work was publicly funded, so the patents were available for anyone, which would lead to the rising boom of countless cybernetic companies that refined technology with their own models. Companies like Ogundimu Synergies Inc. and Omnica Corp quickly made a name for themselves in the global robotics sphere, as cybernetics became a global standard, with many people often getting largely cosmetic threats and eventually leading to illegal modification as the technology became more available.",
+      "description": "During the early years of the 21st century, rapid climate change and growing populations led to a series of pandemics across the World. From yellow fever to dengue, pathogens are becoming an ever evolving problem, and the population that spread further into previously untouched regions was the most prone to these diseases. While these emergencies could have thrown the world into collapse, with hardship and challenges comes progress. Humanity was able to collaborate in speeding up vaccine development, bringing in significant nonprofit funding for disease treatment of innovations, allowing for research to be shared without locking it behind placeholder interests. \n\nThis era is defined by the massive leaps in the medical field that followed, creating a brief period of utopian levels of health and life expectancy. One of the most notorious advancements of the early medical revolution came in the field of prosthetics. The Canadian Doctor Elaine Esat would introduce the world to the marvels of cybernetics, empowering humans with mechanical organs and limbs that were able to aid any kind of disability. From ocular implants to improved peacemakers and full-on exoskeletons, and even implants capable of curing some forms of dementia and memory loss. \n\nEsat's work was publicly funded, so the patents were available for anyone, which would lead to the rising boom of countless cybernetic companies that refined technology with their own models. Companies like Ogundimu Synergies Inc. and Omnica Corp quickly made a name for themselves in the global robotics sphere, as cybernetics became a global standard, with many people often getting largely cosmetic threats and eventually leading to illegal modification as the technology became more available.",
       "image": "",
       "sources": [
         {
@@ -867,7 +867,7 @@
       "name": "Wuxing University",
       "locationType": "earth",
       "cityDisplayName": "Chengdu, China",
-      "description": "With all the new technologies that were arising, academic institutions were constantly growing, as more people wanted to enter the many new technological fields that were opening, and one of the schools that quickly took the lead in the world would be Wuxing University. According to the academy's teachings, centuries ago, a wise family had dedicated themselves to the understanding and application of the traditional Wuxing philosophy, and the study of the building blocks of the world. With the years of accumulated knowledge, they founded what later became the University, where traditional wisdom was to pioneer new science, for students to have all the knowledge of the past available to guide their future.The University, true to its name, splits its fields of study into five categories, relating to the phases of the Wuxing teachings.The Fire College, for the study of martial arts and defensive strategies.The Metal College, for robotics and technological engineering.The Water College, for traditional medicine and applications into new medical advancements.The Earth College, for agricultural and sustainability studies.And Wood College, for civil and environmental engineering.Each of these faculties played major roles in China's major advancements during the following decades, quickly increasing the College's prestige across the world.",
+      "description": "With all the new technologies that were arising, academic institutions were constantly growing, as more people wanted to enter the many new technological fields that were opening, and one of the schools that quickly took the lead in the world would be Wuxing University. According to the academy's teachings, centuries ago, a wise family had dedicated themselves to the understanding and application of the traditional Wuxing philosophy, and the study of the building blocks of the world.\n\nWith the years of accumulated knowledge, they founded what later became the University, where traditional wisdom was to pioneer new science, for students to have all the knowledge of the past available to guide their future.The University, true to its name, splits its fields of study into five categories, relating to the phases of the Wuxing teachings.\n\nThe Fire College, for the study of martial arts and defensive strategies. \nThe Metal College, for robotics and technological engineering.\nThe Water College, for traditional medicine and applications into new medical advancements.\nThe Earth College, for agricultural and sustainability studies. \nAnd Wood College, for civil and environmental engineering.\nEach of these faculties played major roles in China's major advancements during the following decades, quickly increasing the College's prestige across the world.",
       "image": "",
       "sources": [
         {
@@ -1909,7 +1909,7 @@
     },
     {
       "name": "Responsability",
-      "description": "Fresh out of college, Torbjörn Lindholm joined SST Laboratories, an independent firm focused on defensive systems. Lindholm joined with the objective of using his skills to save lives. Everything was meant to protect people. During his time in the Labs, the team would design the E54 Siege Automaton Bastion, a mobile artillery capable of reconfiguring themselves to fit the current needs of the situation. The Bastions were a weapon, but they were a weapon meant to be used by human hands. People were always meant to be giving orders.But as AI advanced, with Omnics becoming the standard in most fields and God Ai controlling almost every aspect of people's lives, the superiors at SST Labs thought it would be best for Bastion units to be controlled by Military AI, granting these machines more or less fully autonomy. Torbjörn naturally fought this, as opaque technology like this needed human guidance, it was merely a tool and to needlessly complicate it beyond its intended function risked it making the wrong choices and putting humanity in danger.But in a world where AI had literally grown to dominate the world, Lihdholm's words caried little weight. This difference in beliefs made him leave the project, deciding not to meddle with things he didn't understand, as with so many variables he risked becoming a Destroyer of worlds. In the years following, he would begin to publicly speak against the growing reliance on Artificial Intelligence, becoming rather passionate about the issue, and gaining many enemies in the process.",
+      "description": "Fresh out of college, Torbjörn Lindholm joined SST Laboratories, an independent firm focused on defensive systems. Lindholm joined with the objective of using his skills to save lives. Everything was meant to protect people. During his time in the Labs, the team would design the E54 Siege Automaton Bastion, a mobile artillery capable of reconfiguring themselves to fit the current needs of the situation.\n\nThe Bastions were a weapon, but they were a weapon meant to be used by human hands. People were always meant to be giving orders. But as AI advanced, with Omnics becoming the standard in most fields and God Ai controlling almost every aspect of people's lives, the superiors at SST Labs thought it would be best for Bastion units to be controlled by Military AI, granting these machines more or less fully autonomy. Torbjörn naturally fought this, as opaque technology like this needed human guidance, it was merely a tool and to needlessly complicate it beyond its intended function risked it making the wrong choices and putting humanity in danger.\n\nBut in a world where AI had literally grown to dominate the world, Lihdholm's words caried little weight. This difference in beliefs made him leave the project, deciding not to meddle with things he didn't understand, as with so many variables he risked becoming a Destroyer of worlds. In the years following, he would begin to publicly speak against the growing reliance on Artificial Intelligence, becoming rather passionate about the issue, and gaining many enemies in the process.",
       "locationType": "earth",
       "lat": 0,
       "lon": 0,
@@ -5255,7 +5255,7 @@
     },
     {
       "name": "The Battle of the Bridges",
-      "description": "The New Yorker survivors turned the city into a stronghold, setting up explosions in the tunnels leading outside of Manhattan and destroying all but 3 bridges, Washington, Queensboro and Willamsburg, left only in case a rethreat was needed. Anubis had caught on to their tactics, and began amassing warbots at the end of the bridges. After a long silence, they began their attack. Anubis attacked all the bridges at once with endless waves of Omnics, and while they did, many other machines attempted to reach the city through the tunnels and even crossing the river by foot. The event was a massacre, and as the defenders got pushed back, one by one each of the bridges was taken. On the subways, the battle was slightly better, as warbots were stopped by collapsing tunnels and runaway cars, but on the other hand, as Omnics set off the land mines in the river, their bodies made for a safe bridge that other units could walk over.\n\nHaving lost the shores to the Omnics, humanity had no option but to retreat, as the Ravagers led their troops through the fallen buildings. Once the island was breached, the next objects were Central Farm and the Sky Cannons, leading to endless guerrilla warfare and hundreds of casualties.",
+      "description": "The New Yorker survivors turned the city into a stronghold, setting up explosions in the tunnels leading outside of Manhattan and destroying all but 3 bridges, Washington, Queensboro and Willamsburg, left only in case a rethreat was needed. Anubis had caught on to their tactics, and began amassing warbots at the end of the bridges. After a long silence, they began their attack. Anubis attacked all the bridges at once with endless waves of Omnics, and while they did, many other machines attempted to reach the city through the tunnels and even crossing the river by foot. \n\nThe event was a massacre, and as the defenders got pushed back, one by one each of the bridges was taken. On the subways, the battle was slightly better, as warbots were stopped by collapsing tunnels and runaway cars, but on the other hand, as Omnics set off the land mines in the river, their bodies made for a safe bridge that other units could walk over.\n\nHaving lost the shores to the Omnics, humanity had no option but to retreat, as the Ravagers led their troops through the fallen buildings. Once the island was breached, the next objects were Central Farm and the Sky Cannons, leading to endless guerrilla warfare and hundreds of casualties.",
       "locationType": "earth",
       "cityDisplayName": "New York City, United States",
       "lat": 40.7579554,
@@ -7910,7 +7910,7 @@
       "name": "Ecological Initiative",
       "locationType": "earth",
       "cityDisplayName": "Apia, Samoa",
-      "description": "With God Programs, more specifically Anubis, gone, the responsibility of their duties fell back on humanity once more, and while in a lot of cases their functionality was rerouted or essentially taken over by other organizations, in some cases, such as environmental duties, they started to become heavily neglected. Anubis was meant to be used for ecological preservation, and yet with most infrastructure lost, the whole left by the program began to become apparent to Hector and Claudio. The Martins were long time environmentalist advocates, and they believed that Overwatch could be used to improve the world, so they took a proposal to Morrison and the UN to create a specialized Watchpoint branch. \n\nThe Ecopoint Program would create stations staffed with Overwatch's scientific leads in critical locations across the globe, where they could monitor ongoing abnormalities in nature and aid in global efforts for preservation of the environment. In spite of a wave of nationalism and distrust for Overwatch presence hitting many countries over the years, the Ecopoints were quite a welcomed proposal, as the Martins were highly respected names in the international communities they worked with, and the benefits of scientifically-oriented bases were far more self-evident than the more generalist and often military nature of Watchpoints. With the approval of the program, other big names like Mui and Namuaca quickly joined, adding further credibility to the initiative. In the end, seven initial bases were approved, with more coming later.\n\nBiosphere (Green) Ecopoints:\n- Ecopoint: Antartica focused on monitoring the impacts of climate change and pursuing methods of recovery of both the atmosphere and the ice caps, as well as studying strange fluctuations found around the Peninsula. \n- Ecopoint: Connemara focused on the restoration of Irish boglands, later on collaborating with Russian scientists to aid in revitalizing the Siberian lowlands. \n- Ecopoint: Tarapoto, deep within the Colombian Amazon, was built to study the many ecosystems of the area. \n- Ecopoint: Osa in Costa Rica would focus on the recovery of reptiles and amphibians of the Corcovado cloud forest, seen as a bellwether of the rest of the natural world, focusing primarily on antifungals and biological solutions to waste treatment. \n\nHydrosphere (Blue) Ecopoints:\n- Samoa would receive a base within one of the active volcanoes, to focus on seismic monitoring and geothermal research, detecting multiple major earthquakes in the region and saving countless lives. \n- Ecopoint: Zealandia off the coast of New Zeland would exist in response to the Australian fall-out zone, focusing on filtering radiation and aiding in the recovery of Oceania following the ALF's attack. \n- And lastly, Ecopoint: Monterrey, a submarine base off the shore of California, meant to research marine life and follow protocols originally proposed by Leon Honisch to aid in the recovery of many species. The program was overall seen as one of Overwatch's most clean-cut successes and net positives to society at large, and a great example of the good they could do for the world",
+      "description": "With God Programs, more specifically Anubis, gone, the responsibility of their duties fell back on humanity once more, and while in a lot of cases their functionality was rerouted or essentially taken over by other organizations, in some cases, such as environmental duties, they started to become heavily neglected. Anubis was meant to be used for ecological preservation, and yet with most infrastructure lost, the whole left by the program began to become apparent to Hector and Claudio. The Martins were long time environmentalist advocates, and they believed that Overwatch could be used to improve the world, so they took a proposal to Morrison and the UN to create a specialized Watchpoint branch.\n\nThe Ecopoint Program would create stations staffed with Overwatch's scientific leads in critical locations across the globe, where they could monitor ongoing abnormalities in nature and aid in global efforts for preservation of the environment. In spite of a wave of nationalism and distrust for Overwatch presence hitting many countries over the years, the Ecopoints were quite a welcomed proposal, as the Martins were highly respected names in the international communities they worked with, and the benefits of scientifically-oriented bases were far more self-evident than the more generalist and often military nature of Watchpoints. With the approval of the program, other big names like Mui and Namuaca quickly joined, adding further credibility to the initiative. In the end, seven initial bases were approved, with more coming later.\n\n\nThe Biosphere Ecopoints included:\nAntartica focused on monitoring the impacts of climate change and pursuing methods of recovery of both the atmosphere and the ice caps, as well as studying strange fluctuations found around the Peninsula.\nConnemara focused on the restoration of Irish boglands, later on collaborating with Russian scientists to aid in revitalizing the Siberian lowlands.\nTarapoto, deep within the Colombian Amazon, was built to study the many ecosystems of the area.\nOsa in Costa Rica would focus on the recovery of reptiles and amphibians of the Corcovado cloud forest, seen as a bellwether of the rest of the natural world, focusing primarily on antifungals and biological solutions to waste treatment.\nWhile the Hydrosphere Ecopoints included\nSamoa would receive a base within one of the active volcanoes, to focus on seismic monitoring and geothermal research, detecting multiple major earthquakes in the region and saving countless lives.\nZealandia off the coast of New Zeland would exist in response to the Australian fall-out zone, focusing on filtering radiation and aiding in the recovery of Oceania following the ALF's attack.\nMonterrey, a submarine base off the shore of California, meant to research marine life and follow protocols originally proposed by Leon Honisch to aid in the recovery of many species. The program was overall seen as one of Overwatch's most clean-cut successes and net positives to society at large, and a great example of the good they could do for the world",
       "image": "",
       "lat": -13.8345235,
       "lon": -171.7630955,
@@ -7927,10 +7927,10 @@
         {
           "locationName": "Apia, Samoa",
           "country": "Samoa",
-          "reasoning": ""
+          "reasoning": "Ecopoint: Samoa, Geothermal and Seismic Research"
         },
         {
-          "locationName": "Antartci Peninsula",
+          "locationName": "Antartic Peninsula",
           "country": "Antarctica,",
           "reasoning": "Ecopoint: Antartica, Atmospheric revoery and Meterological research"
         },
@@ -7948,11 +7948,6 @@
           "locationName": "Osa Peninsula, Costa Rica",
           "country": "Costa Rica,",
           "reasoning": "Ecopoint: Osa, Herpetology recovery, Antifungals and biological waste management"
-        },
-        {
-          "locationName": "Apia, Samoa",
-          "country": "Samoa",
-          "reasoning": "Ecopoint: Samoa, Geothermal and Seismic Research"
         },
         {
           "locationName": "Zealandian Ocean",
@@ -8290,7 +8285,7 @@
     },
     {
       "name": "Sparkplug",
-      "description": "The Lindholms were a family filled with bright minds. Both parents were respected figures in the engineering and scientific communities at large, and their children grew up to be successful in many fields, from art to medicine. It was only natural that the creative Lindholm spark would come to little Brigitte as well. Brigitte was the first of Torbjörn's kids to show interest in engineering. Following her father's footsteps by tinkering in his workshop, and honing on her skills. Her aptitude mirrored her father's, but she was primarily interested in fabricating armor and defensive systems.From an early age, Brigitte's ingenuity would get her in trouble, crafting contraptions like ladder boots to get away with stealing cookies from the top shelves. As the youngest of four, she found herself fighting with her siblings to get food before they devoured it all, so she created a lightweight jetpack to help her out pace them, but she only got to use it once before Ingrid banned inventions in the kitchen. She would later attempt to build other jetpacks and armor for her cat Mitzi, before that also got her in trouble. As her godfather, and a regular guest at the Lindholm household, Reinhardt would play an instrumental role in Brigitte's life. She grew up listening to Reinhardt's chivalry stories when he paid them a visit, and they inspired a strong sense of justice and discipline in her, which helped shape her own trajectory as a defensive engineer later in life.",
+      "description": "The Lindholms were a family filled with bright minds. Both parents were respected figures in the engineering and scientific communities at large, and their children grew up to be successful in many fields, from art to medicine. It was only natural that the creative Lindholm spark would come to little Brigitte as well. Brigitte was the first of Torbjörn's kids to show interest in engineering. Following her father's footsteps by tinkering in his workshop, and honing on her skills. Her aptitude mirrored her father's, but she was primarily interested in fabricating armor and defensive systems.\n\nFrom an early age, Brigitte's ingenuity would get her in trouble, crafting contraptions like ladder boots to get away with stealing cookies from the top shelves. As the youngest of four, she found herself fighting with her siblings to get food before they devoured it all, so she created a lightweight jetpack to help her out pace them, but she only got to use it once before Ingrid banned inventions in the kitchen.\n\nShe would later attempt to build other jetpacks and armor for her cat Mitzi, before that also got her in trouble. As her godfather, and a regular guest at the Lindholm household, Reinhardt would play an instrumental role in Brigitte's life. She grew up listening to Reinhardt's chivalry stories when he paid them a visit, and they inspired a strong sense of justice and discipline in her, which helped shape her own trajectory as a defensive engineer later in life.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -9405,7 +9400,7 @@
       "name": "Valkirie",
       "locationType": "earth",
       "cityDisplayName": "Zurich, Switzerland",
-      "description": "It had been ten years since the end of the Crisis, and Angela's early career was already a fruitful one. Her breakthroughs in the field of applied nanobiology radically improved the treatment of life-threatening injuries, capable of stabilizing near-death patients and saving countless lives. Through her schooling and early years outside of college, Overwatch kept an eye on her, allowing her access to the Watchpoints as she volunteered on the medical staff. Ziegler's technology could have made her rich if she chose to remain in private practice, but she always saw science as something that belonged to the world and the people who benefited from it.It was here when Morrison finally chose to approach her directly. As the world finally moved away from the crisis, Morrison wished to shift towards peacetime and civilian applications. The heavy investment in the support departments and Ecopoint bases was one of the early signs of this new mission, making the world a better place. As such, Morrison offered Angela to become the leader of the medical division, with all the money, resources and personnel she could ever dream of. Angela was intrigued by these promises, but she was greatly opposed to the militaristic nature of Overwatch. Even since losing her parents to the war, she did not have the greatest opinion on military peacekeeping.In the end, she had agreed to the offer with one caveat. The same way Torbjörn requested back in the day, she wanted to become a part of the strike team, so she could keep a level of control over the use of her technology and allow her to see at work personally. Morrison agreed. In order to work on the frontlines, she began development of the Valkyrie swift-response suit, a personal aerial combat armor that came equipped with nanobiotic capabilities and assistive protocols. In spite of her opposition to the missuse of her technology, Torbjörn did develop a prototype for a biotic rifle, capable of supplying her medicine from afar. While this device was intended for the field medics, Angela grew concerns that with some modifications, it could weaponize her research. In spite of her reservations with Overwatch, Ziegler quickly proved to be a surprisingly adept field agent, with a surgical tactic approach to changing situations. Between her efficiency and the design of her suit, she quickly gained notoriety among the strike team, earning her the call sign \"Mercy\". While she did not enjoy the way this framed her, she was always glad to use her technology for the greater good.",
+      "description": "It had been ten years since the end of the Crisis, and Angela's early career was already a fruitful one. Her breakthroughs in the field of applied nanobiology radically improved the treatment of life-threatening injuries, capable of stabilizing near-death patients and saving countless lives. Through her schooling and early years outside of college, Overwatch kept an eye on her, allowing her access to the Watchpoints as she volunteered on the medical staff. Ziegler's technology could have made her rich if she chose to remain in private practice, but she always saw science as something that belonged to the world and the people who benefited from it.\n\nIt was here when Morrison finally chose to approach her directly. As the world finally moved away from the crisis, Morrison wished to shift towards peacetime and civilian applications. The heavy investment in the support departments and Ecopoint bases was one of the early signs of this new mission, making the world a better place. As such, Morrison offered Angela to become the leader of the medical division, with all the money, resources and personnel she could ever dream of. Angela was intrigued by these promises, but she was greatly opposed to the militaristic nature of Overwatch. Even since losing her parents to the war, she did not have the greatest opinion on military peacekeeping.\n\nIn the end, she had agreed to the offer with one caveat. The same way Torbjörn requested back in the day, she wanted to become a part of the strike team, so she could keep a level of control over the use of her technology and allow her to see at work personally. Morrison agreed. In order to work on the frontlines, she began development of the Valkyrie swift-response suit, a personal aerial combat armor that came equipped with nanobiotic capabilities and assistive protocols. In spite of her opposition to the misuse of her technology, Torbjörn did develop a prototype for a biotic rifle, capable of supplying her medicine from afar. While this device was intended for field medics, Angela grew concerned that with some modifications, it could weaponize her research. In spite of her reservations with Overwatch, Ziegler quickly proved to be a surprisingly adept field agent, with a surgical tactical approach to changing situations. Between her efficiency and the design of her suit, she quickly gained notoriety among the strike team, earning her the call sign \"Mercy\". While she did not enjoy the way this framed her, she was always glad to use her technology for the greater good.",
       "image": "",
       "lat": 47.3744489,
       "lon": 8.5410422,
@@ -10090,7 +10085,7 @@
       "name": "Storm Chaser",
       "locationType": "earth",
       "cityDisplayName": "Copenhagen, Denmark",
-      "description": "Coppenhagen was hit by the crisis when Freja was only a child. Her mother was a diplomet at the time, and because of that everyone looked at her for answers. She commanded several operations right at the eye of the storm, calm constant and consistent, and through her Freja learned that keeping people safe came down to a level head and a focused eye. She had admired her mother's work for the longest time, but instead of following in her footsteps, she wished to save people on the ground alongside other operatives, placing herself in the middle of the storm. Following the Freja would go to University to pursue a criminology degree, granting her access to the latest tech available and how to identify and stop a threat before it even began, and outside of her classes she had joined her local search and rescue team to gain experience in the field. It was here where she developed outstanding skills at tracking down anyone, in any place, as she felt in love with the rush of seeing a job through the end, and making a difference hands on. For the longest time, Freja dedicated herself to chasing that gratifying feeling, of doing something that mattered and being good at it. Her determination and skil would soon open many doors for her.",
+      "description": "Coppenhagen was hit by the crisis when Freja was only a child. Her mother was a diplomet at the time, and because of that everyone looked at her for answers. She commanded several operations right at the eye of the storm, calm, constant and consistent, and through her Freja learned that keeping people safe came down to a level head and a focused eye. She had admired her mother's work for the longest time, but instead of following in her footsteps, she wished to save people on the ground alongside other operatives, placing herself in the middle of the storm. \n\nFollowing that, Freja would go to university to pursue a criminology degree, granting her access to the latest technology available and how to identify and stop a threat before it even began, and outside of her classes, she joined her local search and rescue team to gain experience in the field. It was here where she developed outstanding skills at tracking down anyone, in any place, as she felt in love with the rush of seeing a job through the end, and making a difference hands on. For the longest time, Freja dedicated herself to chasing that gratifying feeling, of doing something that mattered and being good at it. Her determination and skill would soon open many doors for her.",
       "image": "",
       "lat": 55.6867243,
       "lon": 12.5700724,
@@ -10857,7 +10852,7 @@
         {
           "locationName": "Harare, Zimbabwe",
           "country": "Zimbabwe",
-          "reasoning": ""
+          "reasoning": "Doctrine prowls poor countries siphoning refugees to empower himself"
         }
       ],
       "headlines": [
@@ -11406,7 +11401,7 @@
       "name": "Uneasy Alliance",
       "locationType": "earth",
       "cityDisplayName": "Monte-Carlo, Monaco",
-      "description": "Soon after his takeover of Talon, Doomfist began his campaign of conflict by arranging a series of attacks on powerful figures across the globe. Maximillien, the head of the ever-growing Monte Carlo, was naturally a tantalizing target. The first assassin sent his way caused concern, but swiftly dealt with by his security staff. When the second assassin came, this was more flattering. Following this second attempt, the assassin would not return to Doomfist empty-handed, as they claimed the target proposed a deal. Not long after, Max found himself in the wreckage of his office, as the imposing figure of Doomfist himself towered over him. Max understood well the level of power he was dealing with, Doomfist was unquestioned and his crusade would not be stopped. All he could do if he had any hope of surviving, was join his side. Maximillien's deal allowed Akande access to his resources, money and connections, as well as his ability to manage Talon's assets effectively. In return, he asked to be allowed to live, as one of his council members. Talon's aid would also allow Maximilien to pursue more contentious negotiations, offering leverage through brute force.Lucky for Maximillien, Doomfist respected his perseverance, his confidence and his ability to adapt, the deal was made, and Max dragged all of Monte Carlo into Talon's umbrella, just to save his own life. The deal, however, was still a losing hand for Max. At La Coterie, control was everything, and Max had long enjoyed being the one pulling the strings of everyone who was once above him. The house always wins, but if Talon took the house, what would be left of him?",
+      "description": "Soon after his takeover of Talon, Doomfist began his campaign of conflict by arranging a series of attacks on powerful figures across the globe. Maximillien, the head of the ever-growing Monte Carlo, was naturally a tantalizing target. The first assassin sent his way caused concern, but swiftly dealt with by his security staff. When the second assassin came, this was more flattering. Following this second attempt, the assassin would not return to Doomfist empty-handed, as they claimed the target proposed a deal. \n\nNot long after, Max found himself in the wreckage of his office, as the imposing figure of Doomfist himself towered over him. Max understood well the level of power he was dealing with, Doomfist was unquestioned and his crusade would not be stopped. All he could do if he had any hope of surviving, was join his side. Maximillien's deal allowed Akande access to his resources, money and connections, as well as his ability to manage Talon's assets effectively. In return, he asked to be allowed to live, as one of his council members. Talon's aid would also allow Maximilien to pursue more contentious negotiations, offering leverage through brute force.\n\nLucky for Maximillien, Doomfist respected his perseverance, his confidence and his ability to adapt, the deal was made, and Max dragged all of Monte Carlo into Talon's umbrella, just to save his own life. The deal, however, was still a losing hand for Max. At La Coterie, control was everything, and Max had long enjoyed being the one pulling the strings of everyone who was once above him. The house always wins, but if Talon took the house, what would be left of him?",
       "image": "",
       "sources": [
         {
@@ -12320,7 +12315,7 @@
       "name": "Chronal Dissociation",
       "locationType": "earth",
       "cityDisplayName": "Watchpoint: Gibraltar",
-      "description": "Overwatch generally saw Winston as a possible fresh start, an outsider who had no preconceptions about Omnics, and with an idealized vision of human culture and history. He never saw the world for what it was, he dared to see what it could be. Since he lacked the assumptions of what was or not possible, he was the perfect mind to tackle the Oxton case. Alongside Wexler's team, Winston studied Lena's Chronal disassociation condition and began work on a device that he called the Chronal anchor. This harness was intended to pull Oxton back into the normal flow of time, and keep her from blipping out again. However, when tested, the device was only capable of keeping Lena anchored in space, not time. Her body was no longer reappearing in entirely different places, but it still vanished from the time flow uncontrollably. Still, progress was still progress.During this testing, Winston realized that the matrix of the device was building up an unknown form of energy the longer Lena was kept anchored. Eventually, this buildup reaches a critical amount, causing Oxton's time fluctuations. After learning this, he scrapped the original design in favor of a new device called the Chronal Accelerator. This new iteration harnessed the mounting energy into a limited, controlled disassociation, essentially allowing Oxton to experience localized time travel at will. The device kept Lena anchored in time, and as energy built, she could use it to willingly blink or rewind back her own relationship with time and space, releasing the buildup without losing control. Oxton was stable and capable of living a somewhat normal life as long as she was in proximity to a Chronal Accelerator, but she realized that this gift of hers could be used to help Overwatch and the world. So, after being cleared from test runs, Lena began training to become part of the Strike team alongside Winston, who she grew to be close friends with. After all the time, he worked on a solution to her problem. Due to the trails of light left by the Chronal accelerator as she blinked through time, she would earn the call sign Tracer.",
+      "description": "Overwatch generally saw Winston as a possible fresh start, an outsider who had no preconceptions about Omnics, and with an idealized vision of human culture and history. He never saw the world for what it was, he dared to see what it could be. Since he lacked the assumptions of what was or not possible, he was the perfect mind to tackle the Oxton case. Alongside Wexler's team, Winston studied Lena's Chronal disassociation condition and began work on a device that he called the Chronal anchor. This harness was intended to pull Oxton back into the normal flow of time, and keep her from blipping out again. However, when tested, the device was only capable of keeping Lena anchored in space, not time. Her body was no longer reappearing in entirely different places, but it still vanished from the time flow uncontrollably. Still, progress was still progress.\n\nDuring this testing, Winston realized that the matrix of the device was building up an unknown form of energy the longer Lena was kept anchored. Eventually, this buildup reaches a critical amount, causing Oxton's time fluctuations. After learning this, he scrapped the original design in favor of a new device called the Chronal Accelerator. This new iteration harnessed the mounting energy into a limited, controlled disassociation, essentially allowing Oxton to experience localized time travel at will. The device kept Lena anchored in time, and as energy built, she could use it to willingly blink or rewind back her own relationship with time and space, releasing the buildup without losing control. \n\nOxton was stable and capable of living a somewhat normal life as long as she was in proximity to a Chronal Accelerator, but she realized that this gift of hers could be used to help Overwatch and the world. So, after being cleared from test runs, Lena began training to become part of the Strike team alongside Winston, who she grew to be close friends with. After all the time, he worked on a solution to her problem. Due to the trails of light left by the Chronal accelerator as she blinked through time, she would earn the call sign Tracer.",
       "image": "",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -12392,7 +12387,7 @@
       "name": "Champion",
       "locationType": "earth",
       "cityDisplayName": "Junkertown, Australia",
-      "description": "While Winston was intercepted by Overwatch and found a new home with the organization, Hammond's escape pod would take him to a far more hostile land. Crashing in the middle of the Australian Outback, Hammond used his ingenuity to survive the cruel wasteland. Scrapping debris and metal Omnics, he was able to modify the escape pod into a mobile unit for him to pilot around.He would eventually make his way into Junkertown and learn about their culture, growing fascinated by the Scrapyard Arena and seeing it as an opportunity to prove himself. Using his knowledge of physics, and available weaponry, his mech became a rolling ball of death, which he used to climb up the ranks of the city. Going by the name of Wrecking Ball, Hammond became a celebrity among Junkers, though his identity remained secret as no one ever saw him outside the mech. Soon enough, Wrecking Ball went from contender, to uncontested champion, becoming a close ally and confidant to the Junker Queen herself, the first person to learn of his true identity. Hammond had found a happy, chaotic home among the Junkers and while he was still hurt by Winston abandoning him, he never really looked back now that he had his new life. On occasion, he would wonder out of the city to explore the wider world and acquire parts of his inventions, but of course, as the champion of the Scrapyard, he would always come back to defend his title.",
+      "description": "While Winston was intercepted by Overwatch and found a new home with the organization, Hammond's escape pod would take him to a far more hostile land. Crashing in the middle of the Australian Outback, Hammond used his ingenuity to survive the cruel wasteland. Scrapping debris and metal Omnics, he was able to modify the escape pod into a mobile unit for him to pilot around.\n\nHe would eventually make his way into Junkertown and learn about their culture, growing fascinated by the Scrapyard Arena and seeing it as an opportunity to prove himself. Using his knowledge of physics, and available weaponry, his mech became a rolling ball of death, which he used to climb up the ranks of the city. Going by the name of Wrecking Ball, Hammond became a celebrity among Junkers, though his identity remained secret as no one ever saw him outside the mech. \n\nSoon enough, Wrecking Ball went from contender, to uncontested champion, becoming a close ally and confidant to the Junker Queen herself, the first person to learn of his true identity. Hammond had found a happy, chaotic home among the Junkers and while he was still hurt by Winston abandoning him, he never really looked back now that he had his new life. On occasion, he would wonder out of the city to explore the wider world and acquire parts of his inventions, but of course, as the champion of the Scrapyard, he would always come back to defend his title.",
       "image": "",
       "lat": -25,
       "lon": 135,
@@ -12464,7 +12459,7 @@
       "name": "The Oslo Attack",
       "locationType": "earth",
       "cityDisplayName": "Oslo, Norway",
-      "description": "One tragic night, the Oslo facility was rocket by multiple explosives. Cassidy was present but outside of the laboratory, as he had to attend a strategy meeting, so at the time Liao and Echo were alone inside of the building when the attack happened. The explosions knocked Cassidy away, but left him uninjured, as he rushed to the lab, he found Liao severely wounded, succubing to her injuries soon after, he sat with her while she died. Liao would be buried with full honors as the attack was being investigated, her funeral was attended by Mondatta himself, and many other Shambali. Following her death, many monks entered a voluntary full year of silence, as an act of mourning. Liao lived a life trying to make up for a series of events out of her control, in Mondatta's own words during his speech, \"She sought the universal truth, she sought to repay a debt not her own, which had never been hers to pay, but which weighed on her thoughs until the end. We can only pray she is now at peace\". Cassidy did not attend the funeral, as he had turned his attention to hunt her killersIn her absensce, Echo would be brought online in her unfinished state, to test her performance in field missions. While her AI continued to grow and evolve her capabilities and intelligence, Overwatch personnel feared that she could absorb the wrong input without adequate management, which limited her use within the organization.",
+      "description": "One tragic night, the Oslo facility was rocked by multiple explosives. Cassidy was present but outside the laboratory, as he had to attend a strategy meeting, so at the time, Liao and Echo were alone inside the building when the attack happened. The explosions knocked Cassidy away, but left him uninjured. As he rushed to the lab, he found Liao severely wounded, succumbing to her injuries. Soon after, he sat with her while she died. \n\nLiao would be buried with full honors as the attack was being investigated. Her funeral was attended by Mondatta himself, and many other Shambali. Following her death, many monks entered a voluntary full year of silence, as an act of mourning. Liao lived a life trying to make up for a series of events out of her control, in Mondatta's own words during his speech, \"She sought the universal truth, she sought to repay a debt not her own, which had never been hers to pay, but which weighed on her thoughts until the end. We can only pray she is now at peace\". \n\nCassidy did not attend the funeral, as he had turned his attention to hunting her killers. In her absence, Echo would be brought online in her unfinished state, to test her performance in field missions. While her AI continued to grow and evolve her capabilities and intelligence, Overwatch personnel feared that she could absorb the wrong input without adequate management, which limited her use within the organization.",
       "image": "",
       "lat": 59.9133301,
       "lon": 10.7389701,
@@ -12629,7 +12624,7 @@
     },
     {
       "name": "The Venice Incident",
-      "description": "Under his own authority, Reyes ordered a counterstrike of Blackwatch agents to infiltrate Antonio's palace by the Rialto, to apprehend him for questioning, despite lacking the proper clearances to do so. The team consisting of Cassidy, Genji, Moira and himself made their way through the Talon facility smoothly, until they found Bartalotti. Antonio taunted Gabriel during their brief exchange, claiming that he would be released regardless and this would amount to nothing. It's unclear if this was his intention from the beginning, but in response to the mocking, Reyes shot Bartalotti at point-blank, his body flying out of the window.What followed was an all-out war in the city as Talon mobilized a massive force of troops to hunt out the strike team for the entire night. Blackwatch pilot, Carolyn Fio managed to evacuate the team but had been ordered not to identify the Italian forces. The drop-ship had not been cleared to enter Venice and displayed no markings. As the situation got tense, the Italian military gave them their final warning, and the team was forced to identify themselves as acting Overwatch agents.",
+      "description": "Under his own authority, Reyes ordered a counterstrike of Blackwatch agents to infiltrate Antonio's palace by the Rialto, to apprehend him for questioning, despite lacking the proper clearances to do so. The team consisting of Cassidy, Genji, Moira and himself made their way through the Talon facility smoothly, until they found Bartalotti. Antonio taunted Gabriel during their brief exchange, claiming that he would be released regardless and this would amount to nothing. \n\nIt's unclear if this was his intention from the beginning, but in response to the mocking, Reyes shot Bartalotti at point-blank, his body flying out of the window.What followed was an all-out war in the city as Talon mobilized a massive force of troops to hunt out the strike team for the entire night.\n\nBlackwatch pilot, Carolyn Fio managed to evacuate the team but had been ordered not to identify the Italian forces. The drop-ship had not been cleared to enter Venice and displayed no markings. As the situation got tense, the Italian military gave them their final warning, and the team was forced to identify themselves as acting Overwatch agents.",
       "locationType": "earth",
       "cityDisplayName": "Venice, Italy",
       "lat": 45.4371908,
@@ -13737,7 +13732,7 @@
       "name": "Overridden",
       "locationType": "earth",
       "cityDisplayName": "Helsinki, Finland",
-      "description": "After years of service, Emre made the hard choice to leave the strike team behind. Far too many times, the higher ups ignored his pleas and advice, and it often led to tragedy like the many deaths in Samoa during the Polynesian campaign. He had grown tired of how lost protocol had gotten and the level of corruption leadership Reyes was playing in. Freja tried to convince him to stay, valuing him too much as a friend to let him go, but Emre already had his eyes set elsewhere. Many security firms had offered him positions, and he wished to try and continue making a difference outside Overwatch's structure.\n\nLittle is known of what truly happened to him, but it appears the job offers he accepted were a front to capture him. Against his will, his body was heavily modified by cybernetics, turned into a living weapon by an unknown force. The God AI Chernobog, believed to have shut himself down in the crisis, was implanted into his body, forcing him to follow his orders or else endure as his own mind is overridden into submission. It's unknown what the true intentions for Chernobog's actions were, what caused his apparent shift of views towards humanity and what his relationship with those who did this to Emre is, or if the Program might have acted alone, perhaps it too is a puppet in a larger plan, as much of a prisonner as Emre himself is. only one thing remains clear: \n\n\nVGQKCTUS: DBRQJKOKM-KBCTUS FÄYJJCSTRTTY: x7Q$gP2!mR4v@Zt9uE#sK1hW %Jb8^nC0yL* fD3qT&V5pB+oS6 rU=FjH?wA_McN )G(dX;YkO:[I] z>e<l/{}|aQ8M4 #v2P!t7$g5R@ w9S^h1C%u0K* f3D+J&b6T=FqW? yUoHjA_MpN)rG (dX;YkO[I]z> e<l/{}|aQ$gP2 !mR4v@Zt9uE# sK1hW%Jb8^nC0 yL*fD3qT&V5pB +oS6rU=FjH?wA_ McN)G(dX;YkO: :[ I]z>e<l/{} x7Q$gP2! mR4v@Zt9 uE#sK1hW %Jb8^nC%Jb8^nC 0yL*fD3q T&V5pB+o S6rU=FjH ?wA_McN) G(dX;YkO[I]z>e< l/{}|~aQ 8M4#v2P! t7$g5R@w 9S^h1C%u 0K*f3D+J &b6T=FqW ?yUoHjA_ MpN)rG(d X;YkO[I ]z 0 yL*fD3qT &V5pB+oS 6rU=FjH? wA_McN)G (dX;YkO [I]z>e<l /{}|aQ8 M4#v2P!t 7$g5R@w9 S^h1C%u0 K*f3D+J& b6T=FqW? yUoHjA_M pN)rG(dX ;YkO[I] z>e<l/{} |aQ$gP2 !mR4v@Zt 9uE#sK1h W >e<l/{} MR TGQFFGCHRUIIR",
+      "description": "After years of service, Emre made the hard choice to leave the strike team behind. Far too many times, the higher ups ignored his pleas and advice, and it often led to tragedy like the many deaths in Samoa during the Polynesian campaign. He had grown tired of how lost protocol had gotten and the level of corruption leadership Reyes was playing in. Freja tried to convince him to stay, valuing him too much as a friend to let him go, but Emre already had his eyes set elsewhere. Many security firms had offered him positions, and he wished to try and continue making a difference outside Overwatch's structure.\n\nLittle is known of what truly happened to him, but it appears the job offers he accepted were a front to capture him. Against his will, his body was heavily modified by cybernetics, turned into a living weapon by an unknown force. The God AI Chernobog, believed to have shut himself down in the crisis, was implanted into his body, forcing him to follow his orders or else endure as his own mind is overridden into submission. It's unknown what the true intentions for Chernobog's actions were, what caused his apparent shift of views towards humanity and what his relationship with those who did this to Emre is, or if the Program might have acted alone, perhaps it too is a puppet in a larger plan, as much of a prisonner as Emre himself is. only one thing remains clear: \n\nVGQKCTUS: DBRQJKOKM-KBCTUS FÄYJJCSTRTTY: x7Q$gP2!mR4v@Zt9uE#sK1hW %Jb8^nC0yL* fD3qT&V5pB+oS6 rU=FjH?wA_McN )G(dX;YkO:[I] z>e<l/{}|aQ8M4 #v2P!t7$g5R@ w9S^h1C%u0K* f3D+J&b6T=FqW? yUoHjA_MpN)rG (dX;YkO[I]z> e<l/{}|aQ$gP2 !mR4v@Zt9uE# sK1hW%Jb8^nC0 yL*fD3qT&V5pB +oS6rU=FjH?wA_ McN)G(dX;YkO: :[ I]z>e<l/{} x7Q$gP2! mR4v@Zt9 uE#sK1hW %Jb8^nC%Jb8^nC 0yL*fD3q T&V5pB+o S6rU=FjH ?wA_McN) G(dX;YkO[I]z>e< l/{}|~aQ 8M4#v2P! t7$g5R@w 9S^h1C%u 0K*f3D+J &b6T=FqW ?yUoHjA_ MpN)rG(d X;YkO[I ]z 0 yL*fD3qT &V5pB+oS 6rU=FjH? wA_McN)G (dX;YkO [I]z>e<l /{}|aQ8 M4#v2P!t 7$g5R@w9 S^h1C%u0 K*f3D+J& b6T=FqW? yUoHjA_M pN)rG(dX ;YkO[I] z>e<l/{} |aQ$gP2 !mR4v@Zt 9uE#sK1h W >e<l/{} MR TGQFFGCHRUIIR",
       "image": "",
       "lat": 60.1666204,
       "lon": 24.9435408,
@@ -14041,7 +14036,7 @@
     },
     {
       "name": "Ghost",
-      "description": "In truth, Ana had survived her encounter with the Widowmaker, although it left her severely wounded and resulted in the loss of her cybernetic eye, which she chose never to repair. Ana was taken to a hospital under the care of Dr. Lee. Her injuries left her in a long coma, going by the generic Polish name of Janina Kowalska. When she woke up she did not remember who she was.During her recovery, Ana wrestled with her years of service, and all the pain she caused as her memory began to come back. At her advanced age she began to resent the reputation she had earned, as one of the most efficient killers in the world. These haunted memories of an image of herself she no longer claimed and the wounded ego from her sniper duel lead her to request her doctor to retain her anonymity.Ana now believed the world would be better believing she was dead, even her own daughter, as she feared Fareeha expected the fearless Captain Amari to return, not who Ana had become. And she remained a ghost for years, ensuring Overwatch never found her.",
+      "description": "Ana had survived her encounter with the Widowmaker, although it left her severely wounded and resulted in the loss of her cybernetic eye, which she chose never to repair. Ana was taken to a hospital under the care of Dr. Lee. Her injuries left her in a long coma, going by the generic Polish name of Janina Kowalska. When she woke up she did not remember who she was.\n\nDuring her recovery, Ana wrestled with her years of service, and all the pain she caused as her memory began to come back. At her advanced age she began to resent the reputation she had earned, as one of the most efficient killers in the world. These haunted memories of an image of herself she no longer claimed and the wounded ego from her sniper duel lead her to request her doctor to retain her anonymity.Ana now believed the world would be better believing she was dead, even her own daughter, as she feared Fareeha expected the fearless Captain Amari to return, not who Ana had become. And she remained a ghost for years, ensuring Overwatch never found her.",
       "locationType": "earth",
       "lat": 52.2333742,
       "lon": 21.0711489,
@@ -15594,7 +15589,7 @@
       "name": "Runs in the Family",
       "locationType": "earth",
       "cityDisplayName": "Deadlock Gorge, United States",
-      "description": "Overwatch's campaigns across America forced many gangs like Deadlock to scale back or lie low, but they never truly went away. And now that Overwatch was gone, it marked the start of a second new West. As gangs struggled in bloodshed and skirmishes to expand their territories once again. Ashe saw an opportunity to grow her influence through the chaos. Thanks to the negotiating tactics she learned from back in the day when she was still meant to take over the family business, she came up with a plan and gathered the heads of the major gangs with a proposal for them to work together, or at least not against each other.Without having to worry about endless squabbles and with the shared assets of her former rivals, Ashe turned Deadlock from a notorious gang to a multi-state criminal syndicate. With their growth came many prominent new members, like the triplets, P. T, Terran, and Zeke, who quickly became some of Ashe's most notorious henchmen, as well as an Omnic Sniper going by Bars, who grew close both with Ashe and especially B.O.B., who had also undergone many upgrades to his systems to better suit his chassis to this renegade lifestyle. But perhaps the most eventful change in the Deadlock family would come from Frankie and Bez, who decided to get engaged around this period. As Deadlock grew, however, Ashe could still not let go of the missing founder. Even after so many years, Cassidy's betrayal pained her like an open wound, and even when she publicly trashed him, deep down she missed him enough to keep photos of them together on her holobike.",
+      "description": "Overwatch's campaigns across America forced many gangs like Deadlock to scale back or lie low, but they never truly went away. And now that Overwatch was gone, it marked the start of a second new West. As gangs struggled in bloodshed and skirmishes to expand their territories once again. Ashe saw an opportunity to grow her influence through the chaos. Thanks to the negotiating tactics she learned from back in the day when she was still meant to take over the family business, she came up with a plan and gathered the heads of the major gangs with a proposal for them to work together, or at least not against each other.\n\n\nWithout having to worry about endless squabbles and with the shared assets of her former rivals, Ashe turned Deadlock from a notorious gang to a multi-state criminal syndicate. With their growth came many prominent new members, like the triplets, P. T, Terran, and Zeke, who quickly became some of Ashe's most notorious henchmen, as well as an Omnic Sniper going by Bars, who grew close both with Ashe and especially B.O.B., who had also undergone many upgrades to his systems to better suit his chassis to this renegade lifestyle. \n\n\nBut perhaps the most eventful change in the Deadlock family would come from Frankie and Bez, who decided to get engaged around this period. As Deadlock grew, however, Ashe could still not let go of the missing founder. Even after so many years, Cassidy's betrayal pained her like an open wound, and even when she publicly trashed him, deep down she missed him enough to keep photos of them together on her holobike.",
       "image": "",
       "lat": 39.1131257,
       "lon": -108.0127646,
@@ -15981,7 +15976,7 @@
     },
     {
       "name": "Not Alone",
-      "description": "With Overwatch's disbandment, Winston was one of the most affected agents in the strike team. He was an idealist at heart who saw Overwatch for what could be, and not for the facts, and since he landed in their care, he didn't really have a home or life outside the organization. With the passing of the Petra's Act, Winston took the remains of Watchpoint: Gibraltar and made it his home, resting in seclusion when the world rejected his pleas.Winston kept little contact with his fellow agents following the shutdown, as most of them went on to live their own lives. At most, he would quietly send Lena materials needed to maintain the Chronal Accelerator. In those cold years at Gibraltar, Winston often found himself staring at the moon and wondering what happened to his family at the colony, especially his old friend Hammond, who he never got to say goodbye to. But in spite of the silence, Winston wasn't completely alone. While the IJC decommissioned most of Overwatch's assets, he actually got to keep Athena alive. The program acted as Winston's closest friend and advisor, keeping good track of his diet as he had a tendency for ordering obscene amounts of peanut butter online, and perhaps more alarming, he was constantly keeping tabs on global news, seeing the world fall into chaos and coming extremely close to initiating a recall for all agents if it wasn't for Athena's interventions. So he begrudgingly waited at the Watchpoint, tinkering with new inventions until the day finally came when the world realized their mistake, when Overwatch was needed again.",
+      "description": "With Overwatch's disbandment, Winston was one of the most affected agents in the strike team. He was an idealist at heart who saw Overwatch for what could be, and not for the facts, and since he landed in their care, he didn't really have a home or life outside the organization. With the passing of the Petra's Act, Winston took the remains of Watchpoint: Gibraltar and made it his home, resting in seclusion when the world rejected his pleas.Winston kept little contact with his fellow agents following the shutdown, as most of them went on to live their own lives. At most, he would quietly send Lena materials needed to maintain the Chronal Accelerator.\n\n\nIn those cold years at Gibraltar, Winston often found himself staring at the moon and wondering what happened to his family at the colony, especially his old friend Hammond, who he never got to say goodbye to. But in spite of the silence, Winston wasn't completely alone. While the IJC decommissioned most of Overwatch's assets, he actually got to keep Athena alive. The program acted as Winston's closest friend and advisor, keeping good track of his diet as he had a tendency for ordering obscene amounts of peanut butter online, and perhaps more alarming, he was constantly keeping tabs on global news, seeing the world fall into chaos and coming extremely close to initiating a recall for all agents if it wasn't for Athena's interventions. So he begrudgingly waited at the Watchpoint, tinkering with new inventions until the day finally came when the world realized their mistake, when Overwatch was needed again.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -16316,7 +16311,7 @@
     },
     {
       "name": "Neighborhood Hero",
-      "description": "Even the top agents of Overwatch were shoved under the rug after the Petra's Act. Tracer was one of the cleanest, most beloved agents the organization had ever seen, and yet upon returning home she went from the face of the strike team, to a dull desk job at the RAF, a position she later learned was meant to be an intentional demotion.\n\nUnsatisfied with the quiet life and lack of heroism in spite of the resume and abilities, she quit the military and began a new life with her new girlfriend, Emily, at an apartment in Wilmington Road. While she was happy with her new life and partner, complementing each other greatly and spending their nights playing long tabletop campaigns, she was only mostly happy. In reality, she still felt aimless without Overwatch, missing those days when she was making a difference. It didn't take long before she found herself on the move, becoming a local vigilante, righting wrongs wherever she still could, stopping thieves and helping the locals in their daily chores whenever the opportunity presented itself. Emily herself supported her activities, seeing them as compensatory heroics, but deep down she only wished for her love to be truly happy once more.",
+      "description": "Even the top agents of Overwatch were shoved under the rug after the Petra's Act. Tracer was one of the cleanest, most beloved agents the organization had ever seen, and yet upon returning home she went from the face of the strike team, to a dull desk job at the RAF, a position she later learned was meant to be an intentional demotion.\n\nUnsatisfied with the quiet life and lack of heroism in spite of the resume and abilities, she quit the military and began a new life with her new girlfriend, Emily Penrose, a librarian that Lena met during a protest, where Lena stood up to a whole mob to defend a stranger. Together they shared an apartment in Wilmington Road and while Lena was happy with her new life and partner, complementing each other greatly and spending their nights playing long tabletop campaigns, she was only mostly happy. \n\nIn reality, she still felt aimless without Overwatch, missing those days when she was making a difference. It didn't take long before she found herself on the move, becoming a local vigilante, righting wrongs wherever she still could, stopping thieves and helping the locals in their daily chores whenever the opportunity presented itself. Emily herself supported her activities, even gifting Lena a new pair of goggles to wear as Tracer. She always new she had fallen in love with a hero but deep down she only wished for her love to be truly happy once more.",
       "locationType": "earth",
       "lat": 51.5074456,
       "lon": -0.1277653,
@@ -16367,10 +16362,15 @@
       ],
       "yearStart": 2070,
       "commentary": [
-        "Hit the Slopes",
+        {
+          "name": "Hit the Slopes",
+          "theaterId": "37cff327-ee3a-4112-b60c-bcffe73d1365"
+        },
         {
           "name": "Tracer · King's Row — Wonder if I have time to visit Emily? ...No, better stay focused...",
-          "label": "Visit Emily"
+          "label": "Visit Emily",
+          "theaterId": "chatter-tracer",
+          "lineId": "bd70bac8-617e-4ab6-9199-0b7b7bbd9df9"
         }
       ]
     },
@@ -16498,7 +16498,7 @@
       "name": "Legend of the Junker Queen",
       "locationType": "earth",
       "cityDisplayName": "Outback Wasteland, Australia",
-      "description": "Odessa was infamous in the Outback even before becoming the Junker Queen, with many legends telling of her journey to the Burninglands region, where she single-handedly destroyed all 5 of the metal demons, giant Omnic abominations formed into reassembled parts, that cursed anyone dating enough to wonder into their territory. While the veracity of these legends and the period they took place in are still not set in stone, one aspect of the story is indisputably true: the Queen's distaste for Omnics.Having grown up as a waste lander, Odessa ran into many Feral Omnics over the years, and it shaped in her the idea of taking all you can in order to survive. Now as queen, her thirst for conquest was all the strongest, and having the means to expand her domain, she began to train Junkers from an early age to fight the many dangers of the Outback, including the Omnic Menace, as she called it. For years, Odessa, Meri and even Hammond would join the Scavenger caravans during their many raids into the wasteland with the goal of finding and exterminating any remaining Feral Omnics in the area, diminishing their numbers to near extinction, which only antagonized the few survivors even further. Still, this was not enough to satiate the Queen, who was now waiting to find the next target in her quest to rule the whole world. In the eyes of the Queen, the throne was where she said it was, and her kingdom started and ended wherever she felt like it, so while the Junkers are bound to the Outback right now, if the chance presented itself, they could begin to claim the rest of the world as their own.",
+      "description": "Odessa was infamous in the Outback even before becoming the Junker Queen, with many legends telling of her journey to the Burninglands region, where she single-handedly destroyed all 5 of the metal demons, giant Omnic abominations formed into reassembled parts, that cursed anyone dating enough to wonder into their territory. While the veracity of these legends and the period they took place in are still not set in stone, one aspect of the story is indisputably true, the Queen's distaste for Omnics.\n\nHaving grown up as a waste lander, Odessa ran into many Feral Omnics over the years, and it shaped in her the idea of taking all you can in order to survive. Now as queen, her thirst for conquest was all the strongest, and having the means to expand her domain, she began to train Junkers from an early age to fight the many dangers of the Outback, including the Omnic Menace, as she called it. For years, Odessa, Meri and even Hammond would join the Scavenger caravans during their many raids into the wasteland with the goal of finding and exterminating any remaining Feral Omnics in the area, diminishing their numbers to near extinction, which only antagonized the few survivors even further. \n\nStill, this was not enough to satiate the Queen, who was now waiting to find the next target in her quest to rule the whole world. In the eyes of the Queen, the throne was where she said it was, and her kingdom started and ended wherever she felt like it, so while the Junkers are bound to the Outback right now, if the chance presented itself, they could begin to claim the rest of the world as their own.",
       "image": "",
       "lat": -20.7274568,
       "lon": 139.49896,
@@ -17847,7 +17847,7 @@
     },
     {
       "name": "Hero",
-      "description": "Following the assault on Gran Mesa, reports placed Soldier: 76 near Dorado, targeting Lumérico power plants after having crossed the border. While Los Muertos had seen a rise in popularity over the years, many of their members were still gangsters, denying the law, endangering civilians and stealing from anyone they could, even little girls. Just because their cause came from political uproar did not mean they were not thugs, and this placed them as Soldier: 76's next target in the area.The man pursued a truck of Los Muertos members, leaving a clear message by beating one of them with a charred Piñata. When the criminals attempted to flee, they struggled to keep up against the relentless man and his impeccable aim thanks to his visor. As a last resort, one of the thieves lobbed a grenade at a little girl that had found herself caught in the fighting during her trip to the store. Morrison's instincts kicked in, jumping to protect the girl from the explosion, while the gangsters managed to flee the scene.As he recovered from the attack, the little girl recognized the man as one of the Heroes of Old, from the Overwatch posters. Jack disagreed, stating that was not who he was anymore. He vanished in a split second, but secretly watched from the Rooftops as the girl made her way back home safely. The reports fueled the fire of speculation and conspiracy over the man's identity and, while the reward money for his arrest continued to go up, many who crossed his path came to the same conclusion as the little girl. The man was a hero, even if he denied it.",
+      "description": "Following the assault on Gran Mesa, reports placed Soldier: 76 near Dorado, targeting Lumérico power plants after having crossed the border. While Los Muertos had seen a rise in popularity over the years, many of their members were still gangsters, denying the law, endangering civilians and stealing from anyone they could, even little girls. Just because their cause came from political uproar did not mean they were not thugs, and this placed them as Soldier: 76's next target in the area.\n\nThe man pursued a truck of Los Muertos members, leaving a clear message by beating one of them with a charred Piñata. When the criminals attempted to flee, they struggled to keep up against the relentless man and his impeccable aim thanks to his visor. As a last resort, one of the thieves lobbed a grenade at a little girl that had found herself caught in the fighting during her trip to the store. Morrison's instincts kicked in, jumping to protect the girl from the explosion, while the gangsters managed to flee the scene.\n\nAs he recovered from the attack, the little girl recognized the man as one of the Heroes of Old, from the Overwatch posters. Jack disagreed, stating that was not who he was anymore. He vanished in a split second, but secretly watched from the Rooftops as the girl made her way back home safely. The reports fueled the fire of speculation and conspiracy over the man's identity and, while the reward money for his arrest continued to go up, many who crossed his path came to the same conclusion as the little girl. The man was a hero, even if he denied it.",
       "locationType": "earth",
       "cityDisplayName": "Dorado, Mexico",
       "lat": 19.1738,
@@ -18391,7 +18391,7 @@
       "name": "Rise and Shine",
       "locationType": "earth",
       "cityDisplayName": "Ecoopint Antartica",
-      "description": "Winston's recall was automatically sent not just to all Overwatch agents but also to their old bases, even those in disrepair. The signal reached Ecopoint: Antartica, although it was too weak to display in the damaged terminals. This message reactivated the remaining functional systems of the Ecopoint: and with it, Mei's cryogenic chamber opened. Nine years had passed since the base was lost to the super storm, yet Mei had not aged a day from the procedure. It took her a moment to realize she had been the only survivor in the whole base, now trapped in Antartica with nobody knowing she was alive.Her only companion was the base's assistant drone, Snowball, and together they were able to get some of the systems running again, catching up to what had happened in the world and how Overwatch was disbanded. Mei knew that the power wouldn't last long, but if an emergency frequency by Overwatch had reached the Ecopoint, someone might be able to get them out, and with nine years worth of data of the uncontrolled anomaly prototype, it meant that if she got out, her team would not have died in vain.With whatever parts she could find, Mei engineered a Cryogenic device that would help her climb up to the broken tower and catch the signal in her equipment, but the power gave how before it was completed. Seeing no other way out, Snowball hooked to the system and transferred its remaining battery to the base, buying Mei enough time to finish the device and climb up the tower. When the signal finally came into display, Mei was greeted by Winston's speech and able to answer the recall. After paying her respects to her deceased team, Mei left the Ecopoint: and ventured onto the continent, bringing Snowball along and hooking him to a solar panel. Together they traveled for days until they found a way out of Antartica and onto Gibraltar.",
+      "description": "Winston's recall was automatically sent not just to all Overwatch agents but also to their old bases, even those in disrepair. The signal reached Ecopoint: Antartica, although it was too weak to display in the damaged terminals. This message reactivated the remaining functional systems of the Ecopoint: and with it, Mei's cryogenic chamber opened. Nine years had passed since the base was lost to the super storm, yet Mei had not aged a day from the procedure. It took her a moment to realize she had been the only survivor in the whole base, now trapped in Antartica with nobody knowing she was alive.\n\nHer only companion was the base's assistant drone, Snowball, and together they were able to get some of the systems running again, catching up to what had happened in the world and how Overwatch was disbanded. Mei knew that the power wouldn't last long, but if an emergency frequency by Overwatch had reached the Ecopoint, someone might be able to get them out, and with nine years worth of data of the uncontrolled anomaly prototype, it meant that if she got out, her team would not have died in vain.\n\nWith whatever parts she could find, Mei engineered a Cryogenic device that would help her climb up to the broken tower and catch the signal in her equipment, but the power gave how before it was completed. Seeing no other way out, Snowball hooked to the system and transferred its remaining battery to the base, buying Mei enough time to finish the device and climb up the tower. When the signal finally came into display, Mei was greeted by Winston's speech and able to answer the recall. After paying her respects to her deceased team, Mei left the Ecopoint: and ventured onto the continent, bringing Snowball along and hooking him to a solar panel. Together they traveled for days until they found a way out of Antartica and onto Gibraltar.",
       "image": "",
       "lat": -67.107616,
       "lon": -68099824,
@@ -18553,7 +18553,7 @@
       "name": "Yokais",
       "locationType": "earth",
       "cityDisplayName": "Kanezaka, Japan",
-      "description": "Kiriko had kept the Hashimoto at bay in Kanezaka for a while now, but with every encounter she would often run into Ryota, Nobuto and Sakura, who were getting more organized in their attempts at fighting back, between their intensive combat training and their elaborate intel networks. It wouldn't take long for Kiriko to reveal herself to her admirers, deciding that they could work together in coordinated attacks. At the end of the summer festival, they had planned to destroy an arms shipment that arrived at a nearby boat, and while Kiriko used the Fox Anima to destroy the security cameras and incapacitate the guards, her new friends made their way into the cargo crates, and prepared themselves to dispose of the weapons.While Kiriko pushed the crates onto the water, Rota had a different plan lined out already. The trio acquired a stockpile of fireworks from the festival and planned to use them in a demonstration of power against the Hashimoto. It was here when Kiriko realized that, in spite of their spirits, this fledgling gang of warriors was still younger than her, too young to remember the days of the Shimada clan, when the city had proper protectors. She took a moment to recount a story Sojiro Shimada had once told her, of how, centuries ago, a rival clan had attacked Kanezaka, using the fireworks from the festival to burn the city down just to get the attention of the Shimada. The aggressors assumed the clan would retaliate right away and set a trap, but instead the clan spent all of its resources aiding the people. Once the city was taken care of, the townsfolk joined the Shimada in taking down the invaders, overwhelming their forces united as one. The Shimada clan was a criminal group that took from their people, but they also knew that a city needed care in order to flourish, and that if they did not care for Kanezaka they were no better than parasites.Kanezaka is known for its festivals and fireworks. They take pride in them and love them as a symbol of hope. The blast from Ryota's stockade would not only destroy the cargo, but it could potentially spread fire across the whole city, and demoralize their people even further as a symbol of their identity was turned into a weapon. Ryota and his group understood Kiriko's lesson, that if they were to do this, it would tell the world they are strong, but not better than the Hashimoto, destroying the city and hurting the people without any regard for their safety or culture. Kiriko finished her lecture by claiming that they can still strike fear onto the Hashimoto without making the people of Kanezaka afraid of them as well, and that if they wanted to do things the right way, they must remain in the shadows, like ghosts, haunting the Hashimoto always one step ahead. To this, Ryota compared them to folkloric Yokai, vengeful and trickster spirits, harming only those who deal with them wrong. The Yokai name fit perfectly for the gang of misfit teens, and as they threw the guns into the bay, they saved the fireworks to celebrate their victory, and their newly branded gang.",
+      "description": "Kiriko had kept the Hashimoto at bay in Kanezaka for a while now, but with every encounter she would often run into Ryota, Nobuto and Sakura, who were getting more organized in their attempts at fighting back, between their intensive combat training and their elaborate intel networks. It wouldn't take long for Kiriko to reveal herself to her admirers, deciding that they could work together in coordinated attacks. At the end of the summer festival, they had planned to destroy an arms shipment that arrived at a nearby boat, and while Kiriko used the Fox Anima to destroy the security cameras and incapacitate the guards, her new friends made their way into the cargo crates, and prepared themselves to dispose of the weapons.\n\nWhile Kiriko pushed the crates onto the water, Rota had a different plan lined out already. The trio acquired a stockpile of fireworks from the festival and planned to use them in a demonstration of power against the Hashimoto. It was here when Kiriko realized that, in spite of their spirits, this fledgling gang of warriors was still younger than her, too young to remember the days of the Shimada clan, when the city had proper protectors. She took a moment to recount a story Sojiro Shimada had once told her, of how, centuries ago, a rival clan had attacked Kanezaka, using the fireworks from the festival to burn the city down just to get the attention of the Shimada. The aggressors assumed the clan would retaliate right away and set a trap, but instead the clan spent all of its resources aiding the people. Once the city was taken care of, the townsfolk joined the Shimada in taking down the invaders, overwhelming their forces united as one. The Shimada clan was a criminal group that took from their people, but they also knew that a city needed care in order to flourish, and that if they did not care for Kanezaka they were no better than parasites.\n\nKanezaka is known for its festivals and fireworks. They take pride in them and love them as a symbol of hope. The blast from Ryota's stockade would not only destroy the cargo, but it could potentially spread fire across the whole city, and demoralize their people even further as a symbol of their identity was turned into a weapon. Ryota and his group understood Kiriko's lesson, that if they were to do this, it would tell the world they are strong, but not better than the Hashimoto, destroying the city and hurting the people without any regard for their safety or culture. Kiriko finished her lecture by claiming that they can still strike fear onto the Hashimoto without making the people of Kanezaka afraid of them as well, and that if they wanted to do things the right way, they must remain in the shadows, like ghosts, haunting the Hashimoto always one step ahead. To this, Ryota compared them to folkloric Yokai, vengeful and trickster spirits, harming only those who deal with them wrong. The Yokai name fit perfectly for the gang of misfit teens, and as they threw the guns into the bay, they saved the fireworks to celebrate their victory, and their newly branded gang.",
       "image": "",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -18626,7 +18626,7 @@
       "name": "Infiltration",
       "locationType": "earth",
       "cityDisplayName": "Saint Petersburg, Russia",
-      "description": "As the war raged on for years in Russia, there was no real progress made in shutting down the Omnium. Volskaya Industries continued producing new weaponry but never strong enough to stop the fighting all together. While this is not necessarily suspicious in itself, the company was actually hiding a terrible secret in reality, one that put their head, Katya Volskaya, in a dangerous position.People in the Talon council began to grow frustrated with how intractable the situation had become, and at Vialli's command, a small unit was deployed with the goal of assassinating Katya Volskaya. At first, the mission went smoothly. Sombra hacked into the security systems to allow Reaper and Widowmaker in, but just as they got a clear line of sight of Katya, an alarm went off that forced them to clear the perimeter, as the combat mechs prevented them from reaching Katya as she fled the scene. Sombra continued to chase, evading security and even making her way into Katya's locked office. However, she had her own goals in mind that conflicted with the mission.All along Sombra had planned this meeting, she was responsible for the alarm going off, saving her life in exchange for being heard out there. All she requested of Katya was a friend, someone who would help Sombra out with Intel and technology, or else she risked being compromised, as Sombra was in possession of leaked footage shooting Katya receiving technology from the Omnics behind the reawaken Omnium. The revelation would ruin her career, her company and jeopardize Russia's future. To add insult to injury, Sombra not only handed her a framed picture of Katya's daughter, highlighting how this could impact her family, but also mocking her with the same gesture they played with in private, showing that the hacker already knew everything about her. Without much of a choice, Katya agreed to the deal, as Sombra called the mission off and fled the scene, promising to keep in contact, but in secret she was already planning to use her strongest soldier to get Sombra off her trail.",
+      "description": "As the war raged on for years in Russia, there was no real progress made in shutting down the Omnium. Volskaya Industries continued producing new weaponry but never strong enough to stop the fighting all together. While this is not necessarily suspicious in itself, the company was actually hiding a terrible secret in reality, one that put their head, Katya Volskaya, in a dangerous position.\n\nPeople in the Talon council began to grow frustrated with how intractable the situation had become, and at Vialli's command, a small unit was deployed with the goal of assassinating Katya Volskaya. At first, the mission went smoothly. Sombra hacked into the security systems to allow Reaper and Widowmaker in, but just as they got a clear line of sight of Katya, an alarm went off that forced them to clear the perimeter, as the combat mechs prevented them from reaching Katya as she fled the scene. Sombra continued to chase, evading security and even making her way into Katya's locked office. However, she had her own goals in mind that conflicted with the mission.\n\nAll along Sombra had planned this meeting, she was responsible for the alarm going off, saving her life in exchange for being heard out there. All she requested of Katya was a friend, someone who would help Sombra out with Intel and technology, or else she risked being compromised, as Sombra was in possession of leaked footage shooting Katya receiving technology from the Omnics behind the reawaken Omnium. The revelation would ruin her career, her company and jeopardize Russia's future. To add insult to injury, Sombra not only handed her a framed picture of Katya's daughter, highlighting how this could impact her family, but also mocking her with the same gesture they played with in private, showing that the hacker already knew everything about her. Without much of a choice, Katya agreed to the deal, as Sombra called the mission off and fled the scene, promising to keep in contact, but in secret she was already planning to use her strongest soldier to get Sombra off her trail.",
       "image": "",
       "lat": 59.938732,
       "lon": 30.316229,
@@ -19326,7 +19326,7 @@
       "name": "The Museum Assault",
       "locationType": "earth",
       "cityDisplayName": "New York City, United States",
-      "description": "Winston and Tracer continue to chase down Talon alone, but the lack of personnel and resources still  spread them too thin to tend to most assaults around the world, like the Volskaya infiltration of Hakim's Syndicate in Cairo. They did, however, manage to take notice of one of Talon's most important operations in years, a plot to steal the Doomfist Gauntlet. After his imprisonment, the Gauntlet was taken for study at the hands of Overwatch scientists, but after Petra, it was confiscated alongside most of Overwatch's assets. The Gauntlet is now on display at the Overwatch Museum in New York, an expansive gallery that displays multiple deactivated crisis era machines and has several exhibits dedicated to Overwatch agents.The day of the heist, Widowmaker and Reaper were sent in to retrieve the Gauntlet but were intercepted by Winston and Tracer. As the agents chase Talon, they bring the gun fight into the Museum itself, forcing Winston and Tracer to protect the civilians while still attempting to stop Talon from stealing the Gauntlet. In the middle of the assault, a young boy, trying to protect his younger brother, grabbed the Doomfist Gauntlet, and as the Widowmaker scouted the area for the thief, the kid managed to land a hit that nearly incapacitated her. With Winston and Tracer gaining the upper hand, it forced the Talon operatives to retreat. Before continuing their chase, Oxton approached the boy to retrieve the Gauntlet. As the kids watched in awe at a real-life superhero saving the day with their help, Lena reportedly told them that the world could always use more heroes, a sentiment that many people shared once the news of the attacks reached the public eye, even if many more still only saw ex-Overwatch personnel breaking the law.",
+      "description": "Winston and Tracer continue to chase down Talon alone, but the lack of personnel and resources still spread them too thin to tend to most assaults around the world, like the Volskaya infiltration of Hakim's Syndicate in Cairo. They did, however, manage to take notice of one of Talon's most important operations in years, a plot to steal the Doomfist Gauntlet. After his imprisonment, the Gauntlet was taken for study at the hands of Overwatch scientists, but after Petra, it was confiscated alongside most of Overwatch's assets. The Gauntlet is now on display at the Overwatch Museum in New York, an expansive gallery that displays multiple deactivated crisis era machines and has several exhibits dedicated to Overwatch agents.\n\nThe day of the heist, Widowmaker and Reaper were sent in to retrieve the Gauntlet but were intercepted by Winston and Tracer. As the agents chase Talon, they bring the gun fight into the Museum itself, forcing Winston and Tracer to protect the civilians while still attempting to stop Talon from stealing the Gauntlet. In the middle of the assault, a young boy, trying to protect his younger brother, grabbed the Doomfist Gauntlet, and as the Widowmaker scouted the area for the thief, the kid managed to land a hit that nearly incapacitated her. \n\nWith Winston and Tracer gaining the upper hand, it forced the Talon operatives to retreat. Before continuing their chase, Oxton approached the boy to retrieve the Gauntlet. As the kids watched in awe at a real-life superhero saving the day with their help, Lena reportedly told them that the world could always use more heroes, a sentiment that many people shared once the news of the attacks reached the public eye, even if many more still only saw ex-Overwatch personnel breaking the law.",
       "image": "",
       "lat": 40.7579554,
       "lon": -73.9855319,
@@ -20148,7 +20148,7 @@
       "name": "Stone by Stone",
       "locationType": "earth",
       "cityDisplayName": "Suravasa, India",
-      "description": "Following the controversies in Rio, Vishkar decided to scale back his projects temporarily until the matter was resolved or died down. DocuSign instead on Indian-based projects. It was all the more inopportune than when development near Roshani triggered tremors in the area, damaging the nearby Temples in Suravasa and collapsing a statue of Aurora that lay inside. This PR nightmare threatened Vishkar's development rights in his own homeland and to handle the matter carefully, Sanjay Korpal suggested having Satya volunteer, pointing to her background as a girl from a small village. The plan was simple: give the villagers what they wanted, no matter the cost, it would be nothing compared to the financial loss that could follow otherwise. But satisfying the villagers wouldn't be an easy task, given the religious and cultural importance of Aurora in the area, they wouldn't just want monetary compensation, but Satya was ordered to make whatever they wanted to happen.When Symmetra arrived at Suravasa, the crowd was antagonistic, and even the head of the local government stated they wanted nothing to do with Vishkar. Still, they granted her access to the temple, guided by none other than Tekhartha Zenyatta, who was in the middle of his pilgrimage. While Zenyatta was glad to see Vishkar taking responsibility, he knew it would mean little if it wasn't actually helpful, so he welcomed Satya to stay and get familiar with the culture if it helped her understand the weight of what happened. Despite her concerns and anxiety about the prospect, Satya decides to stay, learns about Aurora and Mondatta, the Iris and the Shamballi faith, bonding with Zenyatta over their trouble understanding figures of speech. Satya was gifted temple robes and while she didn't wear them at first, she was attracted by it as a way to show a genuine desire to learn. Over the following days, Satya spent her time helping clean the rubble, meditating with the monks using a Shamballi orb of perception to enhance her senses and help her adjust to life at the temple. While the people of the village remained antagonistic towards her even days after, Zenyatta stood beside her in silent support.During one of their discussions, the concept of wabi sabi and kintsugi came up. The Japanese ideals of appreciating imperfection and making art from broken pieces gave Satya an idea of what she needed to do. Over the following days, she convinced the laborers to help her reassemble Aurora's statue, which she held together with golden hard light on its cracks. When it was done, it was publicly unveiled to both Vishkar and the locals, striking awe into the crowd at the now repaired and arguably improved statue. On her departure, Zenyatta gifted her incense, stating she was welcome to visit again any time. While Sanjay was impressed with her performance, he questioned the use of yellow Hardlight instead of the company's blue. Satya explained how she found the blue beautiful, but cold and unfitting of a temple dedicated to Aurora, and her acts of love. Satya's time with the monks opened her mind to new perspectives, making her realize that in order to truly help the world they needed to meet eye to eye with the people they preached to help, and understand their needs, acting with respect towards each other. While Sanjay sympathized with her optimism, deep down he knew the darkness in which Vishkar meddled, and that he was in no position to follow these teachings. But for Satya, this was an open door to seeing beyond Vishkar's narrow-minded vision.",
+      "description": "Following the controversies in Rio, Vishkar decided to scale back his projects temporarily until the matter was resolved or died down. DocuSign instead on Indian-based projects. It was all the more inopportune than when development near Roshani triggered tremors in the area, damaging the nearby Temples in Suravasa and collapsing a statue of Aurora that lay inside. This PR nightmare threatened Vishkar's development rights in his own homeland and to handle the matter carefully, Sanjay Korpal suggested having Satya volunteer, pointing to her background as a girl from a small village. The plan was simple: give the villagers what they wanted, no matter the cost, it would be nothing compared to the financial loss that could follow otherwise. But satisfying the villagers wouldn't be an easy task, given the religious and cultural importance of Aurora in the area, they wouldn't just want monetary compensation, but Satya was ordered to make whatever they wanted to happen.\n\nWhen Symmetra arrived at Suravasa, the crowd was antagonistic, and even the head of the local government stated they wanted nothing to do with Vishkar. Still, they granted her access to the temple, guided by none other than Tekhartha Zenyatta, who was in the middle of his pilgrimage. While Zenyatta was glad to see Vishkar taking responsibility, he knew it would mean little if it wasn't actually helpful, so he welcomed Satya to stay and get familiar with the culture if it helped her understand the weight of what happened. Despite her concerns and anxiety about the prospect, Satya decides to stay, learns about Aurora and Mondatta, the Iris and the Shamballi faith, bonding with Zenyatta over their trouble understanding figures of speech. Satya was gifted temple robes and while she didn't wear them at first, she was attracted by it as a way to show a genuine desire to learn. Over the following days, Satya spent her time helping clean the rubble, meditating with the monks using a Shamballi orb of perception to enhance her senses and help her adjust to life at the temple. While the people of the village remained antagonistic towards her even days after, Zenyatta stood beside her in silent support.\n\nDuring one of their discussions, the concept of wabi sabi and kintsugi came up. The Japanese ideals of appreciating imperfection and making art from broken pieces gave Satya an idea of what she needed to do. Over the following days, she convinced the laborers to help her reassemble Aurora's statue, which she held together with golden hard light on its cracks. When it was done, it was publicly unveiled to both Vishkar and the locals, striking awe into the crowd at the now repaired and arguably improved statue. On her departure, Zenyatta gifted her incense, stating she was welcome to visit again any time. While Sanjay was impressed with her performance, he questioned the use of yellow Hardlight instead of the company's blue. Satya explained how she found the blue beautiful, but cold and unfitting of a temple dedicated to Aurora, and her acts of love. Satya's time with the monks opened her mind to new perspectives, making her realize that in order to truly help the world they needed to meet eye to eye with the people they preached to help, and understand their needs, acting with respect towards each other. While Sanjay sympathized with her optimism, deep down he knew the darkness in which Vishkar meddled, and that he was in no position to follow these teachings. But for Satya, this was an open door to seeing beyond Vishkar's narrow-minded vision.",
       "image": "",
       "lat": 23.2599,
       "lon": 77.4126,
@@ -20426,7 +20426,7 @@
     },
     {
       "name": "System Reboot",
-      "description": "As Torbjörn and Bastion made their way to Gothenburg, the Engineer spent the journey watching Bastion's every move, purposely looking way to try and bait his CPU into drawing its weapon against him, giving him an excuse to put him down, but the opportunity never came. When he brought the machine into the house, he expected Ingrid to scold him, but instead she simply smiled. As he worked his way into the code, he developed a high voltage device hardwired into Bastion to act as a kill switch, so that if the Omnic did turn aggressive, he could shut the entire thing down all together and protect his family and neighbors, but somehow this never triggered its defense protocols.  He had also notice that the bird that he found Bastion with had followed them all the way into the workshop, never leaving the workshop window. The machine seemed to respond to it quite well, perhaps forming a reciprocal connection. Bastion was quite docile, a little too curious around the workshop, as he would often steal Lindholm's tools to tighten bolts that came loose on his machines before he could get to them himself. When Torbjörn needed to work on his systems, Bastion would just slowly move into the designated area by himself and wait. Once his diagnostics ran, he was able to disarm the unit and, alongside an overworked maintenance system, he found a single order being sent to its programming systems over a thousand times, a command to fire, alongside a frozen coordinate from its last deployment. Anubis' directives were still telling the Bastion to engage and kill, yet for some reason, he purposely ignored them. As Torbjörn probed deeper, he noticed that Bastion became jumpier, perhaps because its power system was the most critically protected part, and it meant he was closer to finding its secrets, but for some reason even the bird seemed agitated. The sound of his voice did seem to calm the robot, but doing so made Lindholm feel like a clown for pampering a machine. He tried everything from a program override to take him online or switching him into maintenance mode, but nothing worked and Bastion wasn't complying. The frustration nearly drove Torbjörn to press the kill switch and end it right there, until he noticed the way Bastion looked at the bird in the window. Too curious about their connection, he dropped the switch and opened the window, only to see the bird fly without hesitation towards Bastion. Torbjörn was ready to fire, but he froze when he saw the chest panel open to reveal a nest that Bastion was protecting in the safest place of his body. Dumbfounded by the sight, Torbjörn dropped his gun in shame. Bastion was different because he was sentient, just like the Omnics that had awakened during the Crisis. Mister Lindholm was never the biggest  advocate for AI and he never quite accepted Omnics into society because of this, but this epiphany made him realize how much harm he had done to their community with his comments. Torbjörn kept Bastion around, realizing that he had a lot to learn still, he upgraded his chassis with a new code of paint matching his little bird's feathers, and he also managed to remove the remaining wartime programming to make sure nobody could get hurt by accident. In time, he became almost a son to Mister Lindholm, who began to make more liberal comics on Omnic Integration publicly, talking about how it's a person's responsibility to take care of their children, no matter if they are flesh or metal, because it is what we owe them for forcing them into existence.",
+      "description": "As Torbjörn and Bastion made their way to Gothenburg, the Engineer spent the journey watching Bastion's every move, purposely looking way to try and bait his CPU into drawing its weapon against him, giving him an excuse to put him down, but the opportunity never came. When he brought the machine into the house, he expected Ingrid to scold him, but instead she simply smiled. As he worked his way into the code, he developed a high voltage device hardwired into Bastion to act as a kill switch, so that if the Omnic did turn aggressive, he could shut the entire thing down all together and protect his family and neighbors, but somehow this never triggered its defense protocols. He had also notice that the bird that he found Bastion with had followed them all the way into the workshop, never leaving the workshop window. The machine seemed to respond to it quite well, perhaps forming a reciprocal connection, so he gave the Bird the name Ganymede and observed their behavior.\n\nBastion was quite docile, a little too curious around the workshop, as he would often steal Lindholm's tools to tighten bolts that came loose on his machines before he could get to them himself. When Torbjörn needed to work on his systems, Bastion would just slowly move into the designated area by himself and wait. Once his diagnostics ran, he was able to disarm the unit and, alongside an overworked maintenance system, he found a single order being sent to its programming systems over a thousand times, a command to fire, alongside a frozen coordinate from its last deployment. Anubis' directives were still telling the Bastion to engage and kill, yet for some reason, he purposely ignored them. As Torbjörn probed deeper, he noticed that Bastion became jumpier, perhaps because its power system was the most critically protected part, and it meant he was closer to finding its secrets, but for some reason even Ganymede seemed agitated. The sound of his voice did seem to calm the robot, but doing so made Lindholm feel like a clown for pampering a machine. He tried everything from a program override to take him online or switching him into maintenance mode, but nothing worked and Bastion wasn't complying. \n\nThe frustration nearly drove Torbjörn to press the kill switch and end it right there, until he noticed the way Bastion looked at Ganymede in the window. Curious as to why it chose to stay all this time, he opened the window, only to see the bird fly towards Bastion. Torbjörn froze when he saw the chest panel open, revealing a nest that Bastion was protecting in the safest place of his body. Dumbfounded by the sight, Torbjörn dropped his gun in shame. Bastion was different because he was sentient, just like the Omnics that had awakened during the Crisis. Mister Lindholm was never the biggest advocate for AI and he never quite accepted Omnics into society, but Bastion gave him an epiphany, making him realize the harm he had done to Omnics all these years. Torbjörn kept Bastion around, realizing that he had a lot to learn still, he upgraded his chassis with a new code of paint matching his little bird's feathers. He also managed to remove the remaining wartime programming to make sure nobody could get hurt by accident. In time, he became almost a son to Mister Lindholm, who began to make more liberal commments on Omnic Integration publicly, talking about how it's a person's responsibility to take care of their children, no matter if they are flesh or metal, because it is what we owe them for forcing them into existence.",
       "locationType": "earth",
       "cityDisplayName": "Gothenburg, Sweden",
       "lat": 57.7072326,
@@ -20640,7 +20640,7 @@
     },
     {
       "name": "Dirty Secrets",
-      "description": "When searching for Sombra's true identity, the high activity in Mexico and the Sugar Skull calling sign took the Zarya and Lynx to Dorado, where the exonerated head of Lumérico, Portero, wished to help them deal with the hacker, but given his vulnerable position against Sombra, he refused to lend them their resources, handling the issue internally instead. When the pair went around asking the locals for clues, nobody admitted to anything, seeing Sombra as a Robin Hood figure and protecting her from the authorities. \n\nThat's until a young girl, Alejandra, gave them a clue about how to find her. In the middle of the night, the pair infiltrated a local warehouse and took down its security protocols, luring Sombra out. Zarya quickly trapped the hacker into a graviton surge, even taunting her by saying her real name, Olivia Colomar\n;>5]{|1&(+3^{2\n, which she learned from the girl she met earlier. Sombra threatened to reveal Katya's secrets, how Volskaya was using technology from the very same Omnics it was seeking to destroy, and how even though Katya said Sombra tried to kill her, in reality she was trying to save her life and keep her in power because she believed they could ally against a bigger enemy behind the strings of the world.\n\nZarya did not know what to make of this, but there was little time to think, since Sombra had hacked Lynx earlier in Numbani and in order to escape she deactivated him, telling Zarya the warehouse was set to explode before vanishing herself. On the way out, Zarya, in spite of herself, went back to rescue Lynx, who even questioned her change of heart as they regained control of their bodies. Zarya had grown troubled by what Sombra told her, to know the suffering of her home was merely a source of profit for Volskaya, not only that but getting to see an Omnic feel real emotions and grief for her suffering in spite of how many of their kind she had killed, it made her reconsider her position in this war. When she returned to Russia, she decided to keep Volskaya's secret for the good of the nation, but she was unable to trust Katya or her intentions anymore. She quit the chase for Sombra and returned to the Siberian Front, fighting for her people's safety but jaded by the reality of the war.",
+      "description": "When searching for Sombra's true identity, the high activity in Mexico and the Sugar Skull calling sign took the Zarya and Lynx to Dorado, where the exonerated head of Lumérico, Portero, wished to help them deal with the hacker, but given his vulnerable position against Sombra, he refused to lend them their resources, handling the issue internally instead. When the pair went around asking the locals for clues, nobody admitted to anything, seeing Sombra as a Robin Hood figure and protecting her from the authorities. \n\nThat's until a young girl, Alejandra, gave them a clue about how to find her. In the middle of the night, the pair infiltrated a local warehouse and took down its security protocols, luring Sombra out. Zarya quickly trapped the hacker into a graviton surge, even taunting her by saying her real name, Olivia Colomar, which she learned from the girl she met earlier. Sombra threatened to reveal Katya's secrets, how Volskaya was using technology from the very same Omnics it was seeking to destroy, and how even though Katya said Sombra tried to kill her, in reality she was trying to save her life and keep her in power because she believed they could ally against a bigger enemy behind the strings of the world.\n\nZarya did not know what to make of this, but there was little time to think, since Sombra had hacked Lynx earlier in Numbani and in order to escape she deactivated him, telling Zarya the warehouse was set to explode before vanishing herself. On the way out, Zarya, in spite of herself, went back to rescue Lynx, who even questioned her change of heart as they regained control of their bodies. Zarya had grown troubled by what Sombra told her, to know the suffering of her home was merely a source of profit for Volskaya, not only that but getting to see an Omnic feel real emotions and grief for her suffering in spite of how many of their kind she had killed, it made her reconsider her position in this war. When she returned to Russia, she decided to keep Volskaya's secret for the good of the nation, but she was unable to trust Katya or her intentions anymore. She quit the chase for Sombra and returned to the Siberian Front, fighting for her people's safety but jaded by the reality of the war.",
       "locationType": "earth",
       "lat": 19.1738,
       "lon": -96.1342,
@@ -21118,7 +21118,7 @@
       "name": "Answering the Call",
       "locationType": "earth",
       "cityDisplayName": "Eichenwalde Castle, Germany",
-      "description": "Most Overwatch agents around the world simply ignored the recall message, but Reinhardt was as eager to get back in action as anyone could be. The recall caught him in Greenland, in the middle of his travels with Brigitte, but while he was ready to turn his way towards Gibraltar, Brigitte refused to let him.Brigitte grew up hearing Reinhardt's stories about Overwatch. She knew how much it meant to him, yet at the same time, she remembered how quickly they tossed him aside, forcing him into retirement to choose lives over the following protocol. Brigitte did not believe that Reinhardt needed to answer the recall, they had a good thing going helping people together, and the Overwatch she remembered had no right to call him back. Reinhardt seemingly agreed with Brigitte, appeasing her concerns and dropping the subject, but in reality the need to answer plagued his mind for months.The pair continued to journey around Europe, occasionally returning to Gothenburg for supplies or in the holidays, and while Reinhardt would often bring the idea back up, Brigitte continued to shut him down. It was only after a trip to the ruins of Eichwalde Castle that Reinhardt finally managed to break through with her. Visiting the resting place of his own mentor, the battle that changed his life and the place where he got his invitation medal, not because he was chosen but because he had to step up for someone else; telling this story to Brigitte and the weight he feels in his shoulder from the need to answer when called after that day is what finally convinced her to give the new Overwatch a try. The two would set off from their van in Germany, still helping those in need on the way to Gibraltar, taking their time before formally rejoining Overwatch.",
+      "description": "Most Overwatch agents around the world simply ignored the recall message, but Reinhardt was as eager to get back in action as anyone could be. The recall caught him in Greenland, in the middle of his travels with Brigitte, but while he was ready to turn his way towards Gibraltar, Brigitte refused to let him.\n\nBrigitte grew up hearing Reinhardt's stories about Overwatch. She knew how much it meant to him, yet at the same time, she remembered how quickly they tossed him aside, forcing him into retirement to choose lives over the following protocol. Brigitte did not believe that Reinhardt needed to answer the recall, they had a good thing going helping people together, and the Overwatch she remembered had no right to call him back. Reinhardt seemingly agreed with Brigitte, appeasing her concerns and dropping the subject, but in reality the need to answer plagued his mind for months.\n\nThe pair continued to journey around Europe, occasionally returning to Gothenburg for supplies or in the holidays, and while Reinhardt would often bring the idea back up, Brigitte continued to shut him down. It was only after a trip to the ruins of Eichwalde Castle that Reinhardt finally managed to break through with her. Visiting the resting place of his own mentor, the battle that changed his life and the place where he got his invitation medal, not because he was chosen but because he had to step up for someone else; telling this story to Brigitte and the weight he feels in his shoulder from the need to answer when called after that day is what finally convinced her to give the new Overwatch a try. The two would set off from their van in Germany, still helping those in need on the way to Gibraltar, taking their time before formally rejoining Overwatch.",
       "image": "",
       "lat": 50,
       "lon": 8,
@@ -27169,7 +27169,10 @@
         }
       ],
       "headlines": [
-        "Talon attacks multiple research facilities in the Global South"
+        "Talon attacks multiple research facilities in the Global South",
+        "Talon takes over Santiago Military Base",
+        "Decomissioned Olasanmokun Laboratory attacked by Talon",
+        "Humanitarian Researchers in Suva taken hostage by Talon"
       ],
       "sources": [
         {
@@ -27339,7 +27342,7 @@
     },
     {
       "name": "Rookie Mission",
-      "description": "No description available.",
+      "description": "Overwatch split up into three different groups to swiftly take down Talon across the globe, and the media quickly put a spotlight on their efforts. While their unapproved missions made the IJC raise concerns of insubordination once again, the masses seemed glad to see someone out there trying to make a difference. The team sent to Santiago was led by Sergeant Zaryanova, taking with her Dr. Zhou and Juno as well as the Ye Siblings. A team with little experience fighting living combatants, with most of their members being flesh and blood of Overwatch, but under the command of a veteran like Zarya, they were able to disarm Talon's troops and force them to fall back into a warehouse. \n\nIt wasn't a perfect mission, as many troops managed to escape in the end, but in the eyes of Zarya it was still a solid start for new recruits. Wuyang disagreed, however, as his lack of coordination and poor positioning put the mission at risk, and no matter how much Anran tried to compliment his performance, he knew it was lacking luster. Later that night, Zarya took the team out to eat pierogi at a local restaurant to allow for team bonding and planning a new strategy, but the siblings bickered until Wuyang left the table. While Juno went to check on him, Zarya and Mei tried to impart wisdom onto Anran. Even if Wuyang was putting a lot of pressure on himself, he was not unlike Anran when she had to be dragged out of Gibraltar. And if Wuyang wanted to impress his family, that also included Anran, he was not going to listen to her if he wasn't happy with his own performance. \n\nJuno also helped ease Wuyang's worries, as she had doubted herself many times before, especially when fighting humans. But she saw every challenge as an opportunity to get better, and if Wuyang failed on a mission, it would be a challenge they could face together. With these new lessons imparted, the team took them into the jungle, where they were ambushed by the remaining Talon troops defending the stolen base. But the team was better prepared, focused and determined to do what was right. With this new-found resolve, they were able to continue pushing through Talon's foothold in Brazil, and the siblings were able to reconcile, as Wuyang confessed that while he thought he was trying to prove to Anran that he belonged in the team, he was actually struggling to prove that to himself, to which Anran apologized for being the reason he doubted himself, as she is already more than proud of her little brother, and knows he can only get better with time.",
       "locationType": "earth",
       "lat": -29.189675,
       "lon": -54.866624,
@@ -27352,10 +27355,12 @@
         {
           "locationName": "Santiago, Brazil",
           "country": "Brazil",
-          "reasoning": ""
+          "reasoning": "Overwatch"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Overwatch swiftly chases Talon out of Santiago"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #22",
@@ -27370,29 +27375,19 @@
         {
           "locationName": "",
           "country": "Anran, Wuyang,",
-          "reasoning": ""
+          "reasoning": "Struggle to adapt to the team on their first mission"
         },
         {
           "locationName": "",
           "country": "Mei, Juno, Zarya,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Jetpack Cat,",
-          "reasoning": ""
+          "reasoning": "Provide support to the rookies"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "Overwatch,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Talon Empire,",
-          "reasoning": ""
+          "country": "Overwatch, Talon Empire,",
+          "reasoning": "Overwatch pushes Talon out of the Santiago military base"
         }
       ],
       "commentary": [
@@ -27608,7 +27603,7 @@
     },
     {
       "name": "Paths We Choose",
-      "description": "No description available.",
+      "description": "Having rescued Genji, the Yokai rushed to the Hashimoto Anima forge, where Kiriko was finally able to reunite with her father after years appart, but the moment she waited for her whole life was not how she pictured it, as by the time they entered the Forge, Mizuki was already inside with Toshiro. There was little time for explanations, as the team needed to set up the explosives quickly. But before the charges were set off, Hashimoto and Talon troops arrived and kept the Yokai cornered. Mizuki came up with a plan, channeling his Anima to form a Kekkai veil, granting them sanctuary on their way out, while Kiriko's Fox invigorated the team, allowing them to rush through the fire before the explosion went off.\n\nThe Yokai had escaped back to Kanezaka, and the Anima forge was destroyed. When Asa saw her husband return, she was overjoyed, a sight that reminded Genji of his own missing Mother. But Kiriko was still uneasy about Mizuki's relationship with her dad. Toshiro explained to her Mizuki's past, how he was taken by the Hashimoto and used as leverage to force Toshiro into smithing blades, but she wanted to hear the full story from Mizuki himself. Mizuki confessed he was indeed sent to sabotage the Yokai, but he couldn't bring himself to hurt them, having found the strength to decide his own fate thanks to his new friends. The Yokai took to the news in very different ways. Chikasa was able to forgive Mizuki, as being an Omnic. She, too, understood the pain of being forced into a dark path. The others, however, were not as understanding.\n\nSakura and Ryota could not even face Mizuki, and Nobuto merely let him keep the Kasa hat he made because he did not want anything to do with him anymore. Kiriko couldn't bring herself to hate Mizuki for this, not when he stood by Toshiro's side, but all those years he spent with her dad are years she will never get back. She couldn't put this behind them. Mizuki understood he had hurt them in ways he couldn't fix, and decided to leave without giving them more trouble. But on his way out, Genji offered him a new path. The sparrow did not intend to rejoin Overwatch just yet, as he had been running from home long enough. But while he stayed behind and helped the Yokai deal with the Hashimoto, he referred Mizuki to Vivian, sending him to the same place that helped Genji find himself years ago, where he would be safe from Shion, and where he would find the redemption he desperately sought. And while the Yokai faced the tigers head on, Kiriko would use the time apart to find the strength to forgive Mizuki, until they saw each other again.",
       "locationType": "earth",
       "lat": 35.6768601,
       "lon": 139.7638947,
@@ -27621,62 +27616,78 @@
         {
           "locationName": "Akihabara, Japan",
           "country": "Japan",
-          "reasoning": "",
+          "reasoning": "The Yokai blow up the Hasimoto forge and rescue Genji and Toshiro",
           "lat": 35.6768601,
           "lon": 139.7638947
         }
       ],
-      "headlines": [],
-      "sources": [],
+      "headlines": [
+        "Weaponsmith ship in the Neon Junction set ablaze during Hashimoto takeover"
+      ],
+      "sources": [
+        {
+          "text": "Paths we Choose",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltb10f75f19fa46128/6a4bdfec3b280ac7d97e45d8/OW_KIRIKO_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltb10f75f19fa46128/6a4bdfec3b280ac7d97e45d8/OW_KIRIKO_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=MqIpbZmIt5M"
+          ]
+        }
+      ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Kiriko,",
-          "reasoning": ""
+          "reasoning": "Can not forgive Mizuki"
         },
         {
           "locationName": "",
           "country": "Mizuki,",
-          "reasoning": ""
+          "reasoning": "Leaves the Yokai after his cover is blown"
         },
         {
           "locationName": "",
           "country": "Hanzo, Genji,",
-          "reasoning": ""
+          "reasoning": "Genji stays with his brother and the Yokai"
         },
         {
           "locationName": "",
           "country": "Sojourn,",
-          "reasoning": ""
+          "reasoning": "Accepts Mizuki into Overwatch"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Yokai Gang, Yamagami Blades, Shimada Clan,",
-          "reasoning": "The 3 groups, united as 1 clan"
+          "reasoning": "The Yamagamis and the Shimadas reunite as one clan thanks to the Yokai"
         },
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Takes Mizuki into their ranks"
         },
         {
           "locationName": "",
           "country": "Hashimoto Clan,",
-          "reasoning": ""
+          "reasoning": "On the hunt looking for Mizuki"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Toshiro,",
-          "reasoning": ""
+          "reasoning": "Reunites with his family after over a decade"
         },
         {
           "locationName": "",
-          "country": "Nobuto, Sakura, Chikasa, Ryota,",
-          "reasoning": ""
+          "country": "Nobuto, Sakura, Ryota,",
+          "reasoning": "Unable to Forgive Mizuki"
+        },
+        {
+          "locationName": "",
+          "country": "Chikasa",
+          "reasoning": "Forgives Mizuki"
         }
       ],
       "commentary": [
@@ -27756,7 +27767,7 @@
     },
     {
       "name": "Ulterior Motive",
-      "description": "No description available.",
+      "description": "The second team was sent to Suva, consisting of Tracer, Bastion, D.va Brigitte and, against most of the team's wishes, the Jetpack Cat. When the team made it into the Alatola Labs, they were taken by surprise when Fika fled ahead of the group, and as they chased they found a path of defeated Talon troops and broken equipment. They rushed to make sure the cat was safe, only to find out that the Humanitarian facility was actually run by Lucheng Interstellar, and Fika had playfully destroyed most of the research she could find. \n\nLater that night, while the team was camping on the outskirts of the island, several Talon troopers attempted to ambush them, but were hooked into Fika's grapple and swung in the air as she shot them from the skies. The Talon troopers were confused and disoriented by the sight, and their commotion alerted Overwatch to their presence, allowing them to fight back. But while Fika did save the agents from being attacked, D.va pointed out how the volatile nature of the cat meant they lost potential prisoners to get information from. \n\nWith Talon's troops chased out of the island, and the team's concerns about bringing the cat into battle, Brigitte decided it would be best to prove Fika's abilty on a makeshift training course. The cat naturally did not cooperate, attempting to hunt Ganimede, to Bastion's dismay, shooting down the hoops she was meant to fly through and ignoring the course. While Lena tried to confort Brigitte, at the end of the day, Fika seemed like just a regular cat, inconsistent, unreliable and not fit for battle. Brigitte had to swallow her pride and accept Jetpack cat was not meant to be. But upon hearing that she would be relieved from duty, Fika went through the course for a twenty-seventh time, acting it without issue, almost like she heard the jetpack was going to be taken away from her. While the team still had their doubts, this proved to them that Fika was no ordinary house cat, but what was going on her mind was still a mystery.",
       "locationType": "earth",
       "lat": -18.1415884,
       "lon": 178.4421662,
@@ -27769,10 +27780,12 @@
         {
           "locationName": "Suva, Fiji",
           "country": "Fiji,",
-          "reasoning": ""
+          "reasoning": "Fika destroys Lucheng research during Talon's attack"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Talon troops chased out of Suva by a subsonic flying cat"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #23",
@@ -27787,14 +27800,14 @@
         {
           "locationName": "",
           "country": "Jetpack Cat, Brigitte, Tracer, Bastion, D.va,",
-          "reasoning": ""
+          "reasoning": "Attempt to train Fika to proove she can be used in battle"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Lucheng Interstellar, Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Talon attempts to steal Lucheng's reseach before Fika destroys it"
         }
       ],
       "commentary": [
@@ -27810,7 +27823,7 @@
     },
     {
       "name": "Rematch",
-      "description": "No description available.",
+      "description": "The third team Overwatch sent consistent of Reinhardt, Lúcio, Ana, Pharah and Sierra, and they were sent not just to stop the heists at biological research facilities, but because Sierra's tracker indicated this is where Emre and Freja had taken the Naughton formula after the breach in Grand Mesa. Upon infiltrating the facility, Emre attempted to de-escalate the situation and escort the intruders out if they laid down their weapons, but he was taken by surprise to see her enemy was little Fareeha, now fully grown into a soldier ready to arrest him. Pharah's surrender was merely a distraction, while Sierra unleashed a suprise barrage. \n\nThe Helix soldiers fought the mercenaries, who were trying to hold back their punches, but after a direct hit by Pharah's rockets, the explosion triggered Chernobog's override once more. The demon slowly approached Overwatch from within the smoke, and while Sierra wished to recover the serum and apprehend the criminals, she knew she couldn't fight Emre in that state again, so she sent Dorothy to deploy trailblazer explosives, destroying the facility with it. Emre and Freja both vanished in the commotion. Pharah confirmed Sierra, as a fellow Helix veteran, and as someone who also lost her mother for years.\n\nSierra had a tendency to wake up early and watch the sunrise, which she met with Ana, already awake and making coffee. While the main mission in Lagos was done, her intel told her there were two smaller weapon depots Talon might still be using as outposts. Not wanting to walk away until the job was done, both her and Sierra took Talon alone while the others slept. Ana took the chance as they moved between targets to bring up their previous conversation about Dr. O'Derain, as she suspected the serum would go to her, and it would be Sierra's next clue to find her mother. But while they discussed this, Ana also decided to ask Sierra if she planned to stick around with Overwatch after the serum was retrieved, since, after all, she still needs help with finding her mother, to which Sierra still had no clear answer. Their mission was silent and calculated as both shot down key structures with sniper rounds, allowing them to come back to base for more coffee before the rest of the team woke up.",
       "locationType": "earth",
       "lat": 6.5774,
       "lon": 3.3213,
@@ -27823,10 +27836,12 @@
         {
           "locationName": "Lagos, Nigeria",
           "country": "Nigeria",
-          "reasoning": ""
+          "reasoning": "Overwatch destroys Talon's attempts to replicate the SEP serum"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Overwatch takes down several weapon depots in Lagos after Talon's attacks"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #24",
@@ -27841,34 +27856,29 @@
         {
           "locationName": "",
           "country": "Sierra, Pharah,",
-          "reasoning": ""
+          "reasoning": "Fight off Emre and Freja"
         },
         {
           "locationName": "",
           "country": "Emre, Freja,",
-          "reasoning": ""
+          "reasoning": "Escape Overwatch after Chernobog's override"
         },
         {
           "locationName": "",
-          "country": "Reinhardt, Ana,",
-          "reasoning": ""
+          "country": "Ana,",
+          "reasoning": "Wakes up early to  take down additional targets"
         },
         {
           "locationName": "",
-          "country": "Lúcio,",
-          "reasoning": ""
+          "country": "Lúcio, Reinhardt,",
+          "reasoning": "Aid in fighting Talon"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "Talon Empire,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Overwatch,",
-          "reasoning": ""
+          "country": "Talon Empire, Overwatch,",
+          "reasoning": "Overwatch Stops Talon from replicating the SEP Serum"
         }
       ],
       "commentary": [
@@ -27900,11 +27910,18 @@
           "name": "Behind bars",
           "theaterId": "53256104-0f13-4580-b48d-51d9ac2ef896"
         }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Chernobog,",
+          "reasoning": "Takes Over Emre when attacked"
+        }
       ]
     },
     {
       "name": "The Luft Akan",
-      "description": "No description available.",
+      "description": "While Overwatch agents fought Talon across the globe, Efi began designing a new machine, something that could help deal with the hundreds of troops Talon had deployed to take over Watchpoint: Gibraltar. But in order to finish the design, she wanted the help of Torbjörn himself, the legendary Ironclad engineer that she had admired and learned from for years. \n\nMister Lindholm was flattered, and Efi's work reminded her a lot of Mina Liao back in their youth, but at his old age, advanced AI like Orisa felt too obtuse for his comfort. He had come a long way in accepting AI and Omnics after taking in Basiton, but deep down the guilt from all the lives his machines took during the Crisis still weighed on him, and he feared meddling with forces he did not fully understand again. Efi could relate to his fears, as her own struggles with Orisa once led to her own friends getting hurt, and countless amounts of property damage across Numbani. In the eyes of Torbjörn, being an engineer was not unlike being a parent, doing your best to shape and guide a creation even if you don't fully understand their potential, and if they worked together, they could make something that would not be misused, something that after years of learning from mistakes, would be able to turn the tides for Overwatch.\n\nTogether the pair got to work on their project, the Luft Akkans, combining the Yoruba and Sweddish words for Air Crabs. A small, free-roaming turret with a built-in sensor that adapts and learns in active combat to variate its projectile sequences, not only that, but Efi also noticed Talon's new hard light shields gave off unique energy readouts, and she figured out a way to exploit it, allowing the Luft Akkans to quickly break through Talon's defenses and catch them off guard. With a bit more time, the pair could use the guild to mass produce the design into an entire battalion that would help the team retake their home, and ensure it stays safe from further attacks.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -27917,7 +27934,7 @@
         {
           "locationName": "Gothenburg, Sweden",
           "country": "Sweden",
-          "reasoning": ""
+          "reasoning": "Efi and Torbjörn create a new machine to aid Overwatch in combat"
         }
       ],
       "headlines": [],
@@ -27935,31 +27952,21 @@
         {
           "locationName": "",
           "country": "Torbjörn,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Winston,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Echo,",
-          "reasoning": ""
+          "reasoning": "Helps Efi design the Luft Akkan"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Ironclad Guild,",
-          "reasoning": ""
+          "reasoning": "Mass produce the Luft Akkans to take back Watchpoint: Gibraltar"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": "",
+          "reasoning": "Works with Torbjörn to design the Luft Akkan",
           "badgePriority": true
         }
       ],
@@ -27972,7 +27979,7 @@
     },
     {
       "name": "Homecoming",
-      "description": "No description available.",
+      "description": "At first, Winston was hesitant when Efi and Torbjörn proposed their plan to take back Gibraltar. Talon was making dangerous alliances and spreading the team thin, but more than anything, he was scared to come back and no longer see Athena with them. One by one, however, each of the dispatcher teams reported their success against Talon, and it made him remember Athena's words of wisdom before the recall. Just because Overwatch was gone didn't mean their agents couldn't make a difference, people didn't simply forget.\n\nIn the end, Winston caved in, and, surprisingly, Vivian did as well. The IJC greatly disapproved of the recent activity across the globe and was considering ruling insubordination, but if they planned to stop Vendetta, the team needed to keep their momentum, so she continued to keep the IJC's demands secret as everyone prepared for retaking the Watchpoint. As each of the teams came back to Gothenburg from their missions, Sojourn watched them with a mix of pride about how far they had come and guilt that this could all be over someday.\n\nThe returning agents welcomed Mizuki into the team with open arms, although he wasn't feeling very sociable given what had happened with the Yokai. Baptiste knew what it was like to be a traitor on a new team, so he took it upon himself to help Mizuki feel at home. The team tested the Luft Akkans and began mass production before the Gibraltar mission, with even Torbjörn proudly joining them in planning, having found a new resolve to protect the world thanks to this new Generation of Overwatch. But as they laid out a plan, a new Talon attack raised the alarms. The MEKA base had been compromised.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -27988,7 +27995,9 @@
           "reasoning": ""
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "IJC investigates rouge Overwatch operations across the Globe"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #29",
@@ -28003,46 +28012,46 @@
         {
           "locationName": "",
           "country": "Mizuki, Baptiste, Sojourn, Cassidy, Mercy,",
-          "reasoning": ""
+          "reasoning": "Return from Tokyo, Baptiste helps Mizuki feel at home"
         },
         {
           "locationName": "",
           "country": "D.va,",
-          "reasoning": ""
+          "reasoning": "Reports the Busan attack"
         },
         {
           "locationName": "",
           "country": "Zarya, Wuyang, Anran, Mei, Juno,",
-          "reasoning": ""
+          "reasoning": "Return from Santiago after the first official mission for the siblings"
         },
         {
           "locationName": "",
           "country": "Winston, Torbjörn, Echo,",
-          "reasoning": ""
+          "reasoning": "Plan the retaking of Gibraltar and mass produce the Luft Akkan swarm"
         },
         {
           "locationName": "",
           "country": "Tracer, Brigitte, Bastion, Jetpack Cat,",
-          "reasoning": ""
+          "reasoning": "Return from Suva officially allowing Fika into the missions"
         },
         {
           "locationName": "",
           "country": "Reinhardt, Ana, Sierra, Lúcio, Pharah,",
-          "reasoning": ""
+          "reasoning": "Return from Lagos after loosing track of Freja and Emre"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Ironclad Guild,",
-          "reasoning": ""
+          "reasoning": "Mass produce the Luft Akkan"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": ""
+          "reasoning": "Helps in Luft Akkan production"
         }
       ],
       "commentary": [
@@ -28102,7 +28111,7 @@
     },
     {
       "name": "Tough Call",
-      "description": "No description available.",
+      "description": "Hana had been on her regular call with Yuna after coming back from Suva, when the massive Junker Armada reached the Busan Coastline. She requested Overwatch's help, but once again, without Talons involvement, especially after the last round of missions, the IJC was not going to let them help. Unlike Genji however, Hana was still an acting member of the Korean army, so she could be deployed as part of MEKA without compromising Overwatch.\n\nUnder D.mon's command, MEKA fought the Junkers across the city as they looted stores and attacked civilians, claiming anything they could find as theirs. But by the time D.va reached the scene, it had become clear that the attack was merely a distraction. Vendetta herself entered the scene, commanding Talon troops to attack the MEKA base directly and steal the EMP bomb. Protecting the fail-safe had become the number one priority, but the Junkers were not going to let MEKA have a chance at repositioning.\n\nThe Junker Queen commanded her champion to attack the Gwangan Bridge as civilians evacuated, and D.mon was forced to make a tough call, choosing to protect the innocent first and neutralize the Junkers, but allowing Talon to take the EMP with them. Captain Myung heavily questioned the squad leader's choices, but D.mon's leadership allowed MEKA to push the Junkers away, while also capturing the Wrecking Ball, granting them a chance to learn where Talon took the bomb and what they planned to do with it.",
       "locationType": "earth",
       "lat": 35.1799528,
       "lon": 129.0752365,
@@ -28115,66 +28124,65 @@
         {
           "locationName": "",
           "country": "D.va, D.mon,",
-          "reasoning": ""
+          "reasoning": "Regroup and lead the way against the Junkers"
         },
         {
           "locationName": "",
           "country": "Junker Queen, Vendetta,",
-          "reasoning": ""
+          "reasoning": "Collaborate to steal the EMP bomb from MEKA"
         },
         {
           "locationName": "",
           "country": "Wrecking Ball,",
-          "reasoning": ""
+          "reasoning": "Distracts MEKA by attacking civilians"
         },
         {
           "locationName": "",
           "country": "Junkrat, Roadhog,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Sojourn, Winston,",
-          "reasoning": ""
+          "reasoning": "Loot and Raid all over Busan during the chaos"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire, Junker Monarchy,",
-          "reasoning": ""
+          "reasoning": "Work together to steal the EMP Bomb"
         },
         {
           "locationName": "",
           "country": "M.E.K.A Squad, Overwatch,",
-          "reasoning": ""
+          "reasoning": "Work together to repel the joint attack"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Myung,",
-          "reasoning": ""
+          "reasoning": "Question's D.mon's choices in battle"
         },
         {
           "locationName": "",
           "country": "King, Casino, Overlord,",
-          "reasoning": ""
+          "reasoning": "Follow D.mon's command"
         },
         {
           "locationName": "",
           "country": "Geiger,",
-          "reasoning": ""
+          "reasoning": "Looses a tooth fighitng MEKA"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "Busan, South Korea",
           "country": "South Korea",
-          "reasoning": ""
+          "reasoning": "The Junkers invade Busan while Talon steals the EMP"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Junker Armada attacks the MEKA base in Busan",
+        "Talon steals EMP Failsafe from MEKA",
+        "Junker raiders terrorize downtown Busan, claiming several buildings as their own"
+      ],
       "sources": [
         {
           "text": "Tough Call",
@@ -28218,7 +28226,7 @@
     },
     {
       "name": "Left Behind",
-      "description": "No description available.",
+      "description": "It took hours to completely remove the junker menace out of Busan, but once they were out and the population was informed the streets were safe again, MEKA focused on interrogating their prisoner. The Wrecking Ball had been deactivated by an inhibitor clamp, leaving Hammond trapped inside. He refused to cooperate and any attempt to forcefully breach the interior was futile, so D.mon called in favors from Overwatch to help dismantle the mech.\n\nWinston arrived ready to take the machine apart, but to his surprise, Hammond had worked for hours disabling the clamp, and took the first chance to attack Winston. The sight of his old friend reminded him of their betrayal he felt when he was left behind in Horizon, and he wanted nothing to do with a traitor. But Winston's Tesla Cannon caused a malfunction in the mech, forcing Hammond to eject and reveal himself.\n\nWinston was overjoyed to see his friend was alive, but sadden at the confusion, as he never intended to leave Hammond behind, but he ran out of time to find him in the commotion caused by the Apes. He knew he couldn't change that mistake, but he was willing to arrange his release if Hammond cooperated, refusing to leave him stranded once more. Hammond was torn, but he cared little for Talon's vision, and deep down he missed his old friend, so he revealed the plans Talon told the Junkers, how they planned to enhance the EMP's range to a continental scale. In exchange, Winston began to negotiate his freedom with MEKA.",
       "locationType": "earth",
       "lat": 35.1799528,
       "lon": 129.0752365,
@@ -28231,10 +28239,13 @@
         {
           "locationName": "Busan, South Korea",
           "country": "South Korea",
-          "reasoning": ""
+          "reasoning": "Winston helps interrogate the Junker prisoner"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Junker Menace pushed out of Busan thanks to MEKA",
+        "Overwatch to interrogate Junker prisoner over Talon's plans"
+      ],
       "sources": [
         {
           "text": "Left Behind",
@@ -28249,26 +28260,26 @@
         {
           "locationName": "",
           "country": "Wrecking Ball, Winston,",
-          "reasoning": ""
+          "reasoning": "Reunite after years appart since Horizon's fall"
         },
         {
           "locationName": "",
           "country": "D.mon,",
-          "reasoning": ""
+          "reasoning": "Fails to force open the Wrecking Ball's chasis"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, M.E.K.A Squad,",
-          "reasoning": ""
+          "reasoning": "Work together to find out what Talon plans with the EMP Bomb"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Myung,",
-          "reasoning": ""
+          "reasoning": "Allows Winston to investigate the prisoner"
         }
       ],
       "commentary": [
@@ -28500,7 +28511,7 @@
     },
     {
       "name": "Castaway",
-      "description": "No description available.",
+      "description": "Winston was afraid D.mon wouldn't believe him when he told her there was an intelligent hamster piloting the Junker Mech, and had anyone but a sentient gorilla been the one to tell her, she might not have been so trusting. Together they began plans to send Hammond back into the outback, and while both Overwatch and MEKA had their concerns, they got all the information they could out of him.\n\nBut when Winston came to bring the news, they found the Wrecking Ball empty and stripped clean, not far away from a malfunctioning vending machine and an open vent. Hammond had escaped, taking only his voice modulator, spare parts and some snacks alongside him. He reached the Coastline and sailed on a makeshift raft into the East China Sea.\n\nThe Junker Queen had scouted for him on his ship for days and finally managed to find him, promising to help rebuild his mech back in Junkertown before the next time they took off to raid a different city. Hammond refused Winston's invitation to join Overwatch, but he appreciated having his friend looking out for him again, and as he sailed back home he felt ready to leave the past behind him, letting go of his anger, while clinging only to the happy memories back on the moon, hoping that one day his fellow experiments could find the same peace.",
       "locationType": "earth",
       "lat": 28.9999625,
       "lon": 125.0000442,
@@ -28513,10 +28524,13 @@
         {
           "locationName": "Busan, South Korea",
           "country": "South Korea",
-          "reasoning": ""
+          "reasoning": "Hammond escapes the MEKA Base and rejoins the Junkers"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "MEKA and Overwatch to release Junker Prisoners",
+        "Junker ship retreats back into the Outback for now"
+      ],
       "sources": [
         {
           "text": "Left Behind",
@@ -28531,19 +28545,29 @@
         {
           "locationName": "",
           "country": "Wrecking Ball,",
-          "reasoning": ""
+          "reasoning": "Leaves the MEKA base on his own in spite of Winston's support"
         },
         {
           "locationName": "",
           "country": "Junker Queen,",
-          "reasoning": ""
+          "reasoning": "Finds Hammond in the East China Sea"
+        },
+        {
+          "locationName": "",
+          "country": "Winston, D.mon,",
+          "reasoning": "Work together a deal to release Hammnd"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Junker Monarchy,",
-          "reasoning": ""
+          "reasoning": "Retrieves Hammond and heads backt to Junkertown"
+        },
+        {
+          "locationName": "",
+          "country": "Overwatch, M.E.K.A Squad,",
+          "reasoning": "Work together a deal to release Hammond"
         }
       ],
       "commentary": [
@@ -28582,6 +28606,13 @@
         {
           "name": "Word of Caution",
           "theaterId": "8df9ac11-fef1-49c3-8421-41780d0912bf"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Myung,",
+          "reasoning": "Approves Hammond's release"
         }
       ]
     },
@@ -29453,8 +29484,12 @@
       "headlines": [],
       "sources": [
         {
-          "text": "Overwatch Undivided",
-          "url": "https://www.webtoons.com/en/action/overwatch/list?title_no=9843"
+          "text": "Overwatch Undivided #41",
+          "url": "https://www.webtoons.com/en/action/overwatch/episode-41/viewer?title_no=9843&episode_no=41"
+        },
+        {
+          "text": "Overwatch Undivided #42",
+          "url": "https://www.webtoons.com/en/action/overwatch/episode-42/viewer?title_no=9843&episode_no=42"
         }
       ],
       "yearStart": 2080,

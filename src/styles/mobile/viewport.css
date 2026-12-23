@@ -257,8 +257,6 @@
         body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle,
         body:has(#eventSlide.open) #dockGlobeRailLeft > #dialogueTheaterEntryToggle,
         body:has(#eventSlide.open) #dockGlobeRailLeft > #codexToggleViewDev,
-        body:has(#eventSlide.open) #dockGlobeRailLeft > #codexTogglePackets,
-        body:has(#eventSlide.open) #dockGlobeRailLeft > #codexToggleInfo,
         body:has(#eventSlide.open) #dockGlobeRailLeft > #heroBiographyChipStripToggle,
         body:has(#eventSlide.open) #dockGlobeRailLeft > #galleryShowIntelToggle,
         body:has(#eventSlide.open) #dockGlobeRailLeft > #galleryShowConnectionsToggle,
@@ -634,33 +632,6 @@
         #dockGlobeRailLeft.dock-globe-rail
             > .globe-control-btn.dock-trap-flank__btn:not(#mapViewToggle):not(#storyViewToggle):not(#dialogueTheaterEntryToggle):not(#codexToggleViewDev).active {
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.34) !important;
-        }
-
-        /* Codex portrait: Packets + Info only while Edit; View/Edit uses trap chrome. */
-        body.codex-mode-active:has(#codex-view-root.codex--dev-mode)
-            #dockGlobeRailLeft
-            > #codexTogglePackets.dock-globe-rail__btn,
-        body.codex-mode-active:has(#codex-view-root.codex--dev-mode)
-            #dockGlobeRailLeft
-            > #codexToggleInfo.dock-globe-rail__btn {
-            flex: 0 0 auto !important;
-            width: var(--mode-dock-chip-max) !important;
-            min-width: var(--mode-dock-chip-max) !important;
-            max-width: var(--mode-dock-chip-max) !important;
-            font-size: clamp(11px, 3vw, 13px) !important;
-        }
-
-        body.codex-mode-active:has(#codex-view-root.codex--dev-mode)
-            #dockGlobeRailLeft
-            > #codexTogglePackets.dock-globe-rail__btn
-            .globe-control-btn__label,
-        body.codex-mode-active:has(#codex-view-root.codex--dev-mode)
-            #dockGlobeRailLeft
-            > #codexToggleInfo.dock-globe-rail__btn
-            .globe-control-btn__label {
-            white-space: normal !important;
-            overflow: visible !important;
-            text-overflow: clip !important;
         }
 
         /*

@@ -8,7 +8,7 @@ import { applyLocationFlagBioHighlight, getEventManager, playSoundEffect, update
 import { CODEX_FRAME_PATH, CODEX_IMG_BASE_PX, CODEX_JUNCTION_BASE_PX, CODEX_SCALE_MAX, CODEX_SCALE_MIN, codexCountryFlagSrc, normalizeCodexCountryKey, resolveCodexNodeScale } from './CodexNodePortraitMetrics.js';
 import { codexFrameVariantForId, codexHexRotationDegreesForId } from './CodexNodeVisualHash.js';
 import { observeCodexImage } from '../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
 import { animateCodexNodeHoverMaskScale, readCodexNodeHoverVisualScale } from '../../codex-node-drawing/svg/CodexNodeFrameSvg.js';
 import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
 import { capOpts, DOUBLE_RIGHT_MS } from '../../codex-canvas/core/canvasConstants.js';
@@ -286,6 +286,7 @@ function placeCodexNode(x, y, kind, heroName, faction, opts = {}) {
         api.markNodeVisualUnsaved(el);
         api.markCodexLayoutDirty();
         api.selectCodexNode(el);
+        playSoundEffect(kind === 'junction' ? 'filterConfirm' : 'eventClick');
     }
     // Filters are off on cold open — skip per-node class churn during bulk load.
     if (!fromSaved || s.codexFilterReachableNodeIds) {
@@ -297,7 +298,10 @@ function placeCodexNode(x, y, kind, heroName, faction, opts = {}) {
             .then((m) => m.applyCodexFactionPortraitLooksNow())
             .catch(() => {});
     }
-    if (!opts.skipRedraw) redrawCodexEdges();
+    if (!opts.skipRedraw) {
+        if (!fromSaved && nodeId) refreshCodexEdgesAfterLocalEdit({ addedNodeIds: [nodeId] });
+        else redrawCodexEdges();
+    }
     return el;
 }
 
@@ -334,7 +338,7 @@ function onCodexNodeDelegatedContextMenu(e) {
             for (const id of ids) api.unregisterCodexNodeRenderTracking(id);
             toRemove.forEach((n) => n.remove());
             api.applyCodexSelectionToDom();
-            redrawCodexEdges();
+            refreshCodexEdgesAfterLocalEdit({ removedNodeIds: ids });
             api.updateCodexToolbar();
             scheduleUpdateCodexVirtualScroll();
         } else {
@@ -343,7 +347,6 @@ function onCodexNodeDelegatedContextMenu(e) {
             s.codexSelectedNodeEls.forEach((n) => {
                 if (s.root && s.root.contains(n)) n.classList.add('codex-node--pending-delete');
             });
-            redrawCodexEdges();
         }
         return;
     }
@@ -366,14 +369,13 @@ function onCodexNodeDelegatedContextMenu(e) {
         api.applyCodexSelectionToDom();
         api.unregisterCodexNodeRenderTracking(nid);
         el.remove();
-        redrawCodexEdges();
+        refreshCodexEdgesAfterLocalEdit({ removedNodeIds: [nid] });
         api.updateCodexToolbar();
         scheduleUpdateCodexVirtualScroll();
     } else {
         api.clearPendingCodexDeleteState();
         el.classList.add('codex-node--pending-delete');
         s.codexNodeDeleteLastRightTs.set(nid, now);
-        redrawCodexEdges();
     }
 }
 
@@ -401,11 +403,6 @@ function onCodexNodeDelegatedPointerDown(e) {
         return;
     }
 
-    if (s.codexInteractionMode === 'network') {
-        e.preventDefault();
-        api.handleNetworkNodeActivate(el);
-        return;
-    }
     api.cancelPointerPending();
     api.cancelBackgroundPanPointerPending();
 

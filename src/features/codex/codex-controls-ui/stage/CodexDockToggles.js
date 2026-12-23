@@ -1,5 +1,6 @@
 /**
- * Codex dock toggles — View/Edit (top inverse trap), packets + info (Edit only).
+ * Codex dock toggles — View/Edit (top inverse trap).
+ * Packets / Angles / Breaks live in the Edit toolbar.
  * Linking moved to Filters panel AND match mode (see filtersMatchMode.js).
  */
 
@@ -24,16 +25,18 @@ const DOCK_PARENT_ID = 'dockGlobeRailLeft';
 /** Retired — Linking lives on Filters AND/OR. Kept for cleanup of stale DOM. */
 const LINKING_TOGGLE_ID = 'codexLinkFiltersToggle';
 const PACKETS_TOGGLE_ID = 'codexTogglePackets';
-const PACKETS_ICON_ID = 'codexTogglePacketsIcon';
 const INFO_TOGGLE_ID = 'codexToggleInfo';
-const INFO_ICON_ID = 'codexToggleInfoIcon';
+const ANGLES_TOGGLE_ID = 'codexToggleAngles';
+const BREAKS_TOGGLE_ID = 'codexToggleBreaks';
 const MODE_TOGGLE_ID = 'codexToggleViewDev';
 const MODE_ICON_ID = 'codexToggleViewDevIcon';
 
 /** @type {HTMLButtonElement | null} */
 let packetsToggleBtn = null;
 /** @type {HTMLButtonElement | null} */
-let infoToggleBtn = null;
+let anglesToggleBtn = null;
+/** @type {HTMLButtonElement | null} */
+let breaksToggleBtn = null;
 /** @type {HTMLButtonElement | null} */
 let modeToggleBtn = null;
 
@@ -100,35 +103,63 @@ export function setCodexPacketsEnabled(enabled, opts = {}) {
  * @param {{ persist?: boolean, redraw?: boolean, flash?: boolean }} [opts]
  */
 export function setCodexInfoEnabled(enabled, opts = {}) {
-    // Debug labels are CSS-class driven (`syncCodexDebugUiClass`); no edge rebuild needed.
+    setCodexAnglesEnabled(enabled, opts);
+    setCodexBreaksEnabled(enabled, { ...opts, flash: false });
+}
+
+/**
+ * @param {boolean} enabled
+ * @param {{ persist?: boolean, flash?: boolean }} [opts]
+ */
+export function setCodexAnglesEnabled(enabled, opts = {}) {
     const { persist = true, flash = false } = opts;
-    s.codexDebugUiVisible = !!enabled;
+    s.codexAnglesVisible = !!enabled;
     if (persist) api.persistCodexDebugUiPref?.();
     api.syncCodexDebugUiClass?.();
-    syncToggleOffClass(infoToggleBtn, s.codexDebugUiVisible);
+    if (s.codexAnglesVisible) api.syncCodexNodeCoordLabels?.();
+    syncToggleOffClass(anglesToggleBtn, s.codexAnglesVisible);
     api.syncCodexStageControlInputs?.();
-    if (flash) flashCodexOnOffToggle(infoToggleBtn, s.codexDebugUiVisible);
+    if (flash) flashCodexOnOffToggle(anglesToggleBtn, s.codexAnglesVisible);
+    // Local edits skip angle labels while Angles is off; rebuild them when it comes back on.
+    if (flash && s.codexAnglesVisible && s.codexMode === 'dev') {
+        redrawCodexEdges({ force: true });
+    }
+}
+
+/**
+ * @param {boolean} enabled
+ * @param {{ persist?: boolean, flash?: boolean }} [opts]
+ */
+export function setCodexBreaksEnabled(enabled, opts = {}) {
+    const { persist = true, flash = false } = opts;
+    s.codexBreaksVisible = !!enabled;
+    if (persist) api.persistCodexDebugUiPref?.();
+    api.syncCodexDebugUiClass?.();
+    syncToggleOffClass(breaksToggleBtn, s.codexBreaksVisible);
+    api.syncCodexStageControlInputs?.();
+    if (flash) flashCodexOnOffToggle(breaksToggleBtn, s.codexBreaksVisible);
 }
 
 function toggleCodexPackets() {
     setCodexPacketsEnabled(!s.codexPacketAnimEnabled, { flash: true });
 }
 
-function toggleCodexInfo() {
-    setCodexInfoEnabled(!s.codexDebugUiVisible, { flash: true });
+function toggleCodexAngles() {
+    setCodexAnglesEnabled(!s.codexAnglesVisible, { flash: true });
 }
 
-function syncCodexEditOnlyToggleVisibility() {
-    const isEdit = s.codexMode === 'dev';
-    for (const btn of [packetsToggleBtn, infoToggleBtn]) {
-        if (!btn) continue;
-        btn.hidden = !isEdit;
-        btn.setAttribute('aria-hidden', isEdit ? 'false' : 'true');
-        btn.classList.toggle('codex-dock-toggle--edit-only-hidden', !isEdit);
-    }
+function toggleCodexBreaks() {
+    setCodexBreaksEnabled(!s.codexBreaksVisible, { flash: true });
+}
+
+function syncCodexToolbarOverlayToggleState() {
+    syncToggleOffClass(packetsToggleBtn, s.codexPacketAnimEnabled);
+    syncToggleOffClass(anglesToggleBtn, s.codexAnglesVisible);
+    syncToggleOffClass(breaksToggleBtn, s.codexBreaksVisible);
 }
 
 export function syncCodexModeToggleUi() {
+    syncCodexToolbarOverlayToggleState();
     if (!modeToggleBtn) return;
     const isEdit = s.codexMode === 'dev';
     modeToggleBtn.classList.remove('toggle-off');
@@ -139,17 +170,20 @@ export function syncCodexModeToggleUi() {
     modeToggleBtn.title = isEdit
         ? 'Edit Mode — click for read-only View Mode'
         : 'View Mode — click for Edit Mode (layout tools)';
-    syncCodexEditOnlyToggleVisibility();
 }
 
 function toggleCodexViewDevMode() {
     s.codexMode = s.codexMode === 'view' ? 'dev' : 'view';
     api.persistCodexModePref?.();
-    api.syncCodexModeClass?.();
     syncCodexModeToggleUi();
-    api.updateCodexToolbar?.();
     playSoundEffect('switchMap');
     flashCodexModeToggle(modeToggleBtn);
+    if (typeof api.requestCodexModeSwitch === 'function') {
+        void api.requestCodexModeSwitch();
+        return;
+    }
+    api.syncCodexModeClass?.();
+    api.updateCodexToolbar?.();
 }
 
 /**
@@ -160,7 +194,8 @@ export function applyCodexModeDockToggles(opts = {}) {
     const { redraw = true } = opts;
     const isEdit = s.codexMode === 'dev';
     setCodexPacketsEnabled(!isEdit, { persist: false, redraw: false });
-    setCodexInfoEnabled(isEdit, { persist: false, redraw: false });
+    setCodexAnglesEnabled(isEdit, { persist: false });
+    setCodexBreaksEnabled(isEdit, { persist: false });
     syncCodexModeToggleUi();
     if (redraw) {
         redrawCodexEdges({ force: true });
@@ -263,6 +298,63 @@ function mountDockToggle({
     return btn;
 }
 
+function createCodexToolbarOverlayButton(id, label, title) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = id;
+    btn.className = 'codex-toolbar__overlay-btn';
+    btn.textContent = label;
+    btn.title = title;
+    return btn;
+}
+
+export function mountCodexToolbarOverlayToggles() {
+    const bar = s.codexToolbarEl || s.root?.querySelector('.codex-toolbar');
+    if (!bar) return;
+
+    let row = bar.querySelector('.codex-toolbar__row--overlays');
+    if (!row) {
+        row = document.createElement('div');
+        row.className = 'codex-toolbar__row codex-toolbar__row--overlays';
+        bar.insertBefore(row, bar.firstChild);
+    }
+
+    packetsToggleBtn = row.querySelector(`#${PACKETS_TOGGLE_ID}`);
+    if (!packetsToggleBtn) {
+        packetsToggleBtn = createCodexToolbarOverlayButton(
+            PACKETS_TOGGLE_ID,
+            'Packets',
+            'Toggle Packets — animate lights along cords',
+        );
+        row.appendChild(packetsToggleBtn);
+    }
+
+    anglesToggleBtn = row.querySelector(`#${ANGLES_TOGGLE_ID}`);
+    if (!anglesToggleBtn) {
+        anglesToggleBtn = createCodexToolbarOverlayButton(
+            ANGLES_TOGGLE_ID,
+            'Angles',
+            'Toggle Angles — cord bearings and node coordinates',
+        );
+        row.appendChild(anglesToggleBtn);
+    }
+
+    breaksToggleBtn = row.querySelector(`#${BREAKS_TOGGLE_ID}`);
+    if (!breaksToggleBtn) {
+        breaksToggleBtn = createCodexToolbarOverlayButton(
+            BREAKS_TOGGLE_ID,
+            'Breaks',
+            'Toggle Breaks — waypoint nodes and the Break picker',
+        );
+        row.appendChild(breaksToggleBtn);
+    }
+
+    wireDockToggle(packetsToggleBtn, () => toggleCodexPackets(), '_codexPacketsToggleTeardown');
+    wireDockToggle(anglesToggleBtn, () => toggleCodexAngles(), '_codexAnglesToggleTeardown');
+    wireDockToggle(breaksToggleBtn, () => toggleCodexBreaks(), '_codexBreaksToggleTeardown');
+    syncCodexToolbarOverlayToggleState();
+}
+
 export function mountCodexDockToggles() {
     unmountCodexDockToggles();
 
@@ -276,6 +368,8 @@ export function mountCodexDockToggles() {
         LINKING_TOGGLE_ID,
         PACKETS_TOGGLE_ID,
         INFO_TOGGLE_ID,
+        ANGLES_TOGGLE_ID,
+        BREAKS_TOGGLE_ID,
     ].forEach((id) => document.getElementById(id)?.remove());
 
     document.querySelector('.codex-mode-toggle-btn')?.remove();
@@ -298,47 +392,16 @@ export function mountCodexDockToggles() {
         floatingClass: 'codex-toggle-view-dev--floating',
     });
 
-    packetsToggleBtn = mountDockToggle({
-        id: PACKETS_TOGGLE_ID,
-        iconId: PACKETS_ICON_ID,
-        className: 'atlas-dev-text-chip codex-toggle-packets',
-        title: 'Toggle Packets — animate lights along cords',
-        label: 'Packets',
-        iconPath: null,
-        iconAlt: '',
-        headerOrder: 13,
-        enabled: s.codexPacketAnimEnabled,
-        floatingClass: 'codex-toggle-packets--floating',
-    });
-
-    infoToggleBtn = mountDockToggle({
-        id: INFO_TOGGLE_ID,
-        iconId: INFO_ICON_ID,
-        className: 'atlas-dev-text-chip codex-toggle-info',
-        title: 'Toggle Info — break nodes, cord angle labels, and node coordinates',
-        label: 'Info',
-        iconPath: null,
-        iconAlt: '',
-        headerOrder: 14,
-        enabled: s.codexDebugUiVisible,
-        floatingClass: 'codex-toggle-info--floating',
-    });
-
     if (modeToggleBtn) {
         wireDockToggle(modeToggleBtn, () => toggleCodexViewDevMode(), '_codexModeToggleTeardown');
     }
-    if (packetsToggleBtn) {
-        wireDockToggle(packetsToggleBtn, () => toggleCodexPackets(), '_codexPacketsToggleTeardown');
-    }
-    if (infoToggleBtn) {
-        wireDockToggle(infoToggleBtn, () => toggleCodexInfo(), '_codexInfoToggleTeardown');
-    }
 
+    mountCodexToolbarOverlayToggles();
     applyCodexModeDockToggles({ redraw: false });
 }
 
 export function unmountCodexDockToggles() {
-    for (const id of [MODE_TOGGLE_ID, LINKING_TOGGLE_ID, PACKETS_TOGGLE_ID, INFO_TOGGLE_ID]) {
+    for (const id of [MODE_TOGGLE_ID, LINKING_TOGGLE_ID, PACKETS_TOGGLE_ID, INFO_TOGGLE_ID, ANGLES_TOGGLE_ID, BREAKS_TOGGLE_ID]) {
         const btn = document.getElementById(id);
         if (!btn) continue;
         for (const key of [
@@ -346,6 +409,8 @@ export function unmountCodexDockToggles() {
             '_codexLinkingToggleTeardown',
             '_codexPacketsToggleTeardown',
             '_codexInfoToggleTeardown',
+            '_codexAnglesToggleTeardown',
+            '_codexBreaksToggleTeardown',
         ]) {
             if (typeof btn[key] === 'function') {
                 try {
@@ -357,7 +422,9 @@ export function unmountCodexDockToggles() {
     }
     modeToggleBtn = null;
     packetsToggleBtn = null;
-    infoToggleBtn = null;
+    anglesToggleBtn = null;
+    breaksToggleBtn = null;
+    s.root?.querySelector('.codex-toolbar__row--overlays')?.remove();
 }
 
 /** @deprecated Use {@link mountCodexDockToggles} */
@@ -386,3 +453,5 @@ if (typeof window !== 'undefined') {
         toggleLinking: toggleCodexLinkFilters,
     };
 }
+
+api.mountCodexToolbarOverlayToggles = mountCodexToolbarOverlayToggles;

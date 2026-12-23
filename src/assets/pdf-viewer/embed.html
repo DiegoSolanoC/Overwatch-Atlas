@@ -6,6 +6,14 @@
     <title>PDF</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/web/pdf_viewer.css" />
     <style>
+        @font-face {
+            font-family: 'Config';
+            src: url('../fonts/Config Bold.ttf') format('truetype');
+            font-weight: 700;
+            font-style: normal;
+            font-display: swap;
+        }
+
         html, body {
             margin: 0;
             height: 100%;
@@ -31,9 +39,117 @@
             padding: 1.5rem;
             font: 14px/1.5 system-ui, sans-serif;
         }
+
+        #undividedViewToggle {
+            --map-trap-taper: 16%;
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            z-index: 5;
+            width: clamp(168px, 18vw, 220px);
+            height: clamp(72px, 8.5vh, 92px);
+            margin: 0;
+            padding: 10px 28px 14px;
+            border: none;
+            border-radius: 0;
+            background: #ffffff;
+            color: #000;
+            box-shadow: none;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.38));
+            clip-path: polygon(
+                0% 0%,
+                100% 0%,
+                calc(100% - var(--map-trap-taper)) 100%,
+                var(--map-trap-taper) 100%
+            );
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            font-family: 'Config', sans-serif;
+            font-weight: 700;
+            font-size: clamp(15px, 1.6vw, 18px);
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transform: translateX(-50%);
+        }
+
+        #undividedViewToggle.is-visible {
+            display: inline-flex;
+        }
+
+        #undividedViewToggle:hover {
+            background: #ececec;
+            filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.42));
+        }
+
+        #undividedViewToggleIcon {
+            width: clamp(36px, 4vw, 46px);
+            height: clamp(36px, 4vw, 46px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        #undividedViewToggleIcon img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: brightness(0);
+        }
+
+        #undividedViewToggleLabel {
+            color: #000;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        body.undivided-vertical .pdfViewer .page,
+        body.undivided-vertical .pdfViewer.removePageBorders .page {
+            margin: 0 auto;
+            border: none;
+            box-shadow: none;
+        }
+
+        body.undivided-vertical .pdfViewer .canvasWrapper,
+        body.undivided-vertical .pdfViewer .canvasWrapper canvas {
+            display: block;
+            margin: 0;
+        }
+
+        @media (max-width: 768px) {
+            #undividedViewToggle {
+                --dock-trap-btn-skew: 11deg;
+                top: 10px;
+                width: clamp(120px, 42vw, 168px);
+                height: 64px;
+                padding: 8px 16px;
+                clip-path: none;
+                border-radius: 14px;
+                filter: none;
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.36);
+                transform: translateX(-50%) skewX(calc(-1 * var(--dock-trap-btn-skew)));
+            }
+
+            #undividedViewToggle > * {
+                transform: skewX(var(--dock-trap-btn-skew));
+            }
+
+            #undividedViewToggle:hover {
+                background: #ececec;
+            }
+        }
     </style>
 </head>
 <body>
+    <button type="button" id="undividedViewToggle" aria-pressed="false" title="Read as one continuous vertical scroll">
+        <span id="undividedViewToggleIcon" aria-hidden="true">
+            <img src="../images/Icons/Utility%20Icons/WebToon%20Icon.png" alt="" />
+        </span>
+        <span id="undividedViewToggleLabel">Vertical</span>
+    </button>
     <div id="viewerContainer" tabindex="0">
         <div id="viewer" class="pdfViewer"></div>
     </div>
@@ -44,16 +160,24 @@
             EventBus,
             PDFLinkService,
             PDFViewer,
+            ScrollMode,
             SpreadMode,
         } from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/web/pdf_viewer.mjs';
 
         const PDFJS_VERSION = '4.4.168';
+        const VERTICAL_PREF_KEY = 'undividedPdfVerticalView';
+        const PAGES_ICON = '../images/Icons/Gallery%20Icons/Comics%20Icon.png';
+        const VERTICAL_ICON = '../images/Icons/Utility%20Icons/WebToon%20Icon.png';
         pdfjsLib.GlobalWorkerOptions.workerSrc =
             `https://cdn.jsdelivr.net/npm/pdfjs-dist@${PDFJS_VERSION}/build/pdf.worker.mjs`;
 
-        const fileUrl = new URLSearchParams(location.search).get('file');
+        const params = new URLSearchParams(location.search);
+        const fileUrl = params.get('file');
         const errorEl = document.getElementById('errorMessage');
         const container = document.getElementById('viewerContainer');
+        const toggleBtn = document.getElementById('undividedViewToggle');
+        const toggleIcon = document.querySelector('#undividedViewToggleIcon img');
+        const toggleLabel = document.getElementById('undividedViewToggleLabel');
 
         function showError(message) {
             container.style.display = 'none';
@@ -61,10 +185,37 @@
             errorEl.style.display = 'block';
         }
 
+        function isUndividedFile(url) {
+            if (params.get('undivided') === '1') return true;
+            try {
+                const path = decodeURIComponent(new URL(url, location.href).pathname);
+                return /(?:^|\/)comics\/Undivided\/Episode \d+\.pdf$/i.test(path);
+            } catch {
+                return /comics\/Undivided\/Episode \d+\.pdf/i.test(String(url || ''));
+            }
+        }
+
+        function readVerticalPref() {
+            try {
+                return localStorage.getItem(VERTICAL_PREF_KEY) === '1';
+            } catch {
+                return false;
+            }
+        }
+
+        function writeVerticalPref(on) {
+            try {
+                localStorage.setItem(VERTICAL_PREF_KEY, on ? '1' : '0');
+            } catch {
+                /* Ignore private-mode storage failures. */
+            }
+        }
+
         if (!fileUrl) {
             showError('Missing PDF file URL.');
         } else {
             try {
+                const undivided = isUndividedFile(fileUrl);
                 const eventBus = new EventBus();
                 const linkService = new PDFLinkService({ eventBus });
                 const viewer = new PDFViewer({
@@ -76,9 +227,66 @@
                 });
                 linkService.setViewer(viewer);
 
+                let verticalView = undivided && readVerticalPref();
+
+                function currentPageView() {
+                    return viewer.getPageView((viewer.currentPageNumber || 1) - 1)
+                        || viewer.getPageView(0);
+                }
+
+                function twoPageFitScale(pageView) {
+                    const pageWidth = pageView.width / pageView.scale;
+                    const pageHeight = pageView.height / pageView.scale;
+                    if (!(pageWidth > 0) || !(pageHeight > 0)) return 1;
+                    const widthScale = container.clientWidth / (pageWidth * 2);
+                    const heightScale = container.clientHeight / pageHeight;
+                    return Math.min(widthScale, heightScale);
+                }
+
+                function applyVerticalScale() {
+                    const pageView = currentPageView();
+                    if (!pageView || !(pageView.scale > 0)) return;
+                    viewer.currentScale = twoPageFitScale(pageView) * 2;
+                }
+
+                function syncToggle() {
+                    if (!undivided) return;
+                    toggleBtn.classList.add('is-visible');
+                    toggleBtn.setAttribute('aria-pressed', verticalView ? 'true' : 'false');
+                    toggleLabel.textContent = verticalView ? 'Vertical' : 'Pages';
+                    toggleIcon.src = verticalView ? VERTICAL_ICON : PAGES_ICON;
+                    toggleBtn.title = verticalView
+                        ? 'Show two pages at a time'
+                        : 'Read as one continuous vertical scroll';
+                }
+
+                function applyViewMode() {
+                    document.body.classList.toggle('undivided-vertical', verticalView);
+                    viewer.spreadMode = verticalView ? SpreadMode.NONE : SpreadMode.ODD;
+                    viewer.scrollMode = ScrollMode.VERTICAL;
+                    if (verticalView) applyVerticalScale();
+                    else viewer.currentScaleValue = 'page-fit';
+                    syncToggle();
+                }
+
                 eventBus.on('pagesinit', () => {
-                    viewer.spreadMode = SpreadMode.ODD;
-                    viewer.currentScaleValue = 'page-fit';
+                    applyViewMode();
+                });
+
+                window.addEventListener('resize', () => {
+                    if (verticalView) applyVerticalScale();
+                });
+
+                toggleBtn.addEventListener('click', (event) => {
+                    event.preventDefault();
+                    event.stopPropagation();
+                    if (!undivided) return;
+                    const page = viewer.currentPageNumber || 1;
+                    verticalView = !verticalView;
+                    writeVerticalPref(verticalView);
+                    applyViewMode();
+                    viewer.currentPageNumber = page;
+                    if (verticalView) applyVerticalScale();
                 });
 
                 pdfjsLib.getDocument({ url: fileUrl, withCredentials: false }).promise

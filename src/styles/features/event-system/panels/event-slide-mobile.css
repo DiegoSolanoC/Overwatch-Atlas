@@ -230,6 +230,8 @@
        No hub inward lip on mobile — drop the desktop margin that clears that stroke. */
     .event-slide.event-slide--inline-editing .event-slide-content {
         overflow-y: auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
         margin-right: 0 !important;
         padding-right: 14px !important;
     }

@@ -18,7 +18,69 @@ export function isPdfSourceUrl(url) {
 /** Local comic used when a story source still cites the old MangaDex chapter. */
 export const PROTECTOR_OF_KANEZAKA_PDF = 'src/assets/comics/Protector of Kanezaka.pdf';
 
+/** Saved Undivided episode PDFs. Episode 43 is not in this folder yet. */
+export const UNDIVIDED_PDF_EPISODES = 42;
+
 const KANEZAKA_CHAPTER = 'bdd4f526-5f60-4677-9453-0dd5a8145055';
+
+/**
+ * Local PDF for a saved Undivided episode.
+ * @param {number} episode
+ * @returns {string}
+ */
+export function undividedEpisodePdfPath(episode) {
+    const n = Number(episode);
+    if (!Number.isInteger(n) || n < 1 || n > UNDIVIDED_PDF_EPISODES) return '';
+    return `src/assets/comics/Undivided/Episode ${n}.pdf`;
+}
+
+/**
+ * True for a saved Undivided episode PDF, including absolute localhost URLs.
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isUndividedPdfUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return false;
+    let path = raw;
+    try {
+        path = decodeURIComponent(new URL(raw, 'http://local.invalid').pathname);
+    } catch {
+        try {
+            path = decodeURIComponent(raw);
+        } catch {
+            path = raw;
+        }
+    }
+    return /(?:^|\/)comics\/Undivided\/Episode \d+\.pdf$/i.test(path.replace(/\\/g, '/'));
+}
+
+/**
+ * @param {string} url
+ * @returns {number}
+ */
+function undividedEpisodeFromUrl(url) {
+    try {
+        const parsed = new URL(String(url || '').trim());
+        if (parsed.hostname !== 'www.webtoons.com') return 0;
+        if (parsed.searchParams.get('title_no') !== '9843') return 0;
+        const n = Number(parsed.searchParams.get('episode_no'));
+        return Number.isInteger(n) && n > 0 ? n : 0;
+    } catch {
+        return 0;
+    }
+}
+
+/**
+ * @param {string} title
+ * @returns {number}
+ */
+function undividedEpisodeFromTitle(title) {
+    const match = String(title || '').trim().match(/undivided\s*#\s*(\d+)/i);
+    if (!match) return 0;
+    const n = Number(match[1]);
+    return Number.isInteger(n) && n > 0 ? n : 0;
+}
 
 function sourceUrlList(source) {
     const urls = [];
@@ -35,6 +97,7 @@ function sourceUrlList(source) {
  * PDF opened by the source "View in panel" button.
  * A normal PDF URL is used as-is. Protector of Kanezaka still points at
  * MangaDex in some saved timelines; that source opens the local comic.
+ * Undivided episode sources still cite WEBTOON; those open the saved PDFs.
  * @param {{ text?: string, url?: string, urls?: string[] } | null | undefined} source
  * @returns {string}
  */
@@ -45,7 +108,11 @@ export function panelPdfUrlForSource(source) {
     const title = String(source?.text || '').trim().toLowerCase();
     const isKanezaka = title === 'protector of kanezaka'
         || urls.some((url) => url.includes(KANEZAKA_CHAPTER));
-    return isKanezaka ? PROTECTOR_OF_KANEZAKA_PDF : '';
+    if (isKanezaka) return PROTECTOR_OF_KANEZAKA_PDF;
+    const episode = undividedEpisodeFromTitle(source?.text)
+        || urls.map(undividedEpisodeFromUrl).find(Boolean)
+        || 0;
+    return undividedEpisodePdfPath(episode);
 }
 
 /**
@@ -75,6 +142,10 @@ export function buildPdfViewerEmbedUrl(pdfUrl) {
     try {
         const viewer = new URL('src/assets/pdf-viewer/embed.html', window.location.href);
         viewer.searchParams.set('file', file);
+        viewer.searchParams.set('v', 'undivided-vertical-3');
+        if (isUndividedPdfUrl(clean) || isUndividedPdfUrl(file)) {
+            viewer.searchParams.set('undivided', '1');
+        }
         return viewer.href;
     } catch {
         return file;

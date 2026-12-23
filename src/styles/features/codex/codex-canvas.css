@@ -88,3 +88,48 @@ body.side-chrome-dock-tweening .codex-edge-packets {
     touch-action: none;
 }
 
+/* Mode switch can take a beat while the board remounts or cords restyle. */
+.codex-mode-switch-busy {
+    position: absolute;
+    left: 50%;
+    top: 18px;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 14px;
+    border: 1px solid rgba(192, 132, 252, 0.45);
+    border-radius: 999px;
+    background: rgba(8, 10, 18, 0.88);
+    color: #f3e8ff;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    pointer-events: none;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.codex-mode-switch-busy[hidden] {
+    display: none;
+}
+
+.codex-mode-switch-busy__spinner {
+    width: 14px;
+    height: 14px;
+    border: 2px solid rgba(243, 232, 255, 0.25);
+    border-top-color: #e9d5ff;
+    border-radius: 50%;
+    animation: codex-mode-switch-spin 0.7s linear infinite;
+}
+
+@keyframes codex-mode-switch-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.codex--mode-switching .codex-world {
+    cursor: progress;
+}
+
