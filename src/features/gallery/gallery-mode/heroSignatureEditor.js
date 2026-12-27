@@ -11,13 +11,13 @@ import {
     resolveHeroSignatureLetterStyle,
     resolveHeroSignatureStampStyle,
     HERO_SIGNATURE_BLENDS,
-} from './heroSignatureModel.js?v=10';
+} from './heroSignatureModel.js?v=12';
 import {
     refreshHeroSignatureStampMasks,
     renderHeroSignatureTitle,
-} from './heroSignatureRender.js?v=41';
-import { getHeroSignature, saveHeroSignature } from './heroSignatureStorage.js?v=10';
-import { loadHeroStampLibrary, saveHeroStampLibrary } from './heroStampLibrary.js?v=4';
+} from './heroSignatureRender.js?v=49';
+import { getHeroSignature, saveHeroSignature } from './heroSignatureStorage.js?v=13';
+import { loadHeroStampLibrary, saveHeroStampLibrary } from './heroStampLibrary.js?v=6';
 import {
     buildHeroSignatureColorField,
     readHeroSignatureColorEvent,
@@ -64,6 +64,9 @@ let editingLibraryId = '';
 /** @type {{ id: string, kind: 'stamp' | 'mask', startX: number, startY: number, originX: number, originY: number } | null} */
 let stampDrag = null;
 
+/** @type {{ hostW: number, hostH: number, wordLeft: number, wordTop: number, wordW: number, wordH: number } | null} */
+let stampLayoutBefore = null;
+
 /** @type {string} */
 let activeSection = 'fill';
 
@@ -93,12 +96,16 @@ const SLIDER_SPECS = {
     glitchOffset: { label: 'Glitch offset', min: 0, max: 16, step: 0.5, suffix: 'px' },
     glitchSplit: { label: 'Glitch split', min: 10, max: 90, step: 1, suffix: '%' },
     glitchOpacity: { label: 'Glitch opacity', min: 0, max: 1, step: 0.05, suffix: '' },
+    papyrusRoughness: { label: 'Roughness', min: 0, max: 8, step: 0.1, suffix: '' },
+    papyrusFiber: { label: 'Fray', min: 0, max: 1, step: 0.05, suffix: '' },
+    papyrusWear: { label: 'Wear', min: 0, max: 1, step: 0.05, suffix: '' },
+    papyrusScale: { label: 'Tear scale', min: 0.4, max: 2.5, step: 0.05, suffix: '' },
     textureScale: { label: 'Scale', min: 0.04, max: 0.4, step: 0.005, suffix: '' },
     textureRotate: { label: 'Rotation', min: 0, max: 360, step: 1, suffix: '°' },
     textureX: { label: 'Position X', min: 0, max: 100, step: 1, suffix: '%' },
     textureY: { label: 'Position Y', min: 0, max: 100, step: 1, suffix: '%' },
     textureOpacity: { label: 'Opacity', min: 0, max: 1, step: 0.05, suffix: '' },
-    stampSize: { label: 'Stamp size', min: 0.2, max: 4, step: 0.05, suffix: '' },
+    stampSize: { label: 'Stamp size', min: 0.05, max: 12, step: 0.05, suffix: '' },
     stampRotate: { label: 'Stamp rotation', min: -180, max: 180, step: 1, suffix: '°' },
 };
 
@@ -295,6 +302,7 @@ function buildControls() {
             ['none', 'None'],
             ['glitch', 'Glitch'],
             ['scanlines', 'Scanlines'],
+            ['papyrus', 'Papyrus'],
         ]),
         withShow(buildSliderField('scanlineGap'), 'scanlines'),
         withShow(buildSliderField('scanlineThickness'), 'scanlines'),
@@ -318,6 +326,10 @@ function buildControls() {
             label: 'Glitch red',
             defaultValue: defaults.glitchRed,
         }), 'glitch'),
+        withShow(buildSliderField('papyrusRoughness'), 'papyrus'),
+        withShow(buildSliderField('papyrusFiber'), 'papyrus'),
+        withShow(buildSliderField('papyrusWear'), 'papyrus'),
+        withShow(buildSliderField('papyrusScale'), 'papyrus'),
     ]));
 
     const clearRow = document.createElement('div');
@@ -384,7 +396,7 @@ function buildStampSection() {
             </label>
             <div class="hero-signature-editor__field hero-signature-editor__slider-row">
                 <span>Stamp size <em data-stamp-value="size"></em></span>
-                <input type="range" min="0.2" max="4" step="0.05" data-stamp-field="size" />
+                <input type="range" min="0.05" max="12" step="0.05" data-stamp-field="size" />
                 <button type="button" class="hero-signature-editor__reset" data-stamp-reset="size">Reset</button>
             </div>
             <div class="hero-signature-editor__field hero-signature-editor__slider-row">
@@ -402,7 +414,7 @@ function buildStampSection() {
             <div class="hero-signature-stamp-mask-controls" data-stamp-mask-controls hidden>
                 <div class="hero-signature-editor__field hero-signature-editor__slider-row">
                     <span>Mask size <em data-stamp-value="maskSize"></em></span>
-                    <input type="range" min="0.2" max="4" step="0.05" data-stamp-field="maskSize" />
+                    <input type="range" min="0.05" max="12" step="0.05" data-stamp-field="maskSize" />
                     <button type="button" class="hero-signature-editor__reset" data-stamp-reset="maskSize">Reset</button>
                 </div>
                 <div class="hero-signature-editor__field hero-signature-editor__slider-row">
@@ -804,6 +816,7 @@ function syncShowState(row, style) {
     }
     if (row.dataset.show === 'scanlines') row.hidden = style.effect !== 'scanlines';
     if (row.dataset.show === 'glitch') row.hidden = style.effect !== 'glitch';
+    if (row.dataset.show === 'papyrus') row.hidden = style.effect !== 'papyrus';
 }
 
 function renderPreview() {
@@ -811,13 +824,124 @@ function renderPreview() {
     previewFrame = requestAnimationFrame(() => {
         previewFrame = 0;
         if (!previewEl) return;
-        renderHeroSignatureTitle(previewEl, activeDisplayName, draft, {
-            selectable: editMode === 'letters',
-            selectedIndexes: [...selectedLetters],
-            stampsEditable: true,
-            selectedStampId,
-        });
+        const before = stampLayoutBefore;
+        stampLayoutBefore = null;
+        paintEditorPreview();
+        if (before && followStampsWithLayout(before)) {
+            paintEditorPreview();
+            syncEditorChrome({ rebuildLibrary: false });
+        }
     });
+}
+
+function paintEditorPreview() {
+    if (!previewEl) return;
+    renderHeroSignatureTitle(previewEl, activeDisplayName, draft, {
+        selectable: editMode === 'letters',
+        selectedIndexes: [...selectedLetters],
+        stampsEditable: true,
+        selectedStampId,
+    });
+}
+
+/**
+ * @param {string} key
+ * @returns {boolean}
+ */
+function isLayoutField(key) {
+    return key === 'size' || key === 'shift' || key === 'shiftX' || key === 'tracking' || key === 'rotate' || key === 'slant';
+}
+
+function captureStampLayoutFollow() {
+    if (!previewEl || stampLayoutBefore || !draft.stamps.length) return;
+    stampLayoutBefore = measureStampLayout(previewEl);
+}
+
+/**
+ * @param {HTMLElement} host
+ * @returns {{ hostW: number, hostH: number, wordLeft: number, wordTop: number, wordW: number, wordH: number } | null}
+ */
+function measureStampLayout(host) {
+    const word = host.querySelector('.hero-signature__word');
+    if (!(word instanceof HTMLElement)) return null;
+    const hostBox = host.getBoundingClientRect();
+    const wordBox = word.getBoundingClientRect();
+    if (hostBox.width < 1 || hostBox.height < 1 || wordBox.width < 1 || wordBox.height < 1) return null;
+    return {
+        hostW: hostBox.width,
+        hostH: hostBox.height,
+        wordLeft: wordBox.left - hostBox.left,
+        wordTop: wordBox.top - hostBox.top,
+        wordW: wordBox.width,
+        wordH: wordBox.height,
+    };
+}
+
+/**
+ * Keep stamps on the same spot of the word after a layout resize.
+ * @param {{ hostW: number, hostH: number, wordLeft: number, wordTop: number, wordW: number, wordH: number }} before
+ * @returns {boolean}
+ */
+function followStampsWithLayout(before) {
+    if (!previewEl || !draft.stamps.length) return false;
+    const after = measureStampLayout(previewEl);
+    if (!after) return false;
+    const sizeRatio = before.wordH > 0 ? after.wordH / before.wordH : 1;
+    let changed = false;
+    for (const stamp of draft.stamps) {
+        const next = remapStampPoint(stamp.x, stamp.y, before, after);
+        const nextMask = remapStampPoint(stamp.x + stamp.maskOffsetX, stamp.y + stamp.maskOffsetY, before, after);
+        const nextSize = clampStampSize(stamp.size * sizeRatio);
+        const nextMaskSize = clampStampSize(stamp.maskSize * sizeRatio);
+        const nextMaskOffsetX = Math.min(100, Math.max(-100, nextMask.x - next.x));
+        const nextMaskOffsetY = Math.min(100, Math.max(-100, nextMask.y - next.y));
+        if (
+            next.x !== stamp.x
+            || next.y !== stamp.y
+            || nextSize !== stamp.size
+            || nextMaskSize !== stamp.maskSize
+            || nextMaskOffsetX !== stamp.maskOffsetX
+            || nextMaskOffsetY !== stamp.maskOffsetY
+        ) {
+            changed = true;
+        }
+        stamp.x = next.x;
+        stamp.y = next.y;
+        stamp.size = nextSize;
+        stamp.maskSize = nextMaskSize;
+        stamp.maskOffsetX = nextMaskOffsetX;
+        stamp.maskOffsetY = nextMaskOffsetY;
+    }
+    return changed;
+}
+
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {{ hostW: number, hostH: number, wordLeft: number, wordTop: number, wordW: number, wordH: number }} before
+ * @param {{ hostW: number, hostH: number, wordLeft: number, wordTop: number, wordW: number, wordH: number }} after
+ * @returns {{ x: number, y: number }}
+ */
+function remapStampPoint(x, y, before, after) {
+    const px = (x / 100) * before.hostW;
+    const py = (y / 100) * before.hostH;
+    const relX = before.wordW > 0 ? (px - before.wordLeft) / before.wordW : 0.5;
+    const relY = before.wordH > 0 ? (py - before.wordTop) / before.wordH : 0.5;
+    const nextX = after.wordLeft + relX * after.wordW;
+    const nextY = after.wordTop + relY * after.wordH;
+    return {
+        x: Math.min(150, Math.max(-50, (nextX / after.hostW) * 100)),
+        y: Math.min(150, Math.max(-50, (nextY / after.hostH) * 100)),
+    };
+}
+
+/**
+ * @param {number} size
+ * @returns {number}
+ */
+function clampStampSize(size) {
+    if (!Number.isFinite(size)) return 1;
+    return Math.min(12, Math.max(0.05, Math.round(size * 1000) / 1000));
 }
 
 /**
@@ -1066,6 +1190,7 @@ function onEditorClick(event) {
         const key = resetField.dataset.resetField;
         const defaults = defaultHeroSignatureStyle();
         if (key && key in defaults) {
+            if (isLayoutField(key)) captureStampLayoutFollow();
             applyDraftField(key, defaults[key]);
             syncEditorChrome();
             renderPreview();
@@ -1264,6 +1389,7 @@ function onEditorInput(event) {
     if (!key) return;
     let value = field.type === 'range' || field.type === 'number' ? Number(field.value) : field.value;
     if (key === 'textureLoop' || key === 'textureFade') value = value === true || value === 'true';
+    if (isLayoutField(key)) captureStampLayoutFollow();
     applyDraftField(key, value);
     if (isAngleField(key)) showAngleGuide(Number(value));
     if (isPositionField(key)) {

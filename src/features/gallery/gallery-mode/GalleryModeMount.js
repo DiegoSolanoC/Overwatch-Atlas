@@ -6,8 +6,8 @@ import {
 import {
     mountGalleryBiographyStage,
     unmountGalleryBiographyStage,
-} from './HeroBiographyHeroFilterBar.js?v=46';
-import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=46';
+} from './HeroBiographyHeroFilterBar.js?v=55';
+import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=55';
 import { initIntelEntitySwapPerfProbe } from './intelEntitySwapPerfProbe.js';
 import {
     isIntelHeroesSelectVisible,
@@ -15,7 +15,7 @@ import {
     showIntelEntityView,
     showIntelHeroesSelect,
     unmountIntelHeroesSelect,
-} from './intelHeroesSelect.js?v=46';
+} from './intelHeroesSelect.js?v=55';
 import {
     mountIntelDockFlankControls,
     unmountIntelDockFlankControls,
@@ -23,7 +23,7 @@ import {
 import {
     closeHeroSignatureEditor,
     isHeroSignatureEditorOpen,
-} from './heroSignatureEditor.js?v=45';
+} from './heroSignatureEditor.js?v=53';
 
 const HOST_ID = 'atlasGalleryHost';
 

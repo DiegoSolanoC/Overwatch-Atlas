@@ -12,7 +12,7 @@ import {
 } from './heroBiographyArchivePersist.js';
 import { createGalleryIntelCategoryControls } from './galleryIntelCategoryControls.js';
 import { createHeroRoleIcon } from '../../shared/hero-role-select/heroRoleIcons.js';
-import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=46';
+import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=55';
 import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js';
 import {
     archiveEntryWithConnections,

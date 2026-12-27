@@ -18,7 +18,7 @@ import {
     destroyHeroBiographySelection,
     getActiveHeroBiographySelection,
     initHeroBiographySelection,
-} from './heroBiographySelection.js?v=46';
+} from './heroBiographySelection.js?v=55';
 import { loadBioFilterManifestEntries } from './loadBioFilterManifest.js';
 import {
     buildFactionBiographyFlatChipRowSegments,

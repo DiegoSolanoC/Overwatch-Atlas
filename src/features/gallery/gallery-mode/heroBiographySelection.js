@@ -69,12 +69,13 @@ import {
 import {
     closeHeroSignatureEditor,
     openHeroSignatureEditor,
-} from './heroSignatureEditor.js?v=45';
+} from './heroSignatureEditor.js?v=53';
 import {
+    preloadHeroSignaturePaint,
     renderHeroSignatureTitle,
     renderPlainHeroTitle,
-} from './heroSignatureRender.js?v=41';
-import { getHeroSignature, loadHeroSignatures } from './heroSignatureStorage.js?v=10';
+} from './heroSignatureRender.js?v=49';
+import { getCachedHeroSignature, getHeroSignature, loadHeroSignatures } from './heroSignatureStorage.js?v=13';
 
 /** @type {HTMLElement | null} */
 let activeWrap = null;
@@ -294,7 +295,7 @@ export function initHeroBiographySelection(hostEl, mainEl) {
             },
         });
     });
-    titleRowEl.append(titleEl, signatureEditBtn);
+    titleRowEl.append(titleEl);
 
     controlsRowEl = document.createElement('div');
     controlsRowEl.className = 'gallery-mode__controls-row';
@@ -336,11 +337,12 @@ export function initHeroBiographySelection(hostEl, mainEl) {
         openHeroBiographyLookPicker();
     });
 
-    lookField.append(lookLabel, lookSelectEl);
+    lookField.append(signatureEditBtn, lookLabel, lookSelectEl);
     controlsRowEl.appendChild(lookField);
 
     headerEl.append(titleRowEl, controlsRowEl);
     void loadHeroSignatures();
+    void preloadHeroSignaturePaint();
 
     if (isHeroBiographyLocalDev()) {
         rangesRowEl = document.createElement('div');
@@ -488,8 +490,8 @@ function setTitle(displayName) {
         return;
     }
     renderPlainHeroTitle(titleEl, displayName);
+    titleEl.classList.add('is-signature-pending');
     setHeaderVisible(true);
-    void applyHeroSignatureTitle();
 }
 
 async function applyHeroSignatureTitle() {
@@ -499,11 +501,21 @@ async function applyHeroSignatureTitle() {
     if (signatureEditBtn) signatureEditBtn.hidden = !isHero;
     if (!isHero) {
         renderPlainHeroTitle(titleEl, displayName);
+        titleEl.classList.remove('is-signature-pending');
         return;
     }
-    const signature = await getHeroSignature(currentFilterKey);
-    if (currentCategory !== 'heroes' || !currentFilterKey) return;
-    renderHeroSignatureTitle(titleEl, displayName, signature);
+    try {
+        const cached = getCachedHeroSignature(currentFilterKey);
+        const signature = cached || await getHeroSignature(currentFilterKey);
+        if (currentCategory !== 'heroes' || !currentFilterKey || !titleEl) return;
+        await renderHeroSignatureTitle(titleEl, displayName, signature, { holdReveal: true });
+    } catch (err) {
+        console.warn('[gallery] Hero signature title failed:', err);
+        if (titleEl) {
+            renderPlainHeroTitle(titleEl, displayName);
+            titleEl.classList.remove('is-signature-pending');
+        }
+    }
 }
 
 /**
@@ -750,6 +762,7 @@ export function selectBioBiographyEntityFromFilter(type, filterKey, displayName)
         void setHeroBiographyPhraseButtonHero(null);
         void setBioBiographyArchiveDescription(null, null);
         setTitle(name);
+        void applyHeroSignatureTitle();
         setArchivePortrait(null, null, '', DEFAULT_HERO_BIO_LOOK);
         setBioBiographyDockFilter('countries', key, name);
         refreshHeroBiographyDockPagination();

@@ -7,7 +7,7 @@
 import {
     clearBioBiographyEntityFromFilter,
     selectBioBiographyEntityFromFilter,
-} from './heroBiographySelection.js?v=46';
+} from './heroBiographySelection.js?v=55';
 import {
     loadBioFilterManifestEntries,
     resolveBioManifestChipIdentity,

@@ -7,7 +7,7 @@ import {
     normalizeHeroSignature,
     resolveHeroSignatureLetterStyle,
     resolveHeroSignatureStampStyle,
-} from './heroSignatureModel.js?v=10';
+} from './heroSignatureModel.js?v=12';
 
 /** @type {WeakMap<HTMLElement, import('./heroSignatureModel.js').HeroSignatureStyle>} */
 const letterPaintStyles = new WeakMap();
@@ -30,6 +30,12 @@ const hostStampSignatures = new WeakMap();
 /** @type {WeakMap<HTMLElement, number>} */
 const hostMaskBorderTokens = new WeakMap();
 
+/** @type {WeakMap<HTMLElement, number>} */
+const hostCaveTokens = new WeakMap();
+
+/** @type {Map<string, HTMLCanvasElement>} */
+const letterInkCanvases = new Map();
+
 /** @type {Promise<string> | null} */
 let signatureFontDataUrl = null;
 
@@ -45,14 +51,16 @@ const hostWordInkCache = new WeakMap();
 /** @type {Map<string, string>} */
 const stampStrokeUrls = new Map();
 
+
 /**
  * @param {HTMLElement} host
  * @param {string} displayName
  * @param {import('./heroSignatureModel.js').HeroSignature} [signature]
- * @param {{ selectable?: boolean, selectedIndexes?: number[], stampsEditable?: boolean, selectedStampId?: string }} [options]
+ * @param {{ selectable?: boolean, selectedIndexes?: number[], stampsEditable?: boolean, selectedStampId?: string, holdReveal?: boolean }} [options]
+ * @returns {Promise<void>}
  */
 export function renderHeroSignatureTitle(host, displayName, signature, options = {}) {
-    if (!(host instanceof HTMLElement)) return;
+    if (!(host instanceof HTMLElement)) return Promise.resolve();
     const name = String(displayName || '');
     const sig = normalizeHeroSignature(signature || defaultHeroSignature());
     const chars = Array.from(name);
@@ -86,16 +94,6 @@ export function renderHeroSignatureTitle(host, displayName, signature, options =
     });
 
     host.appendChild(word);
-    paintSignatureStamps(host, sig, options);
-    paintSignatureLayers(host);
-    if (document.fonts && document.fonts.status !== 'loaded') {
-        void document.fonts.ready.then(() => {
-            if (host.isConnected && host.classList.contains('hero-signature')) {
-                hostWordInkCache.delete(host);
-                scheduleSignaturePaint(host);
-            }
-        });
-    }
 
     const glitchStyle = resolveGlitchStyle(sig, chars.length);
     host.classList.toggle('is-glitch', Boolean(glitchStyle));
@@ -107,14 +105,40 @@ export function renderHeroSignatureTitle(host, displayName, signature, options =
         host.style.setProperty('--glitch-red', glitchStyle.glitchRed);
         host.appendChild(buildGlitchGhost(word, 'hero-signature__ghost hero-signature__ghost--cyan'));
         host.appendChild(buildGlitchGhost(word, 'hero-signature__ghost hero-signature__ghost--red'));
-        paintSignatureStamps(host, sig, options);
-        paintSignatureLayers(host);
     } else {
         host.style.removeProperty('--glitch-offset');
         host.style.removeProperty('--glitch-split');
         host.style.removeProperty('--glitch-opacity');
         host.style.removeProperty('--glitch-cyan');
         host.style.removeProperty('--glitch-red');
+    }
+
+    paintSignatureStamps(host, sig, options);
+    if (options.holdReveal) host.classList.add('is-signature-pending');
+    const paint = paintSignatureLayers(host);
+    if (document.fonts && document.fonts.status !== 'loaded') {
+        void document.fonts.ready.then(() => {
+            if (host.isConnected && host.classList.contains('hero-signature')) {
+                hostWordInkCache.delete(host);
+                scheduleSignaturePaint(host);
+            }
+        });
+    }
+    return paint;
+}
+
+/**
+ * Warm the signature font before the first Intel title paint.
+ * @returns {Promise<void>}
+ */
+export async function preloadHeroSignaturePaint() {
+    await loadSignatureFontDataUrl();
+    if (document.fonts?.load) {
+        try {
+            await document.fonts.load("oblique 64px 'BigNoodleToo'");
+        } catch {
+            /* The live title can still paint with the CSS face. */
+        }
     }
 }
 
@@ -188,8 +212,17 @@ function applyLetterStyle(letter, style) {
 
     letter.classList.toggle('is-gradient', style.fillType === 'gradient');
     letter.classList.toggle('is-scanlines', style.effect === 'scanlines');
+    letter.classList.toggle('is-papyrus', style.effect === 'papyrus');
     letter.classList.toggle('has-stroke', style.strokeWidth > 0);
     letter.classList.toggle('is-caved', style.caving > 0);
+    if (style.effect !== 'papyrus' && style.caving <= 0) {
+        letter.style.removeProperty('-webkit-mask-image');
+        letter.style.removeProperty('mask-image');
+        letter.style.removeProperty('-webkit-mask-size');
+        letter.style.removeProperty('mask-size');
+        letter.style.removeProperty('-webkit-mask-position');
+        letter.style.removeProperty('mask-position');
+    }
 
     const layers = [];
     const sizes = [];
@@ -255,7 +288,7 @@ function applyLetterStyle(letter, style) {
  */
 export function renderPlainHeroTitle(host, displayName) {
     if (!(host instanceof HTMLElement)) return;
-    host.classList.remove('hero-signature', 'is-glitch');
+    host.classList.remove('hero-signature', 'is-glitch', 'is-signature-pending');
     host.removeAttribute('aria-label');
     host.style.removeProperty('--glitch-offset');
     host.style.removeProperty('--glitch-split');
@@ -291,11 +324,36 @@ function scheduleSignaturePaint(host) {
  * @param {HTMLElement} host
  */
 function paintSignatureLayers(host) {
+    const token = (hostCaveTokens.get(host) || 0) + 1;
+    hostCaveTokens.set(host, token);
     refreshSignatureTextures(host);
-    paintCavedLetters(host);
+    return paintSignatureLayersNow(host, token)
+        .catch((err) => {
+            console.warn('[gallery] Signature paint failed:', err);
+        })
+        .then(() => {
+            if (host.isConnected && hostCaveTokens.get(host) === token) {
+                host.classList.remove('is-signature-pending');
+            }
+            return token;
+        });
+}
+
+/**
+ * @param {HTMLElement} host
+ * @param {number} token
+ */
+async function paintSignatureLayersNow(host, token) {
+    await ensureSignaturePaintReady(host);
+    if (token !== hostCaveTokens.get(host) || !host.isConnected) return;
+    refreshSignatureTextures(host);
+    await paintCavedLetters(host, token);
+    if (token !== hostCaveTokens.get(host) || !host.isConnected) return;
+    await paintPapyrusMasks(host, token);
+    if (token !== hostCaveTokens.get(host) || !host.isConnected) return;
     paintMatchedStampStrokes(host);
     paintStampMasks(host);
-    paintMaskBorders(host);
+    await paintMaskBorders(host);
 }
 
 /**
@@ -315,17 +373,246 @@ function scheduleMaskPaint(host) {
 }
 
 /**
+ * Tear only the outer edges of each letter, like old paper.
  * @param {HTMLElement} host
+ * @param {number} token
  */
-function paintCavedLetters(host) {
+async function paintPapyrusMasks(host, token) {
+    const sizeScale = papyrusSizeScale(host);
+    const dpr = Math.max(1, window.devicePixelRatio || 1);
+    const letters = [...host.querySelectorAll('.hero-signature__letter')];
+    const letterJobs = letters.map(async (letter, index) => {
+        if (!(letter instanceof HTMLElement)) return null;
+        const style = letterPaintStyles.get(letter);
+        if (!style || style.effect !== 'papyrus') return null;
+        if (letter.offsetWidth < 1 || letter.offsetHeight < 1) return null;
+        const ink = await rasterizeLetterInk(letter, dpr, style.caving <= 0, sizeScale);
+        if (!ink || token !== hostCaveTokens.get(host) || !letter.isConnected) return null;
+        const shaped = style.caving > 0
+            ? erodeAlphaMask(ink, Math.max(0.5, style.caving) * dpr)
+            : ink;
+        const torn = tearPapyrusEdges(shaped, style, papyrusSeed(`letter-${index}-${letter.textContent || ''}`), 1, dpr);
+        return { letter, index, style, torn };
+    });
+    const letterMasks = await Promise.all(letterJobs);
+    if (token !== hostCaveTokens.get(host) || !host.isConnected) return;
+    for (const item of letterMasks) {
+        if (!item) continue;
+        const { letter, index, style, torn } = item;
+        const mask = torn.toDataURL('image/png');
+        letter.style.setProperty('-webkit-mask-image', `url("${mask}")`);
+        letter.style.setProperty('mask-image', `url("${mask}")`);
+        letter.style.setProperty('-webkit-mask-size', `${letter.offsetWidth}px ${letter.offsetHeight}px`);
+        letter.style.setProperty('mask-size', `${letter.offsetWidth}px ${letter.offsetHeight}px`);
+        letter.style.setProperty('-webkit-mask-position', '0 0');
+        letter.style.setProperty('mask-position', '0 0');
+        letter.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+        letter.style.setProperty('mask-repeat', 'no-repeat');
+        if (style.caving > 0 && style.strokeWidth > 0) {
+            const stroke = letter.parentElement?.querySelector('.hero-signature__cave-stroke');
+            if (stroke instanceof HTMLElement) {
+                const strokeInk = buildCavedStrokeLayer(torn, style.strokeWidth, '#ffffff', dpr);
+                if (strokeInk) {
+                    const tornStroke = tearPapyrusEdges(
+                        strokeInk,
+                        style,
+                        papyrusSeed(`letter-stroke-${index}-${letter.textContent || ''}`),
+                        1,
+                        dpr,
+                    );
+                    const strokeMask = `url("${tornStroke.toDataURL('image/png')}")`;
+                    stroke.style.setProperty('-webkit-mask-image', strokeMask);
+                    stroke.style.setProperty('mask-image', strokeMask);
+                    stroke.style.setProperty('-webkit-mask-size', '100% 100%');
+                    stroke.style.setProperty('mask-size', '100% 100%');
+                    stroke.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+                    stroke.style.setProperty('mask-repeat', 'no-repeat');
+                }
+            }
+        }
+    }
+    const stamps = [...host.querySelectorAll('.hero-signature__stamp.is-matched')];
+    for (const stamp of stamps) {
+        if (!(stamp instanceof HTMLElement)) continue;
+        const style = letterPaintStyles.get(stamp);
+        const sig = hostStampSignatures.get(host);
+        const stampData = sig?.stamps?.find((item) => item.id === stamp.dataset.stampId);
+        if (!style || style.effect !== 'papyrus' || !stampData?.image) continue;
+        if (stamp.offsetWidth < 1 || stamp.offsetHeight < 1) continue;
+        const image = textureImages.get(stampData.image) || await loadTextureImage(stampData.image);
+        if (!image?.naturalWidth || token !== hostCaveTokens.get(host) || !stamp.isConnected) continue;
+        const ink = rasterizeStampInk(stamp, image, dpr, sizeScale);
+        if (!ink) continue;
+        const torn = tearPapyrusEdges(ink, style, papyrusSeed(`stamp-${stamp.dataset.stampId || ''}`), 1, dpr);
+        const mask = `url("${torn.toDataURL('image/png')}")`;
+        stamp.style.setProperty('-webkit-mask-image', mask);
+        stamp.style.setProperty('mask-image', mask);
+        stamp.style.setProperty('-webkit-mask-size', '100% 100%');
+        stamp.style.setProperty('mask-size', '100% 100%');
+        stamp.style.setProperty('-webkit-mask-position', '0 0');
+        stamp.style.setProperty('mask-position', '0 0');
+        stamp.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+        stamp.style.setProperty('mask-repeat', 'no-repeat');
+        stamp.style.setProperty('-webkit-mask-composite', 'source-over');
+        stamp.style.setProperty('mask-composite', 'add');
+    }
+}
+
+/**
+ * Draw a matched stamp into its box so the torn edge follows the stamp shape.
+ * @param {HTMLElement} stamp
+ * @param {HTMLImageElement} image
+ * @param {number} dpr
+ * @returns {HTMLCanvasElement | null}
+ */
+function rasterizeStampInk(stamp, image, dpr, sizeScale = 1) {
+    const scale = Number.isFinite(sizeScale) && sizeScale > 0 ? sizeScale : 1;
+    const cssW = Math.max(1, stamp.offsetWidth * scale);
+    const cssH = Math.max(1, stamp.offsetHeight * scale);
+    const fitted = fitStampImage(cssW, cssH, image);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.ceil(cssW * dpr));
+    canvas.height = Math.max(1, Math.ceil(cssH * dpr));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(
+        image,
+        (cssW - fitted.width) / 2,
+        (cssH - fitted.height) / 2,
+        fitted.width,
+        fitted.height,
+    );
+    return canvas;
+}
+
+/**
+ * Keep the letter fill solid and tear only the outer edge band.
+ * @param {HTMLCanvasElement} ink
+ * @param {import('./heroSignatureModel.js').HeroSignatureStyle} style
+ * @param {number} seed
+ * @param {number} effectScale
+ * @param {number} dpr
+ * @returns {HTMLCanvasElement}
+ */
+function tearPapyrusEdges(ink, style, seed, effectScale, dpr) {
+    const depth = Math.max(1.5, (1.1 + style.papyrusRoughness * 0.85) * style.papyrusScale * effectScale) * dpr;
+    const edge = document.createElement('canvas');
+    edge.width = ink.width;
+    edge.height = ink.height;
+    const edgeCtx = edge.getContext('2d');
+    const inkCtx = ink.getContext('2d');
+    if (!edgeCtx || !inkCtx) return ink;
+    const eroded = erodeAlphaMask(ink, depth);
+    edgeCtx.drawImage(ink, 0, 0);
+    edgeCtx.globalCompositeOperation = 'destination-out';
+    edgeCtx.drawImage(eroded, 0, 0);
+
+    const source = inkCtx.getImageData(0, 0, ink.width, ink.height);
+    const band = edgeCtx.getImageData(0, 0, ink.width, ink.height);
+    const torn = inkCtx.createImageData(ink.width, ink.height);
+    const tearScale = Math.max(3, 7 * style.papyrusScale * effectScale) * dpr;
+    const frayScale = Math.max(1.4, 2.4 * style.papyrusScale * effectScale) * dpr;
+    const wear = 0.28 + style.papyrusWear * 0.5;
+    const fray = style.papyrusFiber;
+    for (let y = 0; y < ink.height; y += 1) {
+        for (let x = 0; x < ink.width; x += 1) {
+            const i = (y * ink.width + x) * 4;
+            const alpha = source.data[i + 3];
+            torn.data[i] = 255;
+            torn.data[i + 1] = 255;
+            torn.data[i + 2] = 255;
+            if (alpha < 16) {
+                torn.data[i + 3] = 0;
+                continue;
+            }
+            if (band.data[i + 3] < 16) {
+                torn.data[i + 3] = alpha;
+                continue;
+            }
+            const tear = papyrusNoise(x, y, seed, tearScale);
+            const fiber = papyrusNoise(x, y, seed + 19, frayScale);
+            const edgeBias = band.data[i + 3] / 255;
+            const cut = tear > 1 - wear * (0.45 + edgeBias * 0.55)
+                || (fray > 0 && fiber > 1 - fray * 0.42 && edgeBias > 0.55);
+            torn.data[i + 3] = cut ? 0 : alpha;
+        }
+    }
+    const canvas = document.createElement('canvas');
+    canvas.width = ink.width;
+    canvas.height = ink.height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return ink;
+    ctx.putImageData(torn, 0, 0);
+    return canvas;
+}
+
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {number} seed
+ * @param {number} scale
+ * @returns {number}
+ */
+function papyrusNoise(x, y, seed, scale) {
+    const sx = x / Math.max(1, scale);
+    const sy = y / Math.max(1, scale);
+    const x0 = Math.floor(sx);
+    const y0 = Math.floor(sy);
+    const fx = sx - x0;
+    const fy = sy - y0;
+    const n00 = papyrusHash(x0, y0, seed);
+    const n10 = papyrusHash(x0 + 1, y0, seed);
+    const n01 = papyrusHash(x0, y0 + 1, seed);
+    const n11 = papyrusHash(x0 + 1, y0 + 1, seed);
+    const nx0 = n00 + (n10 - n00) * fx;
+    const nx1 = n01 + (n11 - n01) * fx;
+    return nx0 + (nx1 - nx0) * fy;
+}
+
+/**
+ * @param {number} x
+ * @param {number} y
+ * @param {number} seed
+ * @returns {number}
+ */
+function papyrusHash(x, y, seed) {
+    let n = Math.imul(x, 374761393) + Math.imul(y, 668265263) + seed;
+    n = Math.imul(n ^ (n >>> 13), 1274126177);
+    return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
+}
+
+/**
+ * @param {string} text
+ * @returns {number}
+ */
+function papyrusSeed(text) {
+    let hash = 2166136261;
+    for (let i = 0; i < text.length; i += 1) {
+        hash ^= text.charCodeAt(i);
+        hash = Math.imul(hash, 16777619);
+    }
+    return hash >>> 0;
+}
+
+/**
+ * Thin each letter with a transparent stroke, using the browser's own glyph.
+ * @param {HTMLElement} host
+ * @param {number} token
+ */
+async function paintCavedLetters(host, token) {
     host.querySelectorAll('.hero-signature__cave-stroke').forEach((stroke) => stroke.remove());
+    const jobs = [];
     host.querySelectorAll('.hero-signature__letter').forEach((letter) => {
         if (!(letter instanceof HTMLElement)) return;
         const style = letterPaintStyles.get(letter);
-        clearCavedMask(letter);
-        if (!style || style.caving <= 0) return;
-        applyCavedMask(letter, style);
+        if (!style || style.caving <= 0) {
+            clearCavedMask(letter);
+            return;
+        }
+        jobs.push(applyCavedMask(letter, style, host, token));
     });
+    await Promise.all(jobs);
 }
 
 /**
@@ -345,74 +632,155 @@ function clearCavedMask(letter) {
 }
 
 /**
- * Punch a transparent stroke out of the CSS letter instead of redrawing it.
+ * Punch a transparent stroke out of the live letter, the same way a stamp cuts it.
  * @param {HTMLElement} letter
  * @param {import('./heroSignatureModel.js').HeroSignatureStyle} style
+ * @param {HTMLElement} host
+ * @param {number} token
  */
-function applyCavedMask(letter, style) {
-    const cs = getComputedStyle(letter);
-    const painted = paintedLetterText(letter, cs);
-    const text = painted.text;
-    if (!text || text === ' ' || text === '\u00a0') return;
+async function applyCavedMask(letter, style, host, token) {
     if (letter.offsetWidth < 1 || letter.offsetHeight < 1) return;
-
-    const fontSize = parseFloat(cs.fontSize) || 64;
-    const effectScale = signatureEffectScale(letter.closest('.hero-signature'));
+    const effectScale = signatureEffectScale(host);
     const caving = style.caving * effectScale;
     const strokeWidth = style.strokeWidth * effectScale;
-    const pad = Math.ceil(Math.max(fontSize * 0.42, caving + strokeWidth + 4));
-    const cssW = Math.max(1, letter.offsetWidth + pad * 2);
-    const cssH = Math.max(1, letter.offsetHeight + pad * 2);
     const dpr = Math.max(1, window.devicePixelRatio || 1);
-    const mask = document.createElement('canvas');
-    mask.width = Math.ceil(cssW * dpr);
-    mask.height = Math.ceil(cssH * dpr);
-    const ctx = mask.getContext('2d');
-    if (!ctx) return;
-
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'alphabetic';
-    let { x, y } = letterTextOrigin(cs, ctx, text, pad, fontSize);
-    const aligned = alignMaskToCssInk(letter, painted.textNode, ctx, text, x, y, pad);
-    x = aligned.x;
-    y = aligned.y;
-    ctx.fillStyle = '#fff';
-    ctx.fillText(text, x, y);
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.miterLimit = 2;
-    ctx.lineWidth = caving;
-    ctx.strokeStyle = '#000';
-    ctx.strokeText(text, x, y);
-
-    const url = mask.toDataURL('image/png');
-    const size = `${cssW}px ${cssH}px`;
-    const position = `${-pad}px ${-pad}px`;
+    const ink = await rasterizeLetterInk(letter, dpr);
+    if (!ink || token !== hostCaveTokens.get(host) || !letter.isConnected) return;
+    const caved = erodeAlphaMask(ink, Math.max(0.5, caving) * dpr);
+    const url = caved.toDataURL('image/png');
     letter.style.setProperty('-webkit-mask-image', `url("${url}")`);
     letter.style.setProperty('mask-image', `url("${url}")`);
-    letter.style.setProperty('-webkit-mask-size', size);
-    letter.style.setProperty('mask-size', size);
-    letter.style.setProperty('-webkit-mask-position', position);
-    letter.style.setProperty('mask-position', position);
+    letter.style.setProperty('-webkit-mask-size', `${letter.offsetWidth}px ${letter.offsetHeight}px`);
+    letter.style.setProperty('mask-size', `${letter.offsetWidth}px ${letter.offsetHeight}px`);
+    letter.style.setProperty('-webkit-mask-position', '0 0');
+    letter.style.setProperty('mask-position', '0 0');
     letter.style.setProperty('-webkit-mask-repeat', 'no-repeat');
     letter.style.setProperty('mask-repeat', 'no-repeat');
-    letter.style.setProperty('-webkit-mask-clip', 'no-clip');
-    letter.style.setProperty('mask-clip', 'no-clip');
-
+    letter.style.setProperty('-webkit-mask-clip', 'border-box');
+    letter.style.setProperty('mask-clip', 'border-box');
     if (strokeWidth <= 0) return;
     const slot = letter.parentElement;
     if (!(slot instanceof HTMLElement)) return;
-    const stroke = buildCavedStrokeLayer(mask, strokeWidth, style.strokeColor, dpr);
+    const stroke = buildCavedStrokeLayer(caved, strokeWidth, style.strokeColor, dpr);
     if (!stroke) return;
-    stroke.className = 'hero-signature__cave-stroke';
-    stroke.style.width = `${cssW}px`;
-    stroke.style.height = `${cssH}px`;
-    stroke.style.left = `${-pad}px`;
-    stroke.style.top = `${-pad}px`;
-    slot.insertBefore(stroke, letter);
+    const layer = document.createElement('span');
+    layer.className = 'hero-signature__cave-stroke';
+    layer.style.width = `${letter.offsetWidth}px`;
+    layer.style.height = `${letter.offsetHeight}px`;
+    layer.style.left = `${letter.offsetLeft}px`;
+    layer.style.top = `${letter.offsetTop}px`;
+    layer.style.backgroundImage = `url("${stroke.toDataURL('image/png')}")`;
+    layer.style.backgroundSize = '100% 100%';
+    layer.style.backgroundRepeat = 'no-repeat';
+    slot.insertBefore(layer, letter);
+}
+
+/**
+ * Rasterize one letter with the same font and box the page is already painting.
+ * @param {HTMLElement} letter
+ * @param {number} dpr
+ * @returns {Promise<HTMLCanvasElement | null>}
+ */
+async function rasterizeLetterInk(letter, dpr, includeStroke = false, sizeScale = 1) {
+    const scale = Number.isFinite(sizeScale) && sizeScale > 0 ? sizeScale : 1;
+    const cssW = Math.max(1, letter.offsetWidth * scale);
+    const cssH = Math.max(1, letter.offsetHeight * scale);
+    const cs = getComputedStyle(letter);
+    const strokeWidth = includeStroke ? scaleCssPx(cs.getPropertyValue('-webkit-text-stroke-width'), scale) : '0px';
+    const key = [
+        letter.textContent,
+        cssW,
+        cssH,
+        cs.fontSize,
+        cs.fontFamily,
+        cs.fontStyle,
+        cs.fontWeight,
+        cs.lineHeight,
+        cs.paddingTop,
+        cs.paddingRight,
+        cs.paddingBottom,
+        cs.paddingLeft,
+        cs.textTransform,
+        strokeWidth,
+        dpr,
+        scale,
+    ].join('|');
+    const cached = letterInkCanvases.get(key);
+    if (cached) return cached;
+    const clone = letter.cloneNode(true);
+    if (!(clone instanceof HTMLElement)) return null;
+    for (const prop of WORD_INK_STYLE_PROPS) {
+        clone.style.setProperty(prop, cs.getPropertyValue(prop));
+    }
+    if (scale !== 1) {
+        clone.style.fontSize = scaleCssPx(cs.fontSize, scale);
+        clone.style.lineHeight = scaleCssPx(cs.lineHeight, scale);
+        clone.style.letterSpacing = scaleCssPx(cs.letterSpacing, scale);
+        clone.style.paddingTop = scaleCssPx(cs.paddingTop, scale);
+        clone.style.paddingRight = scaleCssPx(cs.paddingRight, scale);
+        clone.style.paddingBottom = scaleCssPx(cs.paddingBottom, scale);
+        clone.style.paddingLeft = scaleCssPx(cs.paddingLeft, scale);
+    }
+    clone.style.position = 'absolute';
+    clone.style.left = '0';
+    clone.style.top = '0';
+    clone.style.margin = '0';
+    clone.style.width = `${cssW}px`;
+    clone.style.height = `${cssH}px`;
+    clone.style.background = 'none';
+    clone.style.color = '#fff';
+    clone.style.setProperty('-webkit-text-fill-color', '#fff');
+    if (includeStroke && parseFloat(strokeWidth) > 0) {
+        clone.style.setProperty('-webkit-text-stroke', `${strokeWidth} #fff`);
+    } else {
+        clone.style.setProperty('-webkit-text-stroke', '0 transparent');
+    }
+    clone.style.setProperty('-webkit-background-clip', 'border-box');
+    clone.style.setProperty('background-clip', 'border-box');
+    clone.style.setProperty('-webkit-mask-image', 'none');
+    clone.style.setProperty('mask-image', 'none');
+    const font = await loadSignatureFontDataUrl();
+    const wrapper = `<div xmlns="http://www.w3.org/1999/xhtml" style="position:relative;width:${cssW}px;height:${cssH}px;overflow:visible;">${clone.outerHTML}</div>`;
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${cssW}" height="${cssH}"><foreignObject width="${cssW}" height="${cssH}"><div xmlns="http://www.w3.org/1999/xhtml"><style>@font-face{font-family:'BigNoodleToo';src:url('${font}') format('truetype');font-style:oblique;}</style>${wrapper}</div></foreignObject></svg>`;
+    const image = await loadSvgImage(`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`);
+    if (!image?.naturalWidth) return null;
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.ceil(cssW * dpr));
+    canvas.height = Math.max(1, Math.ceil(cssH * dpr));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return null;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.drawImage(image, 0, 0, cssW, cssH);
+    if (!canvasHasInk(canvas)) return null;
+    if (letterInkCanvases.size > 48) letterInkCanvases.clear();
+    letterInkCanvases.set(key, canvas);
+    return canvas;
+}
+
+/**
+ * Keep the inside of a letter and remove a stroke-width band from its edge.
+ * @param {HTMLCanvasElement} source
+ * @param {number} radius
+ * @returns {HTMLCanvasElement}
+ */
+function erodeAlphaMask(source, radius) {
+    const canvas = document.createElement('canvas');
+    canvas.width = source.width;
+    canvas.height = source.height;
+    const ctx = canvas.getContext('2d');
+    if (!ctx || radius <= 0) {
+        ctx?.drawImage(source, 0, 0);
+        return canvas;
+    }
+    ctx.drawImage(source, 0, 0);
+    const steps = Math.max(24, Math.ceil(radius * 10));
+    ctx.globalCompositeOperation = 'destination-in';
+    for (let i = 0; i < steps; i += 1) {
+        const angle = (i / steps) * Math.PI * 2;
+        ctx.drawImage(source, Math.cos(angle) * radius, Math.sin(angle) * radius);
+    }
+    ctx.globalCompositeOperation = 'source-over';
+    return canvas;
 }
 
 /**
@@ -721,6 +1089,10 @@ function applyMatchedStampStyle(stamp, style) {
     const image = stamp.style.getPropertyValue('--stamp-image');
     stamp.style.setProperty('-webkit-mask-image', image);
     stamp.style.setProperty('mask-image', image);
+    stamp.style.setProperty('-webkit-mask-size', 'contain');
+    stamp.style.setProperty('mask-size', 'contain');
+    stamp.style.setProperty('-webkit-mask-composite', 'source-over');
+    stamp.style.setProperty('mask-composite', 'add');
     const layers = [];
     const sizes = [];
     const repeats = [];
@@ -847,7 +1219,7 @@ function paintMaskBorders(host) {
     host.querySelectorAll('.hero-signature__mask-border').forEach((border) => border.remove());
     const token = (hostMaskBorderTokens.get(host) || 0) + 1;
     hostMaskBorderTokens.set(host, token);
-    void paintMaskBordersNow(host, token);
+    return paintMaskBordersNow(host, token);
 }
 
 /**
@@ -1055,8 +1427,40 @@ function loadSvgImage(src) {
 }
 
 /**
- * @returns {Promise<string>}
+ * Load the signature font, textures, and stamp images before the first paint.
+ * @param {HTMLElement} host
+ * @returns {Promise<void>}
  */
+async function ensureSignaturePaintReady(host) {
+    try {
+        await loadSignatureFontDataUrl();
+    } catch (err) {
+        signatureFontDataUrl = null;
+        console.warn('[gallery] Signature font failed to load:', err);
+    }
+    if (document.fonts?.load) {
+        try {
+            await document.fonts.load("oblique 64px 'BigNoodleToo'");
+        } catch {
+            /* Keep painting with the CSS face if the FontFaceSet rejects. */
+        }
+    }
+    const sources = new Set();
+    host.querySelectorAll('.hero-signature__letter, .hero-signature__stamp').forEach((node) => {
+        if (!(node instanceof HTMLElement)) return;
+        const style = letterPaintStyles.get(node);
+        if (style?.texture) sources.add(style.texture);
+        const sig = hostStampSignatures.get(host);
+        const stamp = sig?.stamps?.find((item) => item.id === node.dataset.stampId);
+        if (stamp?.image) sources.add(stamp.image);
+    });
+    await Promise.all([...sources].map((src) => loadTextureImage(src)));
+    const sample = host.querySelector('.hero-signature__letter');
+    if (sample instanceof HTMLElement && (sample.offsetWidth < 1 || sample.offsetHeight < 1)) {
+        await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    }
+}
+
 function loadSignatureFontDataUrl() {
     if (!signatureFontDataUrl) {
         const url = new URL('../../../assets/fonts/bignoodletoooblique.ttf', import.meta.url);
@@ -2027,6 +2431,30 @@ function signatureEffectScale(host) {
         : NaN;
     const size = Number.isFinite(fontSize) && fontSize > 0 ? fontSize : 64;
     return size / editorPreviewFontSizePx();
+}
+
+/**
+ * Build papyrus masks at the editor preview size so the live title can
+ * stretch the same tear instead of regenerating a coarser one.
+ * @param {Element | null} host
+ * @returns {number}
+ */
+function papyrusSizeScale(host) {
+    if (host instanceof HTMLElement && host.closest('.hero-signature-editor')) return 1;
+    const scale = signatureEffectScale(host);
+    if (!Number.isFinite(scale) || scale <= 0.05) return 1;
+    return 1 / scale;
+}
+
+/**
+ * @param {string} value
+ * @param {number} scale
+ * @returns {string}
+ */
+function scaleCssPx(value, scale) {
+    const px = parseFloat(value);
+    if (!Number.isFinite(px)) return String(value || '');
+    return `${px * scale}px`;
 }
 
 /**

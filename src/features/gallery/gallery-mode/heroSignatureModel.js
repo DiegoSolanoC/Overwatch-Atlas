@@ -3,7 +3,7 @@
  * letter entries override only the fields they set.
  */
 
-export const HERO_SIGNATURE_EFFECTS = ['none', 'glitch', 'scanlines'];
+export const HERO_SIGNATURE_EFFECTS = ['none', 'glitch', 'scanlines', 'papyrus'];
 export const HERO_SIGNATURE_FILLS = ['solid', 'gradient'];
 export const HERO_SIGNATURE_FADE_TARGETS = ['fill', 'fillTo'];
 export const HERO_SIGNATURE_BLENDS = [
@@ -47,7 +47,7 @@ export const HERO_SIGNATURE_BLENDS = [
  *   textureOpacity: number,
  *   textureFade: boolean,
  *   textureFadeTo: 'fill' | 'fillTo',
- *   effect: 'none' | 'glitch' | 'scanlines',
+ *   effect: 'none' | 'glitch' | 'scanlines' | 'papyrus',
  *   scanlineGap: number,
  *   scanlineThickness: number,
  *   scanlineOpacity: number,
@@ -58,6 +58,10 @@ export const HERO_SIGNATURE_BLENDS = [
  *   glitchOpacity: number,
  *   glitchCyan: string,
  *   glitchRed: string,
+ *   papyrusRoughness: number,
+ *   papyrusFiber: number,
+ *   papyrusWear: number,
+ *   papyrusScale: number,
  *   size: number,
  *   shift: number,
  *   shiftX: number,
@@ -135,6 +139,10 @@ export function defaultHeroSignatureStyle() {
         glitchOpacity: 0.72,
         glitchCyan: '#3df0ff',
         glitchRed: '#ff3b6b',
+        papyrusRoughness: 2.4,
+        papyrusFiber: 0.58,
+        papyrusWear: 0.42,
+        papyrusScale: 1,
         size: 1,
         shift: 0,
         shiftX: 0,
@@ -177,13 +185,13 @@ export function normalizeHeroSignatureStamp(raw) {
         image,
         x: asNumber(src.x, 50, -50, 150),
         y: asNumber(src.y, 50, -50, 150),
-        size: asNumber(src.size, 1, 0.2, 4),
+        size: asNumber(src.size, 1, 0.05, 12),
         rotate: asNumber(src.rotate, 0, -180, 180),
         matchToText: asBool(src.matchToText, false),
         maskBorder: asBool(src.maskBorder, false),
         maskApplied: asBool(src.maskBorder, false) && (src.maskApplied == null ? true : asBool(src.maskApplied, false)),
         maskThickness: asNumber(src.maskThickness, 6, 0, 32),
-        maskSize: asNumber(src.maskSize, asNumber(src.size, 1, 0.2, 4), 0.2, 4),
+        maskSize: asNumber(src.maskSize, asNumber(src.size, 1, 0.05, 12), 0.05, 12),
         maskScaleX: asNumber(src.maskScaleX, 1, 0.2, 4),
         maskScaleY: asNumber(src.maskScaleY, 1, 0.2, 4),
         maskOffsetX: asNumber(src.maskOffsetX, 0, -100, 100),
@@ -281,7 +289,7 @@ function asNumber(value, fallback, min, max) {
  * Old saves stored scanlines as a texture. Promote that to the effect.
  * @param {Record<string, unknown>} src
  * @param {HeroSignatureStyle} base
- * @returns {'none' | 'glitch' | 'scanlines'}
+ * @returns {'none' | 'glitch' | 'scanlines' | 'papyrus'}
  */
 function resolveEffect(src, base) {
     if (HERO_SIGNATURE_EFFECTS.includes(src.effect)) return src.effect;
@@ -336,6 +344,10 @@ export function normalizeHeroSignatureStyle(raw, base = defaultHeroSignatureStyl
         glitchOpacity: asNumber(src.glitchOpacity, base.glitchOpacity, 0, 1),
         glitchCyan: asColor(src.glitchCyan, base.glitchCyan),
         glitchRed: asColor(src.glitchRed, base.glitchRed),
+        papyrusRoughness: asNumber(src.papyrusRoughness, base.papyrusRoughness, 0, 8),
+        papyrusFiber: asNumber(src.papyrusFiber, base.papyrusFiber, 0, 1),
+        papyrusWear: asNumber(src.papyrusWear, base.papyrusWear, 0, 1),
+        papyrusScale: asNumber(src.papyrusScale, base.papyrusScale, 0.4, 2.5),
         size: asNumber(src.size, base.size, 0.4, 2.2),
         shift: asNumber(src.shift, base.shift, -0.6, 0.6),
         shiftX: asNumber(src.shiftX, base.shiftX, -0.6, 0.6),

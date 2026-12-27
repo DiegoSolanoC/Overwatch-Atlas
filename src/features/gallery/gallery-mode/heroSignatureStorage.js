@@ -9,7 +9,7 @@ import {
     defaultHeroSignature,
     isDefaultHeroSignature,
     normalizeHeroSignature,
-} from './heroSignatureModel.js?v=10';
+} from './heroSignatureModel.js?v=12';
 
 const STORAGE_KEY = 'atlas-hero-signatures';
 
@@ -100,6 +100,17 @@ export async function getHeroSignature(heroKey) {
     const heroes = await loadHeroSignatures();
     const id = String(heroKey || '').trim();
     return cloneHeroSignature(heroes[id] || defaultHeroSignature());
+}
+
+/**
+ * Return a loaded signature without waiting on the network.
+ * @param {string} heroKey
+ * @returns {import('./heroSignatureModel.js').HeroSignature | null}
+ */
+export function getCachedHeroSignature(heroKey) {
+    if (!cache) return null;
+    const id = String(heroKey || '').trim();
+    return cloneHeroSignature(cache[id] || defaultHeroSignature());
 }
 
 /**
