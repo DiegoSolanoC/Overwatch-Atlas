@@ -8,12 +8,13 @@ import { matchHeroManifestToArchiveRowName } from '../../system-interface/interf
 import { ensureArchiveLayoutSnapshotsForFilter } from '../../system-interface/interface-filter-menu/buttons/archive-layouts/archiveLayoutSnapshots.js';
 import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../system-interface/interface-left-panel/event-system/data/archiveRouting.js';
 import {
+    mergeArchiveChaptersFromBundledFile,
     mergeHeroBirthdaysFromBundledFile,
     mergeHeroDescriptionsFromBundledFile,
     mergeHeroRolesFromBundledArchiveRows,
     mergeMissingBioArchiveRowsFromBundledFile,
     repairCorruptedHeroArchiveDescriptionsFromFile,
-} from '../../system-interface/interface-shared/bio-archive/heroArchiveBundledMerge.js';
+} from '../../system-interface/interface-shared/bio-archive/heroArchiveBundledMerge.js?v=1';
 import { syncHeroArchiveBirthdaysFromTimeline } from '../../system-interface/interface-shared/bio-archive/heroArchiveTimelineFetch.js';
 import {
     getHeroBirthdayAgeDisplay,
@@ -120,6 +121,8 @@ export async function loadBioArchiveEvents(category) {
             : bundled.slice();
         // Fill empty Intel text from committed JSON (same Pages-stale pattern as heroes).
         events = mergeHeroDescriptionsFromBundledFile(events, bundled).events;
+        // Fill missing chapter tabs from committed JSON when a saved row predates them.
+        events = mergeArchiveChaptersFromBundledFile(events, bundled).events;
     }
 
     if (cat === 'heroes') {

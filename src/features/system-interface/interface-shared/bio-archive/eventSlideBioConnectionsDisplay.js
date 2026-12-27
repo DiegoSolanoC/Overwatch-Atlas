@@ -6,7 +6,7 @@
 import { createGalleryConnectionCanvas } from '../../../gallery/gallery-mode/galleryConnectionCanvas.js';
 import { listDisplayableConnectionEntities } from '../../../gallery/gallery-mode/galleryConnectionCanvasModel.js';
 import { refreshGalleryConnectionPortraitLooks } from '../../../gallery/gallery-mode/heroBiographyConnectionPortraitLooks.js';
-import { saveBioArchiveConnectionCanvasFromGallery } from '../../../gallery/gallery-mode/heroBiographyArchivePersist.js';
+import { saveBioArchiveConnectionCanvasFromGallery } from '../../../gallery/gallery-mode/heroBiographyArchivePersist.js?v=1';
 
 /** @type {'list'|'canvas'} */
 let viewMode = 'list';

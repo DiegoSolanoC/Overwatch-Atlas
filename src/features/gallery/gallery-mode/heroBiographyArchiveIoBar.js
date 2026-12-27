@@ -4,9 +4,9 @@
  */
 
 import { normalizeBioBiographyCategory } from './bioBiographyCategories.js';
-import { clearBioArchiveEventsCache } from './heroBiographyArchiveData.js';
-import { setBioBiographyArchiveDescription } from './heroBiographyArchiveDescription.js';
-import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=55';
+import { clearBioArchiveEventsCache } from './heroBiographyArchiveData.js?v=1';
+import { setBioBiographyArchiveDescription } from './heroBiographyArchiveDescription.js?v=1';
+import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=56';
 
 /** @type {(() => import('./bioBiographyCategories.js').BioBiographyArchiveCategory) | null} */
 let readActiveCategory = null;

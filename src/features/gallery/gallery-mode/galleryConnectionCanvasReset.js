@@ -13,8 +13,8 @@ import {
 import {
     clearBioArchiveEventsCache,
     loadBioArchiveEvents,
-} from './heroBiographyArchiveData.js';
-import { saveBioArchiveConnectionCanvasFromGallery } from './heroBiographyArchivePersist.js';
+} from './heroBiographyArchiveData.js?v=1';
+import { saveBioArchiveConnectionCanvasFromGallery } from './heroBiographyArchivePersist.js?v=1';
 
 /** @typedef {import('./bioBiographyCategories.js').BioBiographyArchiveCategory} BioBiographyArchiveCategory */
 

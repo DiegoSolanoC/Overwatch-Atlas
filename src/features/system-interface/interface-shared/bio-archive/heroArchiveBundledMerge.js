@@ -3,6 +3,7 @@
  */
 
 import { getHeroBirthdayRawFromEntry, writeBirthdayToArchiveRow } from './heroArchiveRowBirthday.js';
+import { normalizeArchiveChapters } from '../../interface-left-panel/event-system/data/normalizeBioArchives.js';
 
 /**
  * Append bundled archive rows that are missing from localStorage (new chips with no row).
@@ -256,6 +257,70 @@ export function mergeHeroDescriptionsFromBundledFile(events, fileEvents) {
         if (!fileDesc) return row;
         changed += 1;
         return withDescriptionOnArchiveRow(row, fileDesc);
+    });
+
+    return { events: out, changed };
+}
+
+/**
+ * @param {object} row
+ * @param {{ id: string, title: string, body: string }[]} chapters
+ * @returns {object}
+ */
+function withChaptersOnArchiveRow(row, chapters) {
+    const next = chapters.map((chapter) => ({ ...chapter }));
+    const variants = row.variants;
+    if (Array.isArray(variants) && variants.length > 0) {
+        const vars = variants.map((v, idx) => (idx === 0 ? { ...v, chapters: next } : v));
+        return { ...row, chapters: next, variants: vars };
+    }
+    return { ...row, chapters: next };
+}
+
+/**
+ * Fill missing Intel chapters from bundled archive JSON.
+ * GitHub Pages prefers non-empty localStorage overlays; those snapshots often
+ * predate committed chapters, so a stored row with the full description and no
+ * chapters would hide the chapter tabs.
+ *
+ * Existing local chapters are kept.
+ *
+ * @param {unknown[]} events
+ * @param {unknown[]|null} fileEvents
+ * @returns {{ events: unknown[], changed: number }}
+ */
+export function mergeArchiveChaptersFromBundledFile(events, fileEvents) {
+    if (!Array.isArray(events) || events.length === 0) {
+        return { events: events || [], changed: 0 };
+    }
+    if (!Array.isArray(fileEvents) || fileEvents.length === 0) {
+        return { events, changed: 0 };
+    }
+
+    /** @type {Map<string, unknown>} */
+    const byName = new Map();
+    for (let i = 0; i < fileEvents.length; i += 1) {
+        const fe = fileEvents[i];
+        const n = readRowName(fe).toLowerCase();
+        if (!n) continue;
+        byName.set(n, fe);
+        const compact = n.replace(/[^a-z0-9]+/g, '');
+        if (compact && compact !== n) byName.set(compact, fe);
+    }
+
+    let changed = 0;
+    const out = events.map((row) => {
+        if (!row || typeof row !== 'object') return row;
+        if (normalizeArchiveChapters(row)) return row;
+        const name = readRowName(row).toLowerCase();
+        if (!name) return row;
+        const fromFile =
+            byName.get(name) || byName.get(name.replace(/[^a-z0-9]+/g, ''));
+        if (!fromFile) return row;
+        const fileChapters = normalizeArchiveChapters(fromFile);
+        if (!fileChapters) return row;
+        changed += 1;
+        return withChaptersOnArchiveRow(row, fileChapters);
     });
 
     return { events: out, changed };

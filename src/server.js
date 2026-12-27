@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const url = require('url');
 const { diffStoryArchivesVsCodex } = require('../scripts/server-bio-codex-sync.js');
+const { buildImageAssetMap } = require('../scripts/image-asset-map.cjs');
 const { transferGalleryEntityKind } = require('../scripts/gallery-entity-kind-transfer.cjs');
 const {
     absFromPublic,
@@ -1210,6 +1211,20 @@ const server = http.createServer((req, res) => {
         }
     }
 
+    // Fresh image hash map. The browser caches `image.png?v=<hash>`, and a
+    // changed file produces a new hash on the next map load.
+    if (decodedPath === '/src/data/platform/image-asset-map.json') {
+        const payload = buildImageAssetMap(REPO_ROOT);
+        res.writeHead(200, {
+            'Content-Type': 'application/json; charset=utf-8',
+            'Cache-Control': 'no-cache, no-store, must-revalidate',
+            Pragma: 'no-cache',
+            Expires: '0',
+        });
+        res.end(`${JSON.stringify(payload)}\n`);
+        return;
+    }
+
     // Serve static files — resolve under repo root; allow "..." in filenames (not path traversal).
     const filePath = path.resolve(REPO_ROOT, decodedPath.replace(/^\//, ''));
     if (!isPathUnderRoot(REPO_ROOT, filePath)) {
@@ -1222,10 +1237,10 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
     
-    serveFile(res, filePath, contentType);
+    serveFile(res, filePath, contentType, parsedUrl.query);
 });
 
-function serveFile(res, filePath, contentType) {
+function serveFile(res, filePath, contentType, query) {
     fs.readFile(filePath, (err, data) => {
         if (err) {
             if (err.code === 'ENOENT') {
@@ -1243,6 +1258,11 @@ function serveFile(res, filePath, contentType) {
                 headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
                 headers['Pragma'] = 'no-cache';
                 headers['Expires'] = '0';
+            } else if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'].includes(ext)) {
+                const versioned = query && typeof query.v === 'string' && query.v.trim() !== '';
+                headers['Cache-Control'] = versioned
+                    ? 'public, max-age=31536000, immutable'
+                    : 'no-cache';
             }
             res.writeHead(200, headers);
             /* Buffer only — passing 'utf-8' can corrupt binary audio/images. */
@@ -1250,6 +1270,8 @@ function serveFile(res, filePath, contentType) {
         }
     });
 }
+
+buildImageAssetMap(REPO_ROOT);
 
 server.listen(PORT, () => {
     console.log(`\n=== Overwatch Atlas Server ===`);

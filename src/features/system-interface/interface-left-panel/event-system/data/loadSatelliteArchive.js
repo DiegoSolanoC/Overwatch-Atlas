@@ -15,12 +15,13 @@ import { fetchJsonWithTimeout } from './fetchWithTimeout.js';
 import { mergeNpcCategoriesFromBundledArchiveRows } from '../../../../data-workshop/archive-category-npcs/ArchiveNpcOrdering.js';
 import { migrateEntityDisplayNamesInBioArchiveEvents } from './entityDisplayNameMigration.js';
 import {
+    mergeArchiveChaptersFromBundledFile,
     mergeHeroBirthdaysFromBundledFile,
     mergeHeroDescriptionsFromBundledFile,
     mergeHeroRolesFromBundledArchiveRows,
     mergeMissingBioArchiveRowsFromBundledFile,
     repairCorruptedHeroArchiveDescriptionsFromFile,
-} from '../../../interface-shared/bio-archive/heroArchiveBundledMerge.js';
+} from '../../../interface-shared/bio-archive/heroArchiveBundledMerge.js?v=1';
 import { syncHeroArchiveBirthdaysFromTimeline } from '../../../interface-shared/bio-archive/heroArchiveTimelineFetch.js';
 import { getHeroBirthdayRawFromEntry } from '../../../interface-shared/bio-archive/HeroBirthdayAge.js';
 
@@ -231,6 +232,7 @@ function prepareSatelliteEventsBeforeNormalize(dataService, fileEvents) {
     let npcCategoriesSynced = 0;
     let heroRolesSynced = 0;
     let heroDescriptionsSynced = 0;
+    let archiveChaptersSynced = 0;
     let factionCleanup = 0;
     const arch = dataService.getArchiveSource();
     if (arch === 'npcs') {
@@ -265,6 +267,12 @@ function prepareSatelliteEventsBeforeNormalize(dataService, fileEvents) {
             );
             dataService.events = descMerge.events;
             heroDescriptionsSynced = descMerge.changed;
+            const chapterMerge = mergeArchiveChaptersFromBundledFile(
+                dataService.events,
+                fileEvents,
+            );
+            dataService.events = chapterMerge.events;
+            archiveChaptersSynced = chapterMerge.changed;
         }
     } else if (arch === 'factions') {
         const beforeBundledMerge = dataService.events.length;
@@ -324,6 +332,12 @@ function prepareSatelliteEventsBeforeNormalize(dataService, fileEvents) {
                 'info',
             );
         }
+        if (archiveChaptersSynced > 0) {
+            dataService.updateStatus(
+                `EventDataService: filled ${archiveChaptersSynced} missing hero Intel chapter set${archiveChaptersSynced === 1 ? '' : 's'} from bundled file`,
+                'info',
+            );
+        }
         if (factionCleanup > 0) {
             dataService.updateStatus(
                 `EventDataService: synced ${factionCleanup} faction archive fix${factionCleanup === 1 ? '' : 'es'} from bundled file`,
@@ -337,6 +351,7 @@ function prepareSatelliteEventsBeforeNormalize(dataService, fileEvents) {
         npcCategoriesSynced +
         heroRolesSynced +
         heroDescriptionsSynced +
+        archiveChaptersSynced +
         factionCleanup
     );
 }

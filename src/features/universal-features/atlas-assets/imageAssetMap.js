@@ -1,10 +1,11 @@
 /**
- * Pages image map — content-hash + optional WebP from `build:pages`.
+ * Image map — content-hash + optional WebP.
  *
- * Local/dev: map 404 → identity (paths unchanged).
- * Deploy: `src/data/platform/image-asset-map.json` rewrites URLs to
- * `…webp?v=<hash>` (or original + hash) so browsers can cache while
- * replacements/additions bust only the changed asset.
+ * Local server and GitHub Pages both publish
+ * `src/data/platform/image-asset-map.json`. Image URLs become
+ * `…?v=<hash>` (or `….webp?v=<hash>` on Pages) so the browser can cache
+ * them. A changed file gets a new hash, which fetches the latest bytes.
+ * The map itself is always loaded with `no-store`.
  */
 
 const MAP_URL = 'src/data/platform/image-asset-map.json';
@@ -114,6 +115,7 @@ export function ensureImageAssetMapLoaded() {
             if (typeof window !== 'undefined') {
                 window.__ImageAssetMapReady = true;
                 window.resolveOptimizedAssetUrl = resolveOptimizedAssetUrl;
+                installImageAssetUrlRewrites();
             }
         }
     })();
@@ -159,6 +161,79 @@ export function getImageAssetVersion(url) {
     const key = normalizeImageAssetKey(splitUrl(String(url)).path);
     const entry = assets[key];
     return entry?.v || null;
+}
+
+/**
+ * Point one image at the hashed URL for its current file.
+ * @param {HTMLImageElement} img
+ */
+function rewriteImageElement(img) {
+    if (!(img instanceof HTMLImageElement)) return;
+    const current = img.getAttribute('src');
+    if (!current) return;
+    const next = resolveOptimizedAssetUrl(current);
+    if (next && next !== current) img.setAttribute('src', next);
+}
+
+let rewritesInstalled = false;
+
+/**
+ * Rewrite image URLs as they appear, including markup and later `src` changes.
+ */
+export function installImageAssetUrlRewrites() {
+    if (rewritesInstalled || typeof document === 'undefined') return;
+    rewritesInstalled = true;
+
+    const srcDesc = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (srcDesc && srcDesc.set && srcDesc.get) {
+        Object.defineProperty(HTMLImageElement.prototype, 'src', {
+            configurable: true,
+            enumerable: srcDesc.enumerable,
+            get() {
+                return srcDesc.get.call(this);
+            },
+            set(value) {
+                srcDesc.set.call(this, resolveOptimizedAssetUrl(value));
+            },
+        });
+    }
+
+    const originalSetAttribute = Element.prototype.setAttribute;
+    Element.prototype.setAttribute = function setAttribute(name, value) {
+        if (
+            this instanceof HTMLImageElement
+            && String(name).toLowerCase() === 'src'
+        ) {
+            return originalSetAttribute.call(this, name, resolveOptimizedAssetUrl(value));
+        }
+        return originalSetAttribute.call(this, name, value);
+    };
+
+    const rewriteTree = (root) => {
+        if (!(root instanceof Element) && !(root instanceof Document)) return;
+        if (root instanceof HTMLImageElement) rewriteImageElement(root);
+        root.querySelectorAll?.('img[src]').forEach(rewriteImageElement);
+    };
+
+    rewriteTree(document);
+
+    const observer = new MutationObserver((records) => {
+        for (const record of records) {
+            if (record.type === 'attributes' && record.target instanceof HTMLImageElement) {
+                rewriteImageElement(record.target);
+                continue;
+            }
+            record.addedNodes.forEach((node) => {
+                if (node instanceof Element) rewriteTree(node);
+            });
+        }
+    });
+    observer.observe(document.documentElement, {
+        subtree: true,
+        childList: true,
+        attributes: true,
+        attributeFilter: ['src'],
+    });
 }
 
 if (typeof window !== 'undefined') {

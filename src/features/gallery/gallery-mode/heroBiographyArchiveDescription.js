@@ -9,11 +9,11 @@ import { isHeroBiographyLocalDev } from './heroBiographyLocalDev.js';
 import {
     saveBioArchiveEntryPatchFromBiographyStage,
     saveBioArchiveConnectionCanvasFromGallery,
-} from './heroBiographyArchivePersist.js';
+} from './heroBiographyArchivePersist.js?v=1';
 import { createGalleryIntelCategoryControls } from './galleryIntelCategoryControls.js';
 import { createHeroRoleIcon } from '../../shared/hero-role-select/heroRoleIcons.js';
-import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=55';
-import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js';
+import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=56';
+import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js?v=1';
 import {
     archiveEntryWithConnections,
     resolveConnectionsForArchiveEntry,
@@ -30,7 +30,7 @@ import { listDisplayableConnectionEntities } from './galleryConnectionCanvasMode
 import {
     resetAllGalleryConnectionCanvasesToCodex,
     resetGalleryConnectionCanvasToCodex,
-} from './galleryConnectionCanvasReset.js';
+} from './galleryConnectionCanvasReset.js?v=1';
 import { normalizeBioBiographyCategory } from './bioBiographyCategories.js';
 import {
     clearBioArchiveEventsCache,
@@ -38,12 +38,12 @@ import {
     getHeroArchiveBioDescription,
     getHeroArchiveBirthdayAgeDisplay,
     loadBioArchiveEvents,
-} from './heroBiographyArchiveData.js';
+} from './heroBiographyArchiveData.js?v=1';
 import {
     configureHeroBiographyArchiveIoBar,
     createGalleryArchiveIoButtonGroup,
     destroyGalleryArchiveIoControls,
-} from './heroBiographyArchiveIoBar.js';
+} from './heroBiographyArchiveIoBar.js?v=1';
 import {
     intelPerfBegin,
     intelPerfEnd,

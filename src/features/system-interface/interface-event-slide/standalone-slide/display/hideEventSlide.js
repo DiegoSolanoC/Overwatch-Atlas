@@ -20,7 +20,7 @@ import {
     syncEventSlidePaneHeadingsMode,
     syncEventSlideSectionJumpsMode,
 } from './wireEventSlideSectionJumps.js';
-import { clearEventSlideBioConnectionsDisplay } from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js';
+import { clearEventSlideBioConnectionsDisplay } from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js?v=1';
 import { clearEventSlideSeeMoreInGallery } from './eventSlideSeeMoreInGallery.js';
 
 function restoreHubMenuIfHidden() {

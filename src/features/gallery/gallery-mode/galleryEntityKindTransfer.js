@@ -6,9 +6,9 @@ import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../system-interface/interface-left
 import {
     clearBioArchiveEventsCache,
     setBioArchiveEventsCache,
-} from './heroBiographyArchiveData.js';
+} from './heroBiographyArchiveData.js?v=1';
 import { clearBioFilterManifestCache } from './loadBioFilterManifest.js';
-import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=55';
+import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=56';
 
 /**
  * @param {'promote'|'demote'} direction

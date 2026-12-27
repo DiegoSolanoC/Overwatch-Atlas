@@ -162,7 +162,7 @@ async function createEventManagerInstance() {
 
   await ensureGlobalServiceScript(
     "EventDataService",
-    "src/features/system-interface/interface-left-panel/event-system/data/EventDataService.js",
+    "src/features/system-interface/interface-left-panel/event-system/data/EventDataService.js?v=33",
   );
   await ensureGlobalServiceScript(
     "EventInitService",

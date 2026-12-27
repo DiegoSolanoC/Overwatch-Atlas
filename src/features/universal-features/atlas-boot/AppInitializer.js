@@ -28,7 +28,7 @@ import { setupHeaderTitleBadgeTweaker } from '../atlas-header/HeaderTitleBadgeTw
 import { initMobilePortraitGate } from './mobilePortraitGate.js';
 import { initDesktopViewportFit } from './desktopViewportFit.js';
 import { setupZoomControls } from '../../world/worldview-controls-ui/runtime/WorldviewZoomControls.js';
-import { loadEventSystem } from '../../system-interface/interface-load-unload/EventSystemLoadOut.js?v=134';
+import { loadEventSystem } from '../../system-interface/interface-load-unload/EventSystemLoadOut.js?v=135';
 import { installAtlasNewsChrome } from '../../system-interface/interface-platform-input/news-ticker/mountAtlasNewsChrome.js?v=9';
 import {
     setRunOperation,
@@ -192,7 +192,8 @@ window.addEventListener('DOMContentLoaded', function () {
         // Always start fresh on a new page load — never auto-resume an old mode.
         localStorage.removeItem('currentMode');
 
-        // Pages image map (content-hash + webp) — no-op locally if file missing.
+        // Image map (content-hash + webp). A changed file gets a new URL,
+        // so cached images refresh after a local edit or a Pages push.
         try {
             await ensureImageAssetMapLoaded();
         } catch (err) {

@@ -1,5 +1,5 @@
 import { mapNpcArchiveRowsForGrouping, mergeNpcCategoriesFromBundledArchiveRows } from '../../../../data-workshop/archive-category-npcs/ArchiveNpcOrdering.js';
-import { mergeHeroRolesFromBundledArchiveRows } from '../../../interface-shared/bio-archive/heroArchiveBundledMerge.js';
+import { mergeHeroRolesFromBundledArchiveRows } from '../../../interface-shared/bio-archive/heroArchiveBundledMerge.js?v=1';
 
 /**
  * The grouped Heroes / Factions filter layouts need access to the archive
