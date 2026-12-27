@@ -7,6 +7,11 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { buildTimelineBundleStamp } from '../src/features/system-interface/interface-left-panel/event-system/data/timelineBundleStamp.js';
 import { buildDialogueTheaterBundleStamp } from '../src/features/dialogue-theater/data/dialogueTheaterBundleStamp.js';
+import {
+    BIO_ARCHIVE_CATEGORIES,
+    BIO_ARCHIVE_STAMP_META,
+    buildBioArchiveBundleStamp,
+} from '../src/features/system-interface/interface-left-panel/event-system/data/bioArchiveBundleStamp.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -146,6 +151,39 @@ function injectDialogueTheaterBundleMeta(siteIndex) {
     fs.writeFileSync(siteIndex, html, 'utf8');
 }
 
+function injectBioArchiveBundleMeta(siteIndex) {
+    let html = fs.readFileSync(siteIndex, 'utf8');
+    const metas = [];
+    for (const category of BIO_ARCHIVE_CATEGORIES) {
+        const archivePath = path.join(OUT, 'src', 'data', 'story-archive', `${category}.json`);
+        if (!fs.existsSync(archivePath)) {
+            throw new Error(`Missing _site/src/data/story-archive/${category}.json`);
+        }
+        const data = JSON.parse(fs.readFileSync(archivePath, 'utf8'));
+        const events = Array.isArray(data.events) ? data.events : [];
+        const stamp = buildBioArchiveBundleStamp(events);
+        const metaName = BIO_ARCHIVE_STAMP_META[category];
+        html = html.replace(new RegExp(`\\s*<meta name=["']${metaName}["'][^>]*>\\s*`, 'gi'), '\n');
+        metas.push(`<meta name="${metaName}" content="${escapeHtmlAttr(stamp)}">`);
+    }
+
+    const block = metas.join('\n    ');
+    const anchor = /<meta name=["']dialogue-theater-bundle-stamp["'][^>]*>/i;
+    if (anchor.test(html)) {
+        html = html.replace(anchor, (m) => `${m}\n    ${block}`);
+    } else if (/<meta name=["']timeline-bundle-stamp["'][^>]*>/i.test(html)) {
+        html = html.replace(/<meta name=["']timeline-bundle-stamp["'][^>]*>/i, (m) => `${m}\n    ${block}`);
+    } else if (/<meta name=["']timeline-deploy["'][^>]*>/i.test(html)) {
+        html = html.replace(/<meta name=["']timeline-deploy["'][^>]*>/i, (m) => `${m}\n    ${block}`);
+    } else if (/<meta\s+charset=/i.test(html)) {
+        html = html.replace(/(<meta\s+charset=["']UTF-8["']\s*\/?>)/i, `$1\n    ${block}`);
+    } else {
+        html = html.replace(/<head(\s[^>]*)?>/i, (m) => `${m}\n    ${block}`);
+    }
+
+    fs.writeFileSync(siteIndex, html, 'utf8');
+}
+
 function removeDevOnlyArtifacts() {
     const paths = [
         path.join(OUT, 'src', 'server.js'),
@@ -185,6 +223,12 @@ function validateStaticSite() {
             errors.push(
                 'index.html missing <meta name="dialogue-theater-bundle-conversations" …> (run build:pages)',
             );
+        }
+        for (const category of BIO_ARCHIVE_CATEGORIES) {
+            const metaName = BIO_ARCHIVE_STAMP_META[category];
+            if (!new RegExp(`name=["']${metaName}["']`, 'i').test(html)) {
+                errors.push(`index.html missing <meta name="${metaName}" …> (run build:pages)`);
+            }
         }
     }
 
@@ -299,6 +343,7 @@ fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 injectStaticDeployMeta(path.join(OUT, 'index.html'));
 injectTimelineBundleMeta(path.join(OUT, 'index.html'));
 injectDialogueTheaterBundleMeta(path.join(OUT, 'index.html'));
+injectBioArchiveBundleMeta(path.join(OUT, 'index.html'));
 removeDevOnlyArtifacts();
 validateStaticSite();
 printSummary();

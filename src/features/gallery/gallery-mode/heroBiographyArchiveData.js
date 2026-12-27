@@ -8,6 +8,11 @@ import { matchHeroManifestToArchiveRowName } from '../../system-interface/interf
 import { ensureArchiveLayoutSnapshotsForFilter } from '../../system-interface/interface-filter-menu/buttons/archive-layouts/archiveLayoutSnapshots.js';
 import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../system-interface/interface-left-panel/event-system/data/archiveRouting.js';
 import {
+    deployedBioArchiveStamp,
+    shouldReplaceLiveArchiveCache,
+    writeBioArchiveStamp,
+} from '../../system-interface/interface-left-panel/event-system/data/bioArchiveBundleStamp.js';
+import {
     mergeArchiveChaptersFromBundledFile,
     mergeHeroBirthdaysFromBundledFile,
     mergeHeroDescriptionsFromBundledFile,
@@ -15,6 +20,7 @@ import {
     mergeMissingBioArchiveRowsFromBundledFile,
     repairCorruptedHeroArchiveDescriptionsFromFile,
 } from '../../system-interface/interface-shared/bio-archive/heroArchiveBundledMerge.js?v=1';
+
 import { syncHeroArchiveBirthdaysFromTimeline } from '../../system-interface/interface-shared/bio-archive/heroArchiveTimelineFetch.js';
 import {
     getHeroBirthdayAgeDisplay,
@@ -93,8 +99,18 @@ export async function loadBioArchiveEvents(category) {
     const ds = typeof window !== 'undefined' ? window.eventManager?.dataService : null;
     const arch = typeof ds?.getArchiveSource === 'function' ? ds.getArchiveSource() : 'story';
 
+    const bundled = await fetchBundledBioArchiveEvents(cat);
+    const replaceLiveCache = shouldReplaceLiveArchiveCache(cat, bundled);
+
     let events = [];
-    if (arch === cat && Array.isArray(window.eventManager?.events)) {
+    if (replaceLiveCache) {
+        events = bundled.slice();
+        const lsKey = ARCHIVE_LOCALSTORAGE_KEYS[cat];
+        try {
+            if (lsKey) localStorage.setItem(lsKey, JSON.stringify(events));
+        } catch (_) {}
+        writeBioArchiveStamp(cat, deployedBioArchiveStamp(cat, bundled));
+    } else if (arch === cat && Array.isArray(window.eventManager?.events)) {
         events = window.eventManager.events.slice();
     } else {
         const lsKey = ARCHIVE_LOCALSTORAGE_KEYS[cat];
@@ -109,12 +125,11 @@ export async function loadBioArchiveEvents(category) {
         } catch (_) {}
 
         if (events.length === 0) {
-            events = await fetchBundledBioArchiveEvents(cat);
+            events = bundled.length > 0 ? bundled.slice() : await fetchBundledBioArchiveEvents(cat);
         }
     }
 
     // Pages LS overlays often predate recent NPC/faction rows — always union with bundled.
-    const bundled = await fetchBundledBioArchiveEvents(cat);
     if (bundled.length > 0) {
         events = events.length > 0
             ? mergeMissingBioArchiveRowsFromBundledFile(events, bundled)
@@ -138,7 +153,9 @@ export async function loadBioArchiveEvents(category) {
         events = await syncHeroArchiveBirthdaysFromTimeline(events);
     }
 
-    events = mergeBioArchiveConnectionCanvasFromLocalStorage(events, cat);
+    if (!replaceLiveCache) {
+        events = mergeBioArchiveConnectionCanvasFromLocalStorage(events, cat);
+    }
 
     archiveEventsCache.set(cat, events);
     return events;

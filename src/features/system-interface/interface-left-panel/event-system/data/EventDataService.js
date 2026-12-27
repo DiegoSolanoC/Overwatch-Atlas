@@ -32,7 +32,7 @@
 
 import { loadLocationsData } from './loadLocationsData.js';
 import { loadMainTimelineEvents } from './loadMainTimelineEvents.js';
-import { loadSatelliteArchive } from './loadSatelliteArchive.js?v=1';
+import { loadSatelliteArchive } from './loadSatelliteArchive.js?v=2';
 import { persistEvents, persistStoryDockTimelineFromSnapshot } from './persistEvents.js';
 import { migrateAllStoryEventsFilterPlaces } from './eventFilterPlacesMigration.js';
 import {

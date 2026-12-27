@@ -3,7 +3,8 @@
  *   one JSON file + one localStorage key per archive, no merge rules with the main timeline.
  *
  * Source-of-truth order:
- *   GitHub Pages           → prefer non-empty localStorage (Data Workshop import/export workflow)
+ *   GitHub Pages           → shipped JSON wins after a push; keep localStorage only when
+ *                            it was derived from this exact deploy stamp
  *   Local (any port)       → prefer non-empty localStorage so slide edits survive reload
  *   Dev server (:8000)     → fall back to bundled JSON only when localStorage is empty, then seed LS
  *
@@ -24,6 +25,11 @@ import {
 } from '../../../interface-shared/bio-archive/heroArchiveBundledMerge.js?v=1';
 import { syncHeroArchiveBirthdaysFromTimeline } from '../../../interface-shared/bio-archive/heroArchiveTimelineFetch.js';
 import { getHeroBirthdayRawFromEntry } from '../../../interface-shared/bio-archive/HeroBirthdayAge.js';
+import {
+    deployedBioArchiveStamp,
+    shouldReplaceLiveArchiveCache,
+    writeBioArchiveStamp,
+} from './bioArchiveBundleStamp.js';
 
 /** Manifest / filter PNG spellings for rows saved under legacy names. */
 const NPC_ARCHIVE_NAME_CANON = Object.freeze({
@@ -500,7 +506,8 @@ export async function loadSatelliteArchive(dataService) {
 
     const savedEvents = localStorage.getItem(storageKey);
 
-    // Local http(s) and GitHub Pages: prefer non-empty localStorage so workshop edits survive reload.
+    // Local http(s): prefer non-empty localStorage so workshop edits survive reload.
+    // GitHub Pages: keep that cache only when it matches the current deploy stamp.
     let parsedLocal = null;
     if (savedEvents) {
         try {
@@ -513,6 +520,17 @@ export async function loadSatelliteArchive(dataService) {
     const localHasConnections =
         localOk &&
         parsedLocal.some((e) => Array.isArray(e?.connections) && e.connections.length > 0);
+
+    if (shouldReplaceLiveArchiveCache(arch, fileEvents)) {
+        dataService.events = fileEvents;
+        await finalizeSatelliteLoad(dataService, fileEvents, { alwaysSave: true });
+        writeBioArchiveStamp(arch, deployedBioArchiveStamp(arch, fileEvents));
+        dataService.updateStatus(
+            `EventDataService: shipped ${dataService.getArchiveSource()} archive replaced stale live cache`,
+            'info',
+        );
+        return { events: dataService.events, source: 'file', shouldSync: false };
+    }
 
     if (localOk) {
         const fileConnCount = countShowInCodexConnections(fileEvents);
@@ -562,6 +580,9 @@ export async function loadSatelliteArchive(dataService) {
     if (Array.isArray(fileEvents)) {
         dataService.events = fileEvents;
         await finalizeSatelliteLoad(dataService, fileEvents, { alwaysSave: true });
+        if (dataService.isGitHubPages()) {
+            writeBioArchiveStamp(arch, deployedBioArchiveStamp(arch, fileEvents));
+        }
         if (typeof window !== 'undefined') {
             window.FilterService?.invalidateBioArchiveFilterLayouts?.();
         }

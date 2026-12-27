@@ -18,7 +18,7 @@ import {
     commitHeroBiographyLook,
     getActiveHeroBiographySelection,
     previewHeroBiographyLook,
-} from './heroBiographySelection.js?v=56';
+} from './heroBiographySelection.js?v=57';
 
 /** @type {string | null} */
 let lastHoverResolvedLook = null;

@@ -39,7 +39,7 @@ import { runGlobeMode, killGlobeMode } from '../../world/worldview-mode-entry/Wo
 import {
     mountGalleryMode,
     unmountGalleryMode,
-} from '../../gallery/gallery-mode/GalleryModeMount.js?v=67';
+} from '../../gallery/gallery-mode/GalleryModeMount.js?v=68';
 import {
     mountGalleryHubMode,
     unmountGalleryHubMode,

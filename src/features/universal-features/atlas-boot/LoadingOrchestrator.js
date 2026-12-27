@@ -19,7 +19,7 @@
  * file was the monolithic loader; today it does not load anything itself.
  */
 
-import { ModeOrchestrator } from '../atlas-mode-runtime/ModeOrchestrator.js?v=190';
+import { ModeOrchestrator } from '../atlas-mode-runtime/ModeOrchestrator.js?v=191';
 
 // Side-effect imports: each module attaches handlers / globals on import.
 import '../../system-interface/interface-platform-input/installPlatformGlobals.js'; // populate window.Navigation*Helpers aliases
@@ -32,7 +32,7 @@ import { loadMenu, unloadMenu } from './loaders/MenuLoaders.js';
 import { loadGlobeBase, unloadGlobeBase } from './loaders/GlobeBaseLoaders.js';
 import { loadToggles, unloadToggles } from './loaders/TogglesLoaders.js';
 import { loadControls, unloadControls } from './loaders/ControlsLoaders.js';
-import { loadEvents, unloadEvents } from './loaders/EventsLoaders.js?v=101';
+import { loadEvents, unloadEvents } from './loaders/EventsLoaders.js?v=102';
 import { loadHeaderModeButtons } from '../atlas-header/HeaderModeButtons.js?v=2';
 import { appModeSwitch } from '../atlas-mode-runtime/mode-lifecycle/ModeSwitcher.js';
 

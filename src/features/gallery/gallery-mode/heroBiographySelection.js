@@ -65,7 +65,7 @@ import {
     destroyHeroBiographyArchiveDescription,
     initHeroBiographyArchiveDescription,
     setBioBiographyArchiveDescription,
-} from './heroBiographyArchiveDescription.js?v=1';
+} from './heroBiographyArchiveDescription.js?v=2';
 import {
     closeHeroSignatureEditor,
     openHeroSignatureEditor,

@@ -24,7 +24,7 @@ import {
     initializeEventManager,
     setupEventManagerListeners,
     syncEventsWithGlobe
-} from '../../../system-interface/interface-left-panel/event-system/boot/bootEventManager.js?v=1';
+} from '../../../system-interface/interface-left-panel/event-system/boot/bootEventManager.js?v=2';
 import {
     clearEventManager,
     removeAllEventMarkers

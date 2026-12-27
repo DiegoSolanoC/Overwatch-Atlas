@@ -40,7 +40,7 @@ import {
   readPersistedGlobalImageToggleState,
   wireGlobalImageToggleHandler,
 } from "./mountGlobalImageToggle.js";
-import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=16";
+import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=17";
 import { wireEventSlideSectionJumps } from "../interface-event-slide/standalone-slide/display/wireEventSlideSectionJumps.js";
 import { mountEventSlideInfoDescriptionTextScaleControls } from "../interface-shared/accessibility/infoDescriptionTextScale.js";
 import { mountFiltersChipSizeScaleControls } from "../interface-shared/accessibility/filtersChipSizeScale.js?v=2";
@@ -132,7 +132,7 @@ export async function loadEventSystem(testBtn) {
     // Initialize EventManager if not already loaded
     if (!window.eventManager) {
       const { initializeEventManager } =
-        await import("../interface-left-panel/event-system/boot/bootEventManager.js?v=1");
+        await import("../interface-left-panel/event-system/boot/bootEventManager.js?v=2");
       window.eventManager = await initializeEventManager();
     }
 

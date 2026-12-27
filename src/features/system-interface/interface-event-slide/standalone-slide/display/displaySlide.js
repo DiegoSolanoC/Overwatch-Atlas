@@ -66,7 +66,7 @@ import {
 import {
     clearEventSlideBioConnectionsDisplay,
     updateEventSlideBioConnectionsDisplay,
-} from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js?v=1';
+} from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js?v=2';
 import { syncEventSlideSeeMoreInGallery } from './eventSlideSeeMoreInGallery.js';
 
 export async function runDisplaySlide(slide, eventName, imagePath, description, eventData, isMultiEvent, displayEvent) {

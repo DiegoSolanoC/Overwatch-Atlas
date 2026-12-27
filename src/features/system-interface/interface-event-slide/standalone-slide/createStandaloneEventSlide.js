@@ -29,11 +29,11 @@
 import { runGoBackSlide } from './history/goBackSlide.js';
 // Display
 import { runShowStandaloneEventSlide } from './display/showStandaloneEventSlide.js';
-import { runDisplaySlide } from './display/displaySlide.js?v=1';
+import { runDisplaySlide } from './display/displaySlide.js?v=2';
 import { runUpdateSourcesAndFilters } from './display/updateSourcesAndFilters.js';
 import { runRenderEventFilters } from './display/renderEventFilters.js';
 import { runWireNavButtons } from './display/wireNavButtons.js';
-import { runHideEventSlide } from './display/hideEventSlide.js?v=1';
+import { runHideEventSlide } from './display/hideEventSlide.js?v=2';
 // Inline edit
 import { runWireEditButtons } from './edit/wireEditButtons.js';
 import { runStartFullEdit } from './edit/startFullEdit.js';

@@ -12,7 +12,7 @@ import {
     loadHeroesArchiveEvents,
     setBioArchiveEventsCache,
     setHeroesArchiveEventsCache,
-} from './heroBiographyArchiveData.js?v=1';
+} from './heroBiographyArchiveData.js?v=2';
 import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../system-interface/interface-left-panel/event-system/data/archiveRouting.js';
 
 const HEROES_STORAGE_KEY = ARCHIVE_LOCALSTORAGE_KEYS.heroes;

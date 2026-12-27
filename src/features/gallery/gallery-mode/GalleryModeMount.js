@@ -6,8 +6,8 @@ import {
 import {
     mountGalleryBiographyStage,
     unmountGalleryBiographyStage,
-} from './HeroBiographyHeroFilterBar.js?v=56';
-import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=56';
+} from './HeroBiographyHeroFilterBar.js?v=57';
+import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=57';
 import { initIntelEntitySwapPerfProbe } from './intelEntitySwapPerfProbe.js';
 import {
     isIntelHeroesSelectVisible,
@@ -15,7 +15,7 @@ import {
     showIntelEntityView,
     showIntelHeroesSelect,
     unmountIntelHeroesSelect,
-} from './intelHeroesSelect.js?v=56';
+} from './intelHeroesSelect.js?v=57';
 import {
     mountIntelDockFlankControls,
     unmountIntelDockFlankControls,
