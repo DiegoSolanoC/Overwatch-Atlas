@@ -7,7 +7,7 @@
  * the original method's 	his).
  */
 
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 import { isDockEraFilterActive } from '../../../interface-bottom-dock/dockEraTimelineFilter.js';
 import {
     onHeroBiographyDockEventHover,
@@ -23,14 +23,14 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
 import { setLoadingAssetImageSrc } from '../../../../universal-features/atlas-ui/loadingAssetSlot.js';
 import {
     applyDialogueTheaterDockThumbMedia,
     clearDialogueTheaterDockThumbMedia,
     hydrateDialogueTheaterDockEventVisuals,
     isDialogueTheaterDockEvent,
-} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
 import {
     thumbPageTurnShrinkKeyframes,
     thumbPageTurnGrowKeyframes

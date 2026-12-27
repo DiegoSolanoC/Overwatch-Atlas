@@ -59,12 +59,12 @@ import { runSaveCurrentVariantData } from './variants/saveCurrentVariantData.js'
 import { runConvertRootEventToMulti } from './variants/convertRootEventToMulti.js';
 import { runCollapseMultiToSingleRoot } from './variants/collapseMultiToSingleRoot.js';
 // Pagination
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 import { syncStandaloneSlideEventContext } from '../../../system-interface/interface-shared/syncStandaloneSlideEventContext.js';
-import { runSetupStandalonePagination } from './pagination/setupStandalonePagination.js?v=7';
-import { runWireNumberButtons } from './pagination/wireNumberButtons.js?v=7';
+import { runSetupStandalonePagination } from './pagination/setupStandalonePagination.js?v=8';
+import { runWireNumberButtons } from './pagination/wireNumberButtons.js?v=8';
 import { runAnimatePageTurn } from './pagination/animatePageTurn.js';
-import { runUpdateSingleButtonContent } from './pagination/updateSingleButtonContent.js?v=7';
+import { runUpdateSingleButtonContent } from './pagination/updateSingleButtonContent.js?v=8';
 // Image overlay
 import { runToggleImageOverlay } from './image-overlay/toggleImageOverlay.js';
 import { runShowImageOverlay } from './image-overlay/showImageOverlay.js';
@@ -331,7 +331,7 @@ export function createStandaloneEventSlide() {
             ) {
                 this.currentEventIndex = index;
                 this.allEvents = events;
-                import('../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5')
+                import('../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8')
                     .then((mod) => {
                         mod.openDialogueTheaterFromDockEvent?.(candidate);
                     })

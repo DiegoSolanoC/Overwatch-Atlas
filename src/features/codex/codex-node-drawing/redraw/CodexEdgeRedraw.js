@@ -4,7 +4,7 @@
 
 import { CODEX_WORLD_H, CODEX_WORLD_W } from '../../codex-data/persistence/CodexLayoutConstants.js';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
-import { codexEdgeIsHiddenOnBoard } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf4';
+import { codexEdgeIsHiddenOnBoard } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf5';
 import {
     CODEX_EDGE_CULL_MARGIN_PX,
     CODEX_EDGE_DEGREE_FONT_PX,
@@ -30,7 +30,7 @@ import {
 } from '../svg/CodexNodeFrameSvg.js';
 import { CODEX_NODE_ALPHA_PATH } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
 import { syncCodexCordPacketStateDuringLoad } from '../packets/CodexCordPacketAnimation.js';
-import { paintCodexViewEdgeBatches } from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf4';
+import { paintCodexViewEdgeBatches } from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf5';
 
 /** Warm Alpha Node1/2/3.png so first cord mask paint isn't empty/square until decode. */
 function preloadCodexNodeAlphaMaskImages() {

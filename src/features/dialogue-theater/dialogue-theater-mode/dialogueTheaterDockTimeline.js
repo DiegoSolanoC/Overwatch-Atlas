@@ -9,7 +9,11 @@
  * for the visible page so filter refreshes stay cheap.
  */
 
-import { sceneImageUrl, loadDialogueTheaterAssets } from '../data/loadDialogueTheaterAssets.js';
+import {
+    sceneImageUrl,
+    loadDialogueTheaterAssets,
+    getCachedDialogueTheaterAssets,
+} from '../data/loadDialogueTheaterAssets.js';
 import { dialogueTheaterDataService } from '../data/DialogueTheaterDataService.js';
 import {
     getConversationIdleRenderPair,
@@ -17,7 +21,7 @@ import {
 } from '../dialogue-theater-stage/dialogueTheaterRenderHelpers.js';
 import { isChatterEntry } from '../data/dialogueTheaterEntryType.js';
 import { openDialogueTheaterInfoPanel } from '../dialogue-theater-info-panel/DialogueTheaterInfoPanel.js';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt5';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt6';
 import { alignTheaterRenderSlot } from '../dialogue-theater-stage/alignTheaterRenderSlot.js';
 import {
     buildHeroBiographyRoleGroups,
@@ -155,6 +159,46 @@ let cachedDockEvents = null;
 
 /** @type {ReturnType<typeof setTimeout>|null} */
 let dockRefreshTimer = null;
+
+/** @type {Promise<void>|null} */
+let dockAssetsRepaintWait = null;
+
+/** @type {boolean} */
+let dockAssetsLoadAttempted = false;
+
+/**
+ * Renders catalog for dock thumbs. Prefer this module's dockAssets, then the
+ * shared Theater asset cache loaded by the list/stage.
+ * @returns {Record<string, string[]>|null}
+ */
+function getDockRendersMap() {
+    const fromDock = dockAssets?.renders;
+    if (fromDock && Object.keys(fromDock).length) return fromDock;
+    const cached = getCachedDialogueTheaterAssets();
+    const fromCache = cached?.renders;
+    if (fromCache && Object.keys(fromCache).length) {
+        dockAssets = cached;
+        return fromCache;
+    }
+    if (dockAssetsLoadAttempted) return fromDock || fromCache || {};
+    return null;
+}
+
+function requestDockRendersThenRepaint() {
+    if (dockAssetsRepaintWait) return;
+    dockAssetsRepaintWait = ensureDialogueTheaterDockAssets()
+        .then((assets) => {
+            visualCache.clear();
+            invalidateDialogueTheaterDockEventsCache();
+            const hasRenders = !!(assets?.renders && Object.keys(assets.renders).length);
+            if (hasRenders && isDialogueTheaterModeMounted()) {
+                refreshDockTimelinePagination();
+            }
+        })
+        .finally(() => {
+            dockAssetsRepaintWait = null;
+        });
+}
 
 /**
  * @typedef {{
@@ -426,6 +470,7 @@ export function hydrateDialogueTheaterDockEventVisuals(event) {
     let left = '';
     let right = '';
     let solo = false;
+    const rendersMap = getDockRendersMap();
     if (row) {
         if (row.scene) {
             try {
@@ -434,9 +479,11 @@ export function hydrateDialogueTheaterDockEventVisuals(event) {
                 scene = '';
             }
         }
-        const pair = getConversationIdleRenderPair(row, dockAssets?.renders || {});
-        left = pair.left || '';
-        right = pair.right || '';
+        if (rendersMap) {
+            const pair = getConversationIdleRenderPair(row, rendersMap);
+            left = pair.left || '';
+            right = pair.right || '';
+        }
         solo = usesSoloSpeakerPreview(row);
     }
 
@@ -450,8 +497,14 @@ export function hydrateDialogueTheaterDockEventVisuals(event) {
         _dialogueTheaterRight: right,
         _dialogueTheaterSolo: solo,
     };
-    visualCache.set(id, payload);
     Object.assign(event, payload);
+    // Do not cache a scene-only thumb while the renders catalog is still missing.
+    if (!rendersMap) {
+        event._dialogueTheaterVisualReady = false;
+        requestDockRendersThenRepaint();
+        return event;
+    }
+    visualCache.set(id, payload);
     event._dialogueTheaterVisualReady = true;
     return event;
 }
@@ -556,6 +609,7 @@ export async function ensureDialogueTheaterDockAssets() {
             dockAssets = { scenes: [], voicelines: [], renders: {} };
         }
     }
+    dockAssetsLoadAttempted = true;
     return dockAssets;
 }
 
@@ -685,6 +739,8 @@ export function clearDialogueTheaterDockState() {
     heroIdsByRole = { Tank: [], Damage: [], Support: [] };
     roleMapReady = false;
     dockAssets = null;
+    dockAssetsRepaintWait = null;
+    dockAssetsLoadAttempted = false;
     visualCache.clear();
     invalidateDialogueTheaterDockEventsCache();
 }

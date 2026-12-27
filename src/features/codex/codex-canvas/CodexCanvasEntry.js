@@ -5,11 +5,11 @@ import {
     saveCodexLayout,
     previewBioCodexArchiveLinkDiff,
     syncCodexEdgesFromBioArchiveConnections
-} from './core/codexCanvasHost.js?v=cf4';
+} from './core/codexCanvasHost.js?v=cf5';
 import { api } from './core/codexCanvasApi.js';
 import { s } from './core/canvasSession.js';
-import { buildDirectCodexBioPairKeySet, pairKeyForBioArchiveConnection } from '../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf4';
-import '../codex-connections/CodexConnectionAccess.js?v=cf4';
+import { buildDirectCodexBioPairKeySet, pairKeyForBioArchiveConnection } from '../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf5';
+import '../codex-connections/CodexConnectionAccess.js?v=cf5';
 
 export {
     initCodexCanvas,

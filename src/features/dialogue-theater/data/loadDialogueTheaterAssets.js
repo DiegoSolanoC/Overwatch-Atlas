@@ -210,6 +210,15 @@ export function getCachedManifestHeroes() {
 }
 
 /**
+ * Sync snapshot of the last successful Theater asset load.
+ * Dock thumbs can reuse this even if their module copy has not assigned dockAssets yet.
+ * @returns {DialogueTheaterAssets|null}
+ */
+export function getCachedDialogueTheaterAssets() {
+    return cachedAssets;
+}
+
+/**
  * Theater speakers who are not roster heroes. Athena only — not a general NPC line system.
  * She has a filter icon and no stage renders yet.
  */

@@ -45,6 +45,8 @@ const FILES = {
     gallery: {
         mediaCovers: publicPath('gallery', 'media-covers.json'),
         mediaOrder: publicPath('gallery', 'media-order.json'),
+        heroSignatures: publicPath('gallery', 'hero-signatures.json'),
+        heroStampLibrary: publicPath('gallery', 'hero-stamp-library.json'),
     },
 };
 

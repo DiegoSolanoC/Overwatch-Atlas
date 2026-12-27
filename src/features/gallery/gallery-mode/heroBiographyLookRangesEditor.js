@@ -15,7 +15,7 @@ import {
     isStoryEventNameKnown,
     resolveCanonicalStoryEventName,
     wireStoryEventNameAutocomplete,
-} from './heroBiographyEventNameAutocomplete.js';
+} from './heroBiographyEventNameAutocomplete.js?v=1';
 import { isHeroBiographyLocalDev } from './heroBiographyLocalDev.js';
 
 /** @type {boolean} */

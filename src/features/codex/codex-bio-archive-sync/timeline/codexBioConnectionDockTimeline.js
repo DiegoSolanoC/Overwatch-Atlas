@@ -6,14 +6,14 @@
 
 import { FILES } from '../../../../data/registry.js';
 import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../../system-interface/interface-left-panel/event-system/data/archiveRouting.js';
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 import { findCodexNodeIdForBioEntity } from '../../codex-edge-cords/topology/CodexBioEntityMatching.js';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import {
     codexConnectionSubjectLinkedKey,
     isCodexConnectionPairPruned,
-} from '../../codex-connections/CodexConnectionMeta.js?v=cf4';
+} from '../../codex-connections/CodexConnectionMeta.js?v=cf5';
 import {
     buildStoryEventIndexByName,
     connectionActiveForTimelineIndexSpan,

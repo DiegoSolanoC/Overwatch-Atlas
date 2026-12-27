@@ -7,9 +7,9 @@ import {
     getFactionMatchHelpers,
     getStoryFilterPlacesSync,
 } from '../../codex-canvas/bridge/CodexAppBridge.js';
-import { resetCodexFilterCordSyncSignature, syncCodexFilterCordDom } from './CodexFilterCordSync.js?v=cf4';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
-import { beginCodexBulkNodeState, endCodexBulkNodeState } from './CodexBulkNodeState.js?v=cf4';
+import { resetCodexFilterCordSyncSignature, syncCodexFilterCordDom } from './CodexFilterCordSync.js?v=cf5';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
+import { beginCodexBulkNodeState, endCodexBulkNodeState } from './CodexBulkNodeState.js?v=cf5';
 import { isCodexLinkFiltersEnabled } from '../../codex-controls-ui/stage/CodexDockToggles.js';
 import {
     codexFiltersActive,
@@ -17,7 +17,7 @@ import {
     getCodexFilterDerivedState,
     invalidateCodexFilterDerivedCache,
     resolveCodexNodeIdsForActiveFilters,
-} from './CodexNodeFilterMatch.js?v=cf4';
+} from './CodexNodeFilterMatch.js?v=cf5';
 
 /** @type {number} */
 let filterStateApplyRaf = 0;

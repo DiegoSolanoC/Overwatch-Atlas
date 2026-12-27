@@ -134,9 +134,17 @@ export function wireStoryEventNameAutocomplete(input, onPick) {
         listEl.style.position = 'absolute';
         listEl.style.left = '0';
         listEl.style.right = '0';
-        listEl.style.top = `${inputRect.bottom - anchorRect.top + 4}px`;
         listEl.style.width = '100%';
         listEl.style.minWidth = '0';
+        const listHeight = Math.min(220, listEl.scrollHeight || 220);
+        const openUp = window.innerHeight - inputRect.bottom < listHeight + 12;
+        if (openUp) {
+            listEl.style.top = 'auto';
+            listEl.style.bottom = `${anchorRect.bottom - inputRect.top + 4}px`;
+        } else {
+            listEl.style.bottom = 'auto';
+            listEl.style.top = `${inputRect.bottom - anchorRect.top + 4}px`;
+        }
     };
 
     const applyPick = (name) => {

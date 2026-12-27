@@ -6,7 +6,7 @@
 import { s } from '../codex-canvas/core/canvasSession.js';
 import { codexUnorderedPairKey } from '../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { findCodexNodeIdForBioEntity } from '../codex-edge-cords/topology/CodexBioEntityMatching.js';
-import { codexConnectionSubjectLinkedKey } from './CodexConnectionMeta.js?v=cf4';
+import { codexConnectionSubjectLinkedKey } from './CodexConnectionMeta.js?v=cf5';
 
 /** @type {Set<string>} */
 let hiddenPathEdgeKeys = new Set();

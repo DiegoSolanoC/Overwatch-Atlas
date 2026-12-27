@@ -5,7 +5,7 @@
  */
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { getCodexDockPageIndexSpan } from './codexBioConnectionDockTimeline.js?v=cf4';
+import { getCodexDockPageIndexSpan } from './codexBioConnectionDockTimeline.js?v=cf5';
 import {
     buildFactionBiographyPortraitSrc,
     clearFactionBiographyLooksMapCache,

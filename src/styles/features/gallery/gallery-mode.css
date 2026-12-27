@@ -196,6 +196,31 @@ body:has(#atlasGalleryHost),
         z-index: 1;
     }
 
+    /* Title stays at the top; Look / From-To / Confirm sit just above the dock. */
+    body:has(#atlasGalleryHost) .gallery-mode__hero-header {
+        position: absolute;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        max-width: none;
+        padding-bottom: clamp(8px, 1.2vh, 14px);
+    }
+
+    body:has(#atlasGalleryHost) .gallery-mode__hero-header.is-visible {
+        pointer-events: none;
+    }
+
+    body:has(#atlasGalleryHost) .gallery-mode__hero-header.is-visible .gallery-mode__hero-title-row,
+    body:has(#atlasGalleryHost) .gallery-mode__hero-header.is-visible .gallery-mode__controls-row,
+    body:has(#atlasGalleryHost) .gallery-mode__hero-header.is-visible .gallery-mode__ranges-row {
+        pointer-events: auto;
+    }
+
+    body:has(#atlasGalleryHost) .gallery-mode__controls-row {
+        margin-top: auto;
+    }
+
     /* Allow slight feet overflow without reacting to dock open/close. */
     body:has(#atlasGalleryHost) #atlasGalleryHost.gallery-mode {
         overflow: visible;
@@ -1596,6 +1621,14 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     pointer-events: auto;
 }
 
+.gallery-mode__hero-title-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    flex: 0 0 auto;
+}
+
 .gallery-mode__hero-title {
     margin: 0;
     padding: 0;
@@ -1611,6 +1644,263 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.96);
     text-shadow: 0 3px 18px rgba(0, 0, 0, 0.55);
+}
+
+.gallery-mode__hero-title-row .gallery-mode__hero-title {
+    grid-column: 2;
+    width: auto;
+    letter-spacing: 0;
+}
+
+.gallery-mode__signature-edit {
+    grid-column: 3;
+    justify-self: start;
+    margin-left: 36px;
+    height: 34px;
+    padding: 0 12px;
+    border-style: solid;
+    border-width: 2px 2px 2px 4px;
+    border-color: rgba(255, 255, 255, 0.88);
+    border-radius: 4px;
+    background: rgba(13, 71, 161, 0.4);
+    color: rgba(255, 255, 255, 0.96);
+    font-family: var(--font-control-bold, var(--font-default, 'Config', sans-serif));
+    font-size: clamp(0.68rem, 1.1vw, 0.78rem);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.gallery-mode__signature-edit:hover {
+    background: rgba(13, 71, 161, 0.62);
+    border-color: #fff;
+}
+
+.gallery-mode__signature-edit[hidden] {
+    display: none;
+}
+
+.hero-signature {
+    position: relative;
+    display: inline-flex;
+    justify-content: center;
+    text-shadow: none;
+    overflow: visible;
+}
+
+.hero-signature__stamp-stroke,
+.hero-signature__mask-border {
+    position: absolute;
+    z-index: 3;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-mode: alpha;
+    mask-mode: alpha;
+}
+
+.hero-signature__stamp-stroke {
+    z-index: 4;
+}
+
+.hero-signature__mask-border {
+    z-index: 3;
+    transform: none;
+    background-repeat: no-repeat;
+    background-position: 0 0;
+    background-size: 100% 100%;
+    -webkit-mask-position: 0 0;
+    mask-position: 0 0;
+}
+
+.hero-signature__stamp {
+    position: absolute;
+    z-index: 5;
+    height: calc(var(--stamp-size, 1) * 1em);
+    width: auto;
+    aspect-ratio: 1;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    pointer-events: none;
+    transform-origin: center center;
+}
+
+.hero-signature__stamp.is-matched {
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+}
+
+.hero-signature__stamp.is-editable {
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.hero-signature__stamp.is-editable:active {
+    cursor: grabbing;
+}
+
+.hero-signature__stamp.is-selected {
+    outline: 2px solid #7ec8ff;
+    outline-offset: 3px;
+}
+
+.hero-signature__stamp-mask {
+    position: absolute;
+    z-index: 6;
+    height: calc(var(--stamp-size, 1) * var(--mask-scale-y, 1) * 1em);
+    width: calc(var(--stamp-size, 1) * var(--mask-scale-x, 1) * var(--stamp-aspect, 1) * 1em);
+    aspect-ratio: auto;
+    background: #ff1d1d;
+    pointer-events: none;
+    transform-origin: center center;
+    -webkit-mask-image: var(--stamp-image);
+    mask-image: var(--stamp-image);
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    opacity: 0.88;
+}
+
+.hero-signature__stamp-mask.is-editable {
+    pointer-events: auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+}
+
+.hero-signature__stamp-mask.is-selected {
+    outline: 2px solid #ff8a8a;
+    outline-offset: 3px;
+}
+
+.hero-signature__mask-outline {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    pointer-events: none;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+}
+
+.gallery-mode__hero-title.hero-signature,
+.gallery-mode__hero-title-row .gallery-mode__hero-title.hero-signature {
+    letter-spacing: 0.06em;
+    line-height: 1.08;
+    overflow: visible;
+}
+
+.hero-signature__word,
+.hero-signature__ghost {
+    position: relative;
+    z-index: 2;
+    display: inline-flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+}
+
+.hero-signature__word.has-stamp-mask,
+.hero-signature__ghost.has-stamp-mask {
+    box-sizing: content-box;
+}
+
+.hero-signature__slot {
+    display: inline-block;
+    position: relative;
+    font-size: calc(1em * var(--letter-scale, 1));
+    transform:
+        translate(calc(var(--letter-shift-x, 0) * 1em), calc(var(--letter-shift, 0) * -1em))
+        rotate(var(--letter-rotate, 0deg))
+        skewX(var(--letter-slant, 0deg));
+}
+
+.hero-signature__letter {
+    display: inline-block;
+    position: relative;
+    z-index: 1;
+    font-size: 1em;
+    line-height: 1.2;
+    padding: 0.22em 0.34em 0.2em 0.4em;
+    margin-left: -0.18em;
+    margin-right: calc(var(--letter-tracking, 0.06) * 1em - 0.2em);
+    overflow: visible;
+    background-origin: border-box;
+    background-position: center;
+    paint-order: stroke fill;
+}
+
+.hero-signature__letter.is-clipped-fill {
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+.hero-signature__letter.has-stroke {
+    -webkit-text-stroke: var(--letter-stroke-w, 0) var(--letter-stroke, #0b1c33);
+}
+
+.hero-signature__letter.is-caved.has-stroke {
+    -webkit-text-stroke: 0;
+}
+
+.hero-signature__cave-stroke {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.hero-signature__letter.is-selectable {
+    cursor: pointer;
+}
+
+.hero-signature__slot:has(> .hero-signature__letter.is-selected)::after {
+    content: '';
+    position: absolute;
+    left: 22%;
+    right: 22%;
+    bottom: 0.06em;
+    height: 0.08em;
+    min-height: 3px;
+    border-radius: 999px;
+    background: #7ec8ff;
+    box-shadow: 0 0 10px rgba(126, 200, 255, 0.85);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.hero-signature__ghost {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: var(--glitch-opacity, 0.72);
+}
+
+.hero-signature__ghost--cyan {
+    transform: translate(calc(var(--glitch-offset, 3px) * -1), 1px);
+    clip-path: inset(0 0 calc(100% - var(--glitch-split, 50%)) 0);
+    filter: drop-shadow(2px 0 var(--glitch-cyan, #3df0ff));
+}
+
+.hero-signature__ghost--red {
+    transform: translate(var(--glitch-offset, 3px), -1px);
+    clip-path: inset(var(--glitch-split, 50%) 0 0 0);
+    filter: drop-shadow(-2px 0 var(--glitch-red, #ff3b6b));
 }
 
 .gallery-mode__controls-row {
@@ -2582,6 +2872,10 @@ body:has(#paginationDock):has(#atlasGalleryHost) .gallery-hero-filters:not(.gall
     .gallery-mode__hero-title {
         font-size: clamp(1.85rem, 9vw, 2.75rem);
     }
+
+    .hero-signature-editor .hero-signature-editor__preview.gallery-mode__hero-title {
+        font-size: clamp(4.4rem, 18vw, 7.2rem);
+    }
 }
 
 /* Portrait mobile: switch Intel / Connections / Visuals (default Visuals) via top dock chips */
@@ -2855,6 +3149,10 @@ body:has(#paginationDock):has(#atlasGalleryHost) .gallery-hero-filters:not(.gall
 
     body:has(#atlasGalleryHost) .gallery-mode__hero-title {
         font-size: clamp(1.85rem, 9vw, 2.75rem);
+    }
+
+    body:has(#atlasGalleryHost) .hero-signature-editor .hero-signature-editor__preview.gallery-mode__hero-title {
+        font-size: clamp(4.4rem, 18vw, 7.2rem);
     }
 
     /* Dev look↔event range editor — desktop/local only */
@@ -3540,5 +3838,731 @@ body:has(#paginationDock):has(#atlasGalleryHost) .gallery-hero-filters:not(.gall
     text-transform: uppercase;
     color: rgba(255, 255, 255, 0.92);
     white-space: nowrap;
+}
+
+.gallery-mode--signature-edit .gallery-mode__main,
+.gallery-mode--signature-edit .gallery-mode__portrait,
+.gallery-mode--signature-edit .gallery-mode__archive-description,
+.gallery-mode--signature-edit .gallery-mode__archive-connections,
+.gallery-mode--signature-edit .gallery-mode__archive-side-panel,
+.gallery-mode--signature-edit .gallery-mobile-panel-toggle,
+.gallery-mode--signature-edit .gallery-hero-filters {
+    visibility: hidden;
+}
+
+.hero-signature-editor {
+    position: absolute;
+    top: 0;
+    left: var(--gallery-side-outer-clearance, 136px);
+    right: var(--gallery-side-outer-clearance, 136px);
+    bottom: var(--pagination-dock-stage-clearance, var(--pagination-dock-height-expanded, 400px));
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px 16px 8px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background:
+        linear-gradient(180deg, rgba(8, 18, 36, 0.96), rgba(7, 16, 32, 0.98)),
+        #07101c;
+}
+
+.hero-signature-editor[hidden] {
+    display: none !important;
+}
+
+.hero-signature-editor__bar {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-signature-editor__heading {
+    text-align: center;
+}
+
+.hero-signature-editor__kicker {
+    margin: 0 0 4px;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.hero-signature-editor__title {
+    margin: 0;
+    font-family: 'BigNoodleToo', 'Impact', sans-serif;
+    font-style: oblique;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: normal;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #fff;
+}
+
+.hero-signature-editor__bar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.hero-signature-editor__btn,
+.hero-signature-editor__mode {
+    height: 46px;
+    padding: 0 18px;
+    border-style: solid;
+    border-width: 2px 2px 2px 4px;
+    border-color: rgba(255, 255, 255, 0.86);
+    border-radius: 4px;
+    background: rgba(13, 71, 161, 0.4);
+    color: #fff;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.hero-signature-editor__btn--save,
+.hero-signature-editor__mode.is-active {
+    background: rgba(33, 150, 243, 0.55);
+    border-color: #fff;
+}
+
+.hero-signature-editor__preview-wrap {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 1 auto;
+    min-height: clamp(168px, 26vh, 300px);
+    padding: 10px 16px 12px;
+    overflow: visible;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.03);
+}
+
+.hero-signature-editor__angle-guide {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.hero-signature-editor__angle-guide[hidden] {
+    display: none;
+}
+
+.hero-signature-editor__angle-line {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 4px;
+    height: min(58%, 180px);
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(126, 200, 255, 0.15), #7ec8ff 45%, #fff);
+    box-shadow: 0 0 12px rgba(126, 200, 255, 0.65);
+    transform-origin: center center;
+}
+
+.hero-signature-editor__position-guide {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.hero-signature-editor__position-guide[hidden] {
+    display: none;
+}
+
+.hero-signature-editor__position-cross {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 0 2px rgba(126, 200, 255, 0.85), 0 0 14px rgba(126, 200, 255, 0.7);
+}
+
+.hero-signature-editor__position-cross::before,
+.hero-signature-editor__position-cross::after {
+    content: '';
+    position: absolute;
+    background: #7ec8ff;
+}
+
+.hero-signature-editor__position-cross::before {
+    left: 50%;
+    top: -18px;
+    width: 2px;
+    height: 54px;
+    transform: translateX(-50%);
+}
+
+.hero-signature-editor__position-cross::after {
+    top: 50%;
+    left: -18px;
+    width: 54px;
+    height: 2px;
+    transform: translateY(-50%);
+}
+
+.hero-signature-editor__position-readout {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    background: rgba(8, 20, 40, 0.88);
+    color: #fff;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.hero-signature-editor__angle-readout {
+    position: absolute;
+    left: 50%;
+    bottom: 12px;
+    transform: translateX(-50%);
+    padding: 6px 12px;
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: 4px;
+    background: rgba(8, 20, 40, 0.88);
+    color: #fff;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+}
+
+.hero-signature-editor__preview {
+    width: auto;
+}
+
+.hero-signature-editor .hero-signature-editor__preview.gallery-mode__hero-title {
+    font-size: clamp(7.2rem, 16vw, 13.8rem);
+    line-height: 1.08;
+    pointer-events: none;
+}
+
+.hero-signature-editor .hero-signature__letter.is-selectable,
+.hero-signature-editor .hero-signature__stamp.is-editable,
+.hero-signature-editor .hero-signature__stamp-mask.is-editable {
+    pointer-events: auto;
+}
+
+.hero-signature-editor__mode {
+    pointer-events: auto;
+}
+
+.hero-signature-editor__modes,
+.hero-signature-editor__hint,
+.hero-signature-editor__controls,
+.hero-signature-editor__bar {
+    position: relative;
+    z-index: 8;
+}
+
+.hero-signature-editor__modes {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.hero-signature-editor__hint {
+    margin: 0;
+    text-align: center;
+    font-family: var(--font-default, 'Config', sans-serif);
+    font-size: 0.86rem;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.hero-signature-editor__controls {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0 4px 8px 2px;
+    scrollbar-gutter: auto;
+    scrollbar-width: auto;
+    scrollbar-color: #7ec8ff rgba(255, 255, 255, 0.12);
+}
+
+.hero-signature-editor__controls::-webkit-scrollbar {
+    width: 18px;
+}
+
+.hero-signature-editor__controls::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.hero-signature-editor__controls::-webkit-scrollbar-thumb {
+    background: #7ec8ff;
+    border-radius: 999px;
+    border: 3px solid rgba(8, 18, 36, 0.9);
+}
+
+.hero-signature-editor__controls::-webkit-scrollbar-thumb:hover {
+    background: #b7e4ff;
+}
+
+.hero-signature-editor__sections {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 12px;
+}
+
+.hero-signature-editor__clear-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-signature-editor__stamp-body > .hero-signature-stamp-add,
+.hero-signature-editor__stamp-body > .hero-signature-stamp-library,
+.hero-signature-editor__stamp-body > .hero-signature-stamp-selected {
+    grid-column: 1 / -1;
+    width: 100%;
+    max-width: none;
+}
+
+.hero-signature-stamp__file {
+    display: none;
+}
+
+.hero-signature-stamp-library {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+}
+
+.hero-signature-stamp-card {
+    width: 132px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 6px;
+    background: rgba(8, 18, 36, 0.45);
+}
+
+.hero-signature-stamp-card.is-editing {
+    border-color: #7ec8ff;
+}
+
+.hero-signature-stamp-card p {
+    margin: 0;
+    color: #fff;
+    font-size: 0.78rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.hero-signature-stamp-card__thumb {
+    height: 72px;
+    border: 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+}
+
+.hero-signature-stamp-card__thumb span {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+}
+
+.hero-signature-stamp-card__actions,
+.hero-signature-stamp-card__edit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hero-signature-stamp-card__edit input {
+    width: 100%;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    background: rgba(8, 20, 40, 0.72);
+    color: #fff;
+    padding: 0 8px;
+}
+
+.hero-signature-stamp__hint {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.82rem;
+}
+
+.hero-signature-editor__tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.hero-signature-editor__tab {
+    height: 46px;
+    padding: 0 18px;
+    border-style: solid;
+    border-width: 2px 2px 2px 4px;
+    border-color: rgba(255, 255, 255, 0.86);
+    border-radius: 4px;
+    background: rgba(13, 71, 161, 0.4);
+    color: #fff;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+
+.hero-signature-editor__tab.is-active {
+    background: rgba(33, 150, 243, 0.55);
+    border-color: #fff;
+}
+
+.hero-signature-editor__windows {
+    width: 100%;
+}
+
+.hero-signature-editor__section {
+    padding: 12px 14px 10px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(160, 200, 240, 0.18);
+}
+
+.hero-signature-editor__section[hidden] {
+    display: none;
+}
+
+.hero-signature-editor__section-title {
+    margin: 0 0 10px;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: rgba(160, 210, 255, 0.95);
+}
+
+.hero-signature-editor__section-body {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 260px));
+    justify-content: start;
+    align-items: start;
+    gap: 10px 14px;
+}
+
+.hero-signature-editor__section-body > .hero-signature-color,
+.hero-signature-editor__section-body > .hero-signature-texture {
+    grid-column: span 2;
+    width: min(100%, 534px);
+}
+
+@media (max-width: 1100px) {
+    .hero-signature-editor__section-body {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    }
+
+    .hero-signature-editor__section-body > .hero-signature-color,
+    .hero-signature-editor__section-body > .hero-signature-texture {
+        grid-column: 1 / -1;
+        width: 100%;
+    }
+}
+
+.hero-signature-editor__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-bottom: 0;
+    width: 100%;
+    max-width: 260px;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(235, 245, 255, 0.95);
+}
+
+.hero-signature-editor__field.hero-signature-color,
+.hero-signature-editor__field.hero-signature-texture {
+    max-width: 534px;
+}
+
+.hero-signature-editor__stamp-body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+}
+
+.hero-signature-editor__stamp-body > .hero-signature-stamp-add,
+.hero-signature-editor__stamp-body > .hero-signature-stamp-library,
+.hero-signature-editor__stamp-body > .hero-signature-stamp-selected {
+    width: 100%;
+    max-width: none;
+}
+
+.hero-signature-stamp-selected,
+.hero-signature-stamp-mask-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    align-items: start;
+    gap: 10px 14px;
+    width: 100%;
+}
+
+.hero-signature-stamp-selected[hidden],
+.hero-signature-stamp-mask-controls[hidden] {
+    display: none;
+}
+
+.hero-signature-stamp-mask-controls {
+    grid-column: 1 / -1;
+}
+
+.hero-signature-stamp-selected .hero-signature-editor__field,
+.hero-signature-stamp-mask-controls .hero-signature-editor__field {
+    max-width: none;
+}
+
+.hero-signature-stamp-selected > .hero-signature-editor__btn,
+.hero-signature-stamp-mask-controls > .hero-signature-editor__btn {
+    justify-self: start;
+    align-self: end;
+    width: max-content;
+}
+
+.hero-signature-editor__field[hidden] {
+    display: none;
+}
+
+.hero-signature-editor__slider-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    align-items: center;
+}
+
+.hero-signature-editor__slider-row input[type='range'] {
+    grid-column: 1 / -1;
+    height: 22px;
+}
+
+.hero-signature-editor__slider-row span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.hero-signature-editor__slider-row em {
+    font-style: normal;
+    color: rgba(200, 230, 255, 0.95);
+    font-variant-numeric: tabular-nums;
+}
+
+.hero-signature-editor__field select,
+.hero-signature-editor__field input[type='range'] {
+    width: 100%;
+}
+
+.hero-signature-editor__field input[type='range'] {
+    height: 22px;
+    accent-color: #40d2ff;
+}
+
+.hero-signature-editor__field select {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    background: rgba(8, 20, 40, 0.85);
+    color: #fff;
+    font-size: 1rem;
+}
+
+.hero-signature-editor__reset {
+    padding: 9px 12px;
+    font-family: var(--font-control-bold, 'Config', sans-serif);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #e8f4ff;
+    background: rgba(50, 70, 100, 0.85);
+    border: 1px solid rgba(160, 200, 240, 0.35);
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.hero-signature-editor__reset:hover {
+    background: rgba(70, 100, 140, 0.95);
+}
+
+.hero-signature-color {
+    gap: 8px;
+    max-width: 534px;
+}
+
+.hero-signature-color__top {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+}
+
+.hero-signature-color__swatch {
+    display: block;
+    width: 42px;
+    height: 38px;
+    border-style: solid;
+    border-width: 2px 2px 2px 4px;
+    border-color: rgba(255, 255, 255, 0.86);
+    border-radius: 4px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+}
+
+.hero-signature-color__hex {
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 4px;
+    background: rgba(8, 20, 40, 0.85);
+    color: #fff;
+    font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.hero-signature-color__hsb {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 10px;
+}
+
+.hero-signature-color__slider {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 4px 8px;
+    align-items: center;
+}
+
+.hero-signature-color__slider input[type='range'] {
+    grid-column: 1 / -1;
+}
+
+.hero-signature-color__slider span {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.92rem;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.hero-signature-color__slider em {
+    font-style: normal;
+    color: rgba(255, 255, 255, 0.92);
+}
+
+.hero-signature-color__slider input[type='range'] {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 22px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 999px;
+    outline: none;
+}
+
+.hero-signature-color__slider input[type='range']::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(13, 71, 161, 0.95);
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.35);
+    cursor: pointer;
+}
+
+.hero-signature-color__slider input[type='range']::-moz-range-thumb {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: rgba(13, 71, 161, 0.95);
+    cursor: pointer;
+}
+
+.hero-signature-texture {
+    gap: 8px;
+    max-width: 534px;
+}
+
+.hero-signature-texture__row {
+    display: grid;
+    grid-template-columns: 72px 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.hero-signature-texture__preview {
+    display: block;
+    width: 72px;
+    height: 52px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 4px;
+    background:
+        linear-gradient(45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(255, 255, 255, 0.08) 25%, transparent 25%),
+        rgba(8, 20, 40, 0.85);
+    background-size: 12px 12px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-signature-texture__hint {
+    margin: 0;
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(200, 230, 255, 0.78);
+}
+
+.hero-signature-texture input[type='file'] {
+    display: none;
 }
 

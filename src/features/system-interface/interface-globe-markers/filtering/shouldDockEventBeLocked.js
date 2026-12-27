@@ -1,7 +1,7 @@
 import { shouldEventBeLocked } from './shouldEventBeLocked.js';
 import { shouldEventBeExcludedByManagerSearch } from '../../interface-left-panel/coordinator/search/filterEvents.js';
-import { isHeroBiographyDockFilterActive } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
-import { isDialogueTheaterDockEvent } from '../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
+import { isHeroBiographyDockFilterActive } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+import { isDialogueTheaterDockEvent } from '../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
 
 /**
  * Dock thumbs / page-turn lock: chip filters + Event Manager Filters/Country axes.

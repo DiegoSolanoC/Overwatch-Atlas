@@ -26,7 +26,7 @@ import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
     setBioBiographyDockFilter,
-} from './heroBiographyDockTimeline.js?v=dt6';
+} from './heroBiographyDockTimeline.js?v=dt7';
 import {
     intelPerfArmSwap,
     intelPerfBegin,
@@ -47,7 +47,7 @@ import {
     isHeroBiographyLookRangesEditorEnabled,
     setBioBiographyLookRangesEditorEntity,
     syncHeroBiographyLookRangeEditorLook,
-} from './heroBiographyLookRangesEditor.js';
+} from './heroBiographyLookRangesEditor.js?v=1';
 import { isHeroBiographyLocalDev } from './heroBiographyLocalDev.js';
 import { clearHeroBiographyLookRangesCache } from './heroBiographyLookRangesStorage.js';
 import { clearFactionBiographyLookRangesCache } from './factionBiographyLookRangesStorage.js';
@@ -66,6 +66,15 @@ import {
     initHeroBiographyArchiveDescription,
     setBioBiographyArchiveDescription,
 } from './heroBiographyArchiveDescription.js';
+import {
+    closeHeroSignatureEditor,
+    openHeroSignatureEditor,
+} from './heroSignatureEditor.js?v=45';
+import {
+    renderHeroSignatureTitle,
+    renderPlainHeroTitle,
+} from './heroSignatureRender.js?v=41';
+import { getHeroSignature, loadHeroSignatures } from './heroSignatureStorage.js?v=10';
 
 /** @type {HTMLElement | null} */
 let activeWrap = null;
@@ -75,6 +84,12 @@ let headerEl = null;
 
 /** @type {HTMLElement | null} */
 let titleEl = null;
+
+/** @type {HTMLElement | null} */
+let titleRowEl = null;
+
+/** @type {HTMLButtonElement | null} */
+let signatureEditBtn = null;
 
 /** @type {HTMLElement | null} */
 let controlsRowEl = null;
@@ -258,8 +273,28 @@ export function initHeroBiographySelection(hostEl, mainEl) {
     headerEl = document.createElement('div');
     headerEl.className = 'gallery-mode__hero-header';
 
+    titleRowEl = document.createElement('div');
+    titleRowEl.className = 'gallery-mode__hero-title-row';
+
     titleEl = document.createElement('h1');
     titleEl.className = 'gallery-mode__hero-title';
+
+    signatureEditBtn = document.createElement('button');
+    signatureEditBtn.type = 'button';
+    signatureEditBtn.className = 'gallery-mode__signature-edit';
+    signatureEditBtn.textContent = 'Edit signature';
+    signatureEditBtn.hidden = true;
+    signatureEditBtn.addEventListener('click', () => {
+        if (currentCategory !== 'heroes' || !currentFilterKey || !titleEl) return;
+        void openHeroSignatureEditor({
+            heroKey: currentFilterKey,
+            displayName: titleEl.getAttribute('aria-label') || titleEl.textContent || currentFilterKey,
+            onSaved: () => {
+                void applyHeroSignatureTitle();
+            },
+        });
+    });
+    titleRowEl.append(titleEl, signatureEditBtn);
 
     controlsRowEl = document.createElement('div');
     controlsRowEl.className = 'gallery-mode__controls-row';
@@ -304,7 +339,8 @@ export function initHeroBiographySelection(hostEl, mainEl) {
     lookField.append(lookLabel, lookSelectEl);
     controlsRowEl.appendChild(lookField);
 
-    headerEl.append(titleEl, controlsRowEl);
+    headerEl.append(titleRowEl, controlsRowEl);
+    void loadHeroSignatures();
 
     if (isHeroBiographyLocalDev()) {
         rangesRowEl = document.createElement('div');
@@ -446,12 +482,28 @@ function setHeaderVisible(visible) {
 function setTitle(displayName) {
     if (!titleEl) return;
     if (!displayName) {
-        titleEl.textContent = '';
+        renderPlainHeroTitle(titleEl, '');
+        if (signatureEditBtn) signatureEditBtn.hidden = true;
         setHeaderVisible(false);
         return;
     }
-    titleEl.textContent = displayName;
+    renderPlainHeroTitle(titleEl, displayName);
     setHeaderVisible(true);
+    void applyHeroSignatureTitle();
+}
+
+async function applyHeroSignatureTitle() {
+    if (!titleEl) return;
+    const displayName = titleEl.getAttribute('aria-label') || titleEl.textContent || '';
+    const isHero = currentCategory === 'heroes' && Boolean(currentFilterKey) && Boolean(displayName);
+    if (signatureEditBtn) signatureEditBtn.hidden = !isHero;
+    if (!isHero) {
+        renderPlainHeroTitle(titleEl, displayName);
+        return;
+    }
+    const signature = await getHeroSignature(currentFilterKey);
+    if (currentCategory !== 'heroes' || !currentFilterKey) return;
+    renderHeroSignatureTitle(titleEl, displayName, signature);
 }
 
 /**
@@ -601,6 +653,7 @@ async function applyBioSelection(category, filterKey, displayName) {
         clearPortraitSurface();
     }
     syncPortraitControlsVisibility();
+    void applyHeroSignatureTitle();
 
     if (cat === 'heroes' || cat === 'factions') {
         /** @type {string[]} */
@@ -796,8 +849,11 @@ export function destroyHeroBiographySelection() {
     heroBiosLooksMap = null;
     factionBiosLooksMap = null;
     clearHeroBiographyPortraitScaleCache();
+    closeHeroSignatureEditor();
     headerEl = null;
     titleEl = null;
+    titleRowEl = null;
+    signatureEditBtn = null;
     controlsRowEl = null;
     rangesRowEl = null;
     lookSelectEl = null;

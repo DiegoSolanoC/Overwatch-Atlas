@@ -4,7 +4,7 @@
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { findCodexNodeIdForBioEntity } from '../../codex-edge-cords/topology/CodexBioEntityMatching.js';
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 import {
     buildStoryEventIndexByName,
     resolveEntryLifetimePageStatus,
@@ -12,7 +12,7 @@ import {
 import {
     getBioArchiveEntryLifetimeEntries,
     getCodexDockPageIndexSpan,
-} from './codexBioConnectionDockTimeline.js?v=cf4';
+} from './codexBioConnectionDockTimeline.js?v=cf5';
 
 /** @type {Map<string, 'before' | 'after'>} */
 let lastLifetimeNodeStatuses = new Map();

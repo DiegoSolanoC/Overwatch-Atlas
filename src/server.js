@@ -694,6 +694,86 @@ const server = http.createServer((req, res) => {
         return;
     }
 
+    if (decodedPath === '/api/hero-signatures') {
+        const signaturesPath = absFromPublic(FILES.gallery.heroSignatures);
+        if (req.method === 'GET') {
+            try {
+                const data = JSON.parse(fs.readFileSync(signaturesPath, 'utf8'));
+                sendJson(res, 200, data);
+            } catch (e) {
+                sendJson(res, 200, { heroes: {} });
+            }
+            return;
+        }
+        if (req.method === 'POST' || req.method === 'PUT') {
+            readJsonBody(req, res, (body) => {
+                const incoming = body?.heroes && typeof body.heroes === 'object' ? body.heroes : null;
+                if (!incoming) {
+                    sendJson(res, 400, { error: 'Expected { heroes }' });
+                    return;
+                }
+                const heroes = {};
+                for (const [key, value] of Object.entries(incoming)) {
+                    const id = String(key || '').trim();
+                    if (!id || id.length > 80 || !value || typeof value !== 'object') continue;
+                    heroes[id] = value;
+                }
+                try {
+                    writeJsonFileAtomic(signaturesPath, JSON.stringify({ heroes }, null, 2) + '\n');
+                    sendJson(res, 200, { ok: true });
+                } catch (err) {
+                    sendJson(res, 500, { error: err?.message || 'Failed to write hero signatures' });
+                }
+            });
+            return;
+        }
+        sendJson(res, 405, { error: 'Method not allowed' });
+        return;
+    }
+
+    if (decodedPath === '/api/hero-stamp-library') {
+        const libraryPath = absFromPublic(FILES.gallery.heroStampLibrary);
+        if (req.method === 'GET') {
+            try {
+                const data = JSON.parse(fs.readFileSync(libraryPath, 'utf8'));
+                sendJson(res, 200, data);
+            } catch (e) {
+                sendJson(res, 200, { stamps: [] });
+            }
+            return;
+        }
+        if (req.method === 'POST' || req.method === 'PUT') {
+            readJsonBody(req, res, (body) => {
+                const incoming = Array.isArray(body?.stamps) ? body.stamps : null;
+                if (!incoming) {
+                    sendJson(res, 400, { error: 'Expected { stamps }' });
+                    return;
+                }
+                const stamps = [];
+                for (const item of incoming) {
+                    if (!item || typeof item !== 'object') continue;
+                    const id = String(item.id || '').trim();
+                    const image = String(item.image || '').trim();
+                    if (!id || id.length > 80 || !/^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(image)) continue;
+                    stamps.push({
+                        id,
+                        name: String(item.name || 'Stamp').trim().slice(0, 80) || 'Stamp',
+                        image,
+                    });
+                }
+                try {
+                    writeJsonFileAtomic(libraryPath, JSON.stringify({ stamps }, null, 2) + '\n');
+                    sendJson(res, 200, { ok: true });
+                } catch (err) {
+                    sendJson(res, 500, { error: err?.message || 'Failed to write stamp library' });
+                }
+            });
+            return;
+        }
+        sendJson(res, 405, { error: 'Method not allowed' });
+        return;
+    }
+
     if (decodedPath === '/api/gallery-order') {
         const orderPath = absFromPublic(FILES.gallery.mediaOrder);
         if (req.method === 'GET') {
@@ -1183,6 +1263,8 @@ server.listen(PORT, () => {
     console.log(`  - http://localhost:${PORT}/api/events → GET/POST events.json`);
     console.log(`  - http://localhost:${PORT}/api/story-archive → POST story-archive-*.json (Heroes/Factions/NPCs/Locations)`);
     console.log(`  - http://localhost:${PORT}/api/gallery-order → GET/POST gallery media order`);
+    console.log(`  - http://localhost:${PORT}/api/hero-signatures → GET/POST hero Intel signatures`);
+    console.log(`  - http://localhost:${PORT}/api/hero-stamp-library → GET/POST hero signature stamp library`);
     console.log(`  - http://localhost:${PORT}/api/gallery-entity-kind → POST promote NPC↔Hero / demote`);
     console.log(`  - http://localhost:${PORT}/api/dialogue-theater → POST conversations.json`);
     console.log(`  - http://localhost:${PORT}/api/dialogue-theater/assets → GET theater asset catalog`);

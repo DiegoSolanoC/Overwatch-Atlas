@@ -8,13 +8,13 @@ import {
     buildCodexPruneAwareBranchGraphForSeedIds,
     buildCodexUndirectedAdjacency,
     shortestPathNodeIds,
-} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf4';
-import { buildAllowedBioNodeIdsBySeedIds } from '../../codex-controls-ui/stage/codexTargetedSelectionAllowlist.js?v=cf4';
+} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf5';
+import { buildAllowedBioNodeIdsBySeedIds } from '../../codex-controls-ui/stage/codexTargetedSelectionAllowlist.js?v=cf5';
 import {
     isCodexConnectionPairPruned,
     nodeToBioEntity,
-} from '../../codex-connections/CodexConnectionMeta.js?v=cf4';
-import { invalidateCodexHiddenConnectionPathCache } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf4';
+} from '../../codex-connections/CodexConnectionMeta.js?v=cf5';
+import { invalidateCodexHiddenConnectionPathCache } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf5';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 
 /**

@@ -3,7 +3,7 @@
  * and map-2d lite markers so filter lock state lines up with what the dock shows.
  */
 
-import { getDockTimelineEventsForPagination } from '../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { getDockTimelineEventsForPagination } from '../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 
 /**
  * @returns {{ events: object[], page: number, eventsPerPage: number, startIndex: number }}

@@ -38,9 +38,8 @@ export function wireVolumeSlider(ctrl) {
             }
             ctrl.muteBtn.classList.remove('active');
             ctrl.iconService.updateMuteIcon(false);
-            if (!ctrl.volumeService.isFading()) {
-                ctrl.backgroundMusic.volume = volume;
-            }
+            ctrl.volumeService.stopFade();
+            ctrl.backgroundMusic.volume = volume;
         }
     });
 }
@@ -57,9 +56,8 @@ export function wireMuteButton(ctrl) {
             ctrl.backgroundMusic.muted = false;
             ctrl.muteBtn.classList.remove('active');
             ctrl.iconService.updateMuteIcon(false);
-            if (!ctrl.volumeService.isFading()) {
-                ctrl.backgroundMusic.volume = audible;
-            }
+            ctrl.volumeService.stopFade();
+            ctrl.backgroundMusic.volume = audible;
         } else {
             const target = ctrl.volumeService.getTargetVolume();
             if (target > 0) {

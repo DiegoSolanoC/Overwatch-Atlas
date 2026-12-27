@@ -47,12 +47,14 @@ export class MusicVolumeService {
     }
 
     /**
-     * Set volume immediately (no fade)
+     * Set volume immediately (no fade). Slider moves cancel any in-flight fade
+     * so the live element always matches the user level.
      */
     setVolume(volume) {
         if (!this.backgroundMusic) return;
         this.setTargetVolume(volume);
-        if (!this.backgroundMusic.muted && !this.fadeInInterval && !this.fadeOutInterval) {
+        this.stopFade();
+        if (!this.backgroundMusic.muted) {
             this.backgroundMusic.volume = this.currentTargetVolume;
         }
     }
@@ -62,36 +64,31 @@ export class MusicVolumeService {
      */
     fadeIn(isSeeking = false, isDragging = false) {
         if (!this.backgroundMusic) return;
-        
-        // Clear any existing fade intervals
-        if (this.fadeInInterval) clearInterval(this.fadeInInterval);
-        if (this.fadeOutInterval) clearInterval(this.fadeOutInterval);
-        
+
+        this.stopFade();
+
         this.backgroundMusic.volume = 0;
         let currentStep = 0;
         const targetVolume = this.backgroundMusic.muted ? 0 : this.currentTargetVolume;
-        
+
         this.fadeInInterval = setInterval(() => {
             if (this.backgroundMusic.muted) {
-                clearInterval(this.fadeInInterval);
-                this.fadeInInterval = null;
+                this.stopFade();
                 return;
             }
-            
+
             // Don't fade if user is seeking
             if (isSeeking || isDragging) {
-                clearInterval(this.fadeInInterval);
-                this.fadeInInterval = null;
+                this.stopFade();
                 return;
             }
-            
+
             currentStep++;
             const progress = currentStep / this.fadeSteps;
             this.backgroundMusic.volume = targetVolume * progress;
-            
+
             if (currentStep >= this.fadeSteps) {
-                clearInterval(this.fadeInInterval);
-                this.fadeInInterval = null;
+                this.stopFade();
                 this.backgroundMusic.volume = targetVolume;
             }
         }, this.fadeStepTime);
@@ -106,33 +103,31 @@ export class MusicVolumeService {
     fadeOut(isSeeking = false, isDragging = false, onComplete = null) {
         if (!this.backgroundMusic) return;
         if (this.fadeOutInterval) return;
-        if (this.fadeInInterval) clearInterval(this.fadeInInterval);
-        
+        this.stopFade();
+
         // Don't fade out if user is seeking
         if (isSeeking || isDragging) return;
-        
+
         const startVolume = this.backgroundMusic.volume;
         let currentStep = 0;
-        
+
         this.fadeOutInterval = setInterval(() => {
             // Check again during fade - user might start seeking
             if (isSeeking || isDragging) {
-                clearInterval(this.fadeOutInterval);
-                this.fadeOutInterval = null;
+                this.stopFade();
                 // Restore volume if fade was interrupted
                 this.backgroundMusic.volume = startVolume;
                 return;
             }
-            
+
             currentStep++;
             const progress = currentStep / this.fadeSteps;
             this.backgroundMusic.volume = startVolume * (1 - progress);
-            
+
             if (currentStep >= this.fadeSteps) {
-                clearInterval(this.fadeOutInterval);
-                this.fadeOutInterval = null;
+                this.stopFade();
                 this.backgroundMusic.volume = 0;
-                
+
                 // Call completion callback if provided
                 if (onComplete) {
                     onComplete();
@@ -162,4 +157,3 @@ export class MusicVolumeService {
         return this.fadeInInterval !== null || this.fadeOutInterval !== null;
     }
 }
-

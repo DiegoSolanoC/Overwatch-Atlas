@@ -17,7 +17,7 @@ import {
     setCodexViewEdgeBatchPolysCache,
     setCodexViewEdgeHoverOverlayFromBatchCache,
     setCodexViewEdgeHoverOverlayFromChain,
-} from './CodexViewEdgeBatches.js?v=cf4';
+} from './CodexViewEdgeBatches.js?v=cf5';
 import { hasCodexConnectionBetween as topologyHasUndirectedLink } from '../topology/CodexGraphTopology.js';
 import { playSoundEffect } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import {
@@ -25,12 +25,12 @@ import {
     appendCodexJunctionElbowParallelogramsChunked as appendCodexJunctionElbowParallelogramsChunkedCore,
 } from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js';
 import { deleteCodexCordPacketStateForKey } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
 import {
     buildCodexUndirectedAdjacency,
     buildCodexNodeKindMapFromSession,
     shortestPathNodeIdsForTargetedRoutePreview
-} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf4';
+} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf5';
 import { appendCodexEdgeNodeMask as appendCodexEdgeNodeMaskCore } from '../../codex-node-drawing/svg/CodexNodeFrameSvg.js';
 import { codexNodeCenterFromLayoutRecord } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
@@ -38,15 +38,15 @@ import {
     isCodexEdgeTimelineActiveForDockPage,
     isCodexEdgeTimelineRangeInactive,
     isDirectedCodexEdgeOnActiveBioConnectionPath,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
 import {
     codexEdgeMatchesActiveFilters,
     codexFiltersActive,
     getCodexFilterDerivedState,
     resolveCodexNodeIdsForActiveFilters,
-} from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf4';
+} from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
 import { isCodexLinkFiltersEnabled } from '../../codex-controls-ui/stage/CodexDockToggles.js';
-import { codexEdgeIsHiddenOnBoard } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf4';
+import { codexEdgeIsHiddenOnBoard } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf5';
 
 
 function findEdge(fromId, toId) {

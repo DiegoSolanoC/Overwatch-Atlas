@@ -2,12 +2,12 @@ import { triggerHomeExit } from '../../universal-features/atlas-header/triggerHo
 import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
-} from './heroBiographyDockTimeline.js?v=dt6';
+} from './heroBiographyDockTimeline.js?v=dt7';
 import {
     mountGalleryBiographyStage,
     unmountGalleryBiographyStage,
-} from './HeroBiographyHeroFilterBar.js';
-import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js';
+} from './HeroBiographyHeroFilterBar.js?v=46';
+import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=46';
 import { initIntelEntitySwapPerfProbe } from './intelEntitySwapPerfProbe.js';
 import {
     isIntelHeroesSelectVisible,
@@ -15,11 +15,15 @@ import {
     showIntelEntityView,
     showIntelHeroesSelect,
     unmountIntelHeroesSelect,
-} from './intelHeroesSelect.js';
+} from './intelHeroesSelect.js?v=46';
 import {
     mountIntelDockFlankControls,
     unmountIntelDockFlankControls,
 } from './intelDockFlankControls.js';
+import {
+    closeHeroSignatureEditor,
+    isHeroSignatureEditorOpen,
+} from './heroSignatureEditor.js?v=45';
 
 const HOST_ID = 'atlasGalleryHost';
 
@@ -117,6 +121,10 @@ export async function mountGalleryMode(_options = {}) {
     const onEscape = (e) => {
         if (e.key !== 'Escape') return;
         e.preventDefault();
+        if (isHeroSignatureEditorOpen()) {
+            closeHeroSignatureEditor();
+            return;
+        }
         if (!isIntelHeroesSelectVisible()) {
             showIntelHeroesSelect();
             return;
@@ -133,6 +141,7 @@ export async function unmountGalleryMode() {
         document.removeEventListener('keydown', host._heroBiographyEscape);
     }
     closeFiltersPanelForGalleryExit();
+    closeHeroSignatureEditor();
     unmountIntelDockFlankControls();
     unmountIntelHeroesSelect();
     unmountGalleryBiographyStage();

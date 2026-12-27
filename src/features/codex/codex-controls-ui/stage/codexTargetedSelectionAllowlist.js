@@ -3,8 +3,8 @@
  */
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { collectJunctionBridgedBioNodeIdsForSeed } from '../../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf4';
-import { isCodexConnectionPairPruned, isCodexConnectionPairHiddenInCodex } from '../../codex-connections/CodexConnectionMeta.js?v=cf4';
+import { collectJunctionBridgedBioNodeIdsForSeed } from '../../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf5';
+import { isCodexConnectionPairPruned, isCodexConnectionPairHiddenInCodex } from '../../codex-connections/CodexConnectionMeta.js?v=cf5';
 
 /** Clears cached archive rows (legacy hook — codex meta is session-local now). */
 export function invalidateCodexTargetedArchiveCache() {

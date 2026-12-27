@@ -21,7 +21,7 @@ import { runDeleteEventAtIndex, runDeleteEventWithConfirm } from './runDeleteEve
 import { syncArchiveManagePanelActionVisibility } from '../event-system/listeners/wireManagePanelButtons.js';
 import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js';
 import { refreshStoryArchiveEraTintIfActive } from '../../../story/story-mode/StoryArchiveEraTint.js';
-import { updateStandalonePaginationForFilters } from '../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
+import { updateStandalonePaginationForFilters } from '../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
 import { refreshOpenEventSlideDescriptionSearchHighlight } from './search/storyDescriptionSearchHighlight.js';
 
 class EventManager {

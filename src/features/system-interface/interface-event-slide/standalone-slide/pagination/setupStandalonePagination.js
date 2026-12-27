@@ -9,15 +9,15 @@
 
 import {
     getDockTimelineEventsForPagination,
-} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
-import { isDialogueTheaterDockActive } from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
-import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
+} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+import { isDialogueTheaterDockActive } from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
 import { shouldDockEventBeLocked } from '../../../interface-globe-markers/filtering/shouldDockEventBeLocked.js';
 import { isEventManagerAxisSearchActive } from '../../../interface-left-panel/coordinator/search/filterEvents.js';
 import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
 import { storyEventHasWrongCategoryRelevancy } from '../../../interface-shared/storyEventWrongCategoryRelevancy.js';
 import { wireStandaloneEventNavButtons } from './standalonePaginationEventNav.js';
 import {

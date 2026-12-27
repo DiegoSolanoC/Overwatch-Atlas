@@ -21,11 +21,11 @@ import {
     normalizeCodexConnectionMetaList,
     resolveCodexConnectionsForSubject,
     invalidateCodexConnectionPairFlagCache,
-} from './CodexConnectionMeta.js?v=cf4';
+} from './CodexConnectionMeta.js?v=cf5';
 import { migrateNumbaniCountryNodesToFaction } from '../codex-data/migration/CodexPayloadMigration.js';
-import { invalidateCodexFilterDerivedCache } from '../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf4';
-import { redrawCodexEdges } from '../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
-import { invalidateCodexTimelineGateStructureCache } from '../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
+import { invalidateCodexFilterDerivedCache } from '../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
+import { redrawCodexEdges } from '../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
+import { invalidateCodexTimelineGateStructureCache } from '../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
 
 /** @type {{ v: number, nodes: object[], edges: object[], connections: object[] } | null} */
 let cachedPayload = null;

@@ -16,14 +16,14 @@ import {
     getCodexDockPageIndexSpan,
     getCodexTimelineRangedPathEdgeKeys,
     refreshCodexTimelineGatePageActive,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import {
     getCodexViewEdgeBatchPolysCache,
     isCodexViewEdgeBatchesActive,
     rebuildCodexViewEdgeBatchesFromCache,
-} from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf4';
-import { codexFiltersActive } from './CodexNodeFilterMatch.js?v=cf4';
+} from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf5';
+import { codexFiltersActive } from './CodexNodeFilterMatch.js?v=cf5';
 
 /** @type {number} */
 let filterCordSecondarySyncRaf = 0;

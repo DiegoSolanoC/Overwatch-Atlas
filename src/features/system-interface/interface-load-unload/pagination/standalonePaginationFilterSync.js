@@ -19,7 +19,7 @@ import { isEventManagerAxisSearchActive } from '../../interface-left-panel/coord
 import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js';
 import {
     getDockTimelineEventsForPagination,
-} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
 
 /**
  * Same rule as dock thumbs / event list: first variant (or root) must have a

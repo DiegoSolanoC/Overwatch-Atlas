@@ -17,7 +17,7 @@ import {
     isDialogueTheaterDockActive,
     setDialogueTheaterDockStatusFromOptionId,
     refreshDialogueTheaterDockPagination,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
 import { closePaletteMenu } from '../../universal-features/atlas-palette/PaletteMenuPositioning.js';
 import { playColorChangeSound } from '../../universal-features/atlas-palette/PaletteSwitching.js';
 import { getEraDockLabelColorHex } from '../interface-shared/hover-badge/eraHoverPreviewTheme.js';

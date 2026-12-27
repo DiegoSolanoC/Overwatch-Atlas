@@ -71,7 +71,7 @@ import {
     refreshDialogueTheaterDockPagination,
     setDialogueTheaterDockStatusFromOptionId,
     syncDialogueTheaterDockFilterForView,
-} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=7';
+} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
 import { waitForLoadingOverlayInactive } from '../../universal-features/atlas-mode-runtime/loadingOverlayState.js';
 import {
     buildChattersHeroSelectGrid,
