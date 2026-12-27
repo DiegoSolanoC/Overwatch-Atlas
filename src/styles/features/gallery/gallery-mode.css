@@ -371,12 +371,20 @@ body:has(#atlasGalleryHost) .gallery-mode__archive-connections-body .event-slide
 }
 
 .gallery-mode__archive-category-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
     margin: 0;
     font-family: var(--font-default, 'Config', sans-serif);
     font-size: 0.95rem;
     font-weight: 600;
     letter-spacing: 0.02em;
     color: rgba(255, 255, 255, 0.78);
+}
+
+.gallery-mode__archive-role-icon {
+    width: 1.68em;
+    height: 1.68em;
 }
 
 .gallery-mode__archive-category-fields {
@@ -2218,6 +2226,11 @@ body:has(#paginationDock):has(#atlasGalleryHost) .gallery-hero-filters:not(.gall
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     box-sizing: border-box;
     flex: 0 0 auto;
+}
+
+.gallery-hero-filters__role-heading.hero-role-heading {
+    display: flex;
+    width: 100%;
 }
 
 /* Flat boards (Factions / NPCs / Locations) reserve the same heading band as column layouts */

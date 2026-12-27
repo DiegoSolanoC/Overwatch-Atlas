@@ -869,6 +869,11 @@ class DialogueTheaterDataService {
         );
     }
 
+    /** @returns {DialogueConversation[]} */
+    getAllConversations() {
+        return this.conversations.slice();
+    }
+
     /**
      * @param {string} id
      * @param {Partial<DialogueConversation>} patch

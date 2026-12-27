@@ -868,6 +868,25 @@ body.pagination-dock-collapsed:has(#paginationDock) .codex-visual-panel {
         filter 0.14s ease;
 }
 
+/* View-mode filter / dock-page state should snap across the full board. */
+.codex--view-mode .codex-node .codex-node__bg,
+.codex--view-mode .codex-node .codex-node__img,
+.codex--view-mode .codex-node .codex-node__frame,
+.codex--view-mode .codex-node .codex-node__junction {
+    transition: none;
+}
+
+/* Bulk filter / dock-page updates should snap, not animate every portrait. */
+.codex--bulk-state .codex-node,
+.codex--bulk-state .codex-node .codex-node__bg,
+.codex--bulk-state .codex-node .codex-node__img,
+.codex--bulk-state .codex-node .codex-node__frame,
+.codex--bulk-state .codex-node .codex-node__junction,
+.codex--bulk-state .codex-edge-segment-group .codex-edge-segment,
+.codex--bulk-state .codex-edge-elbow-parallelogram {
+    transition: none !important;
+}
+
 .codex-node--filtered-out {
     opacity: 1;
     pointer-events: none;

@@ -27,6 +27,8 @@ let batchPaths = new Map();
 let hoverOverlay = null;
 /** @type {{ edge: { fromId: string, toId: string }, pts: { x: number, y: number }[] }[]} */
 let lastBatchEdgePolys = [];
+/** @type {string[]} */
+let lastBatchPathD = [];
 /** @type {string} */
 let lastCordColor = '';
 /** @type {number} */
@@ -114,14 +116,19 @@ export function paintCodexViewEdgeBatches(
     };
 
     lastBatchEdgePolys = Array.isArray(edgePolys) ? edgePolys : [];
+    lastBatchPathD = new Array(lastBatchEdgePolys.length);
     lastCordColor = visualPrefs.cordColor || '#c084fc';
     lastCordThickness = Number(visualPrefs.cordThickness) || 3;
 
     for (let i = 0; i < lastBatchEdgePolys.length; i += 1) {
         const { edge, pts } = lastBatchEdgePolys[i];
-        if (!edge || !pts || pts.length < 2) continue;
+        if (!edge || !pts || pts.length < 2) {
+            lastBatchPathD[i] = '';
+            continue;
+        }
         const key = normalizeBatchKey(edgeCordAppearance(edge));
         const d = codexPolylineToBatchPathD(pts);
+        lastBatchPathD[i] = d;
         if (d) parts[key].push(d);
     }
 
@@ -204,7 +211,7 @@ export function rebuildCodexViewEdgeBatchesFromCache(edgeCordAppearance, visualP
         const { edge, pts } = lastBatchEdgePolys[i];
         if (!edge || !pts || pts.length < 2) continue;
         const key = normalizeBatchKey(edgeCordAppearance(edge));
-        const d = codexPolylineToBatchPathD(pts);
+        const d = lastBatchPathD[i] || codexPolylineToBatchPathD(pts);
         if (d) parts[key].push(d);
     }
     for (let i = 0; i < BATCH_KEYS.length; i += 1) {
@@ -219,7 +226,9 @@ export function rebuildCodexViewEdgeBatchesFromCache(edgeCordAppearance, visualP
         const filt = filterForBatchKey(key);
         if (filt === 'none') path.removeAttribute('filter');
         else path.setAttribute('filter', filt);
-        path.setAttribute('d', d || '');
+        if (path.getAttribute('d') !== (d || '')) {
+            path.setAttribute('d', d || '');
+        }
         path.style.display = d ? '' : 'none';
         batchPaths.set(key, path);
     }
@@ -232,6 +241,13 @@ export function rebuildCodexViewEdgeBatchesFromCache(edgeCordAppearance, visualP
  */
 export function setCodexViewEdgeBatchPolysCache(edgePolys) {
     lastBatchEdgePolys = Array.isArray(edgePolys) ? edgePolys : [];
+    lastBatchPathD = lastBatchEdgePolys.map(({ pts }) => (
+        pts && pts.length >= 2 ? codexPolylineToBatchPathD(pts) : ''
+    ));
+}
+
+export function getCodexViewEdgeBatchPolysCache() {
+    return lastBatchEdgePolys;
 }
 
 export function clearCodexViewEdgeBatches() {
@@ -239,6 +255,7 @@ export function clearCodexViewEdgeBatches() {
     batchPaths = new Map();
     hoverOverlay = null;
     lastBatchEdgePolys = [];
+    lastBatchPathD = [];
 }
 
 export function clearCodexViewEdgeHoverOverlay() {

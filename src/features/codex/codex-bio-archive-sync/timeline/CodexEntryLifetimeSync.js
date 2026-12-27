@@ -4,7 +4,7 @@
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { findCodexNodeIdForBioEntity } from '../../codex-edge-cords/topology/CodexBioEntityMatching.js';
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 import {
     buildStoryEventIndexByName,
     resolveEntryLifetimePageStatus,
@@ -12,10 +12,34 @@ import {
 import {
     getBioArchiveEntryLifetimeEntries,
     getCodexDockPageIndexSpan,
-} from './codexBioConnectionDockTimeline.js';
+} from './codexBioConnectionDockTimeline.js?v=cf4';
 
 /** @type {Map<string, 'before' | 'after'>} */
 let lastLifetimeNodeStatuses = new Map();
+
+/** @type {object[]|null} */
+let lifetimeNodeLookupNodes = null;
+/** @type {Map<string, string>} */
+let lifetimeNodeIdByEntity = new Map();
+
+/**
+ * @param {'hero'|'faction'|'npc'} kind
+ * @param {string} name
+ * @param {object[]} allNodes
+ */
+function resolveLifetimeNodeId(kind, name, allNodes) {
+    if (lifetimeNodeLookupNodes !== allNodes) {
+        lifetimeNodeLookupNodes = allNodes;
+        lifetimeNodeIdByEntity = new Map();
+    }
+    const cacheKey = `${kind}\0${name}`;
+    if (lifetimeNodeIdByEntity.has(cacheKey)) {
+        return lifetimeNodeIdByEntity.get(cacheKey) || '';
+    }
+    const nodeId = findCodexNodeIdForBioEntity(kind, name, allNodes) || '';
+    lifetimeNodeIdByEntity.set(cacheKey, nodeId);
+    return nodeId;
+}
 
 /**
  * @returns {Map<string, 'before' | 'after'>}
@@ -31,7 +55,7 @@ function buildNodeLifetimeStatuses(allNodes) {
     const entries = getBioArchiveEntryLifetimeEntries();
 
     for (const { kind, name, lifetime } of entries) {
-        const nodeId = findCodexNodeIdForBioEntity(kind, name, allNodes);
+        const nodeId = resolveLifetimeNodeId(kind, name, allNodes);
         if (!nodeId) continue;
         const status = resolveEntryLifetimePageStatus(
             lifetime,
@@ -74,6 +98,8 @@ export function applyCodexEntryLifetimeNodeClassesNow() {
 
 export function resetCodexEntryLifetimeVisualState() {
     lastLifetimeNodeStatuses = new Map();
+    lifetimeNodeLookupNodes = null;
+    lifetimeNodeIdByEntity = new Map();
     if (!s.root) return;
     for (const nodeEl of s.codexNodeElements.values()) {
         nodeEl.classList.remove('codex-node--lifetime-before', 'codex-node--lifetime-after');

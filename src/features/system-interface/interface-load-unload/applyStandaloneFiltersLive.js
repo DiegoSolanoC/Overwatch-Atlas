@@ -4,9 +4,10 @@
  * Confirm is retired; Clear and chip toggles both go through here.
  */
 
-import { updateStandalonePaginationForFilters } from './pagination/standalonePaginationFilterSync.js';
+import { updateStandalonePaginationForFilters } from './pagination/standalonePaginationFilterSync.js?v=4';
+
 import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js';
-import { syncDialogueTheaterListIfActive } from '../../dialogue-theater/dialogue-theater-list/DialogueTheaterListView.js';
+import { syncDialogueTheaterListIfActive } from '../../dialogue-theater/dialogue-theater-list/DialogueTheaterListView.js?v=12';
 
 /** @type {number | null} */
 let applyTimer = null;
@@ -128,5 +129,5 @@ export function applyStandaloneFiltersLive(opts = {}) {
     const codexOpen =
         !!document.body?.classList.contains('codex-mode-active')
         || !!document.getElementById('codex-view-root');
-    applyTimer = window.setTimeout(run, codexOpen ? 32 : 0);
+    applyTimer = window.setTimeout(run, 0);
 }

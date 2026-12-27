@@ -6,7 +6,7 @@
  *      In Codex, AND also enables Linking (shortest paths between chips).
  */
 
-import { applyStandaloneFiltersLive } from '../../interface-load-unload/applyStandaloneFiltersLive.js';
+import { applyStandaloneFiltersLive } from '../../interface-load-unload/applyStandaloneFiltersLive.js?v=11';
 
 export const FILTERS_MATCH_MODE_OR = 'or';
 export const FILTERS_MATCH_MODE_AND = 'and';

@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "categories": [
     {
       "id": "mc_seed_collabs",
@@ -113,25 +113,25 @@
     "Hacked.mp3": [
       "mc_seed_overwatch"
     ],
-    "Tachy (Stellar Blade).mp3": [
+    "Tachy.mp3": [
       "mc_seed_collabs"
     ],
-    "Song of the Sirens (Stellar Blade).mp3": [
+    "Song of the Sirens.mp3": [
       "mc_seed_collabs"
     ],
-    "ReawakeR (Solo Leveling).mp3": [
+    "ReawakeR.mp3": [
       "mc_seed_collabs"
     ],
-    "Make My Night (Le Sserafim).mp3": [
+    "Make My Night.mp3": [
       "mc_seed_collabs"
     ],
-    "Orion (Yoasobi).mp3": [
+    "Orion.mp3": [
       "mc_seed_collabs"
     ],
-    "Hatred's Reckoning (Diablo).mp3": [
+    "Hatred's Reckoning.mp3": [
       "mc_seed_collabs"
     ],
-    "City Ruins - Rays of Light (Nier Automata).mp3": [
+    "City Ruins- Rays of light.mp3": [
       "mc_seed_collabs"
     ],
     "World of Warcraft.mp3": [
@@ -143,7 +143,7 @@
     "Hello Kitty and Friends.mp3": [
       "mc_seed_collabs"
     ],
-    "World Tour (Street Fighter).mp3": [
+    "World Tour.mp3": [
       "mc_seed_collabs"
     ],
     "Street Fighter Menu.mp3": [
@@ -155,7 +155,7 @@
     "Gundam Wing.mp3": [
       "mc_seed_collabs"
     ],
-    "So Cynical (Le Sserafim).mp3": [
+    "So Cynical.mp3": [
       "mc_seed_collabs"
     ],
     "Cowboy Bebop.mp3": [
@@ -237,7 +237,16 @@
   "migrations": {
     "renameFilenames": {
       "Dokiwatch.mp3": "Hearts of Hope.mp3",
-      "Voltjet Overdrive.mp3": "Voltet Overdrive.mp3"
+      "Voltjet Overdrive.mp3": "Voltet Overdrive.mp3",
+      "City Ruins - Rays of Light (Nier Automata).mp3": "City Ruins- Rays of light.mp3",
+      "Hatred's Reckoning (Diablo).mp3": "Hatred's Reckoning.mp3",
+      "Make My Night (Le Sserafim).mp3": "Make My Night.mp3",
+      "Orion (Yoasobi).mp3": "Orion.mp3",
+      "ReawakeR (Solo Leveling).mp3": "ReawakeR.mp3",
+      "So Cynical (Le Sserafim).mp3": "So Cynical.mp3",
+      "Song of the Sirens (Stellar Blade).mp3": "Song of the Sirens.mp3",
+      "Tachy (Stellar Blade).mp3": "Tachy.mp3",
+      "World Tour (Street Fighter).mp3": "World Tour.mp3"
     }
   }
 }

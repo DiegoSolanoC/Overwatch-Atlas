@@ -6,16 +6,25 @@
 import { s } from '../codex-canvas/core/canvasSession.js';
 import { codexUnorderedPairKey } from '../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { findCodexNodeIdForBioEntity } from '../codex-edge-cords/topology/CodexBioEntityMatching.js';
-import { codexConnectionSubjectLinkedKey } from './CodexConnectionMeta.js';
+import { codexConnectionSubjectLinkedKey } from './CodexConnectionMeta.js?v=cf4';
 
 /** @type {Set<string>} */
 let hiddenPathEdgeKeys = new Set();
 
-/** @type {string} */
-let lastStructureSignature = '';
+/** @type {object[]|null} */
+let hiddenCacheNodes = null;
+/** @type {{ fromId: string, toId: string }[]|null} */
+let hiddenCacheEdges = null;
+/** @type {object[]|null} */
+let hiddenCacheMeta = null;
+/** @type {boolean} */
+let hiddenCacheReady = false;
 
 export function invalidateCodexHiddenConnectionPathCache() {
-    lastStructureSignature = '';
+    hiddenCacheReady = false;
+    hiddenCacheNodes = null;
+    hiddenCacheEdges = null;
+    hiddenCacheMeta = null;
     hiddenPathEdgeKeys = new Set();
 }
 
@@ -133,24 +142,20 @@ function collectHiddenBioPairs(metaRows) {
  * @param {{ fromId: string, toId: string }[]} edges
  * @param {object[]} metaRows
  */
-function buildStructureSignature(allNodes, edges, metaRows) {
-    const hiddenParts = collectHiddenBioPairs(metaRows).map(
-        (p) => codexConnectionSubjectLinkedKey(p.sk, p.sn, p.lk, p.ln),
-    );
-    hiddenParts.sort();
-    return `${allNodes.length}:${edges.length}:${metaRows?.length ?? 0}:${hiddenParts.join('|')}`;
-}
-
-/**
- * @param {object[]} allNodes
- * @param {{ fromId: string, toId: string }[]} edges
- * @param {object[]} metaRows
- */
 function ensureHiddenPathEdgeKeys(allNodes, edges, metaRows) {
-    const sig = buildStructureSignature(allNodes, edges, metaRows);
-    if (sig === lastStructureSignature) return;
+    if (
+        hiddenCacheReady
+        && hiddenCacheNodes === allNodes
+        && hiddenCacheEdges === edges
+        && hiddenCacheMeta === metaRows
+    ) {
+        return;
+    }
 
-    lastStructureSignature = sig;
+    hiddenCacheNodes = allNodes;
+    hiddenCacheEdges = edges;
+    hiddenCacheMeta = metaRows;
+    hiddenCacheReady = true;
     hiddenPathEdgeKeys = new Set();
 
     const pairs = collectHiddenBioPairs(metaRows);

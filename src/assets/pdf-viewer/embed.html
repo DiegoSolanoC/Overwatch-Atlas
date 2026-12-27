@@ -25,6 +25,97 @@
             position: absolute;
             inset: 0;
             overflow: auto;
+            scrollbar-width: none;
+        }
+
+        #viewerContainer::-webkit-scrollbar {
+            display: none;
+        }
+
+        #pdfScrollSlider {
+            --zoom-slider-track-h: 32px;
+            --zoom-slider-thumb: 56px;
+            --dock-trap-btn-skew: 22deg;
+            --dock-slider-stroke: 5px;
+            --dock-slider-radius: 12px;
+            --pdf-scroll-pct: 0;
+            display: none;
+            position: absolute;
+            top: 112px;
+            left: 0;
+            right: auto;
+            bottom: var(--pdf-slider-bottom, 112px);
+            z-index: 6;
+            width: var(--zoom-slider-thumb);
+            pointer-events: auto;
+            cursor: pointer;
+            touch-action: none;
+        }
+
+        #pdfScrollSlider.is-visible {
+            display: block;
+        }
+
+        #pdfScrollSlider::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: var(--zoom-slider-track-h);
+            transform: translateX(-50%) skewY(calc(-1 * var(--dock-trap-btn-skew)));
+            pointer-events: none;
+            border-radius: var(--dock-slider-radius);
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+        }
+
+        #pdfScrollSlider::after {
+            content: '';
+            position: absolute;
+            top: var(--dock-slider-stroke);
+            bottom: var(--dock-slider-stroke);
+            left: 50%;
+            width: calc(var(--zoom-slider-track-h) - (2 * var(--dock-slider-stroke)));
+            transform: translateX(-50%) skewY(calc(-1 * var(--dock-trap-btn-skew)));
+            pointer-events: none;
+            border-radius: calc(var(--dock-slider-radius) - var(--dock-slider-stroke));
+            background: color-mix(
+                in srgb,
+                #2196f3 72%,
+                #0a1524 28%
+            );
+        }
+
+        #pdfScrollSliderNub {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: var(--zoom-slider-thumb);
+            height: var(--zoom-slider-thumb);
+            border-radius: 50%;
+            background: #ffffff;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+            z-index: 3;
+            transform: translate(-50%, 0);
+        }
+
+        #pdfScrollSliderNub img {
+            width: 58%;
+            height: 58%;
+            object-fit: contain;
+            filter: brightness(0);
+            pointer-events: none;
+            user-select: none;
+            transform: rotate(-90deg);
+        }
+
+        #pdfScrollSliderNub.is-scroll-up img {
+            transform: rotate(90deg);
         }
 
         .pdfViewer .page {
@@ -120,6 +211,15 @@
         }
 
         @media (max-width: 768px) {
+            #pdfScrollSlider {
+                top: 88px;
+                right: auto;
+                bottom: var(--pdf-slider-bottom, 96px);
+                --zoom-slider-thumb: 44px;
+                --zoom-slider-track-h: 26px;
+                --dock-trap-btn-skew: 11deg;
+            }
+
             #undividedViewToggle {
                 --dock-trap-btn-skew: 11deg;
                 top: 10px;
@@ -153,6 +253,11 @@
     <div id="viewerContainer" tabindex="0">
         <div id="viewer" class="pdfViewer"></div>
     </div>
+    <div id="pdfScrollSlider" role="slider" tabindex="0" aria-label="PDF page scroll" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-hidden="true">
+        <div id="pdfScrollSliderNub">
+            <img src="../images/Icons/Utility%20Icons/Drag%20Arrow.png" alt="" draggable="false" />
+        </div>
+    </div>
     <p id="errorMessage"></p>
     <script type="module">
         import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.4.168/build/pdf.mjs';
@@ -178,6 +283,160 @@
         const toggleBtn = document.getElementById('undividedViewToggle');
         const toggleIcon = document.querySelector('#undividedViewToggleIcon img');
         const toggleLabel = document.getElementById('undividedViewToggleLabel');
+        const slider = document.getElementById('pdfScrollSlider');
+        const sliderNub = document.getElementById('pdfScrollSliderNub');
+        let sliderDragging = false;
+        let lastScrollTop = 0;
+        let lastScrollDir = 'down';
+
+        function syncSliderArrowDir() {
+            const top = container.scrollTop;
+            const delta = top - lastScrollTop;
+            if (delta > 0.5) lastScrollDir = 'down';
+            else if (delta < -0.5) lastScrollDir = 'up';
+            lastScrollTop = top;
+            sliderNub?.classList.toggle('is-scroll-up', lastScrollDir === 'up');
+        }
+
+        function sliderTravel() {
+            const thumb = sliderNub?.offsetHeight || 56;
+            return Math.max(0, (slider?.clientHeight || 0) - thumb);
+        }
+
+        function syncSliderNub(pct) {
+            if (!sliderNub) return;
+            const clamped = Math.min(1, Math.max(0, pct));
+            sliderNub.style.transform = `translate(-50%, ${clamped * sliderTravel()}px)`;
+            slider?.style.setProperty('--pdf-scroll-pct', String(clamped));
+            slider?.setAttribute('aria-valuenow', String(Math.round(clamped * 100)));
+        }
+
+        function scrollPctFromPointer(clientY) {
+            if (!slider) return 0;
+            const rect = slider.getBoundingClientRect();
+            const thumb = sliderNub?.offsetHeight || 56;
+            const travel = Math.max(1, rect.height - thumb);
+            return Math.min(1, Math.max(0, (clientY - rect.top - thumb / 2) / travel));
+        }
+
+        function applySliderPct(pct) {
+            const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
+            container.scrollTop = pct * maxScroll;
+            syncSliderArrowDir();
+            syncSliderNub(pct);
+        }
+
+        function isElement(node) {
+            return !!node && node.nodeType === 1;
+        }
+
+        function iframeScale() {
+            const frame = window.frameElement;
+            if (!isElement(frame) || !(frame.clientHeight > 0)) return 1;
+            const rect = frame.getBoundingClientRect();
+            return rect.height > 0 ? rect.height / frame.clientHeight : 1;
+        }
+
+        function sliderBottomInset() {
+            const fallback = 112;
+            try {
+                const parentDoc = window.parent?.document;
+                const frame = window.frameElement;
+                if (!parentDoc || !isElement(frame)) return fallback;
+                if (parentDoc.body?.classList.contains('gallery-media-fullscreen')) return 28;
+                const frameRect = frame.getBoundingClientRect();
+                const scale = iframeScale() || 1;
+                let overlap = 0;
+                parentDoc.querySelectorAll(
+                    '.gallery-media-hub-flank, .dock-trap-flank, .pagination-dock-top-trapezoid, .pagination-dock-top-cap-row',
+                ).forEach((el) => {
+                    if (!isElement(el)) return;
+                    const style = window.parent.getComputedStyle(el);
+                    if (style.display === 'none' || style.visibility === 'hidden') return;
+                    const rect = el.getBoundingClientRect();
+                    if (!(rect.height > 0) || rect.top >= frameRect.bottom) return;
+                    overlap = Math.max(overlap, (frameRect.bottom - rect.top) / scale);
+                });
+                return Math.max(28, Math.ceil(overlap + 12));
+            } catch {
+                return fallback;
+            }
+        }
+
+        function placePdfScrollSlider() {
+            if (!slider) return;
+            slider.style.setProperty('--pdf-slider-bottom', `${sliderBottomInset()}px`);
+            const pages = container.querySelectorAll('.pdfViewer .page');
+            let pageRight = 0;
+            pages.forEach((page) => {
+                const rect = page.getBoundingClientRect();
+                if (rect.width > 0) pageRight = Math.max(pageRight, rect.right);
+            });
+            const sliderW = slider.offsetWidth || 52;
+            const gap = 10;
+            const maxLeft = Math.max(8, window.innerWidth - sliderW - 8);
+            const left = pageRight > 0
+                ? Math.min(maxLeft, Math.max(8, pageRight + gap))
+                : maxLeft;
+            slider.style.left = `${left}px`;
+            slider.style.right = 'auto';
+        }
+
+        function syncPdfScrollSlider() {
+            if (!slider) return;
+            const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
+            const canScroll = maxScroll > 8;
+            slider.classList.toggle('is-visible', canScroll);
+            slider.setAttribute('aria-hidden', canScroll ? 'false' : 'true');
+            placePdfScrollSlider();
+            syncSliderArrowDir();
+            if (!canScroll) {
+                syncSliderNub(0);
+                return;
+            }
+            if (sliderDragging) return;
+            syncSliderNub(Math.min(1, Math.max(0, container.scrollTop / maxScroll)));
+        }
+
+        container.addEventListener('scroll', syncPdfScrollSlider, { passive: true });
+        window.addEventListener('resize', syncPdfScrollSlider);
+        slider?.addEventListener('pointerdown', (event) => {
+            if (event.button != null && event.button !== 0) return;
+            event.preventDefault();
+            sliderDragging = true;
+            slider.setPointerCapture?.(event.pointerId);
+            applySliderPct(scrollPctFromPointer(event.clientY));
+        });
+        slider?.addEventListener('pointermove', (event) => {
+            if (!sliderDragging) return;
+            applySliderPct(scrollPctFromPointer(event.clientY));
+        });
+        const endSliderDrag = (event) => {
+            if (!sliderDragging) return;
+            sliderDragging = false;
+            if (event?.pointerId != null) slider.releasePointerCapture?.(event.pointerId);
+            syncPdfScrollSlider();
+        };
+        slider?.addEventListener('pointerup', endSliderDrag);
+        slider?.addEventListener('pointercancel', endSliderDrag);
+        slider?.addEventListener('keydown', (event) => {
+            const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
+            if (!(maxScroll > 0)) return;
+            const step = event.key === 'PageDown' || event.key === 'PageUp' ? 0.12 : 0.04;
+            if (event.key === 'ArrowDown' || event.key === 'PageDown') {
+                event.preventDefault();
+                applySliderPct(Math.min(1, container.scrollTop / maxScroll + step));
+            } else if (event.key === 'ArrowUp' || event.key === 'PageUp') {
+                event.preventDefault();
+                applySliderPct(Math.max(0, container.scrollTop / maxScroll - step));
+            } else if (event.key === 'Home') {
+                event.preventDefault();
+                applySliderPct(0);
+            } else if (event.key === 'End') {
+                event.preventDefault();
+                applySliderPct(1);
+            }
+        });
 
         function showError(message) {
             container.style.display = 'none';
@@ -260,22 +519,107 @@
                         : 'Read as one continuous vertical scroll';
                 }
 
+                function lockNumericScale() {
+                    const scale = viewer.currentScale;
+                    if (scale > 0) viewer.currentScale = scale;
+                }
+
+                function fitPdfScale() {
+                    if (verticalView) applyVerticalScale();
+                    else viewer.currentScaleValue = 'page-fit';
+                    lockNumericScale();
+                }
+
                 function applyViewMode() {
                     document.body.classList.toggle('undivided-vertical', verticalView);
                     viewer.spreadMode = verticalView ? SpreadMode.NONE : SpreadMode.ODD;
                     viewer.scrollMode = ScrollMode.VERTICAL;
-                    if (verticalView) applyVerticalScale();
-                    else viewer.currentScaleValue = 'page-fit';
+                    fitPdfScale();
+                    lastFitWidth = container.clientWidth;
                     syncToggle();
+                    requestAnimationFrame(syncPdfScrollSlider);
                 }
 
                 eventBus.on('pagesinit', () => {
                     applyViewMode();
                 });
 
-                window.addEventListener('resize', () => {
-                    if (verticalView) applyVerticalScale();
+                eventBus.on('pagerendered', () => {
+                    syncPdfScrollSlider();
                 });
+
+                let lastFitWidth = 0;
+                let reflowTimer = 0;
+                let lastFullscreen = false;
+
+                function parentIsFullscreen() {
+                    try {
+                        return Boolean(window.parent?.document?.body?.classList.contains('gallery-media-fullscreen'));
+                    } catch {
+                        return false;
+                    }
+                }
+
+                function keepPdfScaleStable() {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+                    if (!(width > 0) || !(height > 0)) return;
+                    lockNumericScale();
+                    viewer.update?.();
+                    syncPdfScrollSlider();
+                }
+
+                function reflowPdfViewer() {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+                    if (!(width > 0) || !(height > 0)) return;
+                    const fullscreen = parentIsFullscreen();
+                    const widthChanged = !(lastFitWidth > 0) || Math.abs(width - lastFitWidth) > 1;
+                    const fullscreenChanged = fullscreen !== lastFullscreen;
+                    lastFullscreen = fullscreen;
+                    if (widthChanged || fullscreenChanged) {
+                        const maxScroll = Math.max(0, container.scrollHeight - container.clientHeight);
+                        const pct = maxScroll > 0 ? container.scrollTop / maxScroll : 0;
+                        fitPdfScale();
+                        lastFitWidth = width;
+                        viewer.update?.();
+                        const nextMax = Math.max(0, container.scrollHeight - container.clientHeight);
+                        container.scrollTop = pct * nextMax;
+                        syncPdfScrollSlider();
+                        return;
+                    }
+                    keepPdfScaleStable();
+                }
+
+                function scheduleReflowPdfViewer() {
+                    syncPdfScrollSlider();
+                    if (reflowTimer) window.clearTimeout(reflowTimer);
+                    reflowTimer = window.setTimeout(() => {
+                        reflowTimer = 0;
+                        reflowPdfViewer();
+                    }, 90);
+                }
+
+                lastFullscreen = parentIsFullscreen();
+                window.addEventListener('resize', scheduleReflowPdfViewer);
+                if (typeof ResizeObserver !== 'undefined') {
+                    const ro = new ResizeObserver(() => scheduleReflowPdfViewer());
+                    ro.observe(container);
+                }
+                try {
+                    window.parent?.addEventListener('pagination-dock-collapse', () => {
+                        syncPdfScrollSlider();
+                        window.setTimeout(keepPdfScaleStable, 460);
+                    });
+                    window.parent?.addEventListener('resize', scheduleReflowPdfViewer);
+                    const parentBody = window.parent?.document?.body;
+                    if (parentBody && typeof MutationObserver !== 'undefined') {
+                        const fullscreenWatch = new MutationObserver(() => scheduleReflowPdfViewer());
+                        fullscreenWatch.observe(parentBody, { attributes: true, attributeFilter: ['class'] });
+                    }
+                } catch {
+                    /* Parent frame is unavailable. */
+                }
 
                 toggleBtn.addEventListener('click', (event) => {
                     event.preventDefault();
@@ -286,13 +630,14 @@
                     writeVerticalPref(verticalView);
                     applyViewMode();
                     viewer.currentPageNumber = page;
-                    if (verticalView) applyVerticalScale();
+                    requestAnimationFrame(syncPdfScrollSlider);
                 });
 
                 pdfjsLib.getDocument({ url: fileUrl, withCredentials: false }).promise
                     .then((pdf) => {
                         viewer.setDocument(pdf);
                         linkService.setDocument(pdf, null);
+                        requestAnimationFrame(syncPdfScrollSlider);
                     })
                     .catch((err) => {
                         console.error(err);

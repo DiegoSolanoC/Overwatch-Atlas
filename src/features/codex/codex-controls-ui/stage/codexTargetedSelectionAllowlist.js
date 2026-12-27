@@ -3,8 +3,8 @@
  */
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { collectJunctionBridgedBioNodeIdsForSeed } from '../../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js';
-import { isCodexConnectionPairPruned, isCodexConnectionPairHiddenInCodex } from '../../codex-connections/CodexConnectionMeta.js';
+import { collectJunctionBridgedBioNodeIdsForSeed } from '../../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf4';
+import { isCodexConnectionPairPruned, isCodexConnectionPairHiddenInCodex } from '../../codex-connections/CodexConnectionMeta.js?v=cf4';
 
 /** Clears cached archive rows (legacy hook — codex meta is session-local now). */
 export function invalidateCodexTargetedArchiveCache() {
@@ -94,19 +94,25 @@ export function buildAllowedBioNodeIdsBySeedIds(seedIds, nodes, edges) {
         out.set(seeds[i], new Set());
     }
 
+    /** @type {Map<string, Set<string>>} */
+    const adj = new Map();
+    for (let j = 0; j < edgeList.length; j += 1) {
+        const e = edgeList[j];
+        if (!e?.fromId || !e?.toId) continue;
+        if (!adj.has(e.fromId)) adj.set(e.fromId, new Set());
+        if (!adj.has(e.toId)) adj.set(e.toId, new Set());
+        adj.get(e.fromId).add(e.toId);
+        adj.get(e.toId).add(e.fromId);
+    }
+    const graphCaches = { byId, adj };
+
     for (let i = 0; i < seeds.length; i += 1) {
         const seedId = seeds[i];
         const seed = byId.get(seedId);
         const allowed = out.get(seedId);
         if (!seed || !allowed) continue;
 
-        for (let j = 0; j < edgeList.length; j += 1) {
-            const e = edgeList[j];
-            if (!e) continue;
-            let other = '';
-            if (e.fromId === seedId) other = e.toId;
-            else if (e.toId === seedId) other = e.fromId;
-            if (!other) continue;
+        for (const other of adj.get(seedId) || []) {
             const on = byId.get(other);
             if (on && on.kind !== 'junction') {
                 if (!codexPairIsBlockedBetween(seed, on)) {
@@ -115,7 +121,7 @@ export function buildAllowedBioNodeIdsBySeedIds(seedIds, nodes, edges) {
             }
         }
 
-        for (const bridgedId of collectJunctionBridgedBioNodeIdsForSeed(seedId, nodeList, edgeList)) {
+        for (const bridgedId of collectJunctionBridgedBioNodeIdsForSeed(seedId, nodeList, edgeList, graphCaches)) {
             const on = byId.get(bridgedId);
             if (on && !codexPairIsBlockedBetween(seed, on)) {
                 allowed.add(bridgedId);

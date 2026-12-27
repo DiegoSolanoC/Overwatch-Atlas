@@ -9,6 +9,7 @@ import {
     HERO_BIOGRAPHY_ROLE_ORDER,
 } from '../../gallery/gallery-mode/heroBiographyRoleLayout.js';
 import { getHeroDisplayName } from '../../system-interface/interface-filter-menu/buttons/filterKeyMapping.js';
+import { fillHeroRoleHeading } from './heroRoleIcons.js';
 
 /**
  * @typedef {object} HeroRoleSelectCardOpts
@@ -81,7 +82,7 @@ function buildRoleColumn(role, heroIds, cardOpts) {
 
     const heading = document.createElement('h3');
     heading.className = 'chatters-hero-select__heading';
-    heading.textContent = role;
+    fillHeroRoleHeading(heading, role);
     column.appendChild(heading);
 
     const grid = document.createElement('div');

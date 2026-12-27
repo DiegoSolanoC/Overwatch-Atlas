@@ -17,7 +17,7 @@ import {
     unmountDialogueTheaterPanel,
     updateDialogueTheaterViewPathSelection,
     wireDialogueTheaterDeleteEntry,
-} from './DialogueTheaterEditPanel.js';
+} from './DialogueTheaterEditPanel.js?v=3';
 import { hasConversationVariationPaths } from '../data/dialogueTheaterPathHelpers.js';
 import { isBeforeTheCrisisConversation } from './beforeTheCrisisPathConfig.js';
 import { isFavoriteAnimalConversation } from './dialogueTheaterGroupedPathPicker.js';
@@ -25,11 +25,11 @@ import { isPeriodicTableConversation } from './periodicTablePathConfig.js';
 import { pickRandomPeriodicTablePathId } from './dialogueTheaterPeriodicTablePicker.js';
 import { usesStandardRandomRoutePlay, pickRandomConversationPathId } from './dialogueTheaterRandomRoutePlay.js';
 import { pickConversationPathForCharacterFilters } from './dialogueTheaterFilteredPathPick.js';
-import { refreshDialogueTheaterStage } from '../dialogue-theater-stage/dialogueTheaterStageOverlay.js';
+import { refreshDialogueTheaterStage } from '../dialogue-theater-stage/dialogueTheaterStageOverlay.js?v=3';
 import {
     hideDialogueTheaterImageOverlay,
     showDialogueTheaterImageOverlay,
-} from '../dialogue-theater-stage/dialogueTheaterImageOverlayBridge.js';
+} from '../dialogue-theater-stage/dialogueTheaterImageOverlayBridge.js?v=3';
 import { readPersistedGlobalImageToggleState } from '../../system-interface/interface-load-unload/mountGlobalImageToggle.js';
 import {
     updateEventSlideFactionTypeDisplay,

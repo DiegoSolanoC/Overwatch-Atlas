@@ -35,12 +35,12 @@ import {
   installDockChromeRailLayout,
   reflowDockChromeRails,
 } from "./mountEventSystemDockChrome.js";
-import { wireStandaloneFilterButtons } from "./mountEventSystemFilters.js";
+import { wireStandaloneFilterButtons } from "./mountEventSystemFilters.js?v=7";
 import {
   readPersistedGlobalImageToggleState,
   wireGlobalImageToggleHandler,
 } from "./mountGlobalImageToggle.js";
-import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=2";
+import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=14";
 import { wireEventSlideSectionJumps } from "../interface-event-slide/standalone-slide/display/wireEventSlideSectionJumps.js";
 import { mountEventSlideInfoDescriptionTextScaleControls } from "../interface-shared/accessibility/infoDescriptionTextScale.js";
 import { mountFiltersChipSizeScaleControls } from "../interface-shared/accessibility/filtersChipSizeScale.js?v=2";
@@ -49,9 +49,9 @@ import { clearDockEraFilter } from "../interface-bottom-dock/dockEraTimelineFilt
 import {
   setupDockEraMenu,
   teardownDockEraMenu,
-} from "../interface-bottom-dock/dockEraMenu.js";
+} from "../interface-bottom-dock/dockEraMenu.js?v=dt5";
 import { installAtlasNewsChrome } from "../interface-platform-input/news-ticker/mountAtlasNewsChrome.js?v=9";
-import { refreshDockTimelinePagination } from "../interface-bottom-dock/refreshDockTimelinePagination.js";
+import { refreshDockTimelinePagination } from "../interface-bottom-dock/refreshDockTimelinePagination.js?v=dt5";
 
 installEventSlidePlainPasteGuard();
 

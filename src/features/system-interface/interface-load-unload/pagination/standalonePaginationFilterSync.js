@@ -19,8 +19,7 @@ import { isEventManagerAxisSearchActive } from '../../interface-left-panel/coord
 import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js';
 import {
     getDockTimelineEventsForPagination,
-    isHeroBiographyDockFilterActive,
-} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 
 /**
  * Same rule as dock thumbs / event list: first variant (or root) must have a
@@ -112,7 +111,12 @@ export function updateStandalonePaginationForFilters() {
     });
 
     updateStandaloneSliderTicks(activeFilters, events, eventsPerPage, currentPage);
-    syncStoryTimelineIfActive();
+    const codexOpen =
+        !!document.body?.classList.contains('codex-mode-active')
+        || !!document.getElementById('codex-view-root');
+    if (!codexOpen) {
+        syncStoryTimelineIfActive();
+    }
 
     // NOTE: Do NOT call applyFilters here — it creates an infinite loop:
     //   updateStandalonePaginationForFilters -> applyFilters
@@ -141,21 +145,22 @@ export function updateStandaloneSliderTicks(activeFilters, events, eventsPerPage
 
     const totalEvents = events.length;
 
+    const filtersActive = !!(activeFilters && activeFilters.size > 0);
+    const searchActive = isEventManagerAxisSearchActive(
+        typeof window !== 'undefined' ? window.eventManager : null,
+    );
+    const filterHitsActive = filtersActive || searchActive;
+
     const numLabels = ticksEl.querySelectorAll('.event-page-slider-num');
     numLabels.forEach(label => {
         const eventIndex = parseInt(label.dataset.eventIndex, 10);
         const event = eventIndex >= 0 && eventIndex < totalEvents ? events[eventIndex] : null;
-        if (event && !shouldDockEventBeLocked(event, activeFilters)) {
+        if (filterHitsActive && event && !shouldDockEventBeLocked(event, activeFilters)) {
             label.classList.add('filter-hit');
         }
     });
 
-    const curationActive =
-        isHeroBiographyDockFilterActive()
-        || (activeFilters && activeFilters.size > 0)
-        || isEventManagerAxisSearchActive(typeof window !== 'undefined' ? window.eventManager : null);
-
-    if (!curationActive) return;
+    if (!filterHitsActive) return;
 
     const eventTicks = ticksEl.querySelectorAll('.event-page-slider-tick--event');
     eventTicks.forEach(tick => {

@@ -3,11 +3,12 @@
  * edge of each side panel.
  *
  * Each handle handles three distinct gestures:
- *   - `click` while panel is closed: open the panel (event slide / filters / music)
+ *   - tap while panel is closed: open the panel (event slide / filters / music)
+ *   - tap while panel is open: close the panel (or switch filters/music mode)
  *   - `dblclick` at any time: reset the panel width to its default
  *   - `pointerdown` + drag: change the panel's `--user-panel-*` CSS variable in
  *     real time, with audible gear ticks and a rim flash when the pointer pushes
- *     past the min/max width clamp.
+ *     past the min/max width clamp. A completed drag must not also count as a tap.
  *
  * The filters panel is special: it owns two handles back-to-back (filters-mode
  * + music-mode launcher) because the same DOM panel serves both modes.
@@ -356,6 +357,9 @@ function attachHandleBehavior(panel, cfg, btn) {
             activateTrapFromHandle(panel, cfg, btn);
             return;
         }
+
+        /* A resize drag still ends with a click. Swallow it so release does not close the panel. */
+        if (!wasTap) ignoreNextClick = true;
 
         const cur = document.documentElement.style.getPropertyValue(cfg.cssVar).trim();
         const n = parseInt(cur, 10);

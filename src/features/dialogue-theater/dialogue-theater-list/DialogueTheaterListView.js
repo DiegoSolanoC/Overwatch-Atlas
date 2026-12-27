@@ -8,12 +8,12 @@ import { triggerHomeExit } from '../../universal-features/atlas-header/triggerHo
 import { dialogueTheaterDataService } from '../data/DialogueTheaterDataService.js';
 import { loadDialogueTheaterAssets } from '../data/loadDialogueTheaterAssets.js';
 import { getEventListSpinnerGifSrc } from '../../universal-features/atlas-ui/loadingGifAssets.js';
-import { buildDialogueTheaterListThumbMediaHtml } from './buildDialogueTheaterListThumb.js';
+import { buildDialogueTheaterListThumbMediaHtml } from './buildDialogueTheaterListThumb.js?v=3';
 import {
     closeDialogueTheaterInfoPanel,
     openDialogueTheaterInfoPanel,
     setDialogueTheaterInfoPanelListRefresh,
-} from '../dialogue-theater-info-panel/DialogueTheaterInfoPanel.js';
+} from '../dialogue-theater-info-panel/DialogueTheaterInfoPanel.js?v=3';
 import {
     setupDialogueTheaterCompactChrome,
     unwireDialogueTheaterToolbarCollapse,
@@ -27,18 +27,19 @@ import {
     conversationUnfinishedSummary,
 } from '../data/dialogueTheaterConversationValidation.js';
 import {
-    conversationMatchesHeroFilters,
-    getHeroFiltersFromStandaloneActiveFilters,
-    isDialogueTheaterHeroFilterActive,
-} from './dialogueTheaterHeroFilter.js';
-import {
     conversationMatchesResolvedCharacterPair,
     clearPairSearchCaches,
-    isDialogueTheaterPairSearchActive,
-    resolveExactRosterHero,
 } from './dialogueTheaterPairSearch.js';
-import { getActiveDialogueTheaterCharacterFilters } from './dialogueTheaterActiveCharacterFilters.js';
-import { wireDialogueTheaterPairSearch } from './wireDialogueTheaterPairSearch.js';
+import { getActiveDialogueTheaterCharacterFilters } from './dialogueTheaterActiveCharacterFilters.js?v=3';
+import {
+    getTheaterCharacterSlots,
+    getTheaterSelectedHeroIds,
+    isTheaterListVisible,
+    resetTheaterCharacterSelection,
+    subscribeTheaterCharacterSelection,
+    toggleTheaterCharacter,
+} from './dialogueTheaterCharacterSelection.js?v=3';
+import { isChatterEntry } from '../data/dialogueTheaterEntryType.js';
 import { conversationMatchesListSearch, buildConversationSearchHaystack } from './dialogueTheaterListSearch.js';
 import {
     floatArchiveFileActions,
@@ -53,21 +54,30 @@ import {
     labelForDialogueTheaterStatus,
     normalizeDialogueTheaterStatus,
 } from './dialogueTheaterEraFilter.js';
+import { unmountDialogueTheaterEntryToggle } from '../dialogue-theater-mode/DialogueTheaterEntryToggle.js';
 import {
-    entryTypeForMode,
-    getDialogueTheaterEntryMode,
-    mountDialogueTheaterEntryToggle,
-    unmountDialogueTheaterEntryToggle,
-} from '../dialogue-theater-mode/DialogueTheaterEntryToggle.js';
+    mountDialogueTheaterDockFlankControls,
+    syncDialogueTheaterDockFlankControls,
+    unmountDialogueTheaterDockFlankControls,
+} from '../dialogue-theater-mode/dialogueTheaterDockFlankControls.js?v=8';
 import {
+    ensureDialogueTheaterDockRoleMap,
     getDialogueTheaterDockEraPairFilter,
+    getDialogueTheaterDockHeroIdsForRole,
+    getDialogueTheaterDockRoleFilter,
     getDialogueTheaterDockStatusFilter,
     getDialogueTheaterDockStatusOption,
-    scheduleDialogueTheaterDockPaginationRefresh,
+    isDialogueTheaterDockRoleMapReady,
+    refreshDialogueTheaterDockPagination,
     setDialogueTheaterDockStatusFromOptionId,
-} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+    syncDialogueTheaterDockFilterForView,
+} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=7';
 import { waitForLoadingOverlayInactive } from '../../universal-features/atlas-mode-runtime/loadingOverlayState.js';
-import { buildChattersHeroSelectGrid } from './buildChattersHeroSelectGrid.js';
+import {
+    buildChattersHeroSelectGrid,
+    findChatterForHero,
+    syncTheaterCharacterSelectState,
+} from './buildChattersHeroSelectGrid.js?v=3';
 
 const HOST_ID = 'dialogueTheaterListHost';
 const SAVE_BTN_ID = 'dialogueTheaterSaveBtn';
@@ -94,8 +104,11 @@ let eraPairFilter = '';
 /** @type {boolean} */
 let incompleteFirst = false;
 
-/** @type {{ getPairA: () => string, getPairB: () => string, refreshSpeakerOptions?: () => void }|null} */
-let pairSearchControls = null;
+/** @type {(() => void)|null} */
+let unsubscribeCharacterSelection = null;
+
+/** @type {HTMLElement|null} */
+let characterSelectBoard = null;
 
 /** @returns {string[]} */
 function manifestHeroesForPairSearch() {
@@ -187,7 +200,7 @@ function poolForMode(mode) {
 }
 
 function adoptPoolForCurrentMode() {
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     if (listItemPoolMode && listItemPoolMode !== mode) {
         lastRenderedIdsKeyByMode.set(listItemPoolMode, lastRenderedIdsKey);
     }
@@ -230,15 +243,12 @@ function invalidateListCaches(options = {}) {
  * @returns {Map<string, string[]>}
  */
 function getDuplicateLookup(conversations) {
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     const cached = duplicateLookupCacheByMode.get(mode);
     if (cached) return cached;
     // Chatter hubs can have thousands of lines — fingerprint sort freezes the UI.
-    // Duplicate chrome is for dialogue pairs; skip in chatter mode.
-    const map =
-        mode === 'chatters'
-            ? new Map()
-            : buildConversationDuplicateLookup(conversations);
+    const dialogues = conversations.filter((row) => !isChatterEntry(row));
+    const map = buildConversationDuplicateLookup(dialogues);
     duplicateLookupCacheByMode.set(mode, map);
     return map;
 }
@@ -248,7 +258,7 @@ function getDuplicateLookup(conversations) {
  * @returns {Map<string, boolean>}
  */
 function getUnfinishedCache(conversations) {
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     const cached = unfinishedCacheByMode.get(mode);
     if (cached) return cached;
     const voiceSet = getVoicelineSet();
@@ -267,7 +277,7 @@ function getUnfinishedCache(conversations) {
  * @returns {Map<string, { lower: string, fold: string, stripped: string, normalized: string }>}
  */
 function getSearchHaystackCache(conversations) {
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     const cached = searchHaystackCacheByMode.get(mode);
     if (cached) return cached;
     /** @type {Map<string, { lower: string, fold: string, stripped: string, normalized: string }>} */
@@ -283,21 +293,17 @@ function getSearchHaystackCache(conversations) {
  * @returns {import('../data/DialogueTheaterDataService.js').DialogueConversation[]}
  */
 function getModeConversations() {
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     if (modeConversationsCache && modeConversationsCacheKey === mode) {
         // Mid-load rAF can cache [] before conversations.json finishes — refresh if data arrived.
         if (modeConversationsCache.length === 0) {
-            const live = dialogueTheaterDataService.getConversationsByEntryType(
-                entryTypeForMode(mode),
-            );
+            const live = dialogueTheaterDataService.getAllConversations();
             if (live.length > 0) modeConversationsCache = live;
         }
         return modeConversationsCache;
     }
     modeConversationsCacheKey = mode;
-    modeConversationsCache = dialogueTheaterDataService.getConversationsByEntryType(
-        entryTypeForMode(mode),
-    );
+    modeConversationsCache = dialogueTheaterDataService.getAllConversations();
     return modeConversationsCache;
 }
 
@@ -313,7 +319,7 @@ function scheduleRenderList(root) {
         const host = renderListRoot;
         renderListRoot = null;
         if (host instanceof HTMLElement) renderList(host);
-        scheduleDialogueTheaterDockPaginationRefresh();
+        refreshDialogueTheaterDockPagination();
     });
 }
 
@@ -321,95 +327,132 @@ function scheduleRenderList(root) {
  * @returns {import('../data/DialogueTheaterDataService.js').DialogueConversation[]}
  */
 function getFilteredConversations(options = {}) {
-    let rows = getModeConversations();
-    const isChatters = getDialogueTheaterEntryMode() === 'chatters';
+    if (!isTheaterListVisible()) return [];
 
-    // Chatters: search (+ optional standalone hero chips) only — pair/status/tags/era
-    // are dialogue-list controls; line-level filters live in the chatter detail panel.
-    if (!isChatters) {
-        const pairA = pairSearchControls?.getPairA?.() || '';
-        const pairB = pairSearchControls?.getPairB?.() || '';
-        const manifestHeroes = manifestHeroesForPairSearch();
-        const resolvedPairA = resolveExactRosterHero(pairA, manifestHeroes);
-        const resolvedPairB = resolveExactRosterHero(pairB, manifestHeroes);
-        const pairSearchActive = Boolean(resolvedPairA || resolvedPairB);
+    const slots = getTheaterCharacterSlots();
+    const resolvedPairA = slots.a || '';
+    const resolvedPairB = slots.b || '';
+    const manifestHeroes = manifestHeroesForPairSearch();
+    const allRows = getModeConversations();
+    const keyCache = new Map();
+    const pairActive = Boolean(resolvedPairA || resolvedPairB);
 
-        if (pairSearchActive) {
-            const keyCache = new Map();
-            rows = rows.filter((row) =>
-                conversationMatchesResolvedCharacterPair(
-                    row,
-                    resolvedPairA,
-                    resolvedPairB,
-                    manifestHeroes,
-                    keyCache,
-                ),
-            );
-        } else {
-            const heroFilters = getHeroFiltersFromStandaloneActiveFilters(
-                window.standaloneActiveFilters,
-            );
-            if (heroFilters.length) {
-                rows = rows.filter((row) => conversationMatchesHeroFilters(row, heroFilters));
-            }
+    let rows = pairActive
+        ? allRows.filter((row) =>
+            conversationMatchesResolvedCharacterPair(
+                row,
+                resolvedPairA,
+                resolvedPairB,
+                manifestHeroes,
+                keyCache,
+            ),
+        )
+        : [...allRows];
+
+    /** @type {import('../data/DialogueTheaterDataService.js').DialogueConversation[]} */
+    const pinnedChatters = [];
+    const pinnedIds = new Set();
+    if (pairActive) {
+        for (const heroId of [resolvedPairA, resolvedPairB].filter(Boolean)) {
+            const chatter = findChatterForHero(heroId, allRows, manifestHeroes);
+            if (!chatter || pinnedIds.has(chatter.id)) continue;
+            pinnedIds.add(chatter.id);
+            pinnedChatters.push(chatter);
         }
-    } else {
-        const heroFilters = getHeroFiltersFromStandaloneActiveFilters(
-            window.standaloneActiveFilters,
-        );
-        if (heroFilters.length) {
-            rows = rows.filter((row) => conversationMatchesHeroFilters(row, heroFilters));
-        }
+        rows = rows.filter((row) => !pinnedIds.has(row.id));
     }
 
-    const q = searchQuery.trim();
-    // Haystacks join every subtitle — only build when the user is actually searching.
-    if (q) {
-        const haystacks = getSearchHaystackCache(getModeConversations());
-        rows = rows.filter((row) =>
-            conversationMatchesListSearch(row, q, haystacks.get(row.id) || null),
-        );
-    }
-
-    if (!isChatters) {
+    const applyListFilters = (list) => {
+        let next = list;
+        const q = searchQuery.trim();
+        if (q) {
+            const haystacks = getSearchHaystackCache(allRows);
+            next = next.filter((row) =>
+                conversationMatchesListSearch(row, q, haystacks.get(row.id) || null),
+            );
+        }
         const statusValue =
             options.statusOverride !== undefined && options.statusOverride !== null
                 ? String(options.statusOverride)
                 : statusFilter;
         if (!options.skipStatus && String(statusValue || '').trim()) {
-            rows = rows.filter((row) => conversationMatchesStatusFilter(row, statusValue));
+            next = next.filter((row) => conversationMatchesStatusFilter(row, statusValue));
         }
         const eraPairValue =
             options.eraPairOverride !== undefined && options.eraPairOverride !== null
                 ? String(options.eraPairOverride)
                 : eraPairFilter;
         if (String(eraPairValue || '').trim()) {
-            rows = rows.filter((row) => conversationMatchesEraPairFilter(row, eraPairValue));
+            next = next.filter((row) =>
+                isChatterEntry(row) || conversationMatchesEraPairFilter(row, eraPairValue),
+            );
         }
         if (eraFilter.trim()) {
-            rows = rows.filter((row) => conversationMatchesEraFilter(row, eraFilter));
+            next = next.filter((row) => conversationMatchesEraFilter(row, eraFilter));
         }
+        return next;
+    };
+
+    const filteredChatters = applyListFilters(pinnedChatters);
+    let rest = applyListFilters(rows);
+    rest = [...rest].sort(compareConversationListOrder);
+    if (incompleteFirst) {
+        const unfinished = getUnfinishedCache(allRows);
+        rest = rest.sort((a, b) => {
+            const aUnfinished = unfinished.get(a.id) ? 0 : 1;
+            const bUnfinished = unfinished.get(b.id) ? 0 : 1;
+            if (aUnfinished !== bUnfinished) return aUnfinished - bUnfinished;
+            return 0;
+        });
     }
 
-    const sorted = [...rows].sort(compareConversationListOrder);
-    if (isChatters || !incompleteFirst) return sorted;
-
-    const unfinished = getUnfinishedCache(getModeConversations());
-
-    return sorted.sort((a, b) => {
-        const aUnfinished = unfinished.get(a.id) ? 0 : 1;
-        const bUnfinished = unfinished.get(b.id) ? 0 : 1;
-        if (aUnfinished !== bUnfinished) return aUnfinished - bUnfinished;
-        return 0;
-    });
+    return [...filteredChatters, ...rest];
 }
 
+
+/**
+ * Chatters for the current Eras-menu role, in role-board order.
+ * @returns {import('../data/DialogueTheaterDataService.js').DialogueConversation[]}
+ */
+function getChatterConversationsForDockRole() {
+    const allRows = getModeConversations();
+    const heroes = manifestHeroesForPairSearch();
+    const role = getDialogueTheaterDockRoleFilter();
+    const orderedIds = getDialogueTheaterDockHeroIdsForRole(role);
+    /** @type {import('../data/DialogueTheaterDataService.js').DialogueConversation[]} */
+    const rows = [];
+    const seen = new Set();
+
+    const pushHero = (heroId) => {
+        const chatter = findChatterForHero(heroId, allRows, heroes);
+        if (!chatter?.id || seen.has(chatter.id)) return;
+        seen.add(chatter.id);
+        rows.push(chatter);
+    };
+
+    if (orderedIds.length) {
+        for (const heroId of orderedIds) pushHero(heroId);
+        return rows;
+    }
+
+    if (!isDialogueTheaterDockRoleMapReady()) return rows;
+
+    for (const row of allRows) {
+        if (!isChatterEntry(row) || !row?.id || seen.has(row.id)) continue;
+        seen.add(row.id);
+        rows.push(row);
+    }
+    return rows;
+}
 
 /**
  * Dock strip rows when entry strip is active; Eras dock drives status + era pair.
  * @param {{ statusOverride?: string, eraPairOverride?: string }} [options]
  */
 function getFilteredConversationsForDock(options = {}) {
+    if (!isTheaterListVisible()) {
+        return getChatterConversationsForDockRole();
+    }
     const statusOverride =
         options.statusOverride !== undefined
             ? options.statusOverride
@@ -422,25 +465,27 @@ function getFilteredConversationsForDock(options = {}) {
 }
 
 /**
- * Dock shows theater entries only for chatters mode, or dialogues with
- * title/line search and/or character A/B pair search. Status / tags / era alone
- * leave the story timeline in the dock.
+ * Character select shows role-split chatters. Curated lists take the dock
+ * when at least one character is selected. The full list keeps the story timeline.
  * @returns {boolean}
  */
 function isDialogueTheaterDockEntryStripActive() {
     if (!isDialogueTheaterListActive()) return false;
-    if (getDialogueTheaterEntryMode() === 'chatters') return true;
-    if (searchQuery.trim()) return true;
-    const pairA = pairSearchControls?.getPairA?.() || '';
-    const pairB = pairSearchControls?.getPairB?.() || '';
-    return isDialogueTheaterPairSearchActive(pairA, pairB, manifestHeroesForPairSearch());
+    if (!isTheaterListVisible()) return true;
+    const slots = getTheaterCharacterSlots();
+    return Boolean(slots.a || slots.b);
+}
+
+/**
+ * @returns {boolean}
+ */
+function isDialogueTheaterChatterDockActive() {
+    return isDialogueTheaterListActive() && !isTheaterListVisible();
 }
 
 /** @returns {{ singular: string, plural: string }} */
 function entryNouns() {
-    return getDialogueTheaterEntryMode() === 'chatters'
-        ? { singular: 'chatter', plural: 'chatters' }
-        : { singular: 'conversation', plural: 'conversations' };
+    return { singular: 'interaction', plural: 'interactions' };
 }
 
 /** @param {string} value */
@@ -468,7 +513,7 @@ function buildConversationThumb(row, duplicateLookup, conversations, unfinished 
         ? Boolean(unfinished.get(row.id))
         : conversationHasUnfinishedIssues(row, voiceSet, duplicateLookup);
     const unfinishedSummary = isUnfinished
-        ? getDialogueTheaterEntryMode() === 'chatters'
+        ? isChatterEntry(row)
             ? 'Unfinished: needs review'
             : conversationUnfinishedSummary(row, voiceSet, duplicateLookup, conversations)
         : '';
@@ -505,7 +550,7 @@ function buildConversationThumb(row, duplicateLookup, conversations, unfinished 
 
     const openPanel = () => {
         void openDialogueTheaterInfoPanel(row.id, {
-            characterFilters: getActiveDialogueTheaterCharacterFilters(pairSearchControls),
+            characterFilters: getActiveDialogueTheaterCharacterFilters(null),
         });
     };
     thumbBlock.addEventListener('click', openPanel);
@@ -529,7 +574,7 @@ function refreshConversationCards(ids) {
     const wanted = [...new Set((ids || []).map((id) => String(id || '').trim()).filter(Boolean))];
     modeConversationsCache = null;
     const all = getModeConversations();
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     const duplicates = getDuplicateLookup(all);
     const voiceSet = getVoicelineSet();
     let unfinished = unfinishedCacheByMode.get(mode);
@@ -649,21 +694,16 @@ function progressiveAppendMissingItems(
 }
 
 /**
- * Toggle list chrome: Chatters hides filters/search; Dialogues keep full toolbar.
+ * Character select hides filters/search; the curated list keeps the toolbar.
  * @param {HTMLElement} root
  */
 function syncEntryModeChrome(root) {
-    const isChatters = getDialogueTheaterEntryMode() === 'chatters';
-    root.classList.toggle('dialogue-theater-list-host--chatters', isChatters);
-
-    if (isChatters && searchQuery) {
-        searchQuery = '';
-        const searchInput = root.querySelector('#dialogueTheaterSearchInput');
-        if (searchInput instanceof HTMLInputElement) searchInput.value = '';
-    }
+    const selecting = !isTheaterListVisible();
+    root.classList.toggle('dialogue-theater-list-host--chatters', selecting);
+    root.classList.toggle('dialogue-theater-list-host--selecting', selecting);
 
     const searchInput = root.querySelector('#dialogueTheaterSearchInput');
-    if (searchInput instanceof HTMLInputElement && !isChatters) {
+    if (searchInput instanceof HTMLInputElement && !selecting) {
         searchInput.placeholder = 'By title or dialogue line...';
     }
 
@@ -674,46 +714,50 @@ function syncEntryModeChrome(root) {
 }
 
 /**
- * Chatters mode — role-grouped hero select (Tank | Damage | Support).
+ * Character menu — pick 1 or 2 heroes, then Dialogue List.
  * @param {HTMLElement} root
  * @param {HTMLElement} listEl
- * @param {import('../data/DialogueTheaterDataService.js').DialogueConversation[]} rows
  */
-function renderChattersHeroSelect(root, listEl, rows) {
+function renderCharacterSelect(root, listEl) {
     progressiveRenderToken += 1;
     chattersGridRenderToken += 1;
     const token = chattersGridRenderToken;
     lastRenderedIdsKey = '';
-    lastRenderedIdsKeyByMode.set('chatters', '');
+    lastRenderedIdsKeyByMode.set('all', '');
+    characterSelectBoard = null;
 
     listEl.classList.add('events-list--chatters-hero-select');
-    listEl.replaceChildren();
 
-    if (rows.length === 0) {
-        const empty = document.createElement('p');
-        empty.className = 'dialogue-theater-list__empty';
-        empty.textContent = searchQuery.trim()
-            ? 'No chatters match your search.'
-            : 'No chatters yet.';
-        listEl.appendChild(empty);
+    const selectedHeroIds = getTheaterSelectedHeroIds();
+    const existingBoard = listEl.querySelector('.chatters-hero-select');
+    if (existingBoard instanceof HTMLElement) {
+        characterSelectBoard = existingBoard;
+        syncTheaterCharacterSelectState(existingBoard, selectedHeroIds);
         syncSaveButtonState(root);
+        syncDialogueTheaterDockFlankControls();
         return;
     }
 
+    listEl.replaceChildren();
     const loading = document.createElement('p');
     loading.className = 'dialogue-theater-list__empty dialogue-theater-list__empty--loading';
     loading.textContent = 'Loading heroes…';
     listEl.appendChild(loading);
 
-    void buildChattersHeroSelectGrid(rows, (conversationId) => {
-        void openDialogueTheaterInfoPanel(conversationId, {
-            characterFilters: getActiveDialogueTheaterCharacterFilters(pairSearchControls),
-        });
+    void buildChattersHeroSelectGrid(getModeConversations(), {
+        selectedHeroIds,
+        onToggle: (heroId) => {
+            window.SoundEffectsManager?.play?.('eventClick');
+            toggleTheaterCharacter(heroId);
+        },
     }).then((board) => {
         if (token !== chattersGridRenderToken) return;
-        if (getDialogueTheaterEntryMode() !== 'chatters') return;
+        if (isTheaterListVisible()) return;
+        characterSelectBoard = board;
         listEl.replaceChildren(board);
+        syncTheaterCharacterSelectState(board, getTheaterSelectedHeroIds());
         syncSaveButtonState(root);
+        syncDialogueTheaterDockFlankControls();
     }).catch(() => {
         if (token !== chattersGridRenderToken) return;
         loading.textContent = 'Could not load hero grid.';
@@ -737,9 +781,17 @@ function renderList(root) {
         });
     }
 
-    const mode = getDialogueTheaterEntryMode();
+    const mode = 'all';
     syncEntryModeChrome(root);
     adoptPoolForCurrentMode();
+    syncDialogueTheaterDockFlankControls();
+    syncDialogueTheaterDockFilterForView();
+
+    if (!isTheaterListVisible()) {
+        updateListCount(root, 0);
+        renderCharacterSelect(root, listEl);
+        return;
+    }
 
     const rows = getFilteredConversations();
     const allConversations = getModeConversations();
@@ -747,13 +799,9 @@ function renderList(root) {
     const unfinished = getUnfinishedCache(allConversations);
     updateListCount(root, rows.length);
 
-    if (mode === 'chatters') {
-        renderChattersHeroSelect(root, listEl, rows);
-        return;
-    }
-
     listEl.classList.remove('events-list--chatters-hero-select');
     chattersGridRenderToken += 1;
+    characterSelectBoard = null;
 
     const useIncremental = !forceFullListRebuild;
     forceFullListRebuild = false;
@@ -765,29 +813,16 @@ function renderList(root) {
         const empty = document.createElement('p');
         empty.className = 'dialogue-theater-list__empty';
         const q = searchQuery.trim();
-        const pairA = pairSearchControls?.getPairA?.() || '';
-        const pairB = pairSearchControls?.getPairB?.() || '';
-        const pairSearchActive = isDialogueTheaterPairSearchActive(
-            pairA,
-            pairB,
-            manifestHeroesForPairSearch(),
-        );
-        const heroFilters = getHeroFiltersFromStandaloneActiveFilters(window.standaloneActiveFilters);
+        const slots = getTheaterCharacterSlots();
         const { plural } = entryNouns();
-        if (pairSearchActive) {
-            const both = pairA.trim() && pairB.trim();
-            empty.textContent = both
-                ? `No ${plural} found between ${pairA.trim()} and ${pairB.trim()}.`
-                : `No ${plural} include that character.`;
-        } else if (heroFilters.length && !q) {
-            empty.textContent = `No ${plural} include the selected heroes.`;
-        } else if (q) {
+        if (q) {
             empty.textContent = `No ${plural} match your search.`;
+        } else if (slots.a && slots.b) {
+            empty.textContent = `No ${plural} found between ${slots.a} and ${slots.b}.`;
+        } else if (slots.a || slots.b) {
+            empty.textContent = `No ${plural} include ${slots.a || slots.b}.`;
         } else {
-            empty.textContent =
-                getDialogueTheaterEntryMode() === 'chatters'
-                    ? 'No chatters yet.'
-                    : 'No conversations yet. Use + Add to create one.';
+            empty.textContent = 'No interactions yet. Use + Add to create one.';
         }
         listEl.appendChild(empty);
         lastRenderedIdsKey = '';
@@ -904,46 +939,60 @@ function syncSaveButtonState(root) {
  * @param {number} [visibleCount]
  */
 function updateListCount(root, visibleCount) {
-    const total = getModeConversations().length;
+    const selected = getTheaterSelectedHeroIds();
+    const slots = getTheaterCharacterSlots();
+    const curatedTotal = isTheaterListVisible()
+        ? getFilteredConversations({ skipStatus: true }).length
+        : 0;
     const visible = visibleCount ?? getFilteredConversations().length;
-    const isChatters = getDialogueTheaterEntryMode() === 'chatters';
     const q = searchQuery.trim();
-    const pairA = pairSearchControls?.getPairA?.() || '';
-    const pairB = pairSearchControls?.getPairB?.() || '';
-    const pairSearchActive =
-        !isChatters &&
-        isDialogueTheaterPairSearchActive(pairA, pairB, manifestHeroesForPairSearch());
-    const heroFilterActive =
-        !pairSearchActive && isDialogueTheaterHeroFilterActive(window.standaloneActiveFilters);
-    const eraActive =
-        !isChatters && Boolean(eraFilter.trim() || statusFilter.trim() || eraPairFilter.trim());
-    const filtering = Boolean(q || pairSearchActive || heroFilterActive || eraActive);
+    const eraActive = Boolean(eraFilter.trim() || statusFilter.trim() || eraPairFilter.trim());
+    const filtering = Boolean(q || eraActive);
     const { singular, plural } = entryNouns();
 
     const countEl = root.querySelector('#dialogueTheaterListCount');
     if (countEl) {
-        if (filtering) {
+        if (!isTheaterListVisible()) {
+            if (selected.length === 0) {
+                countEl.textContent = 'Select one or two characters';
+            } else if (selected.length === 1) {
+                countEl.textContent = `${selected[0]} selected`;
+            } else {
+                countEl.textContent = `${selected[0]} and ${selected[1]} selected`;
+            }
+        } else if (filtering) {
             countEl.textContent =
                 visible === 1
-                    ? `1 of ${total} ${plural}`
-                    : `${visible} of ${total} ${plural}`;
+                    ? `1 of ${curatedTotal} ${plural}`
+                    : `${visible} of ${curatedTotal} ${plural}`;
+        } else if (slots.a && slots.b) {
+            countEl.textContent =
+                visible === 1
+                    ? `1 ${singular} between ${slots.a} and ${slots.b}`
+                    : `${visible} ${plural} between ${slots.a} and ${slots.b}`;
+        } else if (slots.a || slots.b) {
+            const hero = slots.a || slots.b;
+            countEl.textContent =
+                visible === 1
+                    ? `1 ${singular} with ${hero}`
+                    : `${visible} ${plural} with ${hero}`;
         } else {
-            countEl.textContent = total === 1 ? `1 ${singular}` : `${total} ${plural}`;
+            countEl.textContent =
+                visible === 1 ? `1 ${singular}` : `${visible} ${plural}`;
         }
     }
 
     const searchCountEl = root.querySelector('#dialogueTheaterSearchResultCount');
     if (searchCountEl) {
-        searchCountEl.textContent = filtering ? `${visible}/${total}` : String(total);
+        searchCountEl.textContent = filtering ? `${visible}/${curatedTotal}` : String(visible);
         searchCountEl.title = filtering
-            ? `${visible} of ${total} ${plural} match`
-            : `${total} ${plural} in document`;
+            ? `${visible} of ${curatedTotal} ${plural} match`
+            : `${visible} ${plural}`;
     }
 
     const titleEl = root.querySelector('.events-manage-title');
     if (titleEl) {
-        titleEl.textContent =
-            getDialogueTheaterEntryMode() === 'chatters' ? 'Hero Chatters' : 'Dialogue Theater';
+        titleEl.textContent = 'Dialogue Theater';
     }
 }
 
@@ -1080,10 +1129,7 @@ function wireToolbar(root) {
     const importInput = root.querySelector('#dialogueTheaterImportFile');
 
     addBtn?.addEventListener('click', () => {
-        const row =
-            getDialogueTheaterEntryMode() === 'chatters'
-                ? dialogueTheaterDataService.addBlankChatter('Unknown')
-                : dialogueTheaterDataService.addBlankConversation();
+        const row = dialogueTheaterDataService.addBlankConversation();
         onListChange?.();
         void openDialogueTheaterInfoPanel(row.id, { startEditing: true });
     });
@@ -1237,7 +1283,8 @@ export async function mountDialogueTheaterListView(container) {
     eraFilter = '';
     statusFilter = '';
     eraPairFilter = '';
-    pairSearchControls = null;
+    characterSelectBoard = null;
+    resetTheaterCharacterSelection();
     invalidateListCaches({ fullRebuild: true });
     onListChange = (options = {}) => {
         if (Array.isArray(options.cards)) {
@@ -1251,7 +1298,6 @@ export async function mountDialogueTheaterListView(container) {
             return;
         }
         invalidateListCaches({ fullRebuild: true });
-        pairSearchControls?.refreshSpeakerOptions?.();
         refreshEraFilterOptions(container);
         scheduleRenderList(container);
     };
@@ -1259,17 +1305,20 @@ export async function mountDialogueTheaterListView(container) {
     wireToolbar(container);
     wireSearch(container);
 
-    // Float dock chrome early (Story/World pattern) so chatter toggle + file
-    // actions are already visible when the loading overlay drops.
-    mountDialogueTheaterEntryToggle({
-        onChange: () => {
-            closeDialogueTheaterInfoPanel();
-            // Soft invalidate — keep per-mode card pools so switching does not remount ~1k thumbs.
-            invalidateListCaches({ soft: true });
-            refreshEraFilterOptions(container);
-            pairSearchControls?.refreshSpeakerOptions?.();
-            scheduleRenderList(container);
-        },
+    unmountDialogueTheaterEntryToggle();
+    mountDialogueTheaterDockFlankControls();
+    unsubscribeCharacterSelection?.();
+    unsubscribeCharacterSelection = subscribeTheaterCharacterSelection(() => {
+        syncDialogueTheaterDockFlankControls();
+        const listEl = container.querySelector('#dialogueTheaterList');
+        const boardLive = listEl?.querySelector('.chatters-hero-select');
+        // Character-menu picks only change A/B chrome; the chatter dock stays put.
+        if (!isTheaterListVisible() && boardLive instanceof HTMLElement) {
+            characterSelectBoard = boardLive;
+            syncTheaterCharacterSelectState(boardLive, getTheaterSelectedHeroIds());
+            return;
+        }
+        scheduleRenderList(container);
     });
     const theaterActionsEarly = container.querySelector('#dialogueTheaterBottomBar .events-manage-actions');
     if (theaterActionsEarly instanceof HTMLElement) {
@@ -1280,6 +1329,7 @@ export async function mountDialogueTheaterListView(container) {
     const [, assets] = await Promise.all([
         dialogueTheaterDataService.load(),
         loadDialogueTheaterAssets(),
+        ensureDialogueTheaterDockRoleMap(),
     ]);
     // Drop any mid-load empty list cache / pending rAF from chrome mounted before data was ready.
     renderListScheduled = false;
@@ -1287,10 +1337,6 @@ export async function mountDialogueTheaterListView(container) {
     invalidateListCaches({ fullRebuild: true });
     listThumbAssets = assets;
     refreshEraFilterOptions(container);
-    pairSearchControls = await wireDialogueTheaterPairSearch(container, {
-        getConversations: () => getModeConversations(),
-        onChange: () => scheduleRenderList(container),
-    });
     renderList(container);
 
     const onEscape = (e) => {
@@ -1307,6 +1353,11 @@ export async function mountDialogueTheaterListView(container) {
  */
 export function unmountDialogueTheaterListView(container) {
     unmountDialogueTheaterEntryToggle();
+    unmountDialogueTheaterDockFlankControls();
+    unsubscribeCharacterSelection?.();
+    unsubscribeCharacterSelection = null;
+    characterSelectBoard = null;
+    resetTheaterCharacterSelection();
     unfloatArchiveFileActions('theater');
 
     if (container?._dialogueTheaterEscape) {
@@ -1326,7 +1377,6 @@ export function unmountDialogueTheaterListView(container) {
     statusFilter = '';
     eraPairFilter = '';
     incompleteFirst = false;
-    pairSearchControls = null;
     listThumbAssets = null;
     window.clearTimeout(searchDebounceTimer);
     searchDebounceTimer = 0;
@@ -1366,9 +1416,16 @@ export function getDialogueTheaterFilteredConversationsForDock(options = {}) {
 
 if (typeof window !== 'undefined') {
     window.__isDialogueTheaterDockEntryStripActive = isDialogueTheaterDockEntryStripActive;
+    window.__isDialogueTheaterChatterDockActive = isDialogueTheaterChatterDockActive;
     window.__getDialogueTheaterFilteredConversationsForDock = getDialogueTheaterFilteredConversationsForDock;
     window.__syncDialogueTheaterListStatusFromDock = (optionId) => {
         setDialogueTheaterDockStatusFromOptionId(optionId);
+        if (String(optionId || '').startsWith('theater-role-')) {
+            const host = document.getElementById(HOST_ID);
+            if (host instanceof HTMLElement) scheduleRenderList(host);
+            else refreshDialogueTheaterDockPagination();
+            return;
+        }
         const opt = getDialogueTheaterDockStatusOption(optionId);
         statusFilter = opt.status || '';
         eraPairFilter = opt.eraPair || '';

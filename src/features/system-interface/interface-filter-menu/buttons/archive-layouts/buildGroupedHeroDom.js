@@ -16,6 +16,7 @@ import {
     buildFiltersChipSubgroup,
     createFiltersChipSubrow,
 } from './filtersChipBoardDom.js';
+import { fillHeroRoleHeading } from '../../../../shared/hero-role-select/heroRoleIcons.js';
 
 /**
  * @returns {Promise<HTMLElement[]>} top-level nodes to cache (the board)
@@ -46,7 +47,7 @@ export async function buildGroupedHeroArchiveFilterDom(
 
         const heading = document.createElement('h3');
         heading.className = 'filters-chip-board__role-heading';
-        heading.textContent = role;
+        fillHeroRoleHeading(heading, role);
         band.appendChild(heading);
 
         for (const rowKey of /** @type {const} */ (['top', 'bottom'])) {

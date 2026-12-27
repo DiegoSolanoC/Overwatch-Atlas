@@ -6,14 +6,14 @@
 
 import { FILES } from '../../../../data/registry.js';
 import { ARCHIVE_LOCALSTORAGE_KEYS } from '../../../system-interface/interface-left-panel/event-system/data/archiveRouting.js';
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 import { findCodexNodeIdForBioEntity } from '../../codex-edge-cords/topology/CodexBioEntityMatching.js';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import {
     codexConnectionSubjectLinkedKey,
     isCodexConnectionPairPruned,
-} from '../../codex-connections/CodexConnectionMeta.js';
+} from '../../codex-connections/CodexConnectionMeta.js?v=cf4';
 import {
     buildStoryEventIndexByName,
     connectionActiveForTimelineIndexSpan,
@@ -37,6 +37,13 @@ let cachedAdjacency = null;
 
 /** @type {string} */
 let lastStructureSignature = '';
+
+/** @type {object[]|null} */
+let lastGateNodesRef = null;
+/** @type {{ fromId: string, toId: string }[]|null} */
+let lastGateEdgesRef = null;
+/** @type {object[]|null} */
+let lastGateMetaRef = null;
 
 /** @type {number} */
 let lastPageForGate = -1;
@@ -227,6 +234,9 @@ export async function refreshCodexBioConnectionTimelineIndex() {
 
 export function invalidateCodexTimelineGateStructureCache() {
     lastStructureSignature = '';
+    lastGateNodesRef = null;
+    lastGateEdgesRef = null;
+    lastGateMetaRef = null;
 }
 
 export function getCodexDockPageIndexSpan(eventsPerPage = DOCK_EVENTS_PER_PAGE) {
@@ -576,8 +586,18 @@ function buildStructureSignature(allNodes, edges) {
 function refreshTimelineGatePageActiveFlags() {
     const page = resolveDockTimelinePage();
     lastPageForGate = page;
+    const span = getCodexDockPageIndexSpan();
+    const events = getDockTimelineEventsForPagination();
+    const indexByEventName = buildStoryEventIndexByName(events);
     for (let i = 0; i < cachedGateRows.length; i += 1) {
-        cachedGateRows[i].active = connectionRangesActiveForDockPage(cachedGateRows[i].ranges);
+        cachedGateRows[i].active = !span
+            ? true
+            : connectionActiveForTimelineIndexSpan(
+                { ranges: cachedGateRows[i].ranges },
+                span.start,
+                span.end,
+                indexByEventName,
+            );
     }
 }
 
@@ -689,13 +709,20 @@ export function isCodexEdgeTimelineRangeInactive(edge, allNodes, edges) {
 }
 
 function ensureTimelineGateStructureCached(allNodes, edges) {
-    const sig = buildStructureSignature(allNodes, edges);
-    if (sig !== lastStructureSignature) {
-        lastStructureSignature = sig;
-        recomputeTimelineGateStructure(allNodes, edges);
+    const meta = s.codexConnections || [];
+    if (
+        lastStructureSignature
+        && lastGateNodesRef === allNodes
+        && lastGateEdgesRef === edges
+        && lastGateMetaRef === meta
+    ) {
         return;
     }
-    refreshTimelineGatePageActiveFlags();
+    lastStructureSignature = buildStructureSignature(allNodes, edges);
+    lastGateNodesRef = allNodes;
+    lastGateEdgesRef = edges;
+    lastGateMetaRef = meta;
+    recomputeTimelineGateStructure(allNodes, edges);
 }
 
 /**

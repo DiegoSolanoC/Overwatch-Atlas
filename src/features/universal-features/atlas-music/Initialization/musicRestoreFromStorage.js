@@ -4,6 +4,32 @@
 
 import { isAmbientPath, isStartupThemePath } from '../musicPaletteThemes.js';
 import { audioElementMatchesLogicalPath, applyResumeFromSavedState } from './musicResumePlaybackPosition.js';
+import categorySeed from '../../../../data/platform/atlas-music-category-seed.json' with { type: 'json' };
+
+/**
+ * @param {string} path
+ * @returns {string}
+ */
+function remapRenamedMusicPath(path) {
+    const raw = String(path || '');
+    const renames = categorySeed?.migrations?.renameFilenames;
+    if (!raw || !renames || typeof renames !== 'object') return raw;
+    for (const [from, to] of Object.entries(renames)) {
+        if (!from || !to || from === to) continue;
+        if (raw.endsWith('/' + from) || raw.endsWith(from)) {
+            return raw.slice(0, raw.length - from.length) + to;
+        }
+        try {
+            const decoded = decodeURIComponent(raw);
+            if (decoded.endsWith('/' + from) || decoded.endsWith(from)) {
+                return decoded.slice(0, decoded.length - from.length) + to;
+            }
+        } catch {
+            /* keep original */
+        }
+    }
+    return raw;
+}
 
 /**
  * @param {import('../MusicService.js').MusicService} service
@@ -12,6 +38,9 @@ import { audioElementMatchesLogicalPath, applyResumeFromSavedState } from './mus
 export function restoreMusicState(service) {
     const musicState = service.stateService.loadState();
     if (!musicState) return false;
+    if (musicState.currentSong) {
+        musicState.currentSong = remapRenamedMusicPath(musicState.currentSong);
+    }
 
     if (musicState.currentSong && isAmbientPath(musicState.currentSong) && !isStartupThemePath(musicState.currentSong)) {
         return false;

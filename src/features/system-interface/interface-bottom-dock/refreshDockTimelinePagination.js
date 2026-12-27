@@ -6,7 +6,7 @@ import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineV
 import {
     isDialogueTheaterDockActive,
     isDialogueTheaterModeMounted,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
 
 export function refreshDockTimelinePagination() {
     const slide = window.standaloneEventSlide;

@@ -101,6 +101,68 @@ export function codexConnectionSubjectLinkedKey(subjectKind, subjectName, linked
     return `${sk}\0${sn}\0${lk}\0${ln}`;
 }
 
+/** @type {object[]|null} */
+let pairFlagCacheRows = null;
+/** @type {Map<string, { pruned: boolean, hideInCodex: boolean, hideInIntel: boolean }>|null} */
+let pairFlagCache = null;
+
+export function invalidateCodexConnectionPairFlagCache() {
+    pairFlagCacheRows = null;
+    pairFlagCache = null;
+}
+
+/**
+ * @param {object[]|null|undefined} metaRows
+ * @returns {Map<string, { pruned: boolean, hideInCodex: boolean, hideInIntel: boolean }>}
+ */
+function ensureCodexConnectionPairFlagCache(metaRows) {
+    const rows = metaRows || [];
+    if (pairFlagCache && pairFlagCacheRows === rows) return pairFlagCache;
+
+    /** @type {Map<string, { pruned: boolean, hideInCodex: boolean, hideInIntel: boolean }>} */
+    const map = new Map();
+    for (let i = 0; i < rows.length; i += 1) {
+        const row = rows[i];
+        if (!row) continue;
+        const sk = String(row.subjectKind || 'hero').toLowerCase();
+        const sn = String(row.subjectName != null ? row.subjectName : '').trim();
+        const lk = String(row.linkedKind || row.kind || 'hero').toLowerCase();
+        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
+        if (!sn || !ln) continue;
+        const key = codexConnectionSubjectLinkedKey(sk, sn, lk, ln);
+        const prev = map.get(key) || { pruned: false, hideInCodex: false, hideInIntel: false };
+        if (row.pruned === true) prev.pruned = true;
+        if (row.hideInCodex === true) prev.hideInCodex = true;
+        if (row.hideInIntel === true) prev.hideInIntel = true;
+        map.set(key, prev);
+    }
+    pairFlagCacheRows = rows;
+    pairFlagCache = map;
+    return map;
+}
+
+/**
+ * @param {string} subjectKind
+ * @param {string} subjectName
+ * @param {string} linkedKind
+ * @param {string} linkedName
+ * @param {object[]|null|undefined} metaRows
+ */
+function codexConnectionPairFlags(subjectKind, subjectName, linkedKind, linkedName, metaRows) {
+    const cache = ensureCodexConnectionPairFlagCache(metaRows);
+    const forward = cache.get(
+        codexConnectionSubjectLinkedKey(subjectKind, subjectName, linkedKind, linkedName),
+    );
+    const reverse = cache.get(
+        codexConnectionSubjectLinkedKey(linkedKind, linkedName, subjectKind, subjectName),
+    );
+    return {
+        pruned: !!(forward?.pruned || reverse?.pruned),
+        hideInCodex: !!(forward?.hideInCodex || reverse?.hideInCodex),
+        hideInIntel: !!(forward?.hideInIntel || reverse?.hideInIntel),
+    };
+}
+
 /**
  * Bio entities junction-bridged to the subject (no other bio node between).
  * @param {string} subjectKind
@@ -779,23 +841,8 @@ function mirrorCodexConnectionHideInIntelOnReverseSubject(
  * @param {'hideInCodex'|'hideInIntel'} flag
  */
 function isCodexConnectionPairFlagged(subjectKind, subjectName, linkedKind, linkedName, metaRows, flag) {
-    const key = codexConnectionSubjectLinkedKey(subjectKind, subjectName, linkedKind, linkedName);
-    for (const row of metaRows || []) {
-        if (!metaRowMatchesSubject(row, subjectKind, subjectName)) continue;
-        const lk = String(row.linkedKind || row.kind || '').toLowerCase();
-        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
-        if (codexConnectionSubjectLinkedKey(subjectKind, subjectName, lk, ln) !== key) continue;
-        if (row[flag] === true) return true;
-    }
-    const revKey = codexConnectionSubjectLinkedKey(linkedKind, linkedName, subjectKind, subjectName);
-    for (const row of metaRows || []) {
-        if (!metaRowMatchesSubject(row, linkedKind, linkedName)) continue;
-        const lk = String(row.linkedKind || row.kind || '').toLowerCase();
-        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
-        if (codexConnectionSubjectLinkedKey(linkedKind, linkedName, lk, ln) !== revKey) continue;
-        if (row[flag] === true) return true;
-    }
-    return false;
+    const flags = codexConnectionPairFlags(subjectKind, subjectName, linkedKind, linkedName, metaRows);
+    return flags[flag] === true;
 }
 
 /**
@@ -842,23 +889,7 @@ export function isCodexConnectionPairHiddenInIntel(subjectKind, subjectName, lin
  * @param {object[]} metaRows
  */
 export function isCodexConnectionPairPruned(subjectKind, subjectName, linkedKind, linkedName, metaRows) {
-    const key = codexConnectionSubjectLinkedKey(subjectKind, subjectName, linkedKind, linkedName);
-    for (const row of metaRows || []) {
-        if (!metaRowMatchesSubject(row, subjectKind, subjectName)) continue;
-        const lk = String(row.linkedKind || row.kind || '').toLowerCase();
-        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
-        if (codexConnectionSubjectLinkedKey(subjectKind, subjectName, lk, ln) !== key) continue;
-        if (row.pruned === true) return true;
-    }
-    const revKey = codexConnectionSubjectLinkedKey(linkedKind, linkedName, subjectKind, subjectName);
-    for (const row of metaRows || []) {
-        if (!metaRowMatchesSubject(row, linkedKind, linkedName)) continue;
-        const lk = String(row.linkedKind || row.kind || '').toLowerCase();
-        const ln = String(row.linkedName != null ? row.linkedName : row.name || '').trim();
-        if (codexConnectionSubjectLinkedKey(linkedKind, linkedName, lk, ln) !== revKey) continue;
-        if (row.pruned === true) return true;
-    }
-    return false;
+    return codexConnectionPairFlags(subjectKind, subjectName, linkedKind, linkedName, metaRows).pruned;
 }
 
 /**

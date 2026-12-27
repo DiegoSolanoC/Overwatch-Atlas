@@ -628,6 +628,16 @@ body.color-palette-gray .filters-grid .filters-grid-hero-subrole-separator {
     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+.filters-chip-board__role-heading.hero-role-heading {
+    display: flex;
+    width: 100%;
+}
+
+.filters-chip-board__role-heading .hero-role-icon-wrap {
+    width: 1.58em;
+    height: 1.58em;
+}
+
 .filters-chip-board__subrow {
     display: flex;
     flex-direction: row;

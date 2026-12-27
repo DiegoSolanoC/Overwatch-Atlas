@@ -4,6 +4,7 @@
 
 import { sceneImageUrl } from '../data/loadDialogueTheaterAssets.js';
 import { getConversationIdleRenderPair, usesSoloSpeakerPreview } from '../dialogue-theater-stage/dialogueTheaterRenderHelpers.js';
+import { alignTheaterRenderSlot } from '../dialogue-theater-stage/alignTheaterRenderSlot.js';
 
 /** @param {string} value */
 function escapeAttr(value) {
@@ -16,6 +17,10 @@ function escapeAttr(value) {
 const THUMB_LOADED_HANDLER =
     "this.closest('.event-item-preview-image')?.classList.remove('event-item-preview-image--loading');";
 
+if (typeof window !== 'undefined') {
+    window.alignTheaterRenderSlot = alignTheaterRenderSlot;
+}
+
 /**
  * @param {string} src
  * @param {string} className
@@ -23,7 +28,22 @@ const THUMB_LOADED_HANDLER =
  */
 function renderImgTag(src, className, alt = '') {
     if (!src) return '';
-    return `<img class="${className}" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" draggable="false" onload="${THUMB_LOADED_HANDLER}" onerror="${THUMB_LOADED_HANDLER}" />`;
+    const align = className.includes('__render')
+        ? 'window.alignTheaterRenderSlot?.(this);'
+        : '';
+    return `<img class="${className}" src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async" draggable="false" onload="${align}${THUMB_LOADED_HANDLER}" onerror="${THUMB_LOADED_HANDLER}" />`;
+}
+
+/**
+ * Standard-size slot. Extra image width hangs off the left so mismatched
+ * renders stay centered on the same measurements as the rest of the cast.
+ * @param {string} src
+ * @param {string} className
+ * @param {string} side
+ */
+function renderSlotTag(src, className, side) {
+    if (!src) return '';
+    return `<span class="dialogue-theater-list-thumb__render-slot dialogue-theater-list-thumb__render-slot--${side}">${renderImgTag(src, className, 'Character')}</span>`;
 }
 
 /**
@@ -49,10 +69,10 @@ export function buildDialogueTheaterListThumbMediaHtml(row, assets, spinnerSrc) 
     const sceneGradient =
         '<div class="dialogue-theater-list-thumb__scene-gradient" aria-hidden="true"></div>';
     const leftRender = leftRenderSrc
-        ? renderImgTag(leftRenderSrc, 'dialogue-theater-list-thumb__render dialogue-theater-list-thumb__render--left', 'Character')
+        ? renderSlotTag(leftRenderSrc, 'dialogue-theater-list-thumb__render dialogue-theater-list-thumb__render--left', 'left')
         : '';
     const rightRender = rightRenderSrc
-        ? renderImgTag(rightRenderSrc, 'dialogue-theater-list-thumb__render dialogue-theater-list-thumb__render--right', 'Character')
+        ? renderSlotTag(rightRenderSrc, 'dialogue-theater-list-thumb__render dialogue-theater-list-thumb__render--right', 'right')
         : '';
 
     const soloSpeaker = usesSoloSpeakerPreview(row);

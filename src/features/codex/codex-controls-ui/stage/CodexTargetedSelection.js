@@ -18,7 +18,7 @@ import { stopCordAnimAndClearCordPacketState } from '../../codex-node-drawing/pa
 import {
     buildAllowedBioNodeIdsForTargetedSeed,
     ensureCodexTargetedArchiveCache,
-} from './codexTargetedSelectionAllowlist.js';
+} from './codexTargetedSelectionAllowlist.js?v=cf4';
 import {
     normalizeForPredictiveMatch,
     substringRank,

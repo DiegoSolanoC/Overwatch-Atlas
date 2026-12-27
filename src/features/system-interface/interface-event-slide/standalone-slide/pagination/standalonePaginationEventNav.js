@@ -1,7 +1,7 @@
 /**
  * Prev/next event buttons for standalone pagination.
  */
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 import { shouldDockEventBeLocked } from '../../../interface-globe-markers/filtering/shouldDockEventBeLocked.js';
 
 /** @param {object} ctx */

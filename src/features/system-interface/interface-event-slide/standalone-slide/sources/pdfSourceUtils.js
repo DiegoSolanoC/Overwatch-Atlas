@@ -1,3 +1,23 @@
+import { LOCAL_PDF_MAP } from '../../../../../data/gallery/localPdfMap.js';
+
+/**
+ * Prefer the saved local PDF when a source still cites the old remote file.
+ * @param {string} url
+ * @returns {string}
+ */
+export function localizePdfUrl(url) {
+    const raw = String(url || '').trim();
+    if (!raw) return '';
+    if (LOCAL_PDF_MAP[raw]) return LOCAL_PDF_MAP[raw];
+    try {
+        const abs = new URL(raw, 'http://local.invalid').href;
+        if (LOCAL_PDF_MAP[abs]) return LOCAL_PDF_MAP[abs];
+    } catch {
+        /* Keep the original path when it is not a URL. */
+    }
+    return raw;
+}
+
 /**
  * PDF source URLs for in-viewer embed (external CDN links in event sources).
  * @param {string} url
@@ -104,7 +124,7 @@ function sourceUrlList(source) {
 export function panelPdfUrlForSource(source) {
     const urls = sourceUrlList(source);
     const pdf = urls.find((url) => isPdfSourceUrl(url));
-    if (pdf) return pdf;
+    if (pdf) return localizePdfUrl(pdf);
     const title = String(source?.text || '').trim().toLowerCase();
     const isKanezaka = title === 'protector of kanezaka'
         || urls.some((url) => url.includes(KANEZAKA_CHAPTER));
@@ -121,7 +141,7 @@ export function panelPdfUrlForSource(source) {
  * @returns {string}
  */
 export function pdfSourceKey(url) {
-    return String(url || '').trim();
+    return localizePdfUrl(url);
 }
 
 /**
@@ -142,7 +162,7 @@ export function buildPdfViewerEmbedUrl(pdfUrl) {
     try {
         const viewer = new URL('src/assets/pdf-viewer/embed.html', window.location.href);
         viewer.searchParams.set('file', file);
-        viewer.searchParams.set('v', 'undivided-vertical-3');
+        viewer.searchParams.set('v', 'pdf-scroll-slider-7');
         if (isUndividedPdfUrl(clean) || isUndividedPdfUrl(file)) {
             viewer.searchParams.set('undivided', '1');
         }

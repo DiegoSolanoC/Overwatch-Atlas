@@ -19,7 +19,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import {
     thumbPageTurnShrinkKeyframes,
     thumbPageTurnGrowKeyframes

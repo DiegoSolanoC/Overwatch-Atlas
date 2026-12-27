@@ -18,7 +18,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import { setEventSlideDescriptionWithSearchHighlight } from '../../../interface-left-panel/coordinator/search/storyDescriptionSearchHighlight.js';
 import {
     thumbPageTurnShrinkKeyframes,

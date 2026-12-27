@@ -45,6 +45,35 @@
     --chatters-role-cols: var(--chatters-hero-damage-cols, 6);
 }
 
+.hero-role-heading {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.38em;
+}
+
+.hero-role-icon-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 1.52em;
+    height: 1.52em;
+    padding: 0.14em;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    box-sizing: border-box;
+    background: transparent;
+}
+
+.hero-role-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    mix-blend-mode: screen;
+}
+
 .chatters-hero-select__heading {
     margin: 0;
     padding: 0 4px 12px;
@@ -59,6 +88,11 @@
     color: var(--accent-primary, #2196f3);
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
     border-bottom: 1px solid color-mix(in srgb, var(--accent-primary, #2196f3) 40%, transparent);
+}
+
+.chatters-hero-select__heading.hero-role-heading {
+    display: flex;
+    width: 100%;
 }
 
 .chatters-hero-select__grid {
@@ -97,6 +131,16 @@
     border-color: #fff;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
     outline: none;
+}
+
+.chatters-hero-card--selected {
+    border-color: #f99e1a;
+    box-shadow: 0 0 0 2px #f99e1a, 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.chatters-hero-card--selected .chatters-hero-card__name {
+    background: #f99e1a;
+    color: #111;
 }
 
 .chatters-hero-card__portrait {

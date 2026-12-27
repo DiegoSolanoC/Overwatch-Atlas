@@ -32,7 +32,7 @@ let codexCanvasModulePromise = null;
 
 function loadCodexCanvasModule() {
     if (!codexCanvasModulePromise) {
-        codexCanvasModulePromise = import('../../CodexCanvasEntry.js');
+        codexCanvasModulePromise = import('../../CodexCanvasEntry.js?v=4');
     }
     return codexCanvasModulePromise;
 }

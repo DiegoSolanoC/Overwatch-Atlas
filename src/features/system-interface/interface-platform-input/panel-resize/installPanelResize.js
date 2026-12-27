@@ -26,7 +26,7 @@ import {
     installFiltersTrapIconWindowApi,
     syncFiltersPanelTrapIconFromWindow
 } from './filtersPanelTrapIcon.js';
-import { ensureHandle, ensureWatchPanelClose } from './panelResizeHandle.js?v=3';
+import { ensureHandle, ensureWatchPanelClose } from './panelResizeHandle.js?v=4';
 
 function tryAttachAll() {
     if (isMobile()) return;

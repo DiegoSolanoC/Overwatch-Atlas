@@ -26,6 +26,7 @@ import {
     isLegacyNameLinesEnabled,
     resolveEffectiveDialogueLine,
 } from '../data/dialogueTheaterLegacyName.js';
+import { alignTheaterRenderSlot } from './alignTheaterRenderSlot.js';
 import { isChatterEntry } from '../data/dialogueTheaterEntryType.js';
 import {
     CHATTER_PARTNER_MODE_AND,
@@ -364,8 +365,12 @@ function ensureStageDom(options = {}) {
         stage.innerHTML = `
             <img class="dialogue-theater-stage__scene" alt="" />
             <div class="dialogue-theater-stage__scene-gradient" aria-hidden="true"></div>
-            <img class="dialogue-theater-stage__render dialogue-theater-stage__render--left" alt="" hidden />
-            <img class="dialogue-theater-stage__render dialogue-theater-stage__render--right" alt="" hidden />
+            <span class="dialogue-theater-stage__render-slot dialogue-theater-stage__render-slot--left">
+                <img class="dialogue-theater-stage__render dialogue-theater-stage__render--left" alt="" hidden />
+            </span>
+            <span class="dialogue-theater-stage__render-slot dialogue-theater-stage__render-slot--right">
+                <img class="dialogue-theater-stage__render dialogue-theater-stage__render--right" alt="" hidden />
+            </span>
             <div class="dialogue-theater-stage__partner-stack dialogue-theater-stage__partner-stack--right" hidden></div>
             ${STAGE_DIALOGUE_BOX_HTML}
         `;
@@ -411,20 +416,26 @@ function setStageRender(stage, side, src, speaking = false) {
     const img = stage.querySelector(`.dialogue-theater-stage__render--${side}`);
     if (!(img instanceof HTMLImageElement)) return;
 
+    const slot = img.closest('.dialogue-theater-stage__render-slot');
     if (!src) {
         img.hidden = true;
         img.removeAttribute('src');
         img.classList.remove('dialogue-theater-stage__render--speaking');
+        slot?.classList.remove('dialogue-theater-stage__render-slot--speaking');
+        if (slot instanceof HTMLElement) slot.hidden = true;
         return;
     }
 
     img.hidden = false;
+    if (slot instanceof HTMLElement) slot.hidden = false;
     if (img.getAttribute('src') !== src) {
         img.src = src;
     }
     img.style.opacity = '1';
     img.classList.add('fade-in');
     img.classList.toggle('dialogue-theater-stage__render--speaking', speaking);
+    slot?.classList.toggle('dialogue-theater-stage__render-slot--speaking', speaking);
+    alignTheaterRenderSlot(img);
 }
 
 /**
@@ -490,6 +501,9 @@ function paintChatterPartners(stage, line, rendersMap) {
         rightImg.hidden = true;
         rightImg.removeAttribute('src');
         rightImg.classList.remove('dialogue-theater-stage__render--speaking');
+        const rightSlot = rightImg.closest('.dialogue-theater-stage__render-slot');
+        rightSlot?.classList.remove('dialogue-theater-stage__render-slot--speaking');
+        if (rightSlot instanceof HTMLElement) rightSlot.hidden = true;
     }
 
     stack.hidden = false;
@@ -498,6 +512,9 @@ function paintChatterPartners(stage, line, rendersMap) {
     heroes.forEach((hero, index) => {
         const src = getPartnerHeroRenderSrc(hero, rendersMap);
         if (!src) return;
+        const slot = document.createElement('span');
+        slot.className =
+            'dialogue-theater-stage__render-slot dialogue-theater-stage__render-slot--partner';
         const img = document.createElement('img');
         img.className =
             'dialogue-theater-stage__render dialogue-theater-stage__render--partner fade-in';
@@ -505,11 +522,13 @@ function paintChatterPartners(stage, line, rendersMap) {
         img.src = src;
         img.draggable = false;
         // index 0 = back, last = on top
-        img.style.zIndex = String(2 + index);
-        img.style.setProperty('--partner-stack-index', String(index));
-        img.style.setProperty('--partner-stack-count', String(total));
-        img.style.setProperty('--partner-stack-from-front', String(total - 1 - index));
-        stack.appendChild(img);
+        slot.style.zIndex = String(2 + index);
+        slot.style.setProperty('--partner-stack-index', String(index));
+        slot.style.setProperty('--partner-stack-count', String(total));
+        slot.style.setProperty('--partner-stack-from-front', String(total - 1 - index));
+        slot.appendChild(img);
+        stack.appendChild(slot);
+        alignTheaterRenderSlot(img);
     });
 }
 
@@ -551,9 +570,13 @@ function paintStage(stage, conversation, activeLineIndex = null, options = {}) {
     const rightImg = stage.querySelector('.dialogue-theater-stage__render--right');
     if (leftImg instanceof HTMLImageElement) {
         leftImg.classList.remove('dialogue-theater-stage__render--speaking');
+        leftImg.closest('.dialogue-theater-stage__render-slot')
+            ?.classList.remove('dialogue-theater-stage__render-slot--speaking');
     }
     if (rightImg instanceof HTMLImageElement) {
         rightImg.classList.remove('dialogue-theater-stage__render--speaking');
+        rightImg.closest('.dialogue-theater-stage__render-slot')
+            ?.classList.remove('dialogue-theater-stage__render-slot--speaking');
     }
 
     if (activeLineIndex == null) {

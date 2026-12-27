@@ -1,7 +1,7 @@
 /** CodexLayoutImportExport — Codex canvas slice. */
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { setCodexConnectionsInSession, ensureCodexConnectionPayload } from '../../codex-connections/CodexConnectionAccess.js';
+import { setCodexConnectionsInSession, ensureCodexConnectionPayload } from '../../codex-connections/CodexConnectionAccess.js?v=cf4';
 import { CODEX_ZOOM_INITIAL } from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
 import { parseMigrateAndDedupeCodexSource } from '../migration/CodexPayloadMigration.js';
 import { CODEX_SAVE_VERSION, CODEX_STORAGE_KEY } from '../persistence/CodexLayoutConstants.js';

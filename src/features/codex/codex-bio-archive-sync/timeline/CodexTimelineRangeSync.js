@@ -4,37 +4,44 @@
 
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { refreshCodexTimelineGatePageActive } from './codexBioConnectionDockTimeline.js';
-import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js';
-import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { refreshCodexTimelineGatePageActive } from './codexBioConnectionDockTimeline.js?v=cf4';
+import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf4';
+import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf4';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
 import {
     applyCodexEntryLifetimeNodeClassesNow,
     resetCodexEntryLifetimeVisualState,
-} from './CodexEntryLifetimeSync.js';
-import { applyCodexFactionPortraitLooksNow, resetCodexFactionPortraitLookState } from './CodexFactionPortraitLookSync.js';
+} from './CodexEntryLifetimeSync.js?v=cf4';
+import { applyCodexFactionPortraitLooksNow, resetCodexFactionPortraitLookState } from './CodexFactionPortraitLookSync.js?v=cf4';
+import { beginCodexBulkNodeState, endCodexBulkNodeState } from '../../codex-nodes/filters/CodexBulkNodeState.js?v=cf4';
 
 /** @type {number} */
 let timelineVisualRefreshRaf = 0;
 
 function applyCodexTimelineRangeVisualRefreshNow() {
     if (!s.root) return;
-    refreshCodexTimelineGatePageActive(s.codexAllNodes, s.codexEdges);
-    s.codexTimelineRangeInactiveNodeIds = new Set();
-    for (const nodeEl of s.codexNodeElements.values()) {
-        nodeEl.classList.remove('codex-node--timeline-range-inactive');
-    }
-    applyCodexEntryLifetimeNodeClassesNow();
-    applyCodexFactionPortraitLooksNow();
-    if (codexFiltersActive()) {
-        resetCodexFilterCordSyncSignature();
-        if (!syncCodexFilterCordDom()) {
+    beginCodexBulkNodeState();
+    try {
+        refreshCodexTimelineGatePageActive(s.codexAllNodes, s.codexEdges);
+        s.codexTimelineRangeInactiveNodeIds = new Set();
+        applyCodexEntryLifetimeNodeClassesNow();
+        applyCodexFactionPortraitLooksNow();
+        if (codexFiltersActive()) {
+            resetCodexFilterCordSyncSignature();
+            if (!syncCodexFilterCordDom({
+                skipPackets: false,
+                syncElbowsNow: true,
+                forceSecondary: true,
+            })) {
+                redrawCodexEdges({ force: true });
+            }
+            return;
+        }
+        if (!syncCodexTimelineRangeCordDom()) {
             redrawCodexEdges({ force: true });
         }
-        return;
-    }
-    if (!syncCodexTimelineRangeCordDom()) {
-        redrawCodexEdges({ force: true });
+    } finally {
+        endCodexBulkNodeState();
     }
 }
 
@@ -50,11 +57,11 @@ export function applyCodexTimelineRangeNodeClasses() {
 
 export function applyCodexTimelineRangeVisualRefresh() {
     if (!s.root) return;
-    if (timelineVisualRefreshRaf) cancelAnimationFrame(timelineVisualRefreshRaf);
-    timelineVisualRefreshRaf = requestAnimationFrame(() => {
+    if (timelineVisualRefreshRaf) {
+        cancelAnimationFrame(timelineVisualRefreshRaf);
         timelineVisualRefreshRaf = 0;
-        applyCodexTimelineRangeVisualRefreshNow();
-    });
+    }
+    applyCodexTimelineRangeVisualRefreshNow();
 }
 
 export function resetCodexTimelineRangeVisualState() {

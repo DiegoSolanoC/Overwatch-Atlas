@@ -20,11 +20,12 @@ import {
     normalizeCodexConnectionMetaRow,
     normalizeCodexConnectionMetaList,
     resolveCodexConnectionsForSubject,
-} from './CodexConnectionMeta.js';
+    invalidateCodexConnectionPairFlagCache,
+} from './CodexConnectionMeta.js?v=cf4';
 import { migrateNumbaniCountryNodesToFaction } from '../codex-data/migration/CodexPayloadMigration.js';
-import { invalidateCodexFilterDerivedCache } from '../codex-nodes/filters/CodexNodeFilterMatch.js';
-import { redrawCodexEdges } from '../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { invalidateCodexTimelineGateStructureCache } from '../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js';
+import { invalidateCodexFilterDerivedCache } from '../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf4';
+import { redrawCodexEdges } from '../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
+import { invalidateCodexTimelineGateStructureCache } from '../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
 
 /** @type {{ v: number, nodes: object[], edges: object[], connections: object[] } | null} */
 let cachedPayload = null;
@@ -188,6 +189,7 @@ export async function ensureCodexConnectionPayload(forceRefresh = false) {
             payload.connections = await migrateArchiveConnectionsIntoMeta(payload.connections);
             if (payload.connections.length && Array.isArray(s.codexAllNodes) && s.codexAllNodes.length) {
                 s.codexConnections = payload.connections;
+                invalidateCodexConnectionPairFlagCache();
                 s.codexLayoutDirty = true;
             }
         }
@@ -275,6 +277,7 @@ async function postCodexPayloadToRepo(fullPayload) {
  */
 export function setCodexConnectionsInSession(rows) {
     s.codexConnections = normalizeCodexConnectionMetaList(rows);
+    invalidateCodexConnectionPairFlagCache();
 }
 
 /**

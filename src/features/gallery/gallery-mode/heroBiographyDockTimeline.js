@@ -13,7 +13,7 @@ import { refreshDockTimelinePagination } from '../../system-interface/interface-
 import {
     getDialogueTheaterDockEvents,
     isDialogueTheaterDockActive,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
 
 const HOST_ID = 'atlasGalleryHost';
 

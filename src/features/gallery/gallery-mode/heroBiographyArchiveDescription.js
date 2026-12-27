@@ -11,6 +11,7 @@ import {
     saveBioArchiveConnectionCanvasFromGallery,
 } from './heroBiographyArchivePersist.js';
 import { createGalleryIntelCategoryControls } from './galleryIntelCategoryControls.js';
+import { createHeroRoleIcon } from '../../shared/hero-role-select/heroRoleIcons.js';
 import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js';
 import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js';
 import {
@@ -637,8 +638,9 @@ function renderCategoryMeta(entry) {
         return;
     }
     let text = '';
+    let role = '';
     if (currentCategory === 'heroes') {
-        const role = String(entry.heroRole || '').trim();
+        role = String(entry.heroRole || '').trim();
         const sub = String(entry.heroSubRole || '').trim();
         text = [role, sub].filter(Boolean).join(' · ');
     } else if (currentCategory === 'factions') {
@@ -652,7 +654,17 @@ function renderCategoryMeta(entry) {
     }
     const line = document.createElement('p');
     line.className = 'gallery-mode__archive-category-line';
-    line.textContent = text;
+    const icon = currentCategory === 'heroes'
+        ? createHeroRoleIcon(role, 'gallery-mode__archive-role-icon')
+        : null;
+    if (icon) {
+        line.appendChild(icon);
+        const label = document.createElement('span');
+        label.textContent = text;
+        line.appendChild(label);
+    } else {
+        line.textContent = text;
+    }
     viewCategoryMetaEl.append(line);
     viewCategoryMetaEl.hidden = false;
 }

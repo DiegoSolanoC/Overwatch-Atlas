@@ -16,8 +16,8 @@ import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineV
 import {
     isHeroBiographyDockFilterActive,
     refreshHeroBiographyDockPagination,
-} from './heroBiographyDockTimeline.js';
-import { updateStandalonePaginationForFilters } from '../../system-interface/interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from './heroBiographyDockTimeline.js?v=dt6';
+import { updateStandalonePaginationForFilters } from '../../system-interface/interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import { showIntelEntityView } from './intelHeroesSelect.js';
 
 /** Country chips: rebuild only when an entity strip is curated; else shared lock. */

@@ -1,11 +1,9 @@
 /**
  * Dialogue Theater dock strip — filtered conversations/chatters as pagination thumbs.
  *
- * Default (Dialogues mode, no text/pair search): keep the story timeline in the dock.
- * Switch the dock to theater entries when:
- *   - Hero Chatters mode is active, or
- *   - Dialogues mode + title/line search and/or character A/B pair search
- * Status / era-pair / tag filters alone do not take over the dock.
+ * Character select: dock shows chatters for one role at a time (Tank / Damage / Support).
+ * Dialogue list with 1–2 characters: dock shows the curated interactions.
+ * Dialogue list with no characters: keep the story timeline in the dock.
  *
  * Events stay lightweight (id/name only); scene + character renders hydrate lazily
  * for the visible page so filter refreshes stay cheap.
@@ -17,9 +15,15 @@ import {
     getConversationIdleRenderPair,
     usesSoloSpeakerPreview,
 } from '../dialogue-theater-stage/dialogueTheaterRenderHelpers.js';
-import { getDialogueTheaterEntryMode } from './DialogueTheaterEntryToggle.js';
+import { isChatterEntry } from '../data/dialogueTheaterEntryType.js';
 import { openDialogueTheaterInfoPanel } from '../dialogue-theater-info-panel/DialogueTheaterInfoPanel.js';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt5';
+import { alignTheaterRenderSlot } from '../dialogue-theater-stage/alignTheaterRenderSlot.js';
+import {
+    buildHeroBiographyRoleGroups,
+    HERO_BIOGRAPHY_SUBROLE_ROWS,
+} from '../../gallery/gallery-mode/heroBiographyRoleLayout.js';
+import { HERO_ROLE_ICON_BASE } from '../../shared/hero-role-select/heroRoleIcons.js';
 
 export const DIALOGUE_THEATER_DOCK_KIND = 'dialogue-theater';
 
@@ -33,9 +37,19 @@ let dockStatusFilter = '';
 let dockEraPairFilter = '';
 
 /** @type {string} */
-let dockFilterOptionId = 'theater-all';
+let dockFilterOptionId = 'theater-role-all';
+
+/** @type {'All' | 'Tank' | 'Damage' | 'Support'} */
+let dockRoleFilter = 'All';
+
+/** @type {Record<'Tank' | 'Damage' | 'Support', string[]>} */
+let heroIdsByRole = { Tank: [], Damage: [], Support: [] };
+
+/** @type {boolean} */
+let roleMapReady = false;
 
 const ERAS_ICON_BASE = 'src/assets/images/Icons/Eras%20Icons/';
+const THEATER_ROLE_ORDER = Object.freeze(['Tank', 'Damage', 'Support']);
 
 /**
  * Theater dock Eras menu — All / Overwatch / Classic / Active / Removed.
@@ -91,6 +105,47 @@ export const DIALOGUE_THEATER_DOCK_STATUS_OPTIONS = Object.freeze([
     },
 ]);
 
+/**
+ * Theater character-select Eras menu — one role at a time.
+ * @type {readonly {
+ *   id: string,
+ *   label: string,
+ *   iconPath: string,
+ *   labelColor: string,
+ *   role: 'All' | 'Tank' | 'Damage' | 'Support',
+ * }[]}
+ */
+export const DIALOGUE_THEATER_DOCK_ROLE_OPTIONS = Object.freeze([
+    {
+        id: 'theater-role-all',
+        label: 'All',
+        iconPath: `${ERAS_ICON_BASE}The%20Complete%20Timeline.png`,
+        labelColor: '#f0f0f0',
+        role: 'All',
+    },
+    {
+        id: 'theater-role-tank',
+        label: 'Tank',
+        iconPath: `${HERO_ROLE_ICON_BASE}Tank.png`,
+        labelColor: '#f0f0f0',
+        role: 'Tank',
+    },
+    {
+        id: 'theater-role-damage',
+        label: 'Damage',
+        iconPath: `${HERO_ROLE_ICON_BASE}Damage.png`,
+        labelColor: '#f0f0f0',
+        role: 'Damage',
+    },
+    {
+        id: 'theater-role-support',
+        label: 'Support',
+        iconPath: `${HERO_ROLE_ICON_BASE}Support.png`,
+        labelColor: '#f0f0f0',
+        role: 'Support',
+    },
+]);
+
 
 /** @type {import('../data/loadDialogueTheaterAssets.js').DialogueTheaterAssets|null} */
 let dockAssets = null;
@@ -138,8 +193,56 @@ export function isDialogueTheaterDockActive() {
             ? window.__isDialogueTheaterDockEntryStripActive
             : null;
     if (typeof probe === 'function') return !!probe();
-    // List not wired yet — chatters mode alone is enough.
-    return getDialogueTheaterEntryMode() === 'chatters';
+    return false;
+}
+
+/**
+ * Character-select chatter dock — Eras menu shows role icons.
+ * @returns {boolean}
+ */
+export function isDialogueTheaterChatterDockActive() {
+    if (!isDialogueTheaterModeMounted()) return false;
+    const probe =
+        typeof window !== 'undefined'
+            ? window.__isDialogueTheaterChatterDockActive
+            : null;
+    if (typeof probe === 'function') return !!probe();
+    return false;
+}
+
+/**
+ * @returns {typeof DIALOGUE_THEATER_DOCK_STATUS_OPTIONS | typeof DIALOGUE_THEATER_DOCK_ROLE_OPTIONS}
+ */
+export function getDialogueTheaterDockMenuOptions() {
+    return isDialogueTheaterChatterDockActive()
+        ? DIALOGUE_THEATER_DOCK_ROLE_OPTIONS
+        : DIALOGUE_THEATER_DOCK_STATUS_OPTIONS;
+}
+
+/**
+ * @returns {'All' | 'Tank' | 'Damage' | 'Support'}
+ */
+export function getDialogueTheaterDockRoleFilter() {
+    return dockRoleFilter;
+}
+
+/**
+ * @param {'All' | 'Tank' | 'Damage' | 'Support' | string} [role]
+ * @returns {string[]}
+ */
+export function getDialogueTheaterDockHeroIdsForRole(role = dockRoleFilter) {
+    if (!role || role === 'All') {
+        return THEATER_ROLE_ORDER.flatMap((key) => heroIdsByRole[key] || []);
+    }
+    const key = THEATER_ROLE_ORDER.includes(role) ? role : dockRoleFilter;
+    if (!key || key === 'All') {
+        return THEATER_ROLE_ORDER.flatMap((entry) => heroIdsByRole[entry] || []);
+    }
+    return heroIdsByRole[key] || [];
+}
+
+export function isDialogueTheaterDockRoleMapReady() {
+    return roleMapReady;
 }
 
 /**
@@ -161,13 +264,11 @@ export function getDialogueTheaterDockEraPairFilter() {
  */
 export function getDialogueTheaterDockStatusOption(optionId) {
     const id = String(optionId || '').trim();
+    const options = getDialogueTheaterDockMenuOptions();
     if (id === 'theater-both') {
-        return DIALOGUE_THEATER_DOCK_STATUS_OPTIONS[0];
+        return options[0];
     }
-    return (
-        DIALOGUE_THEATER_DOCK_STATUS_OPTIONS.find((o) => o.id === id)
-        || DIALOGUE_THEATER_DOCK_STATUS_OPTIONS[0]
-    );
+    return options.find((o) => o.id === id) || options[0];
 }
 
 /**
@@ -186,7 +287,19 @@ export function setDialogueTheaterDockStatusFilter(status) {
  * @param {string} optionId
  */
 export function setDialogueTheaterDockStatusFromOptionId(optionId) {
-    const opt = getDialogueTheaterDockStatusOption(optionId);
+    const id = String(optionId || '').trim();
+    const roleOpt = DIALOGUE_THEATER_DOCK_ROLE_OPTIONS.find((o) => o.id === id);
+    if (roleOpt) {
+        if (dockRoleFilter === roleOpt.role && dockFilterOptionId === roleOpt.id) return;
+        dockRoleFilter = roleOpt.role;
+        dockFilterOptionId = roleOpt.id;
+        invalidateDialogueTheaterDockEventsCache();
+        return;
+    }
+
+    const opt =
+        DIALOGUE_THEATER_DOCK_STATUS_OPTIONS.find((o) => o.id === id)
+        || DIALOGUE_THEATER_DOCK_STATUS_OPTIONS[0];
     const nextId = opt.id;
     const nextStatus = opt.status;
     const nextEra = opt.eraPair;
@@ -204,10 +317,41 @@ export function setDialogueTheaterDockStatusFromOptionId(optionId) {
 }
 
 /**
+ * Keep Eras-menu ids aligned with chatter dock vs dialogue-list dock.
+ */
+export function syncDialogueTheaterDockFilterForView() {
+    if (isDialogueTheaterChatterDockActive()) {
+        const roleOpt =
+            DIALOGUE_THEATER_DOCK_ROLE_OPTIONS.find((o) => o.role === dockRoleFilter)
+            || DIALOGUE_THEATER_DOCK_ROLE_OPTIONS[0];
+        if (dockFilterOptionId !== roleOpt.id) {
+            dockFilterOptionId = roleOpt.id;
+            invalidateDialogueTheaterDockEventsCache();
+        }
+        return;
+    }
+    if (DIALOGUE_THEATER_DOCK_ROLE_OPTIONS.some((o) => o.id === dockFilterOptionId)) {
+        dockFilterOptionId = 'theater-all';
+        dockStatusFilter = '';
+        dockEraPairFilter = '';
+        invalidateDialogueTheaterDockEventsCache();
+    }
+}
+
+/**
  * Active Eras-menu option id for the current theater dock filter.
  * @returns {string}
  */
 export function getDialogueTheaterDockStatusOptionId() {
+    if (isDialogueTheaterChatterDockActive()) {
+        const roleOpt =
+            DIALOGUE_THEATER_DOCK_ROLE_OPTIONS.find((o) => o.role === dockRoleFilter)
+            || DIALOGUE_THEATER_DOCK_ROLE_OPTIONS[0];
+        return roleOpt.id;
+    }
+    if (DIALOGUE_THEATER_DOCK_ROLE_OPTIONS.some((o) => o.id === dockFilterOptionId)) {
+        return 'theater-all';
+    }
     return dockFilterOptionId || 'theater-all';
 }
 
@@ -235,7 +379,7 @@ export function getDialogueTheaterConversationIdFromDockEvent(event) {
  */
 function conversationToDockEventStub(row, index) {
     const name = String(row?.name || 'Untitled').trim() || 'Untitled';
-    const kindLabel = getDialogueTheaterEntryMode() === 'chatters' ? 'Chatter' : 'Dialogue';
+    const kindLabel = isChatterEntry(row) ? 'Chatter' : 'Dialogue';
     return {
         id: row.id,
         name,
@@ -319,15 +463,19 @@ export function hydrateDialogueTheaterDockEventVisuals(event) {
 function setTheaterLayerImgSrc(img, src) {
     if (!(img instanceof HTMLImageElement)) return;
     const next = String(src || '').trim();
+    const slot = img.closest('.event-number-btn__theater-render-slot');
     if (!next) {
         img.removeAttribute('src');
         img.hidden = true;
+        if (slot instanceof HTMLElement) slot.hidden = true;
         return;
     }
     img.hidden = false;
+    if (slot instanceof HTMLElement) slot.hidden = false;
     if (img.getAttribute('src') !== next) {
         img.src = next;
     }
+    alignTheaterRenderSlot(img);
 }
 
 /**
@@ -353,8 +501,12 @@ export function applyDialogueTheaterDockThumbMedia(imgWrap, event) {
         layer.setAttribute('aria-hidden', 'true');
         layer.innerHTML = `
             <div class="event-number-btn__theater-gradient"></div>
-            <img class="event-number-btn__theater-render event-number-btn__theater-render--left" alt="" decoding="async" loading="lazy" draggable="false" hidden />
-            <img class="event-number-btn__theater-render event-number-btn__theater-render--right" alt="" decoding="async" loading="lazy" draggable="false" hidden />
+            <span class="event-number-btn__theater-render-slot event-number-btn__theater-render-slot--left">
+                <img class="event-number-btn__theater-render event-number-btn__theater-render--left" alt="" decoding="async" loading="lazy" draggable="false" hidden />
+            </span>
+            <span class="event-number-btn__theater-render-slot event-number-btn__theater-render-slot--right">
+                <img class="event-number-btn__theater-render event-number-btn__theater-render--right" alt="" decoding="async" loading="lazy" draggable="false" hidden />
+            </span>
         `;
         imgWrap.appendChild(layer);
     }
@@ -405,6 +557,33 @@ export async function ensureDialogueTheaterDockAssets() {
         }
     }
     return dockAssets;
+}
+
+/**
+ * Load Tank / Damage / Support hero ids for the chatter dock.
+ * @returns {Promise<void>}
+ */
+export async function ensureDialogueTheaterDockRoleMap() {
+    const fs = typeof window !== 'undefined' ? window.FilterService : null;
+    const heroes = Array.isArray(fs?.heroes) ? fs.heroes : [];
+    try {
+        const groups = await buildHeroBiographyRoleGroups(heroes);
+        for (const role of THEATER_ROLE_ORDER) {
+            const ids = [];
+            const layout = HERO_BIOGRAPHY_SUBROLE_ROWS[role];
+            for (const sub of [...layout.top, ...layout.bottom]) {
+                const chips = groups?.[role]?.[sub];
+                if (Array.isArray(chips)) ids.push(...chips);
+            }
+            heroIdsByRole[role] = ids;
+        }
+        roleMapReady = true;
+        invalidateDialogueTheaterDockEventsCache();
+    } catch {
+        if (!roleMapReady) {
+            heroIdsByRole = { Tank: [], Damage: [], Support: [] };
+        }
+    }
 }
 
 /**
@@ -464,7 +643,10 @@ function runDialogueTheaterDockPaginationRefresh() {
         notifyDialogueTheaterDockModeChanged();
     };
     if (needsAssets) {
-        void ensureDialogueTheaterDockAssets().finally(finish);
+        void Promise.all([
+            ensureDialogueTheaterDockAssets(),
+            ensureDialogueTheaterDockRoleMap(),
+        ]).finally(finish);
     } else {
         finish();
     }
@@ -498,7 +680,10 @@ export function clearDialogueTheaterDockState() {
     }
     dockStatusFilter = '';
     dockEraPairFilter = '';
-    dockFilterOptionId = 'theater-all';
+    dockFilterOptionId = 'theater-role-all';
+    dockRoleFilter = 'All';
+    heroIdsByRole = { Tank: [], Damage: [], Support: [] };
+    roleMapReady = false;
     dockAssets = null;
     visualCache.clear();
     invalidateDialogueTheaterDockEventsCache();

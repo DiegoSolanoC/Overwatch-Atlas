@@ -24,6 +24,11 @@ export async function loadFactionBiographyLooksMap() {
     return cachedFactionLooksMap;
 }
 
+/** Warm cache only — null until the first successful load. */
+export function getCachedFactionBiographyLooksMap() {
+    return cachedFactionLooksMap;
+}
+
 export function clearFactionBiographyLooksMapCache() {
     cachedFactionLooksMap = null;
     installFactionEventSlidePortraitLooksBridge();

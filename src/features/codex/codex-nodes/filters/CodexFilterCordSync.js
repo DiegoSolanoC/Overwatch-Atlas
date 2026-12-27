@@ -15,13 +15,15 @@ import { appendEdgeGlowFilter } from '../../codex-node-drawing/svg/CodexCordSvgE
 import {
     getCodexDockPageIndexSpan,
     getCodexTimelineRangedPathEdgeKeys,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js';
+    refreshCodexTimelineGatePageActive,
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import {
+    getCodexViewEdgeBatchPolysCache,
     isCodexViewEdgeBatchesActive,
     rebuildCodexViewEdgeBatchesFromCache,
-} from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js';
-import { codexFiltersActive } from './CodexNodeFilterMatch.js';
+} from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf4';
+import { codexFiltersActive } from './CodexNodeFilterMatch.js?v=cf4';
 
 /** @type {number} */
 let filterCordSecondarySyncRaf = 0;
@@ -210,6 +212,8 @@ function elbowFillAndFilterForAppearance(appearance, cordColorHex) {
 export function syncCodexTimelineRangeCordDom() {
     if (!s.root) return false;
 
+    refreshCodexTimelineGatePageActive(s.codexAllNodes, s.codexEdges);
+
     const rangedKeys = getCodexTimelineRangedPathEdgeKeys();
     if (!rangedKeys.size) return true;
 
@@ -219,6 +223,7 @@ export function syncCodexTimelineRangeCordDom() {
 
     const edges = s.codexEdges || [];
     const cordColorHex = s.codexVisualPrefs?.cordColor || '#c084fc';
+    const edgeIndex = buildDirectedEdgeIndex();
 
     if (s.codexMode === 'view' && isCodexViewEdgeBatchesActive()) {
         rebuildCodexViewEdgeBatchesFromCache(
@@ -253,8 +258,8 @@ export function syncCodexTimelineRangeCordDom() {
         const kOut = codexUnorderedPairKey(jId, toId);
         if (!rangedKeys.has(kIn) && !rangedKeys.has(kOut)) return;
 
-        const eIn = findDirectedEdge({ fromId, toId: jId });
-        const eOut = findDirectedEdge({ fromId: jId, toId });
+        const eIn = findDirectedEdge({ fromId, toId: jId }, edgeIndex);
+        const eOut = findDirectedEdge({ fromId: jId, toId }, edgeIndex);
         if (!eIn || !eOut) return;
 
         const appearance = api.edgeCordAppearanceForJunctionElbow?.(eIn, eOut)
@@ -265,24 +270,38 @@ export function syncCodexTimelineRangeCordDom() {
         if (poly) poly.setAttribute('fill', fill);
     });
 
-    if (timelineRangePacketSyncRaf) cancelAnimationFrame(timelineRangePacketSyncRaf);
-    timelineRangePacketSyncRaf = requestAnimationFrame(() => {
+    if (timelineRangePacketSyncRaf) {
+        cancelAnimationFrame(timelineRangePacketSyncRaf);
         timelineRangePacketSyncRaf = 0;
-        resyncCodexTimelineRangePackets(rangedKeys);
-    });
+    }
+    resyncCodexTimelineRangePackets(rangedKeys);
 
-    api.refreshCodexViewEdgePickDormant?.();
+    if (codexFiltersActive()) {
+        api.refreshCodexViewEdgePickDormant?.();
+    }
     return true;
 }
 
 function syncCodexFilterCordPackets() {
-    const edges = s.codexEdges || [];
+    const cachedPolys = getCodexViewEdgeBatchPolysCache();
     /** @type {{ edge: { fromId: string, toId: string }, pts: { x: number, y: number }[] }[]} */
     const edgePolys = [];
-    for (const edge of edges) {
-        if (api.edgeCordPacketsEnabled?.(edge) !== true) continue;
-        const pts = api.buildPolylineForEdge?.(edge);
-        if (pts && pts.length >= 2) edgePolys.push({ edge, pts });
+    if (cachedPolys.length) {
+        for (let i = 0; i < cachedPolys.length; i += 1) {
+            const entry = cachedPolys[i];
+            const edge = entry?.edge;
+            const pts = entry?.pts;
+            if (!edge || !pts || pts.length < 2) continue;
+            if (api.edgeCordPacketsEnabled?.(edge) !== true) continue;
+            edgePolys.push({ edge, pts });
+        }
+    } else {
+        const edges = s.codexEdges || [];
+        for (const edge of edges) {
+            if (api.edgeCordPacketsEnabled?.(edge) !== true) continue;
+            const pts = api.buildPolylineForEdge?.(edge);
+            if (pts && pts.length >= 2) edgePolys.push({ edge, pts });
+        }
     }
     syncCodexCordPacketState(edgePolys);
     if (edgePolys.length > 0) {
@@ -339,9 +358,11 @@ function syncCodexJunctionElbowAppearance(edgeIndex = null) {
                             ? 'none'
                             : 'url(#codex-edge-violet-glow)';
 
-        group.setAttribute('filter', filterUrl);
+        if (group.getAttribute('filter') !== filterUrl) {
+            group.setAttribute('filter', filterUrl);
+        }
         group.querySelectorAll('polygon').forEach((poly) => {
-            poly.setAttribute('fill', fill);
+            if (poly.getAttribute('fill') !== fill) poly.setAttribute('fill', fill);
         });
     });
 }
@@ -369,12 +390,30 @@ export function syncCodexFilterCordDom(opts = {}) {
     }
     ensureCodexCordGlowFilters(defs, visualPrefs, vw, vh);
 
+    refreshCodexTimelineGatePageActive(s.codexAllNodes, s.codexEdges);
+
     const edgeIndex = buildDirectedEdgeIndex();
     const filtersOn = codexFiltersActive();
+    /** @type {Map<string, string>} */
+    const appearanceByPair = new Map();
+    const edgeList = s.codexEdges || [];
+    for (let i = 0; i < edgeList.length; i += 1) {
+        const edge = edgeList[i];
+        if (!edge?.fromId || !edge?.toId) continue;
+        appearanceByPair.set(
+            codexUnorderedPairKey(edge.fromId, edge.toId),
+            api.edgeCordAppearance(edge),
+        );
+    }
+    const appearanceForEdge = (edge) => {
+        if (!edge?.fromId || !edge?.toId) return 'violet';
+        return appearanceByPair.get(codexUnorderedPairKey(edge.fromId, edge.toId))
+            || api.edgeCordAppearance(edge);
+    };
 
     if (s.codexMode === 'view' && isCodexViewEdgeBatchesActive()) {
         const batchesOk = rebuildCodexViewEdgeBatchesFromCache(
-            (edge) => api.edgeCordAppearance(edge),
+            appearanceForEdge,
             visualPrefs,
         );
         if (!batchesOk) return false;
@@ -387,7 +426,7 @@ export function syncCodexFilterCordDom(opts = {}) {
             const edge = findDirectedEdge({ fromId, toId }, edgeIndex);
             if (!edge) return;
 
-            const appearance = api.edgeCordAppearance(edge);
+            const appearance = appearanceForEdge(edge);
             const filterDormant = api.edgeCordIsFilterDormant?.(edge) === true;
             const timelineRangeInactive = appearance === 'violet-dim';
             const { stroke, filter } = resolveCordAppearanceAttrs(appearance, visualPrefs);
@@ -432,24 +471,12 @@ export function syncCodexFilterCordDom(opts = {}) {
         if (!opts.skipPackets) {
             syncCodexFilterCordPackets();
         }
-        /*
-         * Elbows (= shoulders) drive AND/OR tint. Callers that already painted
-         * them pass syncElbowsNow:false so a packets-only follow-up stays cheap.
-         */
-        if (opts.syncElbowsNow === true) {
+        if (opts.syncElbowsNow !== false) {
             if (filterCordSecondarySyncRaf) {
                 cancelAnimationFrame(filterCordSecondarySyncRaf);
                 filterCordSecondarySyncRaf = 0;
             }
             syncCodexJunctionElbowAppearance(edgeIndex);
-        } else if (opts.syncElbowsNow !== false) {
-            if (filterCordSecondarySyncRaf) {
-                cancelAnimationFrame(filterCordSecondarySyncRaf);
-            }
-            filterCordSecondarySyncRaf = requestAnimationFrame(() => {
-                filterCordSecondarySyncRaf = 0;
-                syncCodexJunctionElbowAppearance(edgeIndex);
-            });
         }
     }
 

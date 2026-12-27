@@ -26,7 +26,7 @@ import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
     setBioBiographyDockFilter,
-} from './heroBiographyDockTimeline.js';
+} from './heroBiographyDockTimeline.js?v=dt6';
 import {
     intelPerfArmSwap,
     intelPerfBegin,

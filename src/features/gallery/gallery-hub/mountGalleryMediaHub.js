@@ -14,14 +14,14 @@ import {
     isEventYouTubeOverlayActive,
     runShowPdfOverlay,
     runShowYouTubeOverlay,
-} from '../../system-interface/interface-event-slide/standalone-slide/image-overlay/eventSourceMediaOverlay.js';
-import { pdfSourceKey } from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js';
+} from '../../system-interface/interface-event-slide/standalone-slide/image-overlay/eventSourceMediaOverlay.js?v=7';
+import { pdfSourceKey } from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=8';
 import { parseYouTubeVideoId } from '../../system-interface/interface-event-slide/standalone-slide/sources/youtubeSourceUtils.js';
 import { getEventListSpinnerGifSrc } from '../../universal-features/atlas-ui/loadingGifAssets.js';
 import { setupEventManagerImageLazyLoading } from '../../system-interface/interface-left-panel/event-system/render/eventManagerImageLazyLoad.js';
 import { showSaveSuccessFeedback } from '../../system-interface/interface-left-panel/coordinator/flashSaveSuccess.js';
 import { floatArchiveFileActions, unfloatArchiveFileActions } from '../../data-workshop/archive-support/archiveFileActionsFloat.js';
-import { loadGalleryMediaCatalog } from './galleryMediaCatalog.js';
+import { loadGalleryMediaCatalog } from './galleryMediaCatalog.js?v=6';
 
 const HOST_ID = 'atlasGalleryMediaHub';
 const LIST_ID = 'atlasGalleryMediaList';
@@ -47,10 +47,22 @@ const CLOSE_ICON = 'src/assets/images/Icons/Utility%20Icons/Close%20Icon.png';
 const COMICS_ICON = 'src/assets/images/Icons/Gallery%20Icons/Comics%20Icon.png';
 const SHORT_STORIES_ICON = 'src/assets/images/Icons/Gallery%20Icons/Short%20Stories%20Icon.png';
 const VIDEO_ICON = 'src/assets/images/Icons/Gallery%20Icons/Cinematics%20Icon.png';
+const FULLSCREEN_ENTER_SVG = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+`;
+const FULLSCREEN_EXIT_SVG = `
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+`;
 
 let activeMediaItem = null;
 let activeMediaKind = '';
 let activeMediaSection = '';
+let overlayHomeParent = null;
+let overlayHomeNext = null;
 
 const lazyHost = { _eventManagerImgObserver: null };
 
@@ -64,9 +76,50 @@ function hideMenuAndGlobe() {
     if (globeContainer) globeContainer.style.display = 'none';
 }
 
+function isGalleryMediaFullscreen() {
+    return document.body.classList.contains('gallery-media-fullscreen');
+}
+
+function syncGalleryFullscreenButton() {
+    const btn = document.getElementById('galleryMediaFullscreenBtn');
+    if (!(btn instanceof HTMLButtonElement)) return;
+    const on = isGalleryMediaFullscreen();
+    btn.innerHTML = on ? FULLSCREEN_EXIT_SVG : FULLSCREEN_ENTER_SVG;
+    btn.title = on ? 'Exit full screen' : 'Full screen';
+    btn.setAttribute('aria-label', btn.title);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+}
+
+function restoreGalleryOverlayHome() {
+    const overlay = document.getElementById('eventImageOverlay');
+    if (!overlay || !overlayHomeParent) return;
+    if (overlayHomeNext && overlayHomeNext.parentNode === overlayHomeParent) {
+        overlayHomeParent.insertBefore(overlay, overlayHomeNext);
+    } else {
+        overlayHomeParent.appendChild(overlay);
+    }
+    overlayHomeParent = null;
+    overlayHomeNext = null;
+}
+
+function setGalleryMediaFullscreen(on) {
+    const overlay = document.getElementById('eventImageOverlay');
+    const enable = Boolean(on);
+    if (enable && overlay && overlay.parentElement !== document.body) {
+        overlayHomeParent = overlay.parentElement;
+        overlayHomeNext = overlay.nextSibling;
+        document.body.appendChild(overlay);
+    }
+    document.body.classList.toggle('gallery-media-fullscreen', enable);
+    if (!enable) restoreGalleryOverlayHome();
+    syncGalleryFullscreenButton();
+}
+
 function hideGalleryMediaChrome() {
     document.getElementById('galleryMediaCloseBtn')?.remove();
+    document.getElementById('galleryMediaFullscreenBtn')?.remove();
     document.getElementById('galleryMediaFormatToggle')?.remove();
+    setGalleryMediaFullscreen(false);
     activeMediaItem = null;
     activeMediaKind = '';
 }
@@ -118,6 +171,20 @@ function syncGalleryMediaChrome() {
         });
         overlay.appendChild(closeBtn);
     }
+
+    let fullscreenBtn = document.getElementById('galleryMediaFullscreenBtn');
+    if (!(fullscreenBtn instanceof HTMLButtonElement)) {
+        fullscreenBtn = document.createElement('button');
+        fullscreenBtn.type = 'button';
+        fullscreenBtn.id = 'galleryMediaFullscreenBtn';
+        fullscreenBtn.addEventListener('click', (event) => {
+            event.preventDefault();
+            event.stopPropagation();
+            setGalleryMediaFullscreen(!isGalleryMediaFullscreen());
+        });
+        overlay.appendChild(fullscreenBtn);
+    }
+    syncGalleryFullscreenButton();
 
     const dual = itemHasDualFormat(activeMediaItem);
     let formatBtn = document.getElementById('galleryMediaFormatToggle');
@@ -584,6 +651,10 @@ export async function mountGalleryMediaHub() {
         if (isEventSourceMediaOverlayActive()) {
             event.preventDefault();
             event.stopPropagation();
+            if (isGalleryMediaFullscreen()) {
+                setGalleryMediaFullscreen(false);
+                return;
+            }
             dismissMediaOverlay();
             return;
         }

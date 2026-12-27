@@ -7,8 +7,8 @@ import { isCodexPersistToRepoAvailable, resolveCodexRepoApiUrl, updateAppStatus 
 import {
     resetCodexFilterCordSyncSignature,
     syncCodexFilterCordDom,
-} from '../../codex-nodes/filters/CodexFilterCordSync.js';
-import { invalidateCodexConnectionPayloadCache } from '../../codex-connections/CodexConnectionAccess.js';
+} from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf4';
+import { invalidateCodexConnectionPayloadCache } from '../../codex-connections/CodexConnectionAccess.js?v=cf4';
 
 
 function isCodexFileApiAvailable() {

@@ -5,7 +5,7 @@ import {
     ensureCodexConnectionPayload,
     mergeLocalStorageConnectionsPreferLocal,
     setCodexConnectionsInSession,
-} from '../../codex-connections/CodexConnectionAccess.js';
+} from '../../codex-connections/CodexConnectionAccess.js?v=cf4';
 import { CODEX_ZOOM_INITIAL } from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
 import { parseCodexJsonInWorker } from './CodexJsonParseWorker.js';
 import { fetchCanonicalCodexJson } from './CodexJsonRepository.js';
@@ -13,7 +13,7 @@ import { parseMigrateAndDedupeCodexSource } from '../migration/CodexPayloadMigra
 import { CODEX_SAVE_VERSION, CODEX_STORAGE_KEY } from '../persistence/CodexLayoutConstants.js';
 import { getCodexLoadingOverlayLineSetter } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { normalizeCodexCountryKey, resolveCodexNodeScale } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
 import { clearCodexVirtualScroll, updateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
 import { hydrateCodexPortraitImagesInViewport, observeCodexImage } from '../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';

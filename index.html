@@ -171,7 +171,7 @@
         } catch (e) {}
     })();
     </script>
-    <link rel="stylesheet" href="src/styles/app.css?v=248">
+    <link rel="stylesheet" href="src/styles/app.css?v=259">
     <link rel="stylesheet" href="src/styles/entry.css?v=42">
 </head>
 <body class="app-timeline-default">
@@ -577,7 +577,7 @@
     <script src="src/features/world/worldview-controls-ui/runtime/WorldviewStationFollow.js?v=9"></script>
     
     <!-- Load component loader for globe/menu/features -->
-    <script type="module" src="src/features/universal-features/atlas-boot/LoadingOrchestrator.js?v=108"></script>
+    <script type="module" src="src/features/universal-features/atlas-boot/LoadingOrchestrator.js?v=128"></script>
     
     <!-- Load services -->
     <!-- No ?v= on these: feature modules import the bare paths; a query string
@@ -636,14 +636,14 @@
     <!-- MusicService — single ES module entry; pulls in all sibling Music*Service modules. -->
     <script type="module" src="src/features/universal-features/atlas-music/MusicService.js?v=102"></script>
     <!-- Filters panel: single ES module entry; pulls in state, images, manifest, buttons, tabs, wiring. -->
-    <script type="module" src="src/features/system-interface/interface-filter-menu/FiltersPanel.js?v=19"></script>
+    <script type="module" src="src/features/system-interface/interface-filter-menu/FiltersPanel.js?v=24"></script>
     <script type="module" src="src/features/system-interface/interface-platform-input/shortcuts/installAppKeyboardShortcuts.js?v=13"></script>
-    <script type="module" src="src/features/system-interface/interface-platform-input/panel-resize/installPanelResize.js?v=16"></script>
+    <script type="module" src="src/features/system-interface/interface-platform-input/panel-resize/installPanelResize.js?v=17"></script>
     
     <!-- Load main script -->
     <script src="src/script.js?v=8"></script>
     
     <!-- Shared page initialization (loader, zoom controls) -->
-    <script type="module" src="src/features/universal-features/atlas-boot/AppInitializer.js?v=222"></script>
+    <script type="module" src="src/features/universal-features/atlas-boot/AppInitializer.js?v=236"></script>
 </body>
 </html>

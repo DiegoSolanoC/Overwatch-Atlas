@@ -5,7 +5,7 @@
 import {
     mountGalleryMediaHub,
     unmountGalleryMediaHub,
-} from '../gallery-hub/mountGalleryMediaHub.js';
+} from '../gallery-hub/mountGalleryMediaHub.js?v=7';
 
 export async function mountGalleryHubMode() {
     await mountGalleryMediaHub();

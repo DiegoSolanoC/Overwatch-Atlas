@@ -2,7 +2,7 @@
  * Dock thumbnail hover → preview biography look from configured event ranges (heroes + factions).
  */
 
-import { isHeroBiographyDockFilterActive } from './heroBiographyDockTimeline.js';
+import { isHeroBiographyDockFilterActive } from './heroBiographyDockTimeline.js?v=dt6';
 import {
     getStoryTimelineIndexForEvent,
     resolveLookForStoryEvent,

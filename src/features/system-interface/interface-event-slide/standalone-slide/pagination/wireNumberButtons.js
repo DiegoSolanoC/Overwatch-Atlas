@@ -7,7 +7,7 @@
  * the original method's 	his).
  */
 
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 import { isDockEraFilterActive } from '../../../interface-bottom-dock/dockEraTimelineFilter.js';
 import {
     onHeroBiographyDockEventHover,
@@ -23,14 +23,14 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import { setLoadingAssetImageSrc } from '../../../../universal-features/atlas-ui/loadingAssetSlot.js';
 import {
     applyDialogueTheaterDockThumbMedia,
     clearDialogueTheaterDockThumbMedia,
     hydrateDialogueTheaterDockEventVisuals,
     isDialogueTheaterDockEvent,
-} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
 import {
     thumbPageTurnShrinkKeyframes,
     thumbPageTurnGrowKeyframes
@@ -89,8 +89,8 @@ export function runWireNumberButtons(slide, pageEvents, pageNum, allEvents) {
         const eventsPerPage = 10;
         const baseIndex = (pageNum - 1) * eventsPerPage;
         
-        // Curated hero-bio dock list — thumbs are all relevant; skip global filter locks.
-        const activeFilters = (isHeroBiographyDockFilterActive() || isDockEraFilterActive())
+        // Intel curation keeps the entity strip; Filters chips still lock within that set.
+        const activeFilters = isDockEraFilterActive() && !isHeroBiographyDockFilterActive()
             ? new Set()
             : (window.standaloneActiveFilters || new Set());
         

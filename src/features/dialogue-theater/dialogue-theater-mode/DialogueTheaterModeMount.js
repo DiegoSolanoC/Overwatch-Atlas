@@ -2,13 +2,14 @@ import {
     getDialogueTheaterListHostId,
     mountDialogueTheaterListView,
     unmountDialogueTheaterListView,
-} from '../dialogue-theater-list/DialogueTheaterListView.js';
+} from '../dialogue-theater-list/DialogueTheaterListView.js?v=14';
 import {
     clearDialogueTheaterDockState,
     ensureDialogueTheaterDockAssets,
+    ensureDialogueTheaterDockRoleMap,
     refreshDialogueTheaterDockPagination,
-} from './dialogueTheaterDockTimeline.js';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js';
+} from './dialogueTheaterDockTimeline.js?v=7';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt5';
 
 function hideGlobeChrome() {
     const testContainer = document.querySelector('.test-container');
@@ -64,7 +65,10 @@ export async function mountDialogueTheaterMode() {
 
     await mountDialogueTheaterListView(host);
     // Assets already warmed during list mount — cache hit only.
-    void ensureDialogueTheaterDockAssets();
+    void Promise.all([
+        ensureDialogueTheaterDockAssets(),
+        ensureDialogueTheaterDockRoleMap(),
+    ]);
     refreshDialogueTheaterDockPagination();
     window.dispatchEvent(new CustomEvent('atlas-dialogue-theater-dock-mode', { detail: { active: true } }));
 }

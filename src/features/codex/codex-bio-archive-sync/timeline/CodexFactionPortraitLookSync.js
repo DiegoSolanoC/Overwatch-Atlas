@@ -5,10 +5,11 @@
  */
 
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { getCodexDockPageIndexSpan } from './codexBioConnectionDockTimeline.js';
+import { getCodexDockPageIndexSpan } from './codexBioConnectionDockTimeline.js?v=cf4';
 import {
     buildFactionBiographyPortraitSrc,
     clearFactionBiographyLooksMapCache,
+    getCachedFactionBiographyLooksMap,
     loadFactionBiographyLooksMap,
     normalizeFactionPortraitKey,
     resolveFactionLookNameForTimelineIndex,
@@ -81,6 +82,12 @@ export function applyCodexFactionPortraitLooksNow() {
 
     const span = getCodexDockPageIndexSpan();
     if (!span) return;
+
+    const cached = getCachedFactionBiographyLooksMap();
+    if (cached) {
+        applyCodexFactionPortraitLooksForTimelineIndex(span.end, cached);
+        return;
+    }
 
     void loadFactionBiographyLooksMap()
         .then((factionLooksMap) => {

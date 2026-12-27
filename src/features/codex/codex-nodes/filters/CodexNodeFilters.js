@@ -7,8 +7,9 @@ import {
     getFactionMatchHelpers,
     getStoryFilterPlacesSync,
 } from '../../codex-canvas/bridge/CodexAppBridge.js';
-import { resetCodexFilterCordSyncSignature, syncCodexFilterCordDom } from './CodexFilterCordSync.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { resetCodexFilterCordSyncSignature, syncCodexFilterCordDom } from './CodexFilterCordSync.js?v=cf4';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf4';
+import { beginCodexBulkNodeState, endCodexBulkNodeState } from './CodexBulkNodeState.js?v=cf4';
 import { isCodexLinkFiltersEnabled } from '../../codex-controls-ui/stage/CodexDockToggles.js';
 import {
     codexFiltersActive,
@@ -16,7 +17,7 @@ import {
     getCodexFilterDerivedState,
     invalidateCodexFilterDerivedCache,
     resolveCodexNodeIdsForActiveFilters,
-} from './CodexNodeFilterMatch.js';
+} from './CodexNodeFilterMatch.js?v=cf4';
 
 /** @type {number} */
 let filterStateApplyRaf = 0;
@@ -68,30 +69,37 @@ function nodeIsFilterConnected(nodeId) {
 function applyCodexNodeFilterClassesToEl(nodeEl) {
     if (!nodeEl) return;
 
+    const kind = String(nodeEl.dataset.codexKind || '');
+    let nextClass = '';
+    if (codexFiltersActive() && kind !== 'junction') {
+        const nodeId = String(nodeEl.dataset.codexNodeId || '');
+        if (s.codexFilterSeedNodeIds?.has(nodeId) || codexNodeMatchesFilters(nodeEl)) {
+            nextClass = 'codex-node--filter-match';
+        } else if (nodeIsFilterConnected(nodeId)) {
+            nextClass = 'codex-node--filter-connected';
+        } else {
+            nextClass = 'codex-node--filtered-out';
+        }
+    }
+
+    const hasMatch = nodeEl.classList.contains('codex-node--filter-match');
+    const hasOut = nodeEl.classList.contains('codex-node--filtered-out');
+    const hasConn = nodeEl.classList.contains('codex-node--filter-connected');
+    if (
+        (nextClass === 'codex-node--filter-match' && hasMatch && !hasOut && !hasConn)
+        || (nextClass === 'codex-node--filtered-out' && hasOut && !hasMatch && !hasConn)
+        || (nextClass === 'codex-node--filter-connected' && hasConn && !hasMatch && !hasOut)
+        || (!nextClass && !hasMatch && !hasOut && !hasConn)
+    ) {
+        return;
+    }
+
     nodeEl.classList.remove(
         'codex-node--filter-match',
         'codex-node--filtered-out',
         'codex-node--filter-connected',
     );
-
-    if (!codexFiltersActive()) return;
-
-    const kind = String(nodeEl.dataset.codexKind || '');
-    if (kind === 'junction') return;
-
-    const nodeId = String(nodeEl.dataset.codexNodeId || '');
-
-    if (s.codexFilterSeedNodeIds?.has(nodeId) || codexNodeMatchesFilters(nodeEl)) {
-        nodeEl.classList.add('codex-node--filter-match');
-        return;
-    }
-
-    if (nodeIsFilterConnected(nodeId)) {
-        nodeEl.classList.add('codex-node--filter-connected');
-        return;
-    }
-
-    nodeEl.classList.add('codex-node--filtered-out');
+    if (nextClass) nodeEl.classList.add(nextClass);
 }
 
 /**
@@ -107,11 +115,15 @@ function clearCodexFilterNodeClassesFast() {
     s.codexFilterSeedNodeIds = null;
     resetCodexFilterCordSyncSignature();
 
-    const marked = s.root.querySelectorAll(
-        '.codex-node--filter-match, .codex-node--filtered-out, .codex-node--filter-connected',
-    );
-    for (let i = 0; i < marked.length; i += 1) {
-        marked[i].classList.remove(
+    for (const nodeEl of s.codexNodeElements.values()) {
+        if (
+            !nodeEl.classList.contains('codex-node--filter-match')
+            && !nodeEl.classList.contains('codex-node--filtered-out')
+            && !nodeEl.classList.contains('codex-node--filter-connected')
+        ) {
+            continue;
+        }
+        nodeEl.classList.remove(
             'codex-node--filter-match',
             'codex-node--filtered-out',
             'codex-node--filter-connected',
@@ -188,82 +200,30 @@ function applyCodexFilterNodeClassesNow() {
     const linkOn = isCodexLinkFiltersEnabled() && !!(s.codexFilterLinkedEdgePairKeys?.size);
     s.root.classList.toggle('codex--filter-linking-active', linkOn);
 
-    const nodes = s.root.querySelectorAll('.codex-node:not(.codex-node--junction)');
-    for (let i = 0; i < nodes.length; i += 1) {
-        applyCodexNodeFilterClassesToEl(nodes[i]);
+    for (const nodeEl of s.codexNodeElements.values()) {
+        if (nodeEl.classList.contains('codex-node--junction')) continue;
+        applyCodexNodeFilterClassesToEl(nodeEl);
     }
 }
 
-function applyCodexFilterCordsNow(opts = {}) {
+function applyCodexFilterCordsNow() {
     if (!s.root) return;
-
-    /*
-     * Shoulders (junction elbows) tint with AND/OR — keep them on the same
-     * pass as segment strokes. Only packets stay deferred.
-     */
-    const syncElbows = opts.syncElbows !== false;
 
     if (!codexFiltersActive()) {
         s.root.classList.remove('codex--filter-linking-active', 'codex--filters-active');
-        const synced = syncCodexFilterCordDom({
-            skipPackets: true,
-            syncElbowsNow: syncElbows,
-            forceSecondary: syncElbows,
-        });
-        if (!synced) {
-            if (typeof requestIdleCallback === 'function') {
-                requestIdleCallback(() => redrawCodexEdges({ force: true }), { timeout: 400 });
-            } else {
-                setTimeout(() => redrawCodexEdges({ force: true }), 0);
-            }
-        }
-        if (filterClearSecondaryRaf) cancelAnimationFrame(filterClearSecondaryRaf);
-        filterClearSecondaryRaf = requestAnimationFrame(() => {
-            filterClearSecondaryRaf = 0;
-            syncCodexFilterCordDom({
-                skipPackets: false,
-                syncElbowsNow: false,
-                forceSecondary: true,
-            });
-        });
-        return;
     }
 
-    const light = opts.light !== false;
     const synced = syncCodexFilterCordDom({
-        skipPackets: light,
-        syncElbowsNow: syncElbows,
-        forceSecondary: syncElbows,
+        skipPackets: false,
+        syncElbowsNow: true,
+        forceSecondary: true,
     });
     if (!synced) {
-        requestAnimationFrame(() => {
-            if (!syncCodexFilterCordDom({
-                skipPackets: true,
-                syncElbowsNow: true,
-                forceSecondary: true,
-            })) {
-                if (typeof requestIdleCallback === 'function') {
-                    requestIdleCallback(() => redrawCodexEdges({ force: true }), { timeout: 500 });
-                }
-            }
-        });
-        return;
-    }
-
-    if (light) {
-        if (filterClearSecondaryRaf) cancelAnimationFrame(filterClearSecondaryRaf);
-        const schedule =
-            typeof requestIdleCallback === 'function'
-                ? (fn) => requestIdleCallback(fn, { timeout: 220 })
-                : (fn) => setTimeout(fn, 32);
-        schedule(() => {
-            /* Packets only — elbows already painted with the cord stroke pass. */
-            syncCodexFilterCordDom({
-                skipPackets: false,
-                syncElbowsNow: false,
-                forceSecondary: true,
-            });
-        });
+        if (typeof requestIdleCallback === 'function') {
+            requestIdleCallback(() => redrawCodexEdges({ force: true }), { timeout: 400 });
+        } else {
+            setTimeout(() => redrawCodexEdges({ force: true }), 0);
+        }
     }
 }
 
@@ -287,38 +247,27 @@ function cancelPendingFilterApply() {
 }
 
 /**
- * Two-phase apply: seed dimming sync, then graph + cords/shoulders next frame.
+ * Apply match / connected / dimmed node state and cord colors in one pass.
+ * The old seed-then-graph split made nodes dim, then recover a frame later.
  */
 function applyCodexFilterState() {
     if (!s.root) return;
     cancelPendingFilterApply();
+    filterApplyGeneration += 1;
 
-    const gen = ++filterApplyGeneration;
-    const clearing = !codexFiltersActive();
-
-    /* Phase 1 — paint seed match/dim immediately (don't wait a frame). */
-    if (clearing) {
-        clearCodexFilterNodeClassesFast();
-    } else {
-        applyCodexFilterSeedClassesQuick();
-    }
-
-    /* Phase 2 — derived graph + cord/shoulder colors (AND green / OR violet/grey). */
-    filterGraphRaf = requestAnimationFrame(() => {
-        filterGraphRaf = 0;
-        if (gen !== filterApplyGeneration) return;
-
+    beginCodexBulkNodeState();
+    try {
         if (!codexFiltersActive()) {
             clearCodexFilterNodeClassesFast();
-            applyCodexFilterCordsNow({ light: true, syncElbows: true });
+            applyCodexFilterCordsNow();
             return;
         }
 
-        rebuildCodexFilterDerivedSets();
-        applyCodexFilterConnectedClassesFromDerived();
-        /* Same frame as graph — shoulders must not trail segment tint. */
-        applyCodexFilterCordsNow({ light: true, syncElbows: true });
-    });
+        applyCodexFilterNodeClassesNow();
+        applyCodexFilterCordsNow();
+    } finally {
+        endCodexBulkNodeState();
+    }
 }
 
 function applyCodexEventThumbnailFilterHover(event, displayEvent) {

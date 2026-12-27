@@ -824,7 +824,7 @@
       "sources": [
         {
           "text": "Against the Tide",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/bltda027517bc96a819/6892813ccec4566b0c2fe2bc/OW_Aqua_EN.pdf"
+          "url": "src/assets/comics/OW_Aqua_EN.pdf"
         }
       ],
       "headlines": [
@@ -7402,7 +7402,7 @@
       "sources": [
         {
           "text": "CurseBreaker",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5c9c4967bc1ece6a/699e363630b74e847e396ff3/Yokai_Micro_EN_Final.pdf"
+          "url": "src/assets/pdfs/Yokai_Micro_EN_Final.pdf"
         }
       ],
       "lat": 34.7018928,

@@ -7,13 +7,13 @@
  * the original method's 	his).
  */
 
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
 import {
     applyDialogueTheaterDockThumbMedia,
     clearDialogueTheaterDockThumbMedia,
     hydrateDialogueTheaterDockEventVisuals,
     isDialogueTheaterDockEvent,
-} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
 import {
     onHeroBiographyDockEventHover,
     onHeroBiographyDockEventHoverEnd,
@@ -28,7 +28,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import { storyEventHasWrongCategoryRelevancy } from '../../../interface-shared/storyEventWrongCategoryRelevancy.js';
 import { setLoadingAssetImageSrc } from '../../../../universal-features/atlas-ui/loadingAssetSlot.js';
 import {

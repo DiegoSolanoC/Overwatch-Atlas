@@ -9,9 +9,10 @@
 
 import { FILES } from '../../../data/registry.js';
 import {
+    localizePdfUrl,
     panelPdfUrlForSource,
     undividedEpisodePdfPath,
-} from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js';
+} from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=8';
 
 const WEBTOON_LIST = 'https://www.webtoons.com/en/action/overwatch/list?title_no=9843';
 const WEBTOON_RELEASED = 42;
@@ -125,7 +126,8 @@ function applySectionOrder(items, keys, dates) {
     const byKey = new Map(items.map((item) => [item.key, item]));
     const seen = new Set();
     const ordered = [];
-    for (const key of keys || []) {
+    for (const rawKey of keys || []) {
+        const key = localizePdfUrl(rawKey) || rawKey;
         const item = byKey.get(key);
         if (!item || seen.has(key)) continue;
         ordered.push(item);
@@ -163,7 +165,7 @@ export function buildGalleryMediaCatalog(data, covers = {}, saved = {}) {
         for (const source of entry?.sources || []) {
             const title = String(source?.text || '').trim();
             const urls = sourceUrls(source);
-            const pdfUrls = urls.filter(isPdf);
+            const pdfUrls = urls.filter(isPdf).map(localizePdfUrl);
             const panelPdf = panelPdfUrlForSource(source);
             if (panelPdf && !pdfUrls.includes(panelPdf) && !isUndividedComicPdf(panelPdf)) {
                 pdfUrls.push(panelPdf);

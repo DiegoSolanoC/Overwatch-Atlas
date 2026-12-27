@@ -3,6 +3,7 @@
  */
 
 import { getHeroFiltersFromStandaloneActiveFilters } from './dialogueTheaterHeroFilter.js';
+import { getTheaterConfirmedHeroIds } from './dialogueTheaterCharacterSelection.js?v=3';
 import {
     isDialogueTheaterPairSearchActive,
     resolveExactRosterHero,
@@ -25,6 +26,9 @@ export function getActiveDialogueTheaterCharacterFilters(
     pairSearchControls,
     activeFilters = typeof window !== 'undefined' ? window.standaloneActiveFilters : null,
 ) {
+    const confirmed = getTheaterConfirmedHeroIds();
+    if (confirmed.length) return confirmed;
+
     const pairA = pairSearchControls?.getPairA?.() || '';
     const pairB = pairSearchControls?.getPairB?.() || '';
     const manifestHeroes = manifestHeroesForFilters();

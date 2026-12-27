@@ -9,16 +9,15 @@
 
 import {
     getDockTimelineEventsForPagination,
-    isHeroBiographyDockFilterActive,
-} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js';
-import { isDialogueTheaterDockActive } from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
-import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js';
+} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt6';
+import { isDialogueTheaterDockActive } from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
+import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf4';
 import { shouldDockEventBeLocked } from '../../../interface-globe-markers/filtering/shouldDockEventBeLocked.js';
 import { isEventManagerAxisSearchActive } from '../../../interface-left-panel/coordinator/search/filterEvents.js';
 import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=4';
 import { storyEventHasWrongCategoryRelevancy } from '../../../interface-shared/storyEventWrongCategoryRelevancy.js';
 import { wireStandaloneEventNavButtons } from './standalonePaginationEventNav.js';
 import {
@@ -265,6 +264,21 @@ export function runSetupStandalonePagination(slide) {
             inputEvents: 0,
             tapPendingPageSound: false
         };
+
+        /** @type {string} */
+        let lastDockChromeSignature = '';
+
+        const isCodexModeOpen = () => (
+            !!document.body?.classList.contains('codex-mode-active')
+            || !!document.getElementById('codex-view-root')
+        );
+
+        const applyCodexDockPageVisuals = (page) => {
+            noteCodexDockTimelinePageChange(page);
+            if (typeof window.__codexApplyTimelineGateFromDock === 'function') {
+                window.__codexApplyTimelineGateFromDock();
+            }
+        };
         
         // Update pagination UI. The `animate` flag is forwarded to
         // `slide.updateNumberButtons` — the initial seed call passes
@@ -277,6 +291,12 @@ export function runSetupStandalonePagination(slide) {
             const totalPages = getTotalPages();
             const currentEvents = getDockEvents();
             const pageTotal = document.getElementById('pageTotal');
+            const codexOpen = isCodexModeOpen();
+
+            /* Codex node/cord state should change with the page click, before dock chrome work. */
+            if (codexOpen) {
+                applyCodexDockPageVisuals(currentPage);
+            }
             
             if (pageTotal) pageTotal.textContent = `/ ${totalPages}`;
             if (pageInput) {
@@ -303,14 +323,23 @@ export function runSetupStandalonePagination(slide) {
                 }
             }
             
-            // Generate ticks and era strip
-            generateSliderTicks(totalPages);
-            updateEraStrip(totalPages);
+            // Ticks/era strip depend on the dock list, not the current page.
+            let unfinishedOrWrong = 0;
+            for (let i = 0; i < currentEvents.length; i += 1) {
+                const rootEv = currentEvents[i];
+                if (eventRootSlotMissingDescription(rootEv) || storyEventHasWrongCategoryRelevancy(rootEv)) {
+                    unfinishedOrWrong += 1;
+                }
+            }
+            const dockChromeSignature = `${totalPages}:${currentEvents.length}:${isDialogueTheaterDockActive() ? 1 : 0}:${unfinishedOrWrong}`;
+            if (dockChromeSignature !== lastDockChromeSignature) {
+                generateSliderTicks(totalPages);
+                updateEraStrip(totalPages);
+                lastDockChromeSignature = dockChromeSignature;
+            }
             
             // Update filter-hit ticks for current filter state
-            const activeFilters = isHeroBiographyDockFilterActive()
-                ? new Set()
-                : (window.standaloneActiveFilters || new Set());
+            const activeFilters = window.standaloneActiveFilters || new Set();
             updateStandaloneSliderTicks(activeFilters, currentEvents, eventsPerPage, currentPage);
             
             // Update buttons
@@ -338,17 +367,14 @@ export function runSetupStandalonePagination(slide) {
                     detail: { page: currentPage },
                 }),
             );
-            noteCodexDockTimelinePageChange(currentPage);
-            if (typeof window.__codexApplyTimelineGateFromDock === 'function') {
-                window.__codexApplyTimelineGateFromDock();
+            if (!codexOpen) {
+                applyCodexDockPageVisuals(currentPage);
             }
         };
         
         // Helper to calculate matching events on a page
         const getMatchingEventsOnPage = (pageNum) => {
-            const activeFilters = isHeroBiographyDockFilterActive()
-                ? new Set()
-                : (window.standaloneActiveFilters || new Set());
+            const activeFilters = window.standaloneActiveFilters || new Set();
             if (activeFilters.size === 0 && !isEventManagerAxisSearchActive(window.eventManager)) {
                 return [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
             }
@@ -402,14 +428,17 @@ export function runSetupStandalonePagination(slide) {
             const matching = getMatchingEventsOnPage(validPage);
             const matchStr = matching.length > 0 ? `[${matching.join(', ')}]` : '[]';
 
-            // Refresh event markers on Globe for new page
-            if (window.globeEventMarkerManager) {
-                window.globeEventMarkerManager.refreshEventMarkers(true);
-            }
+            const codexOpen = isCodexModeOpen();
 
-            // Refresh Map2DLiteLayer markers and celestial panels
-            if (window.globeController?.map2dLite?.syncMarkers) {
-                window.globeController.map2dLite.syncMarkers({ mode: 'pageTurn' });
+            // Codex covers the globe — skip marker rebuilds that hitch the board after a page turn.
+            if (!codexOpen) {
+                if (window.globeEventMarkerManager) {
+                    window.globeEventMarkerManager.refreshEventMarkers(true);
+                }
+
+                if (window.globeController?.map2dLite?.syncMarkers) {
+                    window.globeController.map2dLite.syncMarkers({ mode: 'pageTurn' });
+                }
             }
 
             // Update news ticker with current page events
@@ -423,13 +452,15 @@ export function runSetupStandalonePagination(slide) {
                 window.SoundEffectsManager.play('page');
             }
 
-            if (!options.skipTimelinePan && isStoryTimelineViewActive()) {
-                scrollStoryTimelineToDockPage(validPage, eventsPerPage);
-            } else if (!options.skipListScroll && isStoryListViewActive()) {
-                scrollStoryListToDockPage(validPage, eventsPerPage);
-            } else if (!options.skipTimelinePan) {
-                window.scrollStoryTimelineToDockPage?.(validPage, eventsPerPage);
-                window.scrollStoryListToDockPage?.(validPage, eventsPerPage);
+            if (!codexOpen) {
+                if (!options.skipTimelinePan && isStoryTimelineViewActive()) {
+                    scrollStoryTimelineToDockPage(validPage, eventsPerPage);
+                } else if (!options.skipListScroll && isStoryListViewActive()) {
+                    scrollStoryListToDockPage(validPage, eventsPerPage);
+                } else if (!options.skipTimelinePan) {
+                    window.scrollStoryTimelineToDockPage?.(validPage, eventsPerPage);
+                    window.scrollStoryListToDockPage?.(validPage, eventsPerPage);
+                }
             }
         };
         

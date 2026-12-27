@@ -10,13 +10,14 @@ import {
 } from './dockEraTimelineFilter.js';
 import { refreshDockTimelinePagination } from './refreshDockTimelinePagination.js';
 import {
-    DIALOGUE_THEATER_DOCK_STATUS_OPTIONS,
+    getDialogueTheaterDockMenuOptions,
     getDialogueTheaterDockStatusOption,
     getDialogueTheaterDockStatusOptionId,
+    isDialogueTheaterChatterDockActive,
     isDialogueTheaterDockActive,
     setDialogueTheaterDockStatusFromOptionId,
     refreshDialogueTheaterDockPagination,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=5';
 import { closePaletteMenu } from '../../universal-features/atlas-palette/PaletteMenuPositioning.js';
 import { playColorChangeSound } from '../../universal-features/atlas-palette/PaletteSwitching.js';
 import { getEraDockLabelColorHex } from '../interface-shared/hover-badge/eraHoverPreviewTheme.js';
@@ -64,7 +65,7 @@ function getDockCapAnchorRect() {
  */
 function getMenuOptions() {
     return isDialogueTheaterDockActive()
-        ? DIALOGUE_THEATER_DOCK_STATUS_OPTIONS
+        ? getDialogueTheaterDockMenuOptions()
         : DOCK_ERA_MENU_OPTIONS;
 }
 
@@ -192,19 +193,31 @@ function rebuildEraMenuButtonsIfNeeded(menu) {
         img.src = option.iconPath;
         img.alt = '';
         img.draggable = false;
+        if (
+            String(option.id || '').startsWith('theater-role-')
+            && option.id !== 'theater-role-all'
+        ) {
+            img.classList.add('dock-era-option-btn__role-icon');
+        }
         btn.appendChild(img);
         btn.addEventListener('click', handleEraOptionClick);
         btn.addEventListener('mouseenter', handleEraOptionHover);
         btn.addEventListener('focus', handleEraOptionHover);
         row.appendChild(btn);
     });
-    const aria = isDialogueTheaterDockActive()
-        ? 'Dialogue status options'
-        : 'Timeline era options';
+    const aria = isDialogueTheaterChatterDockActive()
+        ? 'Hero role options'
+        : isDialogueTheaterDockActive()
+            ? 'Dialogue status options'
+            : 'Timeline era options';
     row.setAttribute('aria-label', aria);
     menu.setAttribute(
         'aria-label',
-        isDialogueTheaterDockActive() ? 'Dialogue status filter' : 'Timeline era filter',
+        isDialogueTheaterChatterDockActive()
+            ? 'Hero role filter'
+            : isDialogueTheaterDockActive()
+                ? 'Dialogue status filter'
+                : 'Timeline era filter',
     );
 }
 
@@ -218,6 +231,30 @@ function updateEraMenuActiveState() {
     });
     updateErasToggleIcon(active);
     updateEraMenuTitleDisplay();
+    syncErasToggleChrome();
+}
+
+/**
+ * Theater character select uses a text "Roles" toggle instead of an era icon.
+ */
+function syncErasToggleChrome() {
+    const toggle = document.getElementById('erasToggle');
+    if (!toggle) return;
+    const rolesMode = isDialogueTheaterChatterDockActive();
+    toggle.classList.toggle('eras-toggle--roles', rolesMode);
+    const labelEl = toggle.querySelector('.globe-control-btn__label, .header-hub-btn-label');
+    const iconSpan = toggle.querySelector('#erasToggleIcon') || toggle.querySelector('[id$="Icon"]');
+    if (rolesMode) {
+        toggle.title = 'Roles';
+        toggle.setAttribute('aria-label', 'Roles');
+        if (labelEl) labelEl.textContent = 'Roles';
+        if (iconSpan instanceof HTMLElement) iconSpan.hidden = true;
+        return;
+    }
+    toggle.title = 'Eras (E)';
+    toggle.setAttribute('aria-label', 'Eras (E)');
+    if (labelEl) labelEl.textContent = 'Eras';
+    if (iconSpan instanceof HTMLElement) iconSpan.hidden = false;
 }
 
 /**
@@ -241,6 +278,11 @@ export function updateErasToggleIcon(eraId) {
         img.className = 'header-hub-icon';
         iconSpan.appendChild(img);
     }
+    img.classList.toggle(
+        'dock-era-option-btn__role-icon',
+        String(option.id || '').startsWith('theater-role-')
+            && option.id !== 'theater-role-all',
+    );
 }
 
 /**
@@ -304,6 +346,12 @@ function ensureDockEraMenuDom() {
         img.src = option.iconPath;
         img.alt = '';
         img.draggable = false;
+        if (
+            String(option.id || '').startsWith('theater-role-')
+            && option.id !== 'theater-role-all'
+        ) {
+            img.classList.add('dock-era-option-btn__role-icon');
+        }
         btn.appendChild(img);
         row.appendChild(btn);
     });

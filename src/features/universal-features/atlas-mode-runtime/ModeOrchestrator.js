@@ -39,11 +39,11 @@ import { runGlobeMode, killGlobeMode } from '../../world/worldview-mode-entry/Wo
 import {
     mountGalleryMode,
     unmountGalleryMode,
-} from '../../gallery/gallery-mode/GalleryModeMount.js?v=3';
+} from '../../gallery/gallery-mode/GalleryModeMount.js?v=7';
 import {
     mountGalleryHubMode,
     unmountGalleryHubMode,
-} from '../../gallery/gallery-hub-placeholder/GalleryHubModeMount.js';
+} from '../../gallery/gallery-hub-placeholder/GalleryHubModeMount.js?v=7';
 import {
     mountStoryMode,
     unmountStoryMode,
@@ -51,7 +51,7 @@ import {
 import {
     mountDialogueTheaterMode,
     unmountDialogueTheaterMode,
-} from '../../dialogue-theater/dialogue-theater-mode/DialogueTheaterModeMount.js?v=104';
+} from '../../dialogue-theater/dialogue-theater-mode/DialogueTheaterModeMount.js?v=117';
 import {
     mountOfficialArchiveMode,
     unmountOfficialArchiveMode,
@@ -151,7 +151,7 @@ export class ModeOrchestrator {
 
     async _ensureCodexModeService() {
         if (window.CodexModeService?.enterCodexMode) return window.CodexModeService;
-        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js');
+        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js?v=4');
         return window.CodexModeService || null;
     }
 

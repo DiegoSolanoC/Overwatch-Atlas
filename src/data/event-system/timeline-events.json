@@ -7235,7 +7235,7 @@
       "name": "Anima Weaponry",
       "locationType": "earth",
       "cityDisplayName": "Hanamura, Japan",
-      "description": "While smaller gangs like the Hashimoto were on the rise in Japan, they still had a long way to go if they wished to reach the longevity and status of senior Yakuza. The ancient Shimada clan remained strong even after the crisis. A family of criminals that had a choke-hold over Tokyo, but unlike many of the rival clans, they had gained the trust and even loyalty of the locals, seeing themselves as rulers and ruled. As such, inspired by their shady nature, the people of the Kanezaka region respected the clan as protectors, and the Shimada in turn kept opposing clans away, preventing them from hurting their people.\n\nA big part of the Shimada's success was owned by the blacksmith Toshiro Yamagami, creator of the Anima blades. Toshiro was a weapon smith in possession of unique avatar technology, capable of imbuing traditional weaponry with an ethereal, malleable energy. These weapons were not only enhanced by the Anima's energy, but with enough discipline, their users would be able to manifest projections spirits at will. Toshiro would serve the clan, designing blades for their family, which in turn used them to suppress the opposition and solidify their cultural position as the rulers of the region.\n\nWhile the clan forbid Toshiro from making any Anima Avatars after forging dragon blades for the Shimada heirs, Toshiro had one last masterpiece that he kept a secret from the clan. The man had planned to propose to what would be his wife, Asa Kamori, a skilled sword master, daughter to the shrine maiden of the local Fox shrine. To win her mother's heart, Toshiro crafted Ofuda Talismans imbued with Anima technology, which would bring the Fox spirit to life, and assist the old lady in her Miko duties.",
+      "description": "While smaller gangs like the Hashimoto were on the rise in Japan, they still had a long way to go if they wished to reach the longevity and status of senior Yakuza. The ancient Shimada clan remained strong even after the crisis. A family of criminals that had a choke-hold over Tokyo, but unlike many of the rival clans, they had gained the trust and even loyalty of the locals, seeing themselves as rulers and ruled. As such, in spite of their shady nature, the people of the Kanezaka region respected the clan as protectors, and the Shimada in turn kept opposing clans away, preventing them from hurting their people. The Clan grew to such influence that their head, Sojiro Shimada was even approached by Talon, but he would turn them down as their aims never aligned.\n\nA big part of the Shimada's success was owned by the blacksmith Toshiro Yamagami, creator of the Anima blades. Toshiro was a weapon smith in possession of unique avatar technology, capable of imbuing traditional weaponry with an ethereal, malleable energy. These weapons were not only enhanced by the Anima's energy, but with enough discipline, their users would be able to manifest projections spirits at will. Toshiro would serve the clan, designing blades for their family, which in turn used them to suppress the opposition and solidify their cultural position as the rulers of the region.\n\nWhile the clan forbid Toshiro from making any Anima Avatars after forging dragon blades for the Shimada heirs, Toshiro had one last masterpiece that he kept a secret from the clan. The man had planned to propose to what would be his wife, Asa Kamori, a skilled sword master, daughter to the shrine maiden of the local Fox shrine. To win her mother's heart, Toshiro crafted Ofuda Talismans imbued with Anima technology, which would bring the Fox spirit to life, and assist the old lady in her Miko duties.",
       "image": "",
       "sources": [
         {
@@ -7298,8 +7298,14 @@
         }
       ],
       "commentary": [
-        "Magnum Opus",
-        "Fox Secret"
+        {
+          "name": "Magnum Opus",
+          "theaterId": "233b5697-2e97-49ab-a7b0-75694f0974fa"
+        },
+        {
+          "name": "Fox Secret",
+          "theaterId": "3334dca9-0b9d-412b-9e07-de32784be309"
+        }
       ]
     },
     {
@@ -28307,7 +28313,7 @@
     },
     {
       "name": "Living Weapon",
-      "description": "No description available.",
+      "description": "While Talon agents either sided with Vendetta or defected at the first chance, there was one who never got the choice. Sigma's unstable mind made Vendetta see him not as a human, but instead, as a volatile weapon. She ordered for him to be confined until he was needed, no longer having the luxury of being treated as a research peer, instead merely as a tool.\n\nFor months, Sigma spiraled into the back of his mind once more, growing increasingly unstable due to the inhuman conditions in which Vendetta put him, longing to see his one friend, Sombra, the one who always looked out for him when Talon's procedures turned rough on him, but he was completely unaware of her defection to Talon. So he silently waited in darkness as the melody in his head got louder, hoping one day someone would rescue him from this torment.\n\nBut Vendetta had a role for Sigma to play in her grander plan. Now that the EMP had been taken from Busan, she intended to have him use his research and gravitational abilities to enhance its power, gaining the capacity to devastate all of Europe. Under Doctor O'Deorain, Siebren was able to somewhat pull through, making slow progress in retrofitting the bomb to Vendetta's demands in his short lapses of clarity, seeing this work of destruction as universal retribution for his hubris, as he tried to not succumb to the weight of gravity.",
       "locationType": "earth",
       "lat": 29.5918,
       "lon": 52.5836,
@@ -28320,10 +28326,19 @@
         {
           "locationName": "Oasis University, Iraq",
           "country": "Iraq",
-          "reasoning": ""
+          "reasoning": "Sigma is locked as a weapon under Vendetta's rule"
+        },
+        {
+          "locationName": "Colosseo, Italy",
+          "country": "Italy",
+          "reasoning": "Sigma is set to upgrade the EMP Bomb",
+          "lat": 41.8933203,
+          "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Overwatch joins MEKA in looking for the stolen EMP Bomb"
+      ],
       "sources": [
         {
           "text": "Overwatch Website, Sigma",
@@ -28334,19 +28349,19 @@
         {
           "locationName": "",
           "country": "Sigma, Moira,",
-          "reasoning": ""
+          "reasoning": "Work on upgrading the EMP"
         },
         {
           "locationName": "",
           "country": "Vendetta,",
-          "reasoning": ""
+          "reasoning": "Mistreats Sigma due to his volatility"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Upgrades the EMP's range to a continental Scale"
         }
       ],
       "commentary": [
@@ -28369,143 +28384,6 @@
         {
           "name": "The harness",
           "theaterId": "b68a3f0d-0660-49f0-819c-f31aad7ace16"
-        }
-      ]
-    },
-    {
-      "name": "Chimera Warriors",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": 41.8933203,
-      "lon": 12.4829321,
-      "image": "",
-      "cityDisplayName": "Colosseo, Italy",
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Colosseo, Italy",
-          "country": "Italy",
-          "reasoning": "",
-          "lat": 41.8933203,
-          "lon": 12.4829321
-        }
-      ],
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Overwatch Undivided #35",
-          "url": "https://www.webtoons.com/en/action/overwatch/episode-35/viewer?title_no=9843&episode_no=35"
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Vendetta,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Mauga, Moira,",
-          "reasoning": ""
-        }
-      ],
-      "factionFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Talon Empire, Colosseo Gladiatori,",
-          "reasoning": ""
-        }
-      ],
-      "npcFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Titus,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Zephyrus, Maximus,",
-          "reasoning": ""
-        }
-      ],
-      "yearStart": 2080,
-      "commentary": [
-        {
-          "name": "Human Limits",
-          "theaterId": "b6e85a31-a3c9-413c-9c53-c5c4ac61a42d"
-        },
-        {
-          "name": "Monument to my leadership",
-          "theaterId": "0db66127-b06f-464b-84bf-ecd86553a4f7"
-        }
-      ]
-    },
-    {
-      "name": "Crucible",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": 8.2151249,
-      "lon": 3.5642897,
-      "image": "",
-      "cityDisplayName": "Oyo, Nigeria",
-      "yearStart": 2080,
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Oyo, Nigeria",
-          "country": "Nigeria",
-          "reasoning": ""
-        }
-      ],
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Crucible",
-          "url": "https://www.youtube.com/watch?v=6lbNb8SzfHs",
-          "urls": [
-            "https://www.youtube.com/watch?v=6lbNb8SzfHs",
-            "https://overwatch.blizzard.com/en-us/media/comic/crucible/"
-          ]
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Doomfist,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Widowmaker, Reaper, Sombra,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Sinking Ship",
-          "theaterId": "1568c57c-26ac-4849-b1de-25bb620252e0"
-        },
-        {
-          "name": "Who is we",
-          "theaterId": "031cfe11-76fc-48aa-ad9e-e515b41e08f8"
-        },
-        {
-          "name": "Taking Action",
-          "theaterId": "21be394d-c54e-4e4c-996e-6537c1fc9c28"
-        },
-        {
-          "name": "Make it Count",
-          "theaterId": "c3674b40-e701-4202-af50-a8be82d20589"
-        },
-        {
-          "name": "No Plan",
-          "theaterId": "c568b8bf-dda2-497a-bfdf-58422eaf328b"
-        },
-        {
-          "name": "Since Ilios",
-          "theaterId": "29ba32ce-9fb0-4fdb-9cd0-236a9bb2cac7"
         }
       ]
     },
@@ -28617,8 +28495,147 @@
       ]
     },
     {
+      "name": "Crucible",
+      "description": "It took months for Doomfist to heal his wounds from the fall, months in which he continued his path of self reflection, and through this period of solitude he learned that Vendetta was not even his greatest enemy, or anyone else in the world for that matter. His biggest enemy was complacency. It was this that caused him to grow too comfortable on his throne, to think the Wolf wouldn't come after him, or that she would succeed when she did, but now he knew better, and he was ready to reclaim what he lost.\n\nBut Doomfist was not alone in this new crusade, as his most loyal operatives all eventually found their way to him. The Widowmaker was the first to find him, not in a much better state than him. Her attempts at working independently failed once she began to feel the withdrawal from Dr. O'Deorain's drugs, her aim began to falter, and the pain of memories long buried in her heart began to plague her mind once more. The Reaper followed soon after, stumbling in his steps, struggling to keep his form, as without Moira's formula, his body began to destroy itself slowly. Last came Sombra, to Doomfist's surprise, no longer her chatty self, but silent and jaded. While her allegiance to Talon always came with strings attached, Doomfist knew she was worried about Sigma's safety, even if she claimed indifference. Regardless of her thoughts on Talon, she was willing to work with Akande to see Vendetta's fall, and secure Siebren's future as a free man.\n\nMuch like Akande himself, his finest agents found themselves vulnerable, exposed, yet still standing, and in spite of their own judgment towards Doomfist's poor leadership, they all needed his help to regain what they lost when they left Talon. And Doomfist himself did not blame their doubts. In fact, he commended them, and was determined to earn their trust, proving Vendetta's victory was not his downfall, but instead a crucible that stoked the fire of his conviction. But there was one thing they would need before challenging Vendetta, as, for all of his newfound wisdom, Doomfist was still missing his namesake, and it just so happened he knew of a man that could get him what he needed.",
+      "locationType": "earth",
+      "lat": 8.2151249,
+      "lon": 3.5642897,
+      "image": "",
+      "cityDisplayName": "Oyo, Nigeria",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Oyo, Nigeria",
+          "country": "Nigeria",
+          "reasoning": "Talon's best find Doomfist and plot against Vendetta"
+        }
+      ],
+      "headlines": [
+        "Assasination attempt by the Widowmaker failed as she fled the scene",
+        "The Reaper was spotted once more, seemingly injured, police alerted",
+        "US Databases hacked, leaked information on Subject: Sigma",
+        "Doomfist's body is yet to be found"
+      ],
+      "sources": [
+        {
+          "text": "Crucible",
+          "url": "https://www.youtube.com/watch?v=6lbNb8SzfHs",
+          "urls": [
+            "https://www.youtube.com/watch?v=6lbNb8SzfHs",
+            "https://overwatch.blizzard.com/en-us/media/comic/crucible/"
+          ]
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Doomfist,",
+          "reasoning": "Healed from his injuries and ready for a rematch"
+        },
+        {
+          "locationName": "",
+          "country": "Widowmaker, Reaper, Sombra,",
+          "reasoning": "Return to Doomfist after finding themselves vulnerable"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Sinking Ship",
+          "theaterId": "1568c57c-26ac-4849-b1de-25bb620252e0"
+        },
+        {
+          "name": "Who is we",
+          "theaterId": "031cfe11-76fc-48aa-ad9e-e515b41e08f8"
+        },
+        {
+          "name": "Taking Action",
+          "theaterId": "21be394d-c54e-4e4c-996e-6537c1fc9c28"
+        },
+        {
+          "name": "Make it Count",
+          "theaterId": "c3674b40-e701-4202-af50-a8be82d20589"
+        },
+        {
+          "name": "No Plan",
+          "theaterId": "c568b8bf-dda2-497a-bfdf-58422eaf328b"
+        },
+        {
+          "name": "Since Ilios",
+          "theaterId": "29ba32ce-9fb0-4fdb-9cd0-236a9bb2cac7"
+        }
+      ]
+    },
+    {
+      "name": "Chimera Warriors",
+      "description": "As Vendetta made the preparations for the final stage of her master plan to commence, her newly found Empire started to show its cracks. While Marzia surrounded herself with strong alliances, there was next to no loyalty among them. The Deadlock Gang, the Hashimoto, the Junkers, all ultimately used her, and had little intention of keeping a continued partnership. While the wolf grew enraged at their lack of ambition, it was of little consequence, as she too had gotten everything she needed from their agreements.\n\nOverwatch may have prevented the mass production of the SEP serum, but Moira still had enough of her Chimera formula to test on the Elite Gladiators of the Colosseo. The subjects showed significant improvements in combat trials, able to match Mauga's own enhanced strength, but Moira's work continued to be imperfect, leading to potential lapses of weakness and injury, something Vendetta was not going to tolerate in the final result, even if Moira insisted it was part of the process. \n\nBut in spite of the work ahead, the gladiators were already stronger than before, equipped with state-of-the-art Vishkar shielding, and gifted Anima Avatars. While the Hashimoto shipment was only a fraction of what they promised, it was enough to supply Vendetta's Elite Guard, as well as herself. With her empowered generals and the EMP Bomb being enhanced by Sigma, it was only a matter of time before she could make her next move, and bring the world down on their knees for her.",
+      "locationType": "earth",
+      "lat": 41.8933203,
+      "lon": 12.4829321,
+      "image": "",
+      "cityDisplayName": "Colosseo, Italy",
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Colosseo, Italy",
+          "country": "Italy",
+          "reasoning": "Talon prepares its new enhanced Gladiators",
+          "lat": 41.8933203,
+          "lon": 12.4829321
+        }
+      ],
+      "headlines": [
+        "Colosseo closed for special last minute training sessions"
+      ],
+      "sources": [
+        {
+          "text": "Overwatch Undivided #35",
+          "url": "https://www.webtoons.com/en/action/overwatch/episode-35/viewer?title_no=9843&episode_no=35"
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Vendetta,",
+          "reasoning": "Enraged by her fallen alliances"
+        },
+        {
+          "locationName": "",
+          "country": "Mauga, Moira,",
+          "reasoning": "Proceed with training trials on the Gladiators"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Talon Empire, Colosseo Gladiatori,",
+          "reasoning": "Enhance the Gladiators with the adquired technology"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Zephyrus, Maximus, Titus,",
+          "reasoning": "Vendetta's enhanced Elite Guard"
+        }
+      ],
+      "yearStart": 2080,
+      "commentary": [
+        {
+          "name": "Human Limits",
+          "theaterId": "b6e85a31-a3c9-413c-9c53-c5c4ac61a42d"
+        },
+        {
+          "name": "Monument to my leadership",
+          "theaterId": "0db66127-b06f-464b-84bf-ecd86553a4f7"
+        }
+      ]
+    },
+    {
       "name": "Breakout",
-      "description": "No description available.",
+      "description": "Doomfist and his allies arrived at Watchpoint: Grímsvötn, making little attempt to conceal their presence. Akande alone was able to take down most of Helix's troops at the front gate, before the team joined him. The plan was for two teams to split, with Doomfist and Widowmaker finding a specific prisoner cell, while Sombra and Reaper retrieved the prisoner's equipment from the confiscated technology chambers of the base. While the plan went smoothly, attempting to move the prisoner pod from the falling lava triggered a code red that awoke the defense security colossus and called in reinforcements. \n\nSombra could have quickly fried the machine's systems with an EMP, but it would also affect the controls of the prisoner cell, the team needed to fight the giant directly. Sombra began to bypass the Watchpoint's security while Reaper and Widowmaker took care of the incoming Helix forces, leaving the Colossus to Akande. In spite of his weakened state and missing gauntlet, the madman was still able to keep the giant occupied, and Akande took a heavy blow from the robot. He was able to break it by hitting its weak spots, causing the giant to fall defeated at the magma pool. With no one to oppose them, the team was able to open the prisoner's cell, revealing a decrepit husk of a man inside. \n\nAkande handed him a bracelet taken from the jail's storage, which once worn expanded onto a cybernetic gauntlet, and when activated, it instantly opened the case that Sombra retrieved. The old man commanded the colony of drones inside the box, and they quickly feasted on the dying Helix soldiers before coming back to their master, providing him with the life force leeched from his victims, allowing Doctor Tamuka to rejuvenate back into his younger appearance. The Doctor knew why he had been freed, it was obvious looking at his old friend's missing hand, and while Akande regretted that he hadn't rescued Doctrine sooner, Tamuka was glad to finally see freedom, at the hands of not only a friend, but a like-minded visionary.",
       "locationType": "earth",
       "lat": 64.4081387,
       "lon": -17.3377919,
@@ -28631,10 +28648,12 @@
         {
           "locationName": "Watchpoint: Grímsvötn, Iceland",
           "country": "Iceland",
-          "reasoning": ""
+          "reasoning": "Doomfist breaks into Watchpoint: Grímsvötn and unleashes Doctrine"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Watchpoint: Grímsvötn has been breached, Helix yet to report details"
+      ],
       "sources": [
         {
           "text": "Breakout",
@@ -28645,14 +28664,14 @@
         {
           "locationName": "",
           "country": "Doomfist, Doctrine, Sombra, Reaper, Widowmaker,",
-          "reasoning": ""
+          "reasoning": "Doctrine is broken out of prison by Doomfist and his allies"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Helix Securities,",
-          "reasoning": ""
+          "reasoning": "Fail to defend the Watchpoint"
         }
       ],
       "commentary": [
@@ -28679,6 +28698,34 @@
         {
           "name": "The World will adapt",
           "theaterId": "1dbf921b-e618-476b-8383-1cd6ad9dedee"
+        }
+      ]
+    },
+    {
+      "name": "Bad Press",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 41.8933203,
+      "lon": 12.4829321,
+      "image": "",
+      "cityDisplayName": "Colosseo, Italy",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Colosseo, Italy",
+          "country": "Italy",
+          "reasoning": "",
+          "lat": 41.8933203,
+          "lon": 12.4829321
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "Overwatch Undivided #35",
+          "url": "https://www.webtoons.com/en/action/overwatch/episode-35/viewer?title_no=9843&episode_no=35"
         }
       ]
     },
@@ -29461,6 +29508,36 @@
         {
           "name": "New Battle Ahead",
           "theaterId": "9de9ceee-f808-4682-ad00-b09ce5158ec0"
+        }
+      ]
+    },
+    {
+      "name": "Damnatio Memoriae",
+      "description": "No description available.",
+      "locationType": "earth",
+      "lat": 47.3744489,
+      "lon": 8.5410422,
+      "image": "",
+      "cityDisplayName": "Zurich, Switzerland",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Zurich, Switzerland",
+          "country": "Switzerland",
+          "reasoning": ""
+        }
+      ],
+      "headlines": [],
+      "sources": [
+        {
+          "text": "All that Follows",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8de40d749d9dbeb2/6ad7cebc626f24ec2dfb147a/Talon_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8de40d749d9dbeb2/6ad7cebc626f24ec2dfb147a/Talon_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=Y062yXbCRKc"
+          ]
         }
       ]
     },

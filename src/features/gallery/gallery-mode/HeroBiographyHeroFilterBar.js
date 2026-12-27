@@ -29,6 +29,7 @@ import {
     HERO_BIOGRAPHY_SUBROLE_ROWS,
     labelForHeroBiographySubrole,
 } from './heroBiographyRoleLayout.js';
+import { fillHeroRoleHeading } from '../../shared/hero-role-select/heroRoleIcons.js';
 import {
     buildNpcBiographyFlatChipRowSegments,
     labelForNpcBiographyCategory,
@@ -243,7 +244,7 @@ function buildRoleColumn(role, roleGroup) {
 
     const heading = document.createElement('h3');
     heading.className = 'gallery-hero-filters__role-heading';
-    heading.textContent = role;
+    fillHeroRoleHeading(heading, role);
 
     column.appendChild(heading);
 

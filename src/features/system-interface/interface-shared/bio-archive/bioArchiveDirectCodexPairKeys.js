@@ -205,16 +205,20 @@ export function collectCodexBioArchiveSyncPairEntities(nodes, edges) {
  * @param {{ fromId: string, toId: string }[]} edges
  * @returns {Set<string>}
  */
-export function collectJunctionBridgedBioNodeIdsForSeed(seedId, nodes, edges) {
+export function collectJunctionBridgedBioNodeIdsForSeed(seedId, nodes, edges, caches = null) {
     /** @type {Set<string>} */
     const out = new Set();
-    const byId = new Map();
-    for (const n of nodes || []) {
-        if (n?.id) byId.set(n.id, n);
+    /** @type {Map<string, object>} */
+    let byId = caches?.byId;
+    if (!byId) {
+        byId = new Map();
+        for (const n of nodes || []) {
+            if (n?.id) byId.set(n.id, n);
+        }
     }
     if (!seedId || !byId.has(seedId)) return out;
 
-    const adj = buildUndirectedAdjacency(edges);
+    const adj = caches?.adj || buildUndirectedAdjacency(edges);
     const seen = new Set([seedId]);
     const queue = [seedId];
     while (queue.length) {

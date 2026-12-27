@@ -2,7 +2,7 @@ import { triggerHomeExit } from '../../universal-features/atlas-header/triggerHo
 import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
-} from './heroBiographyDockTimeline.js';
+} from './heroBiographyDockTimeline.js?v=dt6';
 import {
     mountGalleryBiographyStage,
     unmountGalleryBiographyStage,

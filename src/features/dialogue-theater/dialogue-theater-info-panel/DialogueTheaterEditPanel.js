@@ -13,7 +13,7 @@ import {
     clearDialoguePanelReplay,
     hideMobilePanelDialogueSlot,
     ensureMobilePanelDialogueSlot,
-} from '../dialogue-theater-stage/dialogueTheaterStageOverlay.js';
+} from '../dialogue-theater-stage/dialogueTheaterStageOverlay.js?v=3';
 import {
     DIALOGUE_THEATER_ERA_CLASSIC,
     DIALOGUE_THEATER_ERA_OVERWATCH,

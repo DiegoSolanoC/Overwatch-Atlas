@@ -11,7 +11,7 @@ import {
     syncMobileEventSlideLayoutForImageShown,
 } from './mobileEventSlideImageLayout.js';
 import { parseYouTubeVideoId } from '../sources/youtubeSourceUtils.js';
-import { buildPdfViewerEmbedUrl, pdfSourceKey } from '../sources/pdfSourceUtils.js';
+import { buildPdfViewerEmbedUrl, pdfSourceKey } from '../sources/pdfSourceUtils.js?v=8';
 import {
     pauseMusicForSourceMedia,
     resumeMusicAfterSourceMedia,

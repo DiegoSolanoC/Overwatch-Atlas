@@ -58,7 +58,7 @@ export function updateSingleValueAutocompleteOptions(input, options) {
  * @param {HTMLInputElement} input
  * @param {string[]} options
  * @param {'heroes'|'voicelines'} type
- * @param {{ placement?: 'fixed'|'inline'|'overlay' }} [config]
+ * @param {{ placement?: 'fixed'|'inline'|'overlay'|'above' }} [config]
  */
 export function setupSingleValueAutocomplete(input, options, type, config = {}) {
     if (!input) return;
@@ -75,14 +75,67 @@ export function setupSingleValueAutocomplete(input, options, type, config = {}) 
             ? 'overlay'
             : config.placement === 'inline'
               ? 'inline'
-              : 'fixed';
+              : config.placement === 'above'
+                ? 'above'
+                : 'fixed';
 
     /** @type {HTMLElement|null} */
     let listEl = null;
 
+    const getAboveField = () => {
+        const field = input.closest('.theater-dock-character__field');
+        return field instanceof HTMLElement ? field : input;
+    };
+
+    const setAboveSuggesting = (on) => {
+        const dockSlot = input.closest('.theater-dock-character');
+        if (dockSlot instanceof HTMLElement) {
+            dockSlot.classList.toggle('theater-dock-character--suggesting', on);
+        }
+    };
+
+    const readBodyScale = () => {
+        const transform = typeof window !== 'undefined'
+            ? window.getComputedStyle(document.body).transform
+            : '';
+        const matrix = String(transform || '').match(/matrix\(([^)]+)\)/);
+        if (matrix) {
+            const scale = Number(matrix[1].split(',')[0]);
+            if (Number.isFinite(scale) && scale > 0) return scale;
+        }
+        const raw = typeof window !== 'undefined'
+            ? window.getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale')
+            : '';
+        const scale = Number(raw);
+        return Number.isFinite(scale) && scale > 0 ? scale : 1;
+    };
+
+    const positionAboveList = () => {
+        if (!(listEl instanceof HTMLElement) || placement !== 'above') return;
+        const field = getAboveField();
+        const scale = readBodyScale();
+        const rect = field.getBoundingClientRect();
+        const localLeft = rect.left / scale;
+        const localTop = rect.top / scale;
+        const localWidth = rect.width / scale;
+        const width = Math.max(localWidth, 220);
+        const left = localLeft + (localWidth - width) / 2;
+        listEl.style.position = 'fixed';
+        listEl.style.left = `${left}px`;
+        listEl.style.right = 'auto';
+        listEl.style.width = `${width}px`;
+        listEl.style.bottom = 'auto';
+        const listHeight = listEl.offsetHeight || 240;
+        listEl.style.top = `${Math.max(8, localTop - listHeight - 8)}px`;
+        listEl.style.zIndex = '10050';
+        listEl.style.pointerEvents = 'auto';
+        listEl.style.lineHeight = 'normal';
+    };
+
     const removeList = () => {
         listEl?.remove();
         listEl = null;
+        setAboveSuggesting(false);
         unregisterAutocompleteDismiss(removeList);
     };
 
@@ -151,6 +204,9 @@ export function setupSingleValueAutocomplete(input, options, type, config = {}) 
             listEl.classList.add('dialogue-theater-autocomplete-list--inline');
             listEl.style.minWidth = '0';
             listEl.style.width = '100%';
+        } else if (placement === 'above') {
+            listEl.classList.add('dialogue-theater-autocomplete-list--above');
+            listEl.style.minWidth = '0';
         } else {
             const rect = input.getBoundingClientRect();
             listEl.style.left = `${rect.left}px`;
@@ -198,6 +254,10 @@ export function setupSingleValueAutocomplete(input, options, type, config = {}) 
             positionOverlayList();
         } else if (placement === 'inline') {
             getInlineAnchor()?.appendChild(listEl);
+        } else if (placement === 'above') {
+            document.body.appendChild(listEl);
+            setAboveSuggesting(true);
+            positionAboveList();
         } else {
             document.body.appendChild(listEl);
         }
@@ -208,5 +268,8 @@ export function setupSingleValueAutocomplete(input, options, type, config = {}) 
     };
 
     input.addEventListener('input', onInput);
+    input.addEventListener('focus', () => {
+        if (placement === 'above' && String(input.value || '').trim()) onInput();
+    });
     input.addEventListener('blur', onBlur);
 }

@@ -7,7 +7,7 @@ import {
     hideDialogueTheaterStage,
     ensureDialogueTheaterStageOverlayVisible,
     showDialogueTheaterStage,
-} from './dialogueTheaterStageOverlay.js';
+} from './dialogueTheaterStageOverlay.js?v=3';
 import {
     syncMobileEventSlideLayoutForImageHidden,
     syncMobileEventSlideLayoutForImageShown,

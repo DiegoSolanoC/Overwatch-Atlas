@@ -118,34 +118,44 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #dialogueTheaterEntryToggle.dock
     pointer-events: none;
 }
 
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render-slot {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
 :is(#dialogueTheaterList) .dialogue-theater-list-thumb__render {
     position: absolute;
+    right: 0;
     bottom: 0;
     z-index: 2;
     width: auto;
     height: auto;
     max-height: 88%;
-    max-width: 72%;
+    max-width: none;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: right bottom;
     pointer-events: none;
     opacity: 1;
     inset: auto;
 }
 
-:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render--left {
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render-slot--left {
     left: 0;
     transform: translateX(calc(-18% - 40px)) translateY(60px) scale(1.42);
     transform-origin: bottom left;
 }
 
-:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render--right {
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb__render-slot--right {
     right: 0;
     transform: translateX(calc(14% + 40px)) translateY(60px) scale(1.42);
     transform-origin: bottom right;
 }
 
-:is(#dialogueTheaterList) .dialogue-theater-list-thumb--solo-speaker .dialogue-theater-list-thumb__render--left {
+:is(#dialogueTheaterList) .dialogue-theater-list-thumb--solo-speaker .dialogue-theater-list-thumb__render-slot--left {
     left: 50%;
     transform: translateX(-50%) translateY(60px) scale(1.42);
     transform-origin: bottom center;
@@ -1083,34 +1093,44 @@ body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theat
  * Dock slots are wider than list 5/4 — mild inward vs list, not enough to overlap.
  * Extra translateY keeps the pair as low in-frame as the Theater list cards.
  */
+body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render-slot {
+    position: absolute;
+    bottom: 0;
+    z-index: 2;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+}
+
 body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render {
     position: absolute;
+    right: 0;
     bottom: 0;
     z-index: 2;
     width: auto;
     height: auto;
     max-height: 88%;
-    max-width: 74%;
+    max-width: none;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: right bottom;
     pointer-events: none;
     inset: auto;
     opacity: 1;
 }
 
-body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render--left {
+body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render-slot--left {
     left: 0;
     transform: translateX(calc(-8% - 14px)) translateY(56px) scale(1.44);
     transform-origin: bottom left;
 }
 
-body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render--right {
+body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__theater-render-slot--right {
     right: 0;
     transform: translateX(calc(6% + 14px)) translateY(56px) scale(1.44);
     transform-origin: bottom right;
 }
 
-body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__img-wrap--theater-solo .event-number-btn__theater-render--left {
+body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__img-wrap--theater-solo .event-number-btn__theater-render-slot--left {
     left: 50%;
     right: auto;
     transform: translateX(-50%) translateY(56px) scale(1.44);
@@ -1126,7 +1146,269 @@ body.dialogue-theater-mode-active .event-number-buttons .event-number-btn__img-w
     object-position: center center !important;
 }
 
-/* -- Chatters: no list filters/search — hero select shows everyone -- */
+/* Character picks live on the hero menu — hide leftover A/B text fields. */
+.dialogue-theater-pair-search-col--hero {
+    display: none !important;
+}
+
+.dialogue-theater-pair-search-row.events-manage-search-row--primary,
+.dialogue-theater-panel-embedded.story-viewer-panel-embedded
+    #dialogueTheaterManageSearch
+    .dialogue-theater-pair-search-row.events-manage-search-row--primary {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: min(520px, 96vw);
+}
+
+/*
+ * Theater dock trap flanks — Back (left) + Confirm (right), Intel chip language.
+ * Hide World Vehicles/Weather/Lighting/Rotation + Reset/sliders while Theater is open.
+ */
+@media (min-width: 769px) {
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank {
+        --dock-flank-btn-count: 2;
+        width: var(--dock-flank-width);
+        overflow: visible;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--left {
+        justify-content: flex-end;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--right {
+        justify-content: flex-start;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost)
+        .dock-trap-flank--left
+        > .globe-control-btn:not(#theaterDockBackBtn),
+    body:has(#paginationDock):has(#dialogueTheaterListHost)
+        .dock-trap-flank--right
+        > .globe-control-btn:not(#theaterDockConfirmBtn),
+    body:has(#paginationDock):has(#dialogueTheaterListHost)
+        .dock-trap-flank--right
+        > .dock-trap-flank__slider-strip {
+        display: none !important;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockBackBtn.dock-trap-flank__btn,
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockConfirmBtn.dock-trap-flank__btn {
+        display: inline-flex !important;
+        flex: 0 0 var(--dock-flank-btn-w) !important;
+        width: var(--dock-flank-btn-w) !important;
+        max-width: var(--dock-flank-btn-w) !important;
+        font-size: var(--world-flank-font, 18px) !important;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        min-height: 0 !important;
+        padding: 0 14px !important;
+        gap: 10px !important;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockConfirmBtn.dock-trap-flank__btn {
+        font-size: clamp(13px, 1.15vw, 16px) !important;
+        letter-spacing: 0.03em;
+        padding: 0 10px !important;
+        gap: 8px !important;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockConfirmBtn .globe-control-btn__label {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        white-space: normal;
+        line-height: 1.05;
+        text-align: center;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockBackBtn.dock-trap-flank__btn.toggle-off,
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockConfirmBtn.dock-trap-flank__btn.toggle-off,
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockBackBtn.dock-trap-flank__btn:disabled,
+    body:has(#paginationDock):has(#dialogueTheaterListHost) #theaterDockConfirmBtn.dock-trap-flank__btn:disabled {
+        opacity: 0.45;
+        cursor: default;
+        filter: grayscale(0.35);
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character {
+        --theater-dock-chip-skew-nudge: calc(tan(var(--dock-trap-btn-skew, 22deg)) * 42px);
+        position: relative;
+        display: flex !important;
+        flex: 0 0 var(--dock-flank-btn-w) !important;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-end;
+        width: var(--dock-flank-btn-w) !important;
+        max-width: var(--dock-flank-btn-w) !important;
+        height: var(--dock-flank-btn-h);
+        padding: 0;
+        box-sizing: border-box;
+        background: transparent;
+        box-shadow: none;
+        overflow: visible;
+        z-index: 7;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__chip {
+        position: absolute;
+        left: 50%;
+        bottom: calc(42px + 8px);
+        z-index: 8;
+        display: block;
+        width: 88px;
+        height: 88px;
+        margin: 0;
+        padding: 0;
+        border: none;
+        border-top: 6px solid rgba(255, 255, 255, 0.93);
+        border-bottom: 6px solid rgba(255, 255, 255, 0.93);
+        border-radius: 10px;
+        overflow: hidden;
+        background: rgba(0, 0, 0, 0.5);
+        box-sizing: border-box;
+        line-height: 0;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character--a .theater-dock-character__chip {
+        left: calc(50% + var(--theater-dock-chip-skew-nudge));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character--b .theater-dock-character__chip {
+        left: calc(50% - var(--theater-dock-chip-skew-nudge));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__chip[hidden] {
+        display: none !important;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__icon {
+        display: block;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+        object-fit: cover;
+        object-position: center center;
+        border-radius: 0;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__field {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 42px;
+        min-height: 42px;
+        padding: 0 16px;
+        border: 2px solid rgba(255, 255, 255, 0.93);
+        border-radius: 12px;
+        background: transparent;
+        box-shadow: none;
+        box-sizing: border-box;
+        transform-origin: bottom center;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__input {
+        appearance: none;
+        display: block;
+        width: 100%;
+        height: 100%;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: none;
+        background: transparent;
+        color: #fff;
+        font-family: var(--font-control-bold, var(--font-default));
+        font-size: var(--world-flank-font, 18px);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-align: center;
+        text-transform: uppercase;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__input::placeholder {
+        color: rgba(255, 255, 255, 0.62);
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__input:focus {
+        outline: none;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character__field:focus-within {
+        background: transparent;
+        border-color: #fff;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--left > .theater-dock-character .theater-dock-character__field {
+        transform: skewX(calc(-1 * var(--dock-trap-btn-skew)));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--right > .theater-dock-character .theater-dock-character__field {
+        transform: skewX(var(--dock-trap-btn-skew));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--left > .theater-dock-character .theater-dock-character__input {
+        transform: skewX(var(--dock-trap-btn-skew));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .dock-trap-flank--right > .theater-dock-character .theater-dock-character__input {
+        transform: skewX(calc(-1 * var(--dock-trap-btn-skew)));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character--suggesting .theater-dock-character__chip {
+        display: none !important;
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character .dialogue-theater-autocomplete-list--above {
+        position: absolute !important;
+        left: 50%;
+        right: auto;
+        top: auto;
+        bottom: calc(42px + 8px);
+        z-index: 30;
+        width: max(100%, 220px);
+        min-width: 220px;
+        max-height: 240px;
+        margin: 0;
+        overflow-y: auto;
+        box-sizing: border-box;
+        transform: translateX(-50%);
+        box-shadow: 0 8px 22px rgba(0, 0, 0, 0.42);
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character--a .dialogue-theater-autocomplete-list--above {
+        left: calc(50% + var(--theater-dock-chip-skew-nudge));
+    }
+
+    body:has(#paginationDock):has(#dialogueTheaterListHost) .theater-dock-character--b .dialogue-theater-autocomplete-list--above {
+        left: calc(50% - var(--theater-dock-chip-skew-nudge));
+    }
+}
+
+.theater-dock-character .dialogue-theater-autocomplete-list--above {
+    position: absolute !important;
+    left: 50%;
+    right: auto;
+    top: auto;
+    bottom: calc(42px + 8px);
+    z-index: 30;
+    width: max(100%, 220px);
+    min-width: 220px;
+    max-height: 240px;
+    margin: 0;
+    overflow-y: auto;
+    box-sizing: border-box;
+    transform: translateX(-50%);
+}
+
+/* -- Character select: no list filters/search — hero menu shows everyone -- */
 .dialogue-theater-list-host--chatters #dialogueTheaterManageControls,
 .dialogue-theater-list-host--chatters #dialogueTheaterToolbarToggleBtn,
 .dialogue-theater-list-host--chatters .events-manage-header {
