@@ -28703,7 +28703,7 @@
     },
     {
       "name": "Bad Press",
-      "description": "No description available.",
+      "description": "Vendetta's allies left a lot to be desired, not just from outside but also from within Talon. Moira's work remained nebulous, Sigma's mind unpredictable and uncontrollable, and Max had completely lost contact with Emre and Freja once more, leaving Vendetta with a bunch of fools disgracing themselves at the precipice of Glory. But out of all these blunders in her inner circle, the one that hit the closest to the wolf's heart came from Vishkar. \n\nMarzia had grown to see Vaira as an intellectual equal, another woman who rose to power in spite of all the men who doubted her, one who was not afraid to do anything it takes to prove her worth to the world. As such, she envisioned a future in which they could stand together at the dawn of the coming Kingdom. She called in Domina, letting her know of her plan to use the EMP bomb to bring civilization to ruin and force it into submission, and when the time came, she wished for Vishkar to be prepared to stand by her side against Talon's opponents, but Domina had no intention of ruining her reputation.\n\nMarzia's admiration blinded her to the cold vanity of the Vishkar Corporation, as Vaira had made it clear from the very beginning of their arrangement that they would only involve themselves with Talon in a discreet manner, allowing Talon to take all the fall, while Vishkar relished in all the gains. Domina was more than willing to rebuild the world that Vendetta planned to destroy, even proposing to build it in Marzia's image, but standing at Marzia's side for the moment of truth would be career suicide in the eyes of the shareholders. For Vaira this was merely a reminder of the terms of their partnership, but for Marzia, the person she admired the most chose appearances and profits over the chance to rule by her side. The raging howls of the tantrums that followed could be heard across the entire Colosseo.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -28716,22 +28716,48 @@
         {
           "locationName": "Colosseo, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Domina refuses to join Vendetta in the final phase of her plan",
           "lat": 41.8933203,
           "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Vishkar cancels business meeting at the Roman Colosseo"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #35",
           "url": "https://www.webtoons.com/en/action/overwatch/episode-35/viewer?title_no=9843&episode_no=35"
         }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Vendetta, Domina,",
+          "reasoning": "Argue over partnership disagreement"
+        },
+        {
+          "locationName": "",
+          "country": "Moira, Mauga, Sigma,",
+          "reasoning": "Not meeting Vendetta's expectations"
+        },
+        {
+          "locationName": "",
+          "country": "Freja, Emre,",
+          "reasoning": "Leave Talon at the first chance possible"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Maximillien,",
+          "reasoning": "Loses contact with Emre and Freja"
+        }
       ]
     },
     {
       "name": "Relief",
-      "description": "No description available.",
+      "description": "Overwatch continued preparations for the retaking of Gibraltar, splitting themselves into a stealthy coast team that would infiltrate from land and disable the perimeter defenses, before a sky team would follow and provide support against the remaining troops. But most of this plan went over Wuyang's head, as he had his mind focused elsewhere. Over the last weeks, he had grown quite fond of Juno, the first time he felt that way towards anyone. Anran found it adorable, but had no chance to scold her brother, as not only was this terrible timing before the Gibraltar mission, but it was also very important for Juno specifically, having lost two homes in such a short time period.\n\nWuyang however, was too overwhelmed with his feelings to listen to his sister, and spent most of the preparations attempting to talk to her and confess his feelings before the attack. Every attempt to impress Juno backfired, both from Wuyang failing to think his plans through, and Juno's naivety and focus on the mission blinding her to his approach. After enough blunders, Wuyang decided to reach out for help, asking Cassidy for advice. Cassidy had seen how close the two had grown to each other, but much like Anran he understood Juno was in no position to think about love. If anything else, what she could use right now was a good friend, someone to help relieve all the pressure she was feeling over the mission.\n\nHearing this from someone other than his sister seemed to be enough for Wuyang to swallow his pride. The next time he ran across Juno he chose to ask her how she was holding up, running around making preparations all day. While she was nervous about Gibraltar, she was confident they could take it back. It was her family on Mars that worried her more, as every day that went by without knowing how they were doing ate her alive. Wuyang listened to her as she told him all about her family, but she missed them so much it was difficult for her to bring them up. Still, talking to Wuyang made her chess feel less heavy, so Wuyang decided to make a deal. He put her feelings first, no longer focused on learning if his love was mutual, instead he told her that if she ever felt anything was too hard to say to anyone else, he would be there, listening. That way she wouldn't have to feel alone.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -28744,10 +28770,12 @@
         {
           "locationName": "Gothenburg, Sweden",
           "country": "Sweden",
-          "reasoning": ""
+          "reasoning": "Wuyang falls in love with Juno"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Talon Troops remain fortified in the abandoned Watchpoint: Gibraltar"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #31",
@@ -28762,29 +28790,24 @@
         {
           "locationName": "",
           "country": "Wuyang, Juno,",
-          "reasoning": ""
+          "reasoning": "Wuyang chooses to put Juno's feelings first"
         },
         {
           "locationName": "",
-          "country": "Brigitte, Jetpack Cat, Torbjörn,",
-          "reasoning": ""
+          "country": "Brigitte, Jetpack Cat, Torbjörn, Winston, Sojourn, Zarya, Mei, Mercy, Tracer,",
+          "reasoning": "Prepare for the Gibraltar Homecoming"
         },
         {
           "locationName": "",
-          "country": "Anran,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Winston, Sojourn, Zarya, Mei, Mercy, Tracer, Cassidy,",
-          "reasoning": ""
+          "country": "Anran, Cassidy,",
+          "reasoning": "Give Wuyang advice"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Ironclad Guild,",
-          "reasoning": ""
+          "reasoning": "Ironclad helps with preparations"
         }
       ],
       "commentary": [
