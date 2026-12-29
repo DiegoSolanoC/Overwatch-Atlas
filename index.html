@@ -196,7 +196,7 @@
         } catch (e) {}
     })();
     </script>
-    <link rel="stylesheet" href="src/styles/app.css?v=302">
+    <link rel="stylesheet" href="src/styles/app.css?v=321">
     <link rel="stylesheet" href="src/styles/entry.css?v=42">
 </head>
 <body class="app-timeline-default">
@@ -490,13 +490,15 @@
 
         <main id="content">
             <div id="globe-container"></div>
-            <!-- Event Image Overlay (over globe) -->
-            <div class="event-image-overlay" id="eventImageOverlay">
-                <div class="event-image-container" id="eventImageContainer">
-                    <img id="eventImage" src="" alt="Event Image" style="display: none;">
-                </div>
-            </div>
         </main>
+
+        <!-- Event Image Overlay (over globe). Sibling of main so z-index 500
+             paints above mode controls (480) and under side panels (540). -->
+        <div class="event-image-overlay" id="eventImageOverlay">
+            <div class="event-image-container" id="eventImageContainer">
+                <img id="eventImage" src="" alt="Event Image" style="display: none;">
+            </div>
+        </div>
 
         <!-- Loading Overlay (fades in during Globe Components loading) -->
         <div class="loading-overlay" id="loadingOverlay">
@@ -602,7 +604,7 @@
     <script src="src/features/world/worldview-controls-ui/runtime/WorldviewStationFollow.js?v=9"></script>
     
     <!-- Load component loader for globe/menu/features -->
-    <script type="module" src="src/features/universal-features/atlas-boot/LoadingOrchestrator.js?v=189"></script>
+    <script type="module" src="src/features/universal-features/atlas-boot/LoadingOrchestrator.js?v=214"></script>
     
     <!-- Load services -->
     <!-- No ?v= on these: feature modules import the bare paths; a query string
@@ -621,7 +623,7 @@
     <script src="src/features/system-interface/interface-shared/flags/secondaryCountryFlags.js?v=1"></script>
     <script src="src/features/system-interface/interface-shared/flags/relevancyRowFilterHighlight.js?v=1"></script>
     <script src="src/features/system-interface/interface-shared/npcNameAliasesShim.js?v=1"></script>
-    <script src="src/features/system-interface/interface-shared/flags/slideBioConnections.js?v=2"></script>
+    <script src="src/features/system-interface/interface-shared/flags/slideBioConnections.js?v=3"></script>
     <script src="src/features/system-interface/interface-shared/flags/slideRelevantLocations.js?v=1"></script>
     <script src="src/features/system-interface/interface-shared/flags/slideStoryFilterPlaces.js?v=1"></script>
     <script type="module" src="src/features/gallery/gallery-mode/bioChipPortraitBackground.js?v=1"></script>
@@ -659,16 +661,16 @@
     <script src="src/features/system-interface/interface-shared/EventImagePathResolver.js?v=1"></script>
     <script src="src/features/world/worldview-event-sync/WorldviewGlobeSync.js?v=9"></script>
     <!-- MusicService — single ES module entry; pulls in all sibling Music*Service modules. -->
-    <script type="module" src="src/features/universal-features/atlas-music/MusicService.js?v=103"></script>
+    <script type="module" src="src/features/universal-features/atlas-music/MusicService.js?v=105"></script>
     <!-- Filters panel: single ES module entry; pulls in state, images, manifest, buttons, tabs, wiring. -->
-    <script type="module" src="src/features/system-interface/interface-filter-menu/FiltersPanel.js?v=24"></script>
+    <script type="module" src="src/features/system-interface/interface-filter-menu/FiltersPanel.js?v=32"></script>
     <script type="module" src="src/features/system-interface/interface-platform-input/shortcuts/installAppKeyboardShortcuts.js?v=13"></script>
-    <script type="module" src="src/features/system-interface/interface-platform-input/panel-resize/installPanelResize.js?v=17"></script>
+    <script type="module" src="src/features/system-interface/interface-platform-input/panel-resize/installPanelResize.js?v=19"></script>
     
     <!-- Load main script -->
     <script src="src/script.js?v=8"></script>
     
     <!-- Shared page initialization (loader, zoom controls) -->
-    <script type="module" src="src/features/universal-features/atlas-boot/AppInitializer.js?v=240"></script>
+    <script type="module" src="src/features/universal-features/atlas-boot/AppInitializer.js?v=254"></script>
 </body>
 </html>

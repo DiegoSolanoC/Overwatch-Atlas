@@ -15292,6 +15292,14 @@
       "y": 6821.708846067741,
       "scale": 3,
       "bgColor": null
+    },
+    {
+      "id": "cn-1798507122695-esihbgd7",
+      "kind": "junction",
+      "x": 12877.758194793169,
+      "y": 9316.87180520683,
+      "scale": 3,
+      "bgColor": null
     }
   ],
   "edges": [
@@ -24398,6 +24406,14 @@
     {
       "fromId": "cn-1797780941828-j7x3xr67",
       "toId": "cn-1797780937074-4jy3r1f6"
+    },
+    {
+      "fromId": "cn-1780351352986-8c3ouyfw",
+      "toId": "cn-1798507122695-esihbgd7"
+    },
+    {
+      "fromId": "cn-1798507122695-esihbgd7",
+      "toId": "cn-1776189030714-9smuueld"
     }
   ],
   "connections": [

@@ -28,7 +28,7 @@ import {
     getRunOperation,
     setRunOperation
 } from '../../atlas-mode-runtime/loadingOverlayState.js';
-import { reflowDockTrapFlankButtons } from '../../../system-interface/interface-bottom-dock/dockTrapezoidCap.js';
+import { reflowDockTrapFlankButtons } from '../../../system-interface/interface-bottom-dock/dockTrapezoidCap.js?v=2';
 
 export async function loadControls(loadedComponents) {
     if (checkAlreadyLoaded(loadedComponents.controls, 'Controls')) {

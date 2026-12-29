@@ -20,7 +20,7 @@
 
 import { updateStatus } from "../../universal-features/atlas-mode-runtime/statusFeed.js";
 import { lookAndAddElement } from "../../universal-features/atlas-shared-ui/dom/lookAndAddElement.js";
-import { createEventPagination } from "../interface-bottom-dock/EventPaginationDom.js?v=8";
+import { createEventPagination } from "../interface-bottom-dock/EventPaginationDom.js?v=9";
 import { createFiltersPanel } from "../interface-filter-menu/filtersPanelMarkup.js?v=4";
 import { createHeaderHubButton } from "../../universal-features/atlas-header/HeaderHubButton.js";
 import { EventMarkerManager } from "../interface-globe-markers/EventMarkerManager.js";
@@ -35,23 +35,23 @@ import {
   installDockChromeRailLayout,
   reflowDockChromeRails,
 } from "./mountEventSystemDockChrome.js";
-import { wireStandaloneFilterButtons } from "./mountEventSystemFilters.js?v=7";
+import { wireStandaloneFilterButtons } from "./mountEventSystemFilters.js?v=13";
 import {
   readPersistedGlobalImageToggleState,
   wireGlobalImageToggleHandler,
 } from "./mountGlobalImageToggle.js";
-import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=17";
+import { createStandaloneEventSlide } from "../interface-event-slide/standalone-slide/createStandaloneEventSlide.js?v=28";
 import { wireEventSlideSectionJumps } from "../interface-event-slide/standalone-slide/display/wireEventSlideSectionJumps.js";
 import { mountEventSlideInfoDescriptionTextScaleControls } from "../interface-shared/accessibility/infoDescriptionTextScale.js";
 import { mountFiltersChipSizeScaleControls } from "../interface-shared/accessibility/filtersChipSizeScale.js?v=2";
-import { mountFiltersMatchModeControls } from "../interface-filter-menu/state/filtersMatchMode.js";
+import { mountFiltersMatchModeControls } from "../interface-filter-menu/state/filtersMatchMode.js?v=6";
 import { clearDockEraFilter } from "../interface-bottom-dock/dockEraTimelineFilter.js";
 import {
   setupDockEraMenu,
   teardownDockEraMenu,
-} from "../interface-bottom-dock/dockEraMenu.js?v=dt6";
+} from "../interface-bottom-dock/dockEraMenu.js?v=dt11";
 import { installAtlasNewsChrome } from "../interface-platform-input/news-ticker/mountAtlasNewsChrome.js?v=9";
-import { refreshDockTimelinePagination } from "../interface-bottom-dock/refreshDockTimelinePagination.js?v=dt6";
+import { refreshDockTimelinePagination } from "../interface-bottom-dock/refreshDockTimelinePagination.js?v=dt11";
 
 installEventSlidePlainPasteGuard();
 

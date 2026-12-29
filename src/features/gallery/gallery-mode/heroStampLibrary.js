@@ -4,7 +4,7 @@
  */
 
 import { FILES } from '../../../data/registry.js';
-import { normalizeHeroStampLibraryItem } from './heroSignatureModel.js?v=12';
+import { normalizeHeroStampLibraryItem } from './heroSignatureModel.js?v=14';
 
 const STORAGE_KEY = 'atlas-hero-stamp-library';
 

@@ -6,7 +6,7 @@
 
 import * as adapter from '../archive-event-panel-bridge/ArchiveEventPanelState.js';
 import { isBioArchiveCategory } from '../archive-category-shared/ArchiveCategoryTypes.js';
-import { unmountStoryViewToggle } from '../../story/story-mode/StoryViewToggle.js';
+import { unmountStoryViewToggle } from '../../story/story-mode/StoryViewToggle.js?v=9';
 import { archiveModeSession } from './ArchiveModeSession.js';
 import {
     floatArchiveFileActions,

@@ -13,7 +13,7 @@ import { createPlayMusic, createPlayNextSong } from './playback/musicPlayAndAdva
 import { restoreMusicState } from './Initialization/musicRestoreFromStorage.js';
 import { resolveMusicDomElements, constructMusicChildServices } from './Initialization/assembleMusicService.js';
 import { applyInitialVolumeAndPriorityPreload } from './Initialization/prepareMusicStartupState.js';
-import { activateMusicService } from './Initialization/activateMusicService.js';
+import { activateMusicService } from './Initialization/activateMusicService.js?v=3';
 import {
     buildMusicGridCategoryHooks,
     getActiveCategorySongs,

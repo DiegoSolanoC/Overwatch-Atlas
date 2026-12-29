@@ -408,8 +408,8 @@ body:has(#atlasGalleryHost) .gallery-mode__archive-connections-body .event-slide
 }
 
 .gallery-mode__archive-role-icon {
-    width: 1.68em;
-    height: 1.68em;
+    width: 1.82em;
+    height: 1.82em;
 }
 
 .gallery-mode__archive-category-fields {
@@ -896,6 +896,55 @@ body:has(#atlasGalleryHost) .gallery-mode__archive-connections-body .event-slide
     body:has(#atlasGalleryHost) .gallery-conn-canvas__viewport {
         flex: 1 1 0;
     }
+}
+
+.gallery-conn-canvas__mode-toggle {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-self: flex-start;
+    gap: 8px;
+    margin: 0 0 8px;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.gallery-conn-canvas__mode-btn {
+    font-family: var(--font-default, 'Config', sans-serif);
+    font-size: 0.95rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 8px 16px;
+    min-height: 36px;
+    min-width: 72px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.88);
+    cursor: pointer;
+    line-height: 1;
+}
+
+.gallery-conn-canvas__mode-btn:hover {
+    color: rgba(255, 255, 255, 0.98);
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.32);
+}
+
+.gallery-conn-canvas__mode-btn.is-active {
+    border-color: rgba(100, 180, 255, 0.65);
+    background: rgba(100, 180, 255, 0.28);
+    color: rgba(230, 245, 255, 1);
+}
+
+.gallery-conn-canvas--view .codex-node {
+    cursor: pointer;
+}
+
+.gallery-conn-canvas--view .gallery-conn-canvas__edge-hit {
+    cursor: pointer;
 }
 
 .gallery-conn-canvas__zoom-bar {
@@ -1474,8 +1523,8 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
      * Gallery sits above the pagination dock — slide feet up so the figure
      * reads higher in the stage (factions use a separate centered scale).
      */
-    --stage-render-bottom: -5%;
-    --stage-render-bottom-extent: 5%;
+    --stage-render-bottom: -12%;
+    --stage-render-bottom-extent: 12%;
     --stage-render-top-gutter: 2%;
     --stage-render-scale: 1.48;
     --stage-render-max-height: calc(
@@ -1483,6 +1532,7 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     );
     --stage-render-max-width: min(300%, 3600px);
     --hero-bio-portrait-scale: 1;
+    --hero-bio-title-fit: 1;
 
     position: absolute;
     left: 0;
@@ -1530,9 +1580,14 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     object-fit: contain;
     object-position: center bottom;
     transform: translateX(-50%)
-        scale(calc(var(--stage-render-scale, 1.48) * var(--hero-bio-portrait-scale, 1)));
+        scale(calc(var(--stage-render-scale, 1.48) * var(--hero-bio-portrait-scale, 1) * var(--hero-bio-title-fit, 1)));
     transform-origin: bottom center;
-    transition: opacity 0.28s ease, transform 0.28s ease;
+    transition: opacity 0.28s ease;
+}
+
+.gallery-mode__portrait.is-title-fit-pending.has-image .gallery-mode__portrait-img {
+    opacity: 0;
+    transition: none;
 }
 
 .gallery-mode__portrait.has-image .gallery-mode__portrait-img {
@@ -1689,6 +1744,7 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     justify-content: center;
     text-shadow: none;
     overflow: visible;
+    isolation: isolate;
 }
 
 .hero-signature__stamp-stroke,
@@ -1719,6 +1775,18 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
     background-size: 100% 100%;
     -webkit-mask-position: 0 0;
     mask-position: 0 0;
+}
+
+.hero-signature__stamp-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.hero-signature__stamp-layer.is-behind {
+    z-index: 0;
 }
 
 .hero-signature__stamp {
@@ -1757,6 +1825,17 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
 .hero-signature__stamp.is-selected {
     outline: 2px solid #7ec8ff;
     outline-offset: 3px;
+}
+
+.hero-signature__stamp.is-behind,
+.hero-signature__stamp-stroke.is-behind {
+    z-index: 0 !important;
+}
+
+.hero-signature.is-stamp-editing .hero-signature__word,
+.hero-signature.is-stamp-editing .hero-signature__letter,
+.hero-signature.is-stamp-editing .hero-signature__phantom {
+    pointer-events: none;
 }
 
 .hero-signature__stamp-mask {
@@ -1809,17 +1888,26 @@ body:has(#atlasGalleryHost) #dockGlobeRailLeft > .gallery-mobile-panel-toggle.do
 }
 
 .hero-signature__word,
-.hero-signature__ghost {
+.hero-signature__ghost,
+.hero-signature__phantom {
     position: relative;
-    z-index: 2;
+    z-index: 3;
     display: inline-flex;
     align-items: flex-end;
     justify-content: center;
     overflow: visible;
 }
 
+.hero-signature__phantom {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
 .hero-signature__word.has-stamp-mask,
-.hero-signature__ghost.has-stamp-mask {
+.hero-signature__ghost.has-stamp-mask,
+.hero-signature__phantom.has-stamp-mask {
     box-sizing: content-box;
 }
 

@@ -18,7 +18,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { setEventSlideDescriptionWithSearchHighlight } from '../../../interface-left-panel/coordinator/search/storyDescriptionSearchHighlight.js';
 import {
     thumbPageTurnShrinkKeyframes,
@@ -66,7 +66,7 @@ import {
 import {
     clearEventSlideBioConnectionsDisplay,
     updateEventSlideBioConnectionsDisplay,
-} from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js?v=2';
+} from '../../../interface-shared/bio-archive/eventSlideBioConnectionsDisplay.js?v=3';
 import { syncEventSlideSeeMoreInGallery } from './eventSlideSeeMoreInGallery.js';
 
 export async function runDisplaySlide(slide, eventName, imagePath, description, eventData, isMultiEvent, displayEvent) {

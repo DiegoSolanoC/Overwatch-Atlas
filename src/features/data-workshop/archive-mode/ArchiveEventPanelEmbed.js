@@ -14,11 +14,11 @@ import {
     hideStoryArchiveEventManagerClose,
     setupStoryArchiveBottomBar,
     setupStoryArchiveCompactChrome,
-} from './ArchiveEmbeddedEventPanelLayout.js?v=2';
+} from './ArchiveEmbeddedEventPanelLayout.js?v=7';
 import {
     mountStoryViewToggle,
     unmountStoryViewToggle,
-} from '../../story/story-mode/StoryViewToggle.js';
+} from '../../story/story-mode/StoryViewToggle.js?v=9';
 import { getStoryArchiveViewModePreference } from '../../story/story-mode/storyArchivePreviewContext.js';
 
 /**

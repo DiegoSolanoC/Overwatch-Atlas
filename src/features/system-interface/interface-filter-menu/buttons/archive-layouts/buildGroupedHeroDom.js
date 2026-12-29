@@ -18,6 +18,15 @@ import {
 } from './filtersChipBoardDom.js';
 import { fillHeroRoleHeading } from '../../../../shared/hero-role-select/heroRoleIcons.js';
 
+/** Filters-panel Damage rows: Specialist / Recon above Flanker / Sharpshooter. */
+const FILTER_PANEL_SUBROLE_ROWS = Object.freeze({
+    ...HERO_BIOGRAPHY_SUBROLE_ROWS,
+    Damage: Object.freeze({
+        top: Object.freeze(['Specialist', 'Recon']),
+        bottom: Object.freeze(['Flanker', 'Sharpshooter']),
+    }),
+});
+
 /**
  * @returns {Promise<HTMLElement[]>} top-level nodes to cache (the board)
  */
@@ -52,7 +61,7 @@ export async function buildGroupedHeroArchiveFilterDom(
 
         for (const rowKey of /** @type {const} */ (['top', 'bottom'])) {
             const row = createFiltersChipSubrow(rowKey);
-            const subroles = HERO_BIOGRAPHY_SUBROLE_ROWS[role][rowKey];
+            const subroles = FILTER_PANEL_SUBROLE_ROWS[role][rowKey];
             for (const subrole of subroles) {
                 const ids = roleGroup[subrole] || [];
                 if (!ids.length) continue;

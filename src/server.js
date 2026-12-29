@@ -972,7 +972,7 @@ const server = http.createServer((req, res) => {
     }
 
     if (decodedPath === '/test' || decodedPath === '/test/') {
-        serveFile(res, './test.html', 'text/html');
+        serveFile(req, res, './test.html', 'text/html');
         return;
     }
     
@@ -985,7 +985,7 @@ const server = http.createServer((req, res) => {
         decodedPath === '/main/' ||
         decodedPath === '/main.html'
     ) {
-        serveFile(res, './index.html', 'text/html');
+        serveFile(req, res, './index.html', 'text/html');
         return;
     }
 
@@ -1237,37 +1237,119 @@ const server = http.createServer((req, res) => {
     const ext = path.extname(filePath).toLowerCase();
     const contentType = mimeTypes[ext] || 'application/octet-stream';
     
-    serveFile(res, filePath, contentType, parsedUrl.query);
+    serveFile(req, res, filePath, contentType, parsedUrl.query);
 });
 
-function serveFile(res, filePath, contentType, query) {
-    fs.readFile(filePath, (err, data) => {
-        if (err) {
-            if (err.code === 'ENOENT') {
+/**
+ * Parse a single `Range: bytes=` request. Multipart ranges are ignored so the
+ * caller can fall back to a full 200 response.
+ * @param {string|undefined} rangeHeader
+ * @param {number} size
+ * @returns {{ start: number, end: number } | { unsatisfiable: true } | null}
+ */
+function parseByteRange(rangeHeader, size) {
+    if (!rangeHeader || typeof rangeHeader !== 'string' || !(size > 0)) return null;
+    const match = /^bytes=(\d*)-(\d*)$/i.exec(rangeHeader.trim());
+    if (!match) return null;
+
+    const startRaw = match[1];
+    const endRaw = match[2];
+    if (startRaw === '' && endRaw === '') return null;
+
+    let start;
+    let end;
+    if (startRaw === '') {
+        const suffix = Number(endRaw);
+        if (!Number.isInteger(suffix) || suffix <= 0) return { unsatisfiable: true };
+        start = Math.max(size - suffix, 0);
+        end = size - 1;
+    } else {
+        start = Number(startRaw);
+        end = endRaw === '' ? size - 1 : Number(endRaw);
+        if (!Number.isInteger(start) || !Number.isInteger(end)) return { unsatisfiable: true };
+    }
+
+    if (start < 0 || start >= size || end < start) return { unsatisfiable: true };
+    if (end >= size) end = size - 1;
+    return { start, end };
+}
+
+function serveFile(req, res, filePath, contentType, query) {
+    fs.stat(filePath, (err, stat) => {
+        if (err || !stat || !stat.isFile()) {
+            if (!err || err.code === 'ENOENT' || (stat && !stat.isFile())) {
                 res.writeHead(404, { 'Content-Type': 'text/html' });
                 res.end('<h1>404 - File Not Found</h1>', 'utf-8');
             } else {
                 res.writeHead(500, { 'Content-Type': 'text/html' });
                 res.end('<h1>500 - Internal Server Error</h1>', 'utf-8');
             }
-        } else {
-            // Add cache-busting headers for JS files to prevent stale module cache
-            const headers = { 'Content-Type': contentType };
-            const ext = path.extname(filePath).toLowerCase();
-            if (ext === '.js') {
-                headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
-                headers['Pragma'] = 'no-cache';
-                headers['Expires'] = '0';
-            } else if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'].includes(ext)) {
-                const versioned = query && typeof query.v === 'string' && query.v.trim() !== '';
-                headers['Cache-Control'] = versioned
-                    ? 'public, max-age=31536000, immutable'
-                    : 'no-cache';
-            }
-            res.writeHead(200, headers);
-            /* Buffer only — passing 'utf-8' can corrupt binary audio/images. */
-            res.end(data);
+            return;
         }
+
+        // Chrome needs Content-Length + Accept-Ranges to seek and loop audio.
+        const headers = {
+            'Content-Type': contentType,
+            'Accept-Ranges': 'bytes',
+            'Content-Length': String(stat.size),
+        };
+        const ext = path.extname(filePath).toLowerCase();
+        if (ext === '.js') {
+            headers['Cache-Control'] = 'no-cache, no-store, must-revalidate';
+            headers['Pragma'] = 'no-cache';
+            headers['Expires'] = '0';
+        } else if (['.png', '.jpg', '.jpeg', '.webp', '.gif', '.svg'].includes(ext)) {
+            const versioned = query && typeof query.v === 'string' && query.v.trim() !== '';
+            headers['Cache-Control'] = versioned
+                ? 'public, max-age=31536000, immutable'
+                : 'no-cache';
+        }
+
+        const sendBody = (status, extraHeaders, start, end) => {
+            const out = { ...headers, ...extraHeaders };
+            if (typeof start === 'number' && typeof end === 'number') {
+                out['Content-Length'] = String(end - start + 1);
+            }
+            res.writeHead(status, out);
+            if (req.method === 'HEAD') {
+                res.end();
+                return;
+            }
+            const stream = (typeof start === 'number')
+                ? fs.createReadStream(filePath, { start, end })
+                : fs.createReadStream(filePath);
+            stream.on('error', () => {
+                if (!res.headersSent) {
+                    res.writeHead(500, { 'Content-Type': 'text/html' });
+                    res.end('<h1>500 - Internal Server Error</h1>', 'utf-8');
+                } else {
+                    res.destroy();
+                }
+            });
+            stream.pipe(res);
+        };
+
+        const rangeHeader = req.headers.range;
+        if (rangeHeader) {
+            const parsed = parseByteRange(rangeHeader, stat.size);
+            if (parsed && parsed.unsatisfiable) {
+                res.writeHead(416, {
+                    'Content-Type': contentType,
+                    'Accept-Ranges': 'bytes',
+                    'Content-Range': `bytes */${stat.size}`,
+                });
+                res.end();
+                return;
+            }
+            if (parsed) {
+                sendBody(206, {
+                    'Content-Range': `bytes ${parsed.start}-${parsed.end}/${stat.size}`,
+                }, parsed.start, parsed.end);
+                return;
+            }
+        }
+
+        sendBody(200);
     });
 }
 

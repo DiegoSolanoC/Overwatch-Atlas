@@ -29,18 +29,18 @@
 import { runGoBackSlide } from './history/goBackSlide.js';
 // Display
 import { runShowStandaloneEventSlide } from './display/showStandaloneEventSlide.js';
-import { runDisplaySlide } from './display/displaySlide.js?v=2';
+import { runDisplaySlide } from './display/displaySlide.js?v=8';
 import { runUpdateSourcesAndFilters } from './display/updateSourcesAndFilters.js';
 import { runRenderEventFilters } from './display/renderEventFilters.js';
 import { runWireNavButtons } from './display/wireNavButtons.js';
-import { runHideEventSlide } from './display/hideEventSlide.js?v=2';
+import { runHideEventSlide } from './display/hideEventSlide.js?v=3';
 // Inline edit
 import { runWireEditButtons } from './edit/wireEditButtons.js';
 import { runStartFullEdit } from './edit/startFullEdit.js';
 import { runCreateInlineEditor } from './edit/createInlineEditor.js';
 import { runPopulateInlineEditor } from './edit/populateInlineEditor.js';
 import { runCancelEdit } from './edit/cancelEdit.js';
-import { runSaveFullEdit } from './edit/saveFullEdit.js';
+import { runSaveFullEdit } from './edit/saveFullEdit.js?v=6';
 import { wireBioDeleteButton } from '../../interface-shared/bio-archive/BioArchiveDeleteButton.js';
 import { wireSourcePairRow } from '../../interface-shared/storyEventSourceAutocomplete.js';
 import { wireStoryEventCommentaryAutocomplete } from '../../interface-shared/storyEventCommentaryAutocomplete.js';
@@ -59,12 +59,12 @@ import { runSaveCurrentVariantData } from './variants/saveCurrentVariantData.js'
 import { runConvertRootEventToMulti } from './variants/convertRootEventToMulti.js';
 import { runCollapseMultiToSingleRoot } from './variants/collapseMultiToSingleRoot.js';
 // Pagination
-import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+import { getDockTimelineEventsForPagination } from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt12';
 import { syncStandaloneSlideEventContext } from '../../../system-interface/interface-shared/syncStandaloneSlideEventContext.js';
-import { runSetupStandalonePagination } from './pagination/setupStandalonePagination.js?v=8';
-import { runWireNumberButtons } from './pagination/wireNumberButtons.js?v=8';
+import { runSetupStandalonePagination } from './pagination/setupStandalonePagination.js?v=15';
+import { runWireNumberButtons } from './pagination/wireNumberButtons.js?v=13';
 import { runAnimatePageTurn } from './pagination/animatePageTurn.js';
-import { runUpdateSingleButtonContent } from './pagination/updateSingleButtonContent.js?v=8';
+import { runUpdateSingleButtonContent } from './pagination/updateSingleButtonContent.js?v=13';
 // Image overlay
 import { runToggleImageOverlay } from './image-overlay/toggleImageOverlay.js';
 import { runShowImageOverlay } from './image-overlay/showImageOverlay.js';
@@ -78,7 +78,7 @@ import {
     runShowYouTubeOverlay,
     runShowPdfOverlay,
     restoreEventImageFromSourceMedia,
-} from './image-overlay/eventSourceMediaOverlay.js?v=7';
+} from './image-overlay/eventSourceMediaOverlay.js?v=10';
 
 /**
  * @param {string} [value]
@@ -331,7 +331,7 @@ export function createStandaloneEventSlide() {
             ) {
                 this.currentEventIndex = index;
                 this.allEvents = events;
-                import('../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8')
+                import('../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13')
                     .then((mod) => {
                         mod.openDialogueTheaterFromDockEvent?.(candidate);
                     })

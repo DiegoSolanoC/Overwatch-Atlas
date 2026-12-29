@@ -3,7 +3,7 @@
  * (Codex peeks + Workshop). Reuses gallery connection canvas + shared list HTML.
  */
 
-import { createGalleryConnectionCanvas } from '../../../gallery/gallery-mode/galleryConnectionCanvas.js';
+import { createGalleryConnectionCanvas } from '../../../gallery/gallery-mode/galleryConnectionCanvas.js?v=2';
 import { listDisplayableConnectionEntities } from '../../../gallery/gallery-mode/galleryConnectionCanvasModel.js';
 import { refreshGalleryConnectionPortraitLooks } from '../../../gallery/gallery-mode/heroBiographyConnectionPortraitLooks.js';
 import { saveBioArchiveConnectionCanvasFromGallery } from '../../../gallery/gallery-mode/heroBiographyArchivePersist.js?v=2';
@@ -194,7 +194,10 @@ async function refreshCanvas() {
             canEdit: canEditConnections(),
             onDirty: () => {
                 const saveBtn = canvasController?.getSaveButton();
-                if (saveBtn) saveBtn.hidden = !canEditConnections();
+                if (saveBtn) {
+                    saveBtn.hidden = !canEditConnections()
+                        || canvasController?.isNodeEditMode?.() === false;
+                }
             },
             onViewParked: () => {
                 const snapshot = canvasController?.collectSnapshot?.();
@@ -202,6 +205,16 @@ async function refreshCanvas() {
                     currentEntry = { ...currentEntry, connectionCanvas: snapshot };
                 }
                 window.updateAppStatus?.('Canvas view parked for this session.', 'success');
+            },
+            onViewCordActivate: (entity) => {
+                const host = ensureShell()?.listHost;
+                if (!host) return;
+                setViewMode('list');
+                const highlight = window.__SlideBioConnections?.highlightBioConnectionRow;
+                const row = typeof highlight === 'function'
+                    ? highlight(host, { kind: entity?.kind || 'hero', name: entity?.name || '' })
+                    : null;
+                row?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
             },
         });
         const canvasSaveBtn = canvasController.getSaveButton();

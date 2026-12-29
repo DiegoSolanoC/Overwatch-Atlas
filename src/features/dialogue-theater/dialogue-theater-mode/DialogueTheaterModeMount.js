@@ -2,14 +2,14 @@ import {
     getDialogueTheaterListHostId,
     mountDialogueTheaterListView,
     unmountDialogueTheaterListView,
-} from '../dialogue-theater-list/DialogueTheaterListView.js?v=15';
+} from '../dialogue-theater-list/DialogueTheaterListView.js?v=20';
 import {
     clearDialogueTheaterDockState,
     ensureDialogueTheaterDockAssets,
     ensureDialogueTheaterDockRoleMap,
     refreshDialogueTheaterDockPagination,
-} from './dialogueTheaterDockTimeline.js?v=8';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt6';
+} from './dialogueTheaterDockTimeline.js?v=13';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt11';
 
 function hideGlobeChrome() {
     const testContainer = document.querySelector('.test-container');

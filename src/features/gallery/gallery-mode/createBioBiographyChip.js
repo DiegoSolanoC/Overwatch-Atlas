@@ -5,7 +5,7 @@
 import { FILTER_IMAGE_PATHS } from '../../system-interface/interface-filter-menu/images/filterImagePaths.js';
 import { normalizeBioBiographyCategory } from './bioBiographyCategories.js';
 import { resolveBioManifestChipIdentity } from './loadBioFilterManifest.js';
-import { toggleBioBiographyChip } from './heroBiographySelection.js?v=57';
+import { toggleBioBiographyChip } from './heroBiographySelection.js?v=71';
 import { hideHeroBiographyChipStripOnPortraitPick } from './heroBiographyChipStripVisibility.js';
 import { fitHeroChipLabelText } from './fitHeroChipLabelText.js';
 import { applyBioChipPortraitBackground } from './bioChipPortraitBackground.js';

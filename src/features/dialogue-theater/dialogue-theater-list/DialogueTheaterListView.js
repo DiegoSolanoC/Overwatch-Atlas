@@ -59,7 +59,7 @@ import {
     mountDialogueTheaterDockFlankControls,
     syncDialogueTheaterDockFlankControls,
     unmountDialogueTheaterDockFlankControls,
-} from '../dialogue-theater-mode/dialogueTheaterDockFlankControls.js?v=8';
+} from '../dialogue-theater-mode/dialogueTheaterDockFlankControls.js?v=9';
 import {
     ensureDialogueTheaterDockRoleMap,
     getDialogueTheaterDockEraPairFilter,
@@ -71,7 +71,7 @@ import {
     refreshDialogueTheaterDockPagination,
     setDialogueTheaterDockStatusFromOptionId,
     syncDialogueTheaterDockFilterForView,
-} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 import { waitForLoadingOverlayInactive } from '../../universal-features/atlas-mode-runtime/loadingOverlayState.js';
 import {
     buildChattersHeroSelectGrid,

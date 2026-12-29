@@ -161,6 +161,29 @@ export function buildStoryTimelineYearLayout(events, eventLayout) {
         );
     }
 
+    const placedYears = (eventLayout?.positions || [])
+        .map((pos) => pos?.anchorYear)
+        .filter((year) => Number.isFinite(year) && year > 0);
+    if (placedYears.length) {
+        return {
+            startYear: Math.min(...placedYears),
+            endYear: Math.max(...placedYears),
+            markers: [],
+            span: 1,
+            trackWidth: eventLayout?.trackWidth ?? 0,
+        };
+    }
+
+    if (eventLayout?.positions?.length) {
+        return {
+            startYear: 0,
+            endYear: 0,
+            markers: [],
+            span: 1,
+            trackWidth: eventLayout?.trackWidth ?? 0,
+        };
+    }
+
     return {
         startYear: null,
         endYear: null,

@@ -9,11 +9,11 @@ import {
 } from '../../system-interface/interface-shared/storyEventFilterPlaces.js';
 import { normalizeBioBiographyCategory } from './bioBiographyCategories.js';
 import { applyDockEraTimelineFilter } from '../../system-interface/interface-bottom-dock/dockEraTimelineFilter.js';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt11';
 import {
     getDialogueTheaterDockEvents,
     isDialogueTheaterDockActive,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 
 const HOST_ID = 'atlasGalleryHost';
 

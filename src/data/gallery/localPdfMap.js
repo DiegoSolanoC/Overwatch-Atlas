@@ -82,5 +82,7 @@ export const LOCAL_PDF_MAP = {
     "https://static.playoverwatch.com/media/comics/2/en-us/comic-overwatch-dragon-slayer.pdf": "src/assets/comics/comic-overwatch-dragon-slayer.pdf",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta4fe7d836404538f/5f84cabdebec920d7046f8a5/OVRWTR_i2_ENG.pdf": "src/assets/comics/OVRWTR_i2_ENG.pdf",
     "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta608baba3bb4fb7b/5dd464f1a5d2cf498cbbad0b/valkyrie_en-us.pdf": "src/assets/pdfs/valkyrie_en-us.pdf",
-    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt950086cc417359fa/6210201304503350d255b9fe/OW_REAPER-COV_ShortStory_enUS.pdf": "src/assets/pdfs/OW_REAPER-COV_ShortStory_enUS.pdf"
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt950086cc417359fa/6210201304503350d255b9fe/OW_REAPER-COV_ShortStory_enUS.pdf": "src/assets/pdfs/OW_REAPER-COV_ShortStory_enUS.pdf",
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5b3638a048adb303/6a6a9837e8b07f546b4749e2/Gladiators_EN_FNL.pdf": "src/assets/pdfs/Gladiators_EN_FNL.pdf",
+    "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt97835f9c75cfcc05/6a6a95eff42b959e4b2fa6b8/DoomfistMicro_EN_FNL.pdf": "src/assets/pdfs/DoomfistMicro_EN_FNL.pdf"
 };

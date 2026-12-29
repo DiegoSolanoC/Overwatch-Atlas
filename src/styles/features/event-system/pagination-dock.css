@@ -2044,3 +2044,39 @@ body.pagination-dock-mobile-locked.pagination-dock-collapsed:has(#paginationDock
     }
 }
 
+/*
+ * Mode-control hosts sit on a body layer under side panels (540) and the
+ * image display (500). Cap-row slots keep the trapezoid layout unchanged.
+ * The dock body, lip, and center pagination stay above the panels.
+ */
+body:has(#paginationDock) .dock-trap-flank-slot {
+    visibility: hidden;
+    pointer-events: none !important;
+}
+
+body:has(#paginationDock) .dock-trap-flank-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 480;
+    pointer-events: none;
+    overflow: visible;
+}
+
+body:has(#paginationDock) .dock-trap-flank-layer > .dock-trap-flank {
+    position: fixed;
+    margin: 0;
+    transform: none;
+    z-index: 480;
+    pointer-events: auto;
+}
+
+/*
+ * Image display is a layout-container sibling of main, so its z-index 500
+ * paints above the mode-control layer and under the side panels. Only the
+ * image rectangle covers overlapping controls; the 0.6s fade stays the toggle.
+ */
+body:has(#paginationDock) .layout-container > #eventImageOverlay {
+    position: absolute;
+    z-index: 500;
+}
+

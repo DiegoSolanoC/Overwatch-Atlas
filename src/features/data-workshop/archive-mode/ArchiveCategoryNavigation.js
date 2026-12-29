@@ -19,7 +19,7 @@ import { isBioArchiveCategory } from '../archive-category-shared/ArchiveCategory
 import {
     embedArchiveEventsPanel,
     switchEmbeddedArchiveSource,
-} from './ArchiveEventPanelEmbed.js';
+} from './ArchiveEventPanelEmbed.js?v=5';
 import { mountCategoryToolbar, unmountCategoryToolbar } from '../archive-controls-ui/ArchiveCategoryToolbar.js';
 
 function bioArchiveToolbarCallbacks() {

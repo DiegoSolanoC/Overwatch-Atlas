@@ -16,7 +16,7 @@ import {
 import {
     clearBioBiographyEntityFromFilter,
     selectBioBiographyEntityFromFilter,
-} from './heroBiographySelection.js?v=57';
+} from './heroBiographySelection.js?v=71';
 import { buildFactionBiographyFlatChipRowSegments } from './heroBiographyFactionLayout.js';
 import {
     buildNpcBiographyFlatChipRowSegments,

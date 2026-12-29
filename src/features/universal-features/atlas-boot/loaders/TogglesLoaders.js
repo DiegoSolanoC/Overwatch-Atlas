@@ -23,7 +23,7 @@ import { createHeaderHubButton } from '../../atlas-header/HeaderHubButton.js';
 import { requireGlobeBase } from '../../../world/worldview-mode-entry/WorldviewRequireGlobe.js';
 import { updateStatus } from '../../atlas-mode-runtime/statusFeed.js';
 import { getRunOperation } from '../../atlas-mode-runtime/loadingOverlayState.js';
-import { reflowDockTrapFlankButtons } from '../../../system-interface/interface-bottom-dock/dockTrapezoidCap.js';
+import { reflowDockTrapFlankButtons } from '../../../system-interface/interface-bottom-dock/dockTrapezoidCap.js?v=2';
 
 function isAtlasLocalhost() {
     try {

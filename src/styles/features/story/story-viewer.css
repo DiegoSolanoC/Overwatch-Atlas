@@ -92,7 +92,7 @@
 }
 
 .story-viewer-panel-embedded #storyTimelineEvents .event-item {
-    min-height: 340px;
+    min-height: var(--story-timeline-card-min-height, 340px);
     gap: 10px;
     padding: 10px 8px;
 }
@@ -586,30 +586,21 @@ body:has(#eventSlide.open) #dockGlobeRailLeft > #storyViewToggle.dock-trap-flank
 }
 
 .story-timeline-view__track {
+    --story-timeline-line-y: 50%;
     position: relative;
     top: 0;
-    height: min(80vh, 760px);
-    min-height: 600px;
+    height: 100%;
+    min-height: 0;
+    max-height: 100%;
     flex-shrink: 0;
     will-change: transform;
-    transition: top
-        var(--pagination-dock-transition-duration, 0.42s)
-        var(--pagination-dock-transition-easing, cubic-bezier(0.32, 0.72, 0.25, 1));
-}
-
-/* Expanded dock still clips the lower previews after the track recenters — lift a little more. */
-body:has(#paginationDock):not(.pagination-dock-collapsed)
-    .story-viewer-container--timeline-mode
-    .story-timeline-view:not(.story-timeline-view--vertical)
-    .story-timeline-view__track {
-    top: -64px;
 }
 
 .story-timeline-view__line {
     position: absolute;
     left: 0;
     right: 0;
-    top: 50%;
+    top: var(--story-timeline-line-y, 50%);
     /* Behind previews so the bar and its glow do not paint over the top-row thumbs. */
     z-index: 1;
     transform: translateY(-50%);
@@ -656,8 +647,8 @@ body:has(#paginationDock):not(.pagination-dock-collapsed)
 
 .story-timeline-year {
     position: absolute;
-    /* Line sits at 50%; labels sit below it with breathing room */
-    top: calc(50% + 22px);
+    /* Labels sit below the era line with breathing room */
+    top: calc(var(--story-timeline-line-y, 50%) + 22px);
     transform: translateX(-50%);
     display: flex;
     align-items: flex-start;
@@ -712,7 +703,7 @@ body:has(#paginationDock):not(.pagination-dock-collapsed)
 }
 
 .story-timeline-event--above {
-    bottom: calc(50% + var(--story-timeline-stem-gap-above));
+    bottom: calc(100% - var(--story-timeline-line-y, 50%) + var(--story-timeline-stem-gap-above));
     transform: translateX(-50%);
 }
 
@@ -722,7 +713,7 @@ body:has(#paginationDock):not(.pagination-dock-collapsed)
 }
 
 .story-timeline-event--below {
-    top: calc(50% + var(--story-timeline-stem-gap-below));
+    top: calc(var(--story-timeline-line-y, 50%) + var(--story-timeline-stem-gap-below));
     transform: translateX(-50%);
 }
 
@@ -741,16 +732,16 @@ body:has(#paginationDock):not(.pagination-dock-collapsed)
 }
 
 .story-timeline-connector--above {
-    top: calc(50% - var(--story-timeline-stem-half-line));
-    height: 0;
+    top: calc(var(--story-timeline-line-y, 50%) - var(--story-timeline-stem-half-line));
+    height: var(--story-timeline-stem-gap-above, 28px);
     transform: translateX(-50%) translateY(-100%);
     /* Square where stem meets the bar; soft cap toward the thumbnail */
     border-radius: 3px 3px 0 0;
 }
 
 .story-timeline-connector--below {
-    top: calc(50% + var(--story-timeline-stem-half-line));
-    height: 0;
+    top: calc(var(--story-timeline-line-y, 50%) + var(--story-timeline-stem-half-line));
+    height: var(--story-timeline-stem-gap-below, 96px);
     transform: translateX(-50%);
     border-radius: 0 0 3px 3px;
 }

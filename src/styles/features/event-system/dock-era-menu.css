@@ -103,27 +103,12 @@
     border-radius: 50%;
 }
 
-.dock-era-option-btn img.dock-era-option-btn__role-icon {
+.dock-era-option-btn img.dock-era-option-btn__role-icon,
+#erasToggle img.dock-era-option-btn__role-icon {
     mix-blend-mode: screen;
-    padding: 8px;
+    padding: 2px;
     box-sizing: border-box;
-    border: 3px solid #fff;
-    border-radius: 50%;
-}
-
-#erasToggle.eras-toggle--roles #erasToggleIcon,
-#erasToggle.eras-toggle--roles [id$="Icon"] {
-    display: none !important;
-}
-
-#erasToggle.eras-toggle--roles .globe-control-btn__label,
-#erasToggle.eras-toggle--roles .header-hub-btn-label {
-    display: block !important;
-    color: #fff !important;
-    font-weight: 800 !important;
-    letter-spacing: 0.06em;
-    text-transform: none;
-    white-space: nowrap;
+    border-radius: 0;
 }
 
 .dock-era-option-btn:hover {

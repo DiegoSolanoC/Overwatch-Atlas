@@ -7,7 +7,7 @@ import {
     normalizeHeroSignature,
     resolveHeroSignatureLetterStyle,
     resolveHeroSignatureStampStyle,
-} from './heroSignatureModel.js?v=12';
+} from './heroSignatureModel.js?v=14';
 
 /** @type {WeakMap<HTMLElement, import('./heroSignatureModel.js').HeroSignatureStyle>} */
 const letterPaintStyles = new WeakMap();
@@ -51,6 +51,15 @@ const hostWordInkCache = new WeakMap();
 /** @type {Map<string, string>} */
 const stampStrokeUrls = new Map();
 
+/** @type {Map<string, string>} */
+const stampMatchMasks = new Map();
+
+/** @type {Map<string, Promise<string>>} */
+const stampMatchMaskJobs = new Map();
+
+/** @type {WeakMap<HTMLElement, string>} */
+const stampImageSources = new WeakMap();
+
 
 /**
  * @param {HTMLElement} host
@@ -93,6 +102,8 @@ export function renderHeroSignatureTitle(host, displayName, signature, options =
         word.appendChild(slot);
     });
 
+    const phantomStyle = resolvePhantomStyle(sig, chars.length);
+    if (phantomStyle) paintPhantomCopies(host, word, phantomStyle);
     host.appendChild(word);
 
     const glitchStyle = resolveGlitchStyle(sig, chars.length);
@@ -157,10 +168,37 @@ function resolveGlitchStyle(sig, letterCount) {
 }
 
 /**
- * @param {HTMLElement} word
- * @param {string} className
- * @returns {HTMLElement}
+ * @param {import('./heroSignatureModel.js').HeroSignature} sig
+ * @param {number} letterCount
+ * @returns {import('./heroSignatureModel.js').HeroSignatureStyle | null}
  */
+function resolvePhantomStyle(sig, letterCount) {
+    if (sig.group.effect === 'phantom') return sig.group;
+    for (let index = 0; index < letterCount; index += 1) {
+        const style = resolveHeroSignatureLetterStyle(sig, index);
+        if (style.effect === 'phantom') return style;
+    }
+    return null;
+}
+
+/**
+ * Fading copies of the title, stepped by the phantom offsets.
+ * @param {HTMLElement} host
+ * @param {HTMLElement} word
+ * @param {import('./heroSignatureModel.js').HeroSignatureStyle} phantom
+ */
+function paintPhantomCopies(host, word, phantom) {
+    const copies = Math.max(1, Math.min(8, Math.round(phantom.phantomCopies)));
+    for (let index = 1; index <= copies; index += 1) {
+        const copy = buildGlitchGhost(word, 'hero-signature__phantom');
+        const fadeSpan = Math.max(1, copies - 1);
+        const opacity = phantom.phantomOpacity * (1 - phantom.phantomFade * ((index - 1) / fadeSpan));
+        copy.style.opacity = String(Math.max(0, opacity));
+        copy.style.transform = `translate(${phantom.phantomOffsetX * index}em, ${phantom.phantomOffsetY * index}em)`;
+        host.appendChild(copy);
+    }
+}
+
 function buildGlitchGhost(word, className) {
     const ghost = word.cloneNode(true);
     if (!(ghost instanceof HTMLElement)) {
@@ -893,7 +931,7 @@ function resolveTextureLayer(letter, style) {
  * @returns {{ width: number, height: number, offsetX: number, offsetY: number, unitScale: number }}
  */
 function resolveWordTexturePaint(letter, style) {
-    const word = letter.closest('.hero-signature__word, .hero-signature__ghost')
+    const word = letter.closest('.hero-signature__word, .hero-signature__ghost, .hero-signature__phantom')
         || letter.closest('.hero-signature');
     const host = letter.closest('.hero-signature');
     let width = word instanceof HTMLElement ? word.offsetWidth : letter.offsetWidth;
@@ -951,7 +989,8 @@ function refreshSignatureTextures(host) {
     host.querySelectorAll('.hero-signature__stamp.is-matched').forEach((stamp) => {
         if (!(stamp instanceof HTMLElement)) return;
         const style = letterPaintStyles.get(stamp);
-        if (style) applyMatchedStampStyle(stamp, style);
+        const imageSrc = stampImageSources.get(stamp) || '';
+        if (style && imageSrc) applyMatchedStampStyle(stamp, style, imageSrc);
     });
 }
 
@@ -970,29 +1009,40 @@ export function refreshHeroSignatureStampMasks(host) {
  * @param {{ stampsEditable?: boolean, selectedStampId?: string }} [options]
  */
 function paintSignatureStamps(host, sig, options = {}) {
-    host.querySelectorAll('.hero-signature__stamp, .hero-signature__stamp-stroke, .hero-signature__stamp-mask, .hero-signature__mask-border').forEach((stamp) => stamp.remove());
+    host.querySelectorAll('.hero-signature__stamp, .hero-signature__stamp-stroke, .hero-signature__stamp-mask, .hero-signature__mask-border, .hero-signature__stamp-layer').forEach((stamp) => stamp.remove());
+    const word = host.querySelector('.hero-signature__word');
+    const behindLayer = document.createElement('span');
+    behindLayer.className = 'hero-signature__stamp-layer is-behind';
+    const frontLayer = document.createElement('span');
+    frontLayer.className = 'hero-signature__stamp-layer';
+    if (word) host.insertBefore(behindLayer, word);
+    else host.appendChild(behindLayer);
+    host.appendChild(frontLayer);
     for (const stamp of sig.stamps || []) {
         const el = document.createElement('span');
         el.className = 'hero-signature__stamp';
+        if (stamp.behindText) el.classList.add('is-behind');
         el.dataset.stampId = stamp.id;
         el.style.left = `${stamp.x}%`;
         el.style.top = `${stamp.y}%`;
         el.style.setProperty('--stamp-size', String(stamp.size));
         el.style.transform = `translate(-50%, -50%) rotate(${stamp.rotate}deg)`;
+        el.style.zIndex = stamp.behindText ? '0' : '5';
         el.setAttribute('aria-label', stamp.name);
         if (options.stampsEditable) {
             el.classList.add('is-editable');
             el.tabIndex = 0;
         }
         if (options.selectedStampId === stamp.id) el.classList.add('is-selected');
+        stampImageSources.set(el, stamp.image);
+        el.style.setProperty('--stamp-image', `url("${stamp.image}")`);
         if (stamp.matchToText) {
             el.classList.add('is-matched');
-            applyMatchedStampStyle(el, resolveHeroSignatureStampStyle(sig, stamp.id));
+            applyMatchedStampStyle(el, resolveHeroSignatureStampStyle(sig, stamp.id), stamp.image);
         } else {
             el.style.backgroundImage = `url("${stamp.image}")`;
         }
-        el.style.setProperty('--stamp-image', `url("${stamp.image}")`);
-        host.appendChild(el);
+        (stamp.behindText ? behindLayer : frontLayer).appendChild(el);
         sizeStampFromImage(el, stamp.image);
         if (options.stampsEditable && stamp.maskBorder && !stamp.maskApplied) {
             host.appendChild(createStampMaskClone(stamp, options.selectedStampId === stamp.id));
@@ -1081,18 +1131,101 @@ function stampImageSize(src) {
 }
 
 /**
- * @param {HTMLElement} stamp
- * @param {import('./heroSignatureModel.js').HeroSignatureStyle} style
+ * Build a compact alpha mask from the stamp art.
+ * Transparent pixels stay empty, and near-black pixels such as this
+ * stamp's black hole are treated as empty so the fill follows the glow.
+ * @param {string} src
+ * @returns {Promise<string>}
  */
-function applyMatchedStampStyle(stamp, style) {
-    letterPaintStyles.set(stamp, style);
-    const image = stamp.style.getPropertyValue('--stamp-image');
-    stamp.style.setProperty('-webkit-mask-image', image);
-    stamp.style.setProperty('mask-image', image);
+async function buildStampMatchMask(src) {
+    const cached = stampMatchMasks.get(src);
+    if (cached) return cached;
+    const pending = stampMatchMaskJobs.get(src);
+    if (pending) return pending;
+    const job = buildStampMatchMaskNow(src);
+    stampMatchMaskJobs.set(src, job);
+    try {
+        return await job;
+    } finally {
+        stampMatchMaskJobs.delete(src);
+    }
+}
+
+/**
+ * @param {string} src
+ * @returns {Promise<string>}
+ */
+async function buildStampMatchMaskNow(src) {
+    const image = await loadTextureImage(src);
+    if (!image?.naturalWidth || !image.naturalHeight) return '';
+    const maxSide = 640;
+    const scale = Math.min(1, maxSide / Math.max(image.naturalWidth, image.naturalHeight));
+    const width = Math.max(1, Math.round(image.naturalWidth * scale));
+    const height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return '';
+    ctx.drawImage(image, 0, 0, width, height);
+    const pixels = ctx.getImageData(0, 0, width, height);
+    const data = pixels.data;
+    for (let i = 0; i < data.length; i += 4) {
+        const alpha = data[i + 3];
+        const ink = Math.max(data[i], data[i + 1], data[i + 2]);
+        const nextAlpha = alpha < 8 || ink < 18 ? 0 : Math.round(alpha * (ink / 255));
+        data[i] = 255;
+        data[i + 1] = 255;
+        data[i + 2] = 255;
+        data[i + 3] = nextAlpha;
+    }
+    ctx.putImageData(pixels, 0, 0);
+    const url = canvas.toDataURL('image/png');
+    if (stampMatchMasks.size > 32) stampMatchMasks.clear();
+    stampMatchMasks.set(src, url);
+    return url;
+}
+
+/**
+ * @param {HTMLElement} stamp
+ * @param {string} maskUrl
+ */
+function applyStampMatchMask(stamp, maskUrl) {
+    const mask = maskUrl ? `url("${maskUrl}")` : 'none';
+    stamp.style.setProperty('-webkit-mask-image', mask);
+    stamp.style.setProperty('mask-image', mask);
     stamp.style.setProperty('-webkit-mask-size', 'contain');
     stamp.style.setProperty('mask-size', 'contain');
+    stamp.style.setProperty('-webkit-mask-repeat', 'no-repeat');
+    stamp.style.setProperty('mask-repeat', 'no-repeat');
+    stamp.style.setProperty('-webkit-mask-position', 'center');
+    stamp.style.setProperty('mask-position', 'center');
+    stamp.style.setProperty('mask-mode', 'alpha');
     stamp.style.setProperty('-webkit-mask-composite', 'source-over');
     stamp.style.setProperty('mask-composite', 'add');
+}
+
+/**
+ * @param {HTMLElement} stamp
+ * @param {import('./heroSignatureModel.js').HeroSignatureStyle} style
+ * @param {string} imageSrc
+ */
+function applyMatchedStampStyle(stamp, style, imageSrc) {
+    letterPaintStyles.set(stamp, style);
+    stampImageSources.set(stamp, imageSrc);
+    const cachedMask = stampMatchMasks.get(imageSrc) || '';
+    applyStampMatchMask(stamp, cachedMask);
+    if (!cachedMask) {
+        stamp.style.backgroundImage = 'none';
+        void buildStampMatchMask(imageSrc).then((maskUrl) => {
+            if (!maskUrl || !stamp.isConnected || stampImageSources.get(stamp) !== imageSrc) return;
+            const nextStyle = letterPaintStyles.get(stamp);
+            if (nextStyle) applyMatchedStampStyle(stamp, nextStyle, imageSrc);
+            const host = stamp.closest('.hero-signature');
+            if (host instanceof HTMLElement) scheduleSignaturePaint(host);
+        });
+        return;
+    }
     const layers = [];
     const sizes = [];
     const repeats = [];
@@ -1196,6 +1329,10 @@ function paintMatchedStampStrokes(host) {
         if (ringW < 1 || ringH < 1 || !maskUrl) continue;
         const stroke = document.createElement('span');
         stroke.className = 'hero-signature__stamp-stroke';
+        if (stamp.behindText) {
+            stroke.classList.add('is-behind');
+            stroke.style.zIndex = '0';
+        }
         stroke.dataset.stampStrokeId = stamp.id;
         stroke.style.left = stampEl.style.left || `${stamp.x}%`;
         stroke.style.top = stampEl.style.top || `${stamp.y}%`;
@@ -1207,7 +1344,7 @@ function paintMatchedStampStrokes(host) {
         stroke.style.setProperty('mask-image', mask);
         stroke.style.setProperty('-webkit-mask-size', '100% 100%');
         stroke.style.setProperty('mask-size', '100% 100%');
-        host.insertBefore(stroke, stampEl);
+        (stampEl.parentElement || host).insertBefore(stroke, stampEl);
     }
 }
 
@@ -1599,7 +1736,7 @@ function paintStampMasks(host) {
     const sig = hostStampSignatures.get(host);
     const targets = [
         host.querySelector('.hero-signature__word'),
-        ...host.querySelectorAll('.hero-signature__ghost'),
+        ...host.querySelectorAll('.hero-signature__ghost, .hero-signature__phantom'),
     ].filter((node) => node instanceof HTMLElement);
     const masking = (sig?.stamps || []).filter((stamp) => stamp.maskBorder && stamp.maskApplied);
     if (!masking.length) {

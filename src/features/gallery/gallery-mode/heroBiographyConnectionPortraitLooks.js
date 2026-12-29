@@ -14,7 +14,7 @@ import {
     normalizeFactionPortraitKey,
     resolveFactionLookNameForTimelineIndex,
 } from './factionBiographyPortraitLooks.js';
-import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=57';
+import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=71';
 
 /** @type {number | null} */
 let dockPreviewTimelineIndex = null;

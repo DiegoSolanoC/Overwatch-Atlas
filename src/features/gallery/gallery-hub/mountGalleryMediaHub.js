@@ -14,14 +14,14 @@ import {
     isEventYouTubeOverlayActive,
     runShowPdfOverlay,
     runShowYouTubeOverlay,
-} from '../../system-interface/interface-event-slide/standalone-slide/image-overlay/eventSourceMediaOverlay.js?v=7';
-import { pdfSourceKey } from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=8';
+} from '../../system-interface/interface-event-slide/standalone-slide/image-overlay/eventSourceMediaOverlay.js?v=10';
+import { pdfSourceKey } from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=11';
 import { parseYouTubeVideoId } from '../../system-interface/interface-event-slide/standalone-slide/sources/youtubeSourceUtils.js';
 import { getEventListSpinnerGifSrc } from '../../universal-features/atlas-ui/loadingGifAssets.js';
 import { setupEventManagerImageLazyLoading } from '../../system-interface/interface-left-panel/event-system/render/eventManagerImageLazyLoad.js';
 import { showSaveSuccessFeedback } from '../../system-interface/interface-left-panel/coordinator/flashSaveSuccess.js';
 import { floatArchiveFileActions, unfloatArchiveFileActions } from '../../data-workshop/archive-support/archiveFileActionsFloat.js';
-import { loadGalleryMediaCatalog } from './galleryMediaCatalog.js?v=6';
+import { loadGalleryMediaCatalog } from './galleryMediaCatalog.js?v=9';
 
 const HOST_ID = 'atlasGalleryMediaHub';
 const LIST_ID = 'atlasGalleryMediaList';
@@ -286,7 +286,7 @@ function openItem(item, sectionId) {
             title: item.released ? 'Open this episode?' : 'This episode is not out yet',
             body: item.released
                 ? 'WEBTOON cannot play inside Atlas. This opens the official episode.'
-                : 'Episode 43 is not published yet. This opens the series list.',
+                : 'This episode is not published yet. This opens the series list.',
         });
         return;
     }

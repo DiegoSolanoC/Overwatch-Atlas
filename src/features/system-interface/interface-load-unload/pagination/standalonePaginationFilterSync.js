@@ -16,10 +16,10 @@
 
 import { shouldDockEventBeLocked } from '../../interface-globe-markers/filtering/shouldDockEventBeLocked.js';
 import { isEventManagerAxisSearchActive } from '../../interface-left-panel/coordinator/search/filterEvents.js';
-import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js';
+import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js?v=9';
 import {
     getDockTimelineEventsForPagination,
-} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+} from '../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt12';
 
 /**
  * Same rule as dock thumbs / event list: first variant (or root) must have a

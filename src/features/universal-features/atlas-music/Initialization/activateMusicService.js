@@ -6,7 +6,7 @@
  * Called as the final step of `MusicService.init()`.
  */
 
-import { wireNearEndFadeAndTrackEnded, wireAutoplayUnlockOnFirstGesture } from '../playback/wireBackgroundMusicPlayback.js';
+import { wireNearEndFadeAndTrackEnded, wireAutoplayUnlockOnFirstGesture } from '../playback/wireBackgroundMusicPlayback.js?v=3';
 import { runMusicBootSequence } from './musicBootSequence.js';
 import {
     wireBackgroundAudioListeners,

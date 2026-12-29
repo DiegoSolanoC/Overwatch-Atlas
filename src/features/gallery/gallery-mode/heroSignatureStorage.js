@@ -9,7 +9,7 @@ import {
     defaultHeroSignature,
     isDefaultHeroSignature,
     normalizeHeroSignature,
-} from './heroSignatureModel.js?v=12';
+} from './heroSignatureModel.js?v=14';
 
 const STORAGE_KEY = 'atlas-hero-signatures';
 

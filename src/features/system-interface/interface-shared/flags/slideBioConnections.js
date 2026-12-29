@@ -254,8 +254,7 @@
         return bioCodexFactionNamesMatch(want, have);
     }
 
-    function clearBioConnectionCodexHighlight() {
-        var root = typeof document !== 'undefined' ? document.getElementById('eventSlideBioConnections') : null;
+    function clearBioConnectionHighlightInRoot(root) {
         if (!root) return;
         var rows = root.querySelectorAll('.event-slide-bio-connections__row--codex-focus');
         for (var i = 0; i < rows.length; i++) {
@@ -263,21 +262,33 @@
         }
     }
 
-    function applyBioConnectionCodexHighlight(spec) {
-        clearBioConnectionCodexHighlight();
-        var root = typeof document !== 'undefined' ? document.getElementById('eventSlideBioConnections') : null;
-        if (!root || !spec || !spec.name) return;
+    function highlightBioConnectionRow(root, spec) {
+        clearBioConnectionHighlightInRoot(root);
+        if (!root || !spec || !spec.name) return null;
         var wantK = normalizeBioCodexKind(spec.kind);
-        if (wantK !== 'hero' && wantK !== 'faction' && wantK !== 'npc') return;
+        if (wantK !== 'hero' && wantK !== 'faction' && wantK !== 'npc') return null;
         var rows = root.querySelectorAll('.event-slide-bio-connections__row[data-bio-codex-kind]');
+        var matched = null;
         for (var j = 0; j < rows.length; j++) {
             var row = rows[j];
             var rk = row.getAttribute('data-bio-codex-kind') || '';
             var rn = row.getAttribute('data-bio-codex-name') || '';
             if (bioCodexSlideRowMatchesSpec(spec, rk, rn)) {
                 row.classList.add('event-slide-bio-connections__row--codex-focus');
+                if (!matched) matched = row;
             }
         }
+        return matched;
+    }
+
+    function clearBioConnectionCodexHighlight() {
+        var root = typeof document !== 'undefined' ? document.getElementById('eventSlideBioConnections') : null;
+        clearBioConnectionHighlightInRoot(root);
+    }
+
+    function applyBioConnectionCodexHighlight(spec) {
+        var root = typeof document !== 'undefined' ? document.getElementById('eventSlideBioConnections') : null;
+        highlightBioConnectionRow(root, spec);
     }
 
     function clearBioConnectionsSlideDom() {
@@ -570,6 +581,7 @@
         updateBioConnectionsSlideFromEvent: updateBioConnectionsSlideFromEvent,
         clearBioConnectionCodexHighlight: clearBioConnectionCodexHighlight,
         applyBioConnectionCodexHighlight: applyBioConnectionCodexHighlight,
+        highlightBioConnectionRow: highlightBioConnectionRow,
         wireStoryFilterSectionBioArchiveNav: wireStoryFilterSectionBioArchiveNav
     };
 })();

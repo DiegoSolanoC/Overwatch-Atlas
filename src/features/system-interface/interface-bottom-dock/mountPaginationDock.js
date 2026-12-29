@@ -17,7 +17,7 @@ import {
     initPaginationDockCollapse,
 } from './paginationDockCollapse.js?v=5';
 import { dockCollapseStripHtml } from './eventPaginationMarkup.js';
-import { buildOrMigrateDockTrapezoidCap } from './dockTrapezoidCap.js';
+import { buildOrMigrateDockTrapezoidCap } from './dockTrapezoidCap.js?v=2';
 
 const POSITION_PROPS_TO_CLEAR = ['position', 'bottom', 'left', 'right', 'transform', 'top'];
 

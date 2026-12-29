@@ -5,7 +5,7 @@ import {
     ensureCodexConnectionPayload,
     mergeLocalStorageConnectionsPreferLocal,
     setCodexConnectionsInSession,
-} from '../../codex-connections/CodexConnectionAccess.js?v=cf5';
+} from '../../codex-connections/CodexConnectionAccess.js?v=cf6';
 import { CODEX_ZOOM_INITIAL } from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
 import { parseCodexJsonInWorker } from './CodexJsonParseWorker.js';
 import { fetchCanonicalCodexJson } from './CodexJsonRepository.js';

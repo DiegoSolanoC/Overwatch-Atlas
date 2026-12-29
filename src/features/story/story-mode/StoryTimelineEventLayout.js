@@ -396,7 +396,7 @@ export function buildStoryTimelineEventLayout(events, trackPadding, options = {}
     const cardSlot = options.minEventGapPx ?? TIMELINE_CARD_SLOT_PX;
     const rawSegments = buildSolidYearSegments(events);
 
-    if (!Array.isArray(events) || events.length === 0 || rawSegments.length === 0) {
+    if (!Array.isArray(events) || events.length === 0) {
         const emptyWidth = trackPadding * 2 + edgeBleed * 2;
         return {
             positions: [],
@@ -405,7 +405,13 @@ export function buildStoryTimelineEventLayout(events, trackPadding, options = {}
         };
     }
 
-    const { segments, trackWidth: baseTrackWidth } = assignSegmentGeometry(rawSegments, trackPadding);
+    /* Yearless matches still need a card. Neighbor years are absent after a tight search. */
+    const { segments, trackWidth: baseTrackWidth } = rawSegments.length
+        ? assignSegmentGeometry(rawSegments, trackPadding)
+        : {
+            segments: [],
+            trackWidth: trackPadding * 2 + edgeBleed * 2 + cardSlot,
+        };
     const positions = placeEventsInYearBands(events, segments);
     placeRemainingEvents(events, segments, positions);
     enforceJsonOrderMonotonicLayout(positions, events, options);

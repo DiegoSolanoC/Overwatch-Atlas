@@ -2,12 +2,12 @@ import { triggerHomeExit } from '../../universal-features/atlas-header/triggerHo
 import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
-} from './heroBiographyDockTimeline.js?v=dt7';
+} from './heroBiographyDockTimeline.js?v=dt12';
 import {
     mountGalleryBiographyStage,
     unmountGalleryBiographyStage,
-} from './HeroBiographyHeroFilterBar.js?v=57';
-import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=57';
+} from './HeroBiographyHeroFilterBar.js?v=71';
+import { closeFiltersPanelForGalleryExit } from './galleryFiltersBridge.js?v=71';
 import { initIntelEntitySwapPerfProbe } from './intelEntitySwapPerfProbe.js';
 import {
     isIntelHeroesSelectVisible,
@@ -15,7 +15,7 @@ import {
     showIntelEntityView,
     showIntelHeroesSelect,
     unmountIntelHeroesSelect,
-} from './intelHeroesSelect.js?v=57';
+} from './intelHeroesSelect.js?v=71';
 import {
     mountIntelDockFlankControls,
     unmountIntelDockFlankControls,
@@ -23,7 +23,7 @@ import {
 import {
     closeHeroSignatureEditor,
     isHeroSignatureEditorOpen,
-} from './heroSignatureEditor.js?v=53';
+} from './heroSignatureEditor.js?v=56';
 
 const HOST_ID = 'atlasGalleryHost';
 

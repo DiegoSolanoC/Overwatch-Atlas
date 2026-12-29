@@ -47,7 +47,8 @@
     "39": "src/assets/images/Gallery/Webtoon/Episode 39.jpg",
     "40": "src/assets/images/Gallery/Webtoon/Episode 40.jpg",
     "41": "src/assets/images/Gallery/Webtoon/Episode 41.jpg",
-    "42": "src/assets/images/Gallery/Webtoon/Episode 42.jpg"
+    "42": "src/assets/images/Gallery/Webtoon/Episode 42.jpg",
+    "43": "src/assets/images/Gallery/Webtoon/Episode 43.jpg"
   },
   "pdfs": {
     "src/assets/pdfs/OW_Sierra_Micro_LOC_EN_FNL.pdf": "src/assets/images/Gallery/Short Stories/A Rare Power.jpg",
@@ -133,6 +134,8 @@
     "src/assets/comics/OW_KIRIKO_EN_FNL.pdf": "src/assets/images/Gallery/Comics/Paths We Choose.jpg",
     "src/assets/pdfs/valkyrie_en-us.pdf": "src/assets/images/Gallery/Short Stories/Valkyrie.jpg",
     "src/assets/pdfs/OW_REAPER-COV_ShortStory_enUS.pdf": "src/assets/images/Gallery/Short Stories/Code of Violence.jpg",
+    "src/assets/pdfs/Gladiators_EN_FNL.pdf": "src/assets/images/Gallery/Short Stories/Ultimatum.jpg",
+    "src/assets/pdfs/DoomfistMicro_EN_FNL.pdf": "src/assets/images/Gallery/Short Stories/Crucible.jpg",
     "src/assets/comics/Protector of Kanezaka.pdf": "src/assets/images/Gallery/Comics/Protector of Kanezaka.jpg"
   },
   "videos": {

@@ -159,4 +159,4 @@ export {
     openDataArchiveEventsView,
     createDataArchivePanel as enterDataArchiveLegacy,
     exitDataArchive as exitDataArchiveLegacy
-} from './archive-mode/ArchiveModeMount.js';
+} from './archive-mode/ArchiveModeMount.js?v=5';

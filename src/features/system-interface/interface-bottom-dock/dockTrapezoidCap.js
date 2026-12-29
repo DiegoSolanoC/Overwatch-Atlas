@@ -57,6 +57,14 @@ function buildFlank(side) {
     return el;
 }
 
+function buildFlankSlot(side) {
+    const el = document.createElement('div');
+    el.id = side === 'left' ? 'dockTrapFlankSlotLeft' : 'dockTrapFlankSlotRight';
+    el.className = `dock-trap-flank dock-trap-flank--${side} dock-trap-flank-slot`;
+    el.setAttribute('aria-hidden', 'true');
+    return el;
+}
+
 function buildCapRow() {
     const capRow = document.createElement('div');
     capRow.className = 'pagination-dock-top-cap-row';
@@ -66,16 +74,118 @@ function buildCapRow() {
 
     capRow.append(
         buildBorderSide('left'),
-        buildFlank('left'),
+        buildFlankSlot('left'),
         trapEl,
-        buildFlank('right'),
+        buildFlankSlot('right'),
         buildBorderSide('right')
     );
     return capRow;
 }
 
+function ensureDockTrapFlankLayer() {
+    let layer = document.getElementById('dockTrapFlankLayer');
+    if (!layer) {
+        layer = document.createElement('div');
+        layer.id = 'dockTrapFlankLayer';
+        layer.className = 'dock-trap-flank-layer';
+        document.body.appendChild(layer);
+    } else if (layer.parentElement !== document.body) {
+        document.body.appendChild(layer);
+    }
+    return layer;
+}
+
+function readBodyScale() {
+    const transform = typeof window !== 'undefined'
+        ? window.getComputedStyle(document.body).transform
+        : '';
+    const matrix = String(transform || '').match(/matrix\(([^)]+)\)/);
+    if (matrix) {
+        const scale = Number(matrix[1].split(',')[0]);
+        if (Number.isFinite(scale) && scale > 0) return scale;
+    }
+    const raw = typeof window !== 'undefined'
+        ? window.getComputedStyle(document.documentElement).getPropertyValue('--desktop-scale')
+        : '';
+    const scale = Number(raw);
+    return Number.isFinite(scale) && scale > 0 ? scale : 1;
+}
+
+function placeFlankOnSlot(flank, slot) {
+    if (!(flank instanceof HTMLElement) || !(slot instanceof HTMLElement)) return;
+    const rect = slot.getBoundingClientRect();
+    const scale = readBodyScale();
+    flank.style.left = `${rect.left / scale}px`;
+    flank.style.top = `${rect.top / scale}px`;
+    flank.style.width = `${rect.width / scale}px`;
+    flank.style.height = `${rect.height / scale}px`;
+}
+
+let flankLayerSyncBound = false;
+let flankLayerFollowRaf = 0;
+let flankLayerFollowUntil = 0;
+
+export function syncDockTrapFlankLayer() {
+    const layer = document.getElementById('dockTrapFlankLayer');
+    if (!layer) return;
+    placeFlankOnSlot(
+        document.getElementById('dockTrapFlankLeft'),
+        document.getElementById('dockTrapFlankSlotLeft'),
+    );
+    placeFlankOnSlot(
+        document.getElementById('dockTrapFlankRight'),
+        document.getElementById('dockTrapFlankSlotRight'),
+    );
+}
+
+function followDockTrapFlankLayer() {
+    syncDockTrapFlankLayer();
+    if (performance.now() < flankLayerFollowUntil) {
+        flankLayerFollowRaf = requestAnimationFrame(followDockTrapFlankLayer);
+    } else {
+        flankLayerFollowRaf = 0;
+    }
+}
+
+function startDockTrapFlankLayerFollow() {
+    flankLayerFollowUntil = performance.now() + 700;
+    if (!flankLayerFollowRaf) {
+        flankLayerFollowRaf = requestAnimationFrame(followDockTrapFlankLayer);
+    }
+}
+
+function bindDockTrapFlankLayerSync() {
+    if (flankLayerSyncBound || typeof window === 'undefined') return;
+    flankLayerSyncBound = true;
+
+    window.addEventListener('resize', syncDockTrapFlankLayer);
+    const dock = document.getElementById('paginationDock');
+    dock?.addEventListener('transitionrun', startDockTrapFlankLayerFollow);
+    dock?.addEventListener('transitionend', syncDockTrapFlankLayer);
+
+    if (typeof ResizeObserver === 'function') {
+        const observer = new ResizeObserver(() => syncDockTrapFlankLayer());
+        const leftSlot = document.getElementById('dockTrapFlankSlotLeft');
+        const rightSlot = document.getElementById('dockTrapFlankSlotRight');
+        const capRow = document.querySelector('.pagination-dock-top-cap-row');
+        if (leftSlot) observer.observe(leftSlot);
+        if (rightSlot) observer.observe(rightSlot);
+        if (capRow) observer.observe(capRow);
+        if (dock) observer.observe(dock);
+    }
+
+    if (typeof MutationObserver === 'function') {
+        const bodyObserver = new MutationObserver(() => {
+            syncDockTrapFlankLayer();
+            startDockTrapFlankLayerFollow();
+        });
+        bodyObserver.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    }
+}
+
 /**
- * Ensure flank hosts exist on an already-migrated cap row (idempotent).
+ * Keep cap-row slots for layout, and park the real mode-control hosts on a
+ * body layer so side panels and the image display can paint above them.
  * @param {HTMLElement} capRow
  */
 function ensureDockTrapFlanks(capRow) {
@@ -83,22 +193,33 @@ function ensureDockTrapFlanks(capRow) {
     const trap = capRow.querySelector('.pagination-dock-top-trapezoid');
     if (!trap) return;
 
+    const layer = ensureDockTrapFlankLayer();
+
+    let leftSlot = document.getElementById('dockTrapFlankSlotLeft');
+    let rightSlot = document.getElementById('dockTrapFlankSlotRight');
     let left = document.getElementById('dockTrapFlankLeft');
     let right = document.getElementById('dockTrapFlankRight');
-    if (!left) {
-        left = buildFlank('left');
-        capRow.insertBefore(left, trap);
-    } else if (left.parentElement !== capRow) {
-        capRow.insertBefore(left, trap);
-    }
-    if (!right) {
-        right = buildFlank('right');
-        capRow.insertBefore(right, trap.nextSibling);
-    } else if (right.parentElement !== capRow) {
+
+    if (!leftSlot) leftSlot = buildFlankSlot('left');
+    if (!rightSlot) rightSlot = buildFlankSlot('right');
+    if (!left) left = buildFlank('left');
+    if (!right) right = buildFlank('right');
+
+    if (left.parentElement === capRow) capRow.insertBefore(leftSlot, left);
+    if (right.parentElement === capRow) capRow.insertBefore(rightSlot, right);
+
+    if (leftSlot.parentElement !== capRow) capRow.insertBefore(leftSlot, trap);
+    if (rightSlot.parentElement !== capRow) {
         const afterTrap = trap.nextSibling;
-        if (afterTrap) capRow.insertBefore(right, afterTrap);
-        else capRow.appendChild(right);
+        if (afterTrap) capRow.insertBefore(rightSlot, afterTrap);
+        else capRow.appendChild(rightSlot);
     }
+
+    if (left.parentElement !== layer) layer.appendChild(left);
+    if (right.parentElement !== layer) layer.appendChild(right);
+
+    bindDockTrapFlankLayerSync();
+    syncDockTrapFlankLayer();
 }
 
 /**
@@ -247,6 +368,7 @@ export function reflowDockTrapFlankButtons() {
         if (el && el.parentElement !== left) left.appendChild(el);
     });
     ensureRightFlankResetLayout(right);
+    syncDockTrapFlankLayer();
 }
 
 function migrateLegacyBorderWrap(dock, capRow) {

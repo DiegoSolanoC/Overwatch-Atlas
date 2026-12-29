@@ -18,7 +18,7 @@ import {
     heroFilterIconUrl,
     loadDialogueTheaterHeroes,
 } from '../data/loadDialogueTheaterAssets.js';
-import { setupSingleValueAutocomplete } from '../dialogue-theater-info-panel/dialogueTheaterSingleAutocomplete.js?v=3';
+import { setupSingleValueAutocomplete } from '../dialogue-theater-info-panel/dialogueTheaterSingleAutocomplete.js?v=4';
 import {
     buildDialogueTheaterSpeakerOptions,
     resolveExactRosterHero,

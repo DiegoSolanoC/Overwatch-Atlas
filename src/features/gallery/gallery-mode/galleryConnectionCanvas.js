@@ -28,6 +28,7 @@ import {
     GALLERY_CONN_CANVAS_WORLD_H,
     GALLERY_CONN_CANVAS_WORLD_W,
     GALLERY_CONN_DEFAULT_DISPLAY,
+    GALLERY_CONN_SUBJECT_NODE_ID,
     snapshotGalleryConnectionCanvas,
 } from './galleryConnectionCanvasModel.js';
 import { ensureCodexConnectionPayload } from '../../codex/codex-connections/CodexConnectionAccess.js';
@@ -92,10 +93,13 @@ function nodeCenter(el) {
  *   canEdit?: boolean,
  *   onDirty?: () => void,
  *   onViewParked?: (view: { panX: number, panY: number, zoom: number }) => void,
+ *   onViewNodeActivate?: (entity: { kind: string, name: string }, node: object) => void,
+ *   onViewCordActivate?: (entity: { kind: string, name: string }, edge: { fromId: string, toId: string }) => void,
  * }} [opts]
  */
 export function createGalleryConnectionCanvas(mountEl, opts = {}) {
-    const canEdit = !!opts.canEdit;
+    const editAllowed = !!opts.canEdit;
+    let canEdit = editAllowed;
     let model = {
         nodes: [],
         edges: [],
@@ -144,6 +148,28 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
 
     const root = document.createElement('div');
     root.className = 'gallery-conn-canvas';
+
+    const modeBar = document.createElement('div');
+    modeBar.className = 'gallery-conn-canvas__mode-toggle';
+    modeBar.setAttribute('role', 'group');
+    modeBar.setAttribute('aria-label', 'Canvas node mode');
+    modeBar.hidden = !editAllowed;
+
+    const editModeBtn = document.createElement('button');
+    editModeBtn.type = 'button';
+    editModeBtn.className = 'gallery-conn-canvas__mode-btn is-active';
+    editModeBtn.textContent = 'Edit';
+    editModeBtn.title = 'Move nodes and edit cords';
+    editModeBtn.setAttribute('aria-pressed', 'true');
+
+    const viewModeBtn = document.createElement('button');
+    viewModeBtn.type = 'button';
+    viewModeBtn.className = 'gallery-conn-canvas__mode-btn';
+    viewModeBtn.textContent = 'View';
+    viewModeBtn.title = 'Click nodes to open Intel, click cords to highlight the list';
+    viewModeBtn.setAttribute('aria-pressed', 'false');
+
+    modeBar.append(editModeBtn, viewModeBtn);
 
     const zoomBar = document.createElement('div');
     zoomBar.className = 'gallery-conn-canvas__zoom-bar';
@@ -322,7 +348,7 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
 
     world.append(edgesSvg);
     viewport.append(world);
-    root.append(zoomBar, displayBar, scaleBar, toolbar, viewport);
+    root.append(modeBar, zoomBar, displayBar, scaleBar, toolbar, viewport);
     mountEl.replaceChildren(root);
 
     const packetAnimator = createGalleryConnectionPacketAnimator({
@@ -363,6 +389,8 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
     const junctionDeleteLastRightTs = new Map();
     /** @type {{ edge: { fromId: string, toId: string }, startX: number, startY: number } | null} */
     let cordSelectPending = null;
+    /** @type {{ nodeId: string, startX: number, startY: number } | null} */
+    let viewNodePending = null;
 
     function restoreSelectedCordHighlight() {
         if (!selectedCord) return;
@@ -551,6 +579,127 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
 
     function findEdge(fromId, toId) {
         return model.edges.find((e) => e.fromId === fromId && e.toId === toId) || null;
+    }
+
+    /**
+     * @param {object | null | undefined} node
+     * @returns {boolean}
+     */
+    function isSubjectCanvasNode(node) {
+        return !!(node && (node.id === GALLERY_CONN_SUBJECT_NODE_ID || node.role === 'subject'));
+    }
+
+    /**
+     * @param {object | null | undefined} node
+     * @returns {{ kind: string, name: string } | null}
+     */
+    function entityFromCanvasNode(node) {
+        if (!node || node.kind === 'junction') return null;
+        const rawKind = String(node.entityKind || node.kind || 'hero').toLowerCase();
+        const kind = rawKind === 'faction' || rawKind === 'npc' ? rawKind : 'hero';
+        const name = String(
+            (kind === 'faction' && (node.factionFilename || node.entityName || node.factionDisplay))
+            || node.entityName
+            || node.portraitKey
+            || '',
+        ).trim();
+        if (!name) return null;
+        return { kind, name };
+    }
+
+    /**
+     * Linked non-subject entity for a cord, walking through break junctions.
+     * @param {{ fromId: string, toId: string } | null | undefined} edge
+     * @returns {{ kind: string, name: string } | null}
+     */
+    function linkedEntityForEdge(edge) {
+        if (!edge?.fromId || !edge?.toId) return null;
+        const byId = new Map((model.nodes || []).map((n) => [n.id, n]));
+        /** @type {Map<string, string[]>} */
+        const adj = new Map();
+        (model.edges || []).forEach((e) => {
+            if (!adj.has(e.fromId)) adj.set(e.fromId, []);
+            if (!adj.has(e.toId)) adj.set(e.toId, []);
+            adj.get(e.fromId).push(e.toId);
+            adj.get(e.toId).push(e.fromId);
+        });
+        const seen = new Set();
+        const queue = [edge.fromId, edge.toId];
+        while (queue.length) {
+            const id = queue.shift();
+            if (!id || seen.has(id)) continue;
+            seen.add(id);
+            const node = byId.get(id);
+            const ent = entityFromCanvasNode(node);
+            if (ent && !isSubjectCanvasNode(node)) return ent;
+            if (ent && isSubjectCanvasNode(node)) continue;
+            (adj.get(id) || []).forEach((next) => {
+                if (!seen.has(next)) queue.push(next);
+            });
+        }
+        return null;
+    }
+
+    /**
+     * @param {{ kind: string, name: string }} ent
+     * @param {object} node
+     */
+    function activateViewNode(ent, node) {
+        if (typeof opts.onViewNodeActivate === 'function') {
+            opts.onViewNodeActivate(ent, node);
+            return;
+        }
+        const em = window.eventManager;
+        if (!em || !ent?.name) return;
+        if (ent.kind === 'faction' && typeof em.openFactionArchiveEventByName === 'function') {
+            void em.openFactionArchiveEventByName(ent.name);
+            return;
+        }
+        if (ent.kind === 'npc' && typeof em.openNpcArchiveEventByName === 'function') {
+            void em.openNpcArchiveEventByName(ent.name);
+            return;
+        }
+        if (typeof em.openHeroArchiveEventByName === 'function') {
+            void em.openHeroArchiveEventByName(ent.name);
+        }
+    }
+
+    function syncNodeModeUi() {
+        const viewing = !canEdit;
+        root.classList.toggle('gallery-conn-canvas--view', viewing);
+        modeBar.hidden = !editAllowed;
+        editModeBtn.classList.toggle('is-active', canEdit);
+        viewModeBtn.classList.toggle('is-active', viewing);
+        editModeBtn.setAttribute('aria-pressed', canEdit ? 'true' : 'false');
+        viewModeBtn.setAttribute('aria-pressed', viewing ? 'true' : 'false');
+        toolbar.hidden = false;
+        breakBtn.hidden = !canEdit;
+        deleteBreakBtn.hidden = !canEdit;
+        if (resetCodexBtn) resetCodexBtn.hidden = !canEdit;
+        if (saveBtn) saveBtn.hidden = !canEdit || !dirty;
+        hint.textContent = canEdit
+            ? 'Drag to pan · click a cord then Add break · right-click a break twice to delete'
+            : 'Click a node to open its Intel · click a cord to highlight it on the list · drag to pan';
+        syncScaleBar();
+        syncToolbar();
+    }
+
+    /**
+     * @param {boolean} editing
+     */
+    function setNodeEditMode(editing) {
+        const next = editAllowed && !!editing;
+        if (canEdit === next) {
+            syncNodeModeUi();
+            return;
+        }
+        canEdit = next;
+        dragState = null;
+        viewNodePending = null;
+        cordSelectPending = null;
+        setSelection([]);
+        clearSelectedCord();
+        syncNodeModeUi();
     }
 
     function syncDisplayControls() {
@@ -791,8 +940,6 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
     }
 
     function bindNodeInteraction(el, nodeId) {
-        if (!canEdit) return;
-
         el.addEventListener('pointerenter', () => {
             hoverController?.onNodePointerEnter(nodeId);
         });
@@ -801,6 +948,7 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         });
 
         el.addEventListener('contextmenu', (ev) => {
+            if (!canEdit) return;
             const node = model.nodes.find((n) => n.id === nodeId);
             if (!node || node.kind !== 'junction') return;
             ev.preventDefault();
@@ -818,6 +966,15 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
             ev.stopPropagation();
             el.setPointerCapture(ev.pointerId);
 
+            if (!canEdit) {
+                viewNodePending = {
+                    nodeId,
+                    startX: ev.clientX,
+                    startY: ev.clientY,
+                };
+                return;
+            }
+
             const node = model.nodes.find((n) => n.id === nodeId);
             if (!node) return;
 
@@ -832,6 +989,7 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         });
 
         el.addEventListener('pointermove', (ev) => {
+            if (!canEdit) return;
             if (!dragState || dragState.nodeId !== nodeId) return;
             const dx = (ev.clientX - dragState.startX) / viewZoom;
             const dy = (ev.clientY - dragState.startY) / viewZoom;
@@ -847,6 +1005,24 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         });
 
         el.addEventListener('pointerup', (ev) => {
+            if (!canEdit) {
+                try {
+                    el.releasePointerCapture(ev.pointerId);
+                } catch (_) {
+                    /* ignore */
+                }
+                const pending = viewNodePending;
+                viewNodePending = null;
+                if (!pending || pending.nodeId !== nodeId) return;
+                const dx = ev.clientX - pending.startX;
+                const dy = ev.clientY - pending.startY;
+                if (Math.abs(dx) + Math.abs(dy) > 4) return;
+                const node = model.nodes.find((n) => n.id === nodeId);
+                const ent = entityFromCanvasNode(node);
+                if (!ent) return;
+                activateViewNode(ent, node);
+                return;
+            }
             if (!dragState || dragState.nodeId !== nodeId) return;
             el.releasePointerCapture(ev.pointerId);
 
@@ -1142,6 +1318,9 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         setSelectedNodeAbsoluteScale(v);
     });
 
+    editModeBtn.addEventListener('click', () => setNodeEditMode(true));
+    viewModeBtn.addEventListener('click', () => setNodeEditMode(false));
+
     breakBtn.addEventListener('click', insertBreakBetweenSelected);
     deleteBreakBtn.addEventListener('click', deleteSelectedBreaks);
 
@@ -1165,6 +1344,8 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         parkCanvasView();
     });
 
+    syncNodeModeUi();
+
     viewport.addEventListener(
         'wheel',
         (ev) => {
@@ -1180,7 +1361,7 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
         if (ev.target.closest('.codex-node')) return;
 
         const cordEdge =
-            canEdit && model.display.showBreaks !== false
+            (!canEdit || model.display.showBreaks !== false)
                 ? edgeFromHitTarget(/** @type {Element} */ (ev.target))
                 : null;
         if (cordEdge) {
@@ -1245,6 +1426,10 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
             const pending = cordSelectPending;
             cordSelectPending = null;
             setSelectedCord(pending.edge);
+            if (!canEdit) {
+                const linked = linkedEntityForEdge(pending.edge);
+                if (linked) opts.onViewCordActivate?.(linked, pending.edge);
+            }
             return;
         }
         if (!panState) return;
@@ -1418,6 +1603,7 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
             dragState = null;
             panState = null;
             cordSelectPending = null;
+            viewNodePending = null;
             selectedCord = null;
             junctionDeleteLastRightTs.clear();
         },
@@ -1442,6 +1628,17 @@ export function createGalleryConnectionCanvas(mountEl, opts = {}) {
 
         getResetCodexButton() {
             return resetCodexBtn;
+        },
+
+        /**
+         * @param {boolean} editing
+         */
+        setNodeEditMode(editing) {
+            setNodeEditMode(editing);
+        },
+
+        isNodeEditMode() {
+            return canEdit;
         },
 
         /** Force next load() to rebuild even if entryKey matches. */

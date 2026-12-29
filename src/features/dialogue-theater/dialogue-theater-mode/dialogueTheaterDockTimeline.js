@@ -21,13 +21,14 @@ import {
 } from '../dialogue-theater-stage/dialogueTheaterRenderHelpers.js';
 import { isChatterEntry } from '../data/dialogueTheaterEntryType.js';
 import { openDialogueTheaterInfoPanel } from '../dialogue-theater-info-panel/DialogueTheaterInfoPanel.js';
-import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt6';
+import { refreshDockTimelinePagination } from '../../system-interface/interface-bottom-dock/refreshDockTimelinePagination.js?v=dt11';
 import { alignTheaterRenderSlot } from '../dialogue-theater-stage/alignTheaterRenderSlot.js';
 import {
     buildHeroBiographyRoleGroups,
     HERO_BIOGRAPHY_SUBROLE_ROWS,
 } from '../../gallery/gallery-mode/heroBiographyRoleLayout.js';
-import { HERO_ROLE_ICON_BASE } from '../../shared/hero-role-select/heroRoleIcons.js';
+import { HERO_ROLE_ICON_BASE, heroRoleColor } from '../../shared/hero-role-select/heroRoleIcons.js';
+import { resolveManifestHeroId } from '../../system-interface/interface-filter-menu/buttons/filterKeyMapping.js';
 
 export const DIALOGUE_THEATER_DOCK_KIND = 'dialogue-theater';
 
@@ -131,21 +132,21 @@ export const DIALOGUE_THEATER_DOCK_ROLE_OPTIONS = Object.freeze([
         id: 'theater-role-tank',
         label: 'Tank',
         iconPath: `${HERO_ROLE_ICON_BASE}Tank.png`,
-        labelColor: '#f0f0f0',
+        labelColor: heroRoleColor('Tank'),
         role: 'Tank',
     },
     {
         id: 'theater-role-damage',
         label: 'Damage',
         iconPath: `${HERO_ROLE_ICON_BASE}Damage.png`,
-        labelColor: '#f0f0f0',
+        labelColor: heroRoleColor('Damage'),
         role: 'Damage',
     },
     {
         id: 'theater-role-support',
         label: 'Support',
         iconPath: `${HERO_ROLE_ICON_BASE}Support.png`,
-        labelColor: '#f0f0f0',
+        labelColor: heroRoleColor('Support'),
         role: 'Support',
     },
 ]);
@@ -435,12 +436,101 @@ function conversationToDockEventStub(row, index) {
         _dialogueTheaterConversationId: row.id,
         _dialogueTheaterIndex: index,
         _dialogueTheaterStatus: row.status,
+        _dialogueTheaterRole: isChatterEntry(row) ? resolveDockChatterRole(row) : '',
         _dialogueTheaterVisualReady: false,
         _dialogueTheaterScene: '',
         _dialogueTheaterLeft: '',
         _dialogueTheaterRight: '',
         _dialogueTheaterSolo: false,
     };
+}
+
+/**
+ * @param {import('../data/DialogueTheaterDataService.js').DialogueConversation} row
+ * @returns {'' | 'Tank' | 'Damage' | 'Support'}
+ */
+function resolveDockChatterRole(row) {
+    const fs = typeof window !== 'undefined' ? window.FilterService : null;
+    const heroes = Array.isArray(fs?.heroes) ? fs.heroes : [];
+    const fromName = resolveManifestHeroId(row?.name, heroes);
+    const lineHero = row?.lines?.find((line) => String(line?.hero || '').trim())?.hero;
+    const heroId = fromName || resolveManifestHeroId(lineHero, heroes) || '';
+    if (heroId) {
+        for (const role of THEATER_ROLE_ORDER) {
+            if ((heroIdsByRole[role] || []).includes(heroId)) return role;
+        }
+    }
+    if (dockRoleFilter === 'Tank' || dockRoleFilter === 'Damage' || dockRoleFilter === 'Support') {
+        return dockRoleFilter;
+    }
+    return '';
+}
+
+/**
+ * @param {object|null|undefined} event
+ * @returns {string}
+ */
+export function getDialogueTheaterDockRoleColorForEvent(event) {
+    if (!isDialogueTheaterDockEvent(event)) return '';
+    const role = String(event._dialogueTheaterRole || '').trim()
+        || resolveDockChatterRole({
+            name: event.name,
+            lines: [],
+        });
+    return heroRoleColor(role);
+}
+
+/**
+ * Role color line under the theater chatter dock slider.
+ * @param {object[]|null|undefined} events
+ * @param {number} eventsPerPage
+ * @param {number} totalPages
+ * @returns {string}
+ */
+export function buildDialogueTheaterChatterDockRoleStripe(events, eventsPerPage, totalPages) {
+    const list = Array.isArray(events) ? events : [];
+    const E = Math.max(1, Number(eventsPerPage) || 10);
+    const T = Math.max(1, Number(totalPages) || 1);
+    const N = list.length;
+    const neutral = 'rgba(255, 255, 255, 0.32)';
+    if (N === 0) return `linear-gradient(to right, ${neutral}, ${neutral})`;
+    const parts = [];
+    for (let p = 0; p < T; p += 1) {
+        const onPage = Math.min(E, Math.max(0, N - p * E));
+        const pageLeft = (p / T) * 100;
+        const pageRight = ((p + 1) / T) * 100;
+        const pageW = pageRight - pageLeft;
+        if (onPage <= 0) {
+            parts.push(`${neutral} ${pageLeft}%`, `${neutral} ${pageRight}%`);
+            continue;
+        }
+        for (let e = 0; e < onPage; e += 1) {
+            const color = getDialogueTheaterDockRoleColorForEvent(list[p * E + e]) || neutral;
+            const segLeft = pageLeft + (e / onPage) * pageW;
+            const segRight = pageLeft + ((e + 1) / onPage) * pageW;
+            parts.push(`${color} ${segLeft}%`, `${color} ${segRight}%`);
+        }
+    }
+    return `linear-gradient(to right, ${parts.join(', ')})`;
+}
+
+/**
+ * Paint the role color line on a theater chatter dock thumb.
+ * @param {HTMLElement|null|undefined} btn
+ * @param {object|null|undefined} event
+ */
+export function applyDialogueTheaterDockRoleAccent(btn, event) {
+    if (!(btn instanceof HTMLElement)) return;
+    const color = getDialogueTheaterDockRoleColorForEvent(event);
+    const role = String(event?._dialogueTheaterRole || '').trim();
+    btn.classList.toggle('event-number-btn--theater-role', Boolean(color));
+    if (color) {
+        btn.style.setProperty('--theater-role-color', color);
+        if (role) btn.dataset.theaterRole = role;
+    } else {
+        btn.style.removeProperty('--theater-role-color');
+        delete btn.dataset.theaterRole;
+    }
 }
 
 /**

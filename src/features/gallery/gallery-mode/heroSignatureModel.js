@@ -3,7 +3,7 @@
  * letter entries override only the fields they set.
  */
 
-export const HERO_SIGNATURE_EFFECTS = ['none', 'glitch', 'scanlines', 'papyrus'];
+export const HERO_SIGNATURE_EFFECTS = ['none', 'glitch', 'scanlines', 'papyrus', 'phantom'];
 export const HERO_SIGNATURE_FILLS = ['solid', 'gradient'];
 export const HERO_SIGNATURE_FADE_TARGETS = ['fill', 'fillTo'];
 export const HERO_SIGNATURE_BLENDS = [
@@ -47,7 +47,12 @@ export const HERO_SIGNATURE_BLENDS = [
  *   textureOpacity: number,
  *   textureFade: boolean,
  *   textureFadeTo: 'fill' | 'fillTo',
- *   effect: 'none' | 'glitch' | 'scanlines' | 'papyrus',
+ *   effect: 'none' | 'glitch' | 'scanlines' | 'papyrus' | 'phantom',
+ *   phantomCopies: number,
+ *   phantomOffsetX: number,
+ *   phantomOffsetY: number,
+ *   phantomOpacity: number,
+ *   phantomFade: number,
  *   scanlineGap: number,
  *   scanlineThickness: number,
  *   scanlineOpacity: number,
@@ -89,6 +94,7 @@ export const HERO_SIGNATURE_BLENDS = [
  *   maskOffsetX: number,
  *   maskOffsetY: number,
  *   maskRotate: number,
+ *   behindText: boolean,
  *   overrides: Partial<HeroSignatureStyle>,
  * }} HeroSignatureStamp
  *
@@ -97,6 +103,15 @@ export const HERO_SIGNATURE_BLENDS = [
  *   name: string,
  *   image: string,
  * }} HeroStampLibraryItem
+ *
+ * @typedef {{
+ *   enabled: boolean,
+ *   copies: number,
+ *   offsetX: number,
+ *   offsetY: number,
+ *   opacity: number,
+ *   fade: number,
+ * }} HeroSignaturePhantom
  *
  * @typedef {{
  *   group: HeroSignatureStyle,
@@ -143,12 +158,29 @@ export function defaultHeroSignatureStyle() {
         papyrusFiber: 0.58,
         papyrusWear: 0.42,
         papyrusScale: 1,
+        phantomCopies: 3,
+        phantomOffsetX: 0.12,
+        phantomOffsetY: 0.08,
+        phantomOpacity: 0.42,
+        phantomFade: 0.55,
         size: 1,
         shift: 0,
         shiftX: 0,
         tracking: 0.06,
         rotate: 0,
         slant: 0,
+    };
+}
+
+/** @returns {HeroSignaturePhantom} */
+export function defaultHeroSignaturePhantom() {
+    return {
+        enabled: false,
+        copies: 3,
+        offsetX: 0.12,
+        offsetY: 0.08,
+        opacity: 0.42,
+        fade: 0.55,
     };
 }
 
@@ -197,7 +229,25 @@ export function normalizeHeroSignatureStamp(raw) {
         maskOffsetX: asNumber(src.maskOffsetX, 0, -100, 100),
         maskOffsetY: asNumber(src.maskOffsetY, 0, -100, 100),
         maskRotate: asNumber(src.maskRotate, asNumber(src.rotate, 0, -180, 180), -180, 180),
+        behindText: asBool(src.behindText, false),
         overrides: normalizeHeroSignatureLetter(src.overrides),
+    };
+}
+
+/**
+ * @param {unknown} raw
+ * @returns {HeroSignaturePhantom}
+ */
+export function normalizeHeroSignaturePhantom(raw) {
+    const base = defaultHeroSignaturePhantom();
+    const src = raw && typeof raw === 'object' ? /** @type {Record<string, unknown>} */ (raw) : {};
+    return {
+        enabled: asBool(src.enabled, base.enabled),
+        copies: Math.round(asNumber(src.copies, base.copies, 1, 8)),
+        offsetX: asNumber(src.offsetX, base.offsetX, -1.5, 1.5),
+        offsetY: asNumber(src.offsetY, base.offsetY, -1.5, 1.5),
+        opacity: asNumber(src.opacity, base.opacity, 0, 1),
+        fade: asNumber(src.fade, base.fade, 0, 1),
     };
 }
 
@@ -289,7 +339,7 @@ function asNumber(value, fallback, min, max) {
  * Old saves stored scanlines as a texture. Promote that to the effect.
  * @param {Record<string, unknown>} src
  * @param {HeroSignatureStyle} base
- * @returns {'none' | 'glitch' | 'scanlines' | 'papyrus'}
+ * @returns {'none' | 'glitch' | 'scanlines' | 'papyrus' | 'phantom'}
  */
 function resolveEffect(src, base) {
     if (HERO_SIGNATURE_EFFECTS.includes(src.effect)) return src.effect;
@@ -348,6 +398,11 @@ export function normalizeHeroSignatureStyle(raw, base = defaultHeroSignatureStyl
         papyrusFiber: asNumber(src.papyrusFiber, base.papyrusFiber, 0, 1),
         papyrusWear: asNumber(src.papyrusWear, base.papyrusWear, 0, 1),
         papyrusScale: asNumber(src.papyrusScale, base.papyrusScale, 0.4, 2.5),
+        phantomCopies: Math.round(asNumber(src.phantomCopies, base.phantomCopies, 1, 8)),
+        phantomOffsetX: asNumber(src.phantomOffsetX, base.phantomOffsetX, -1.5, 1.5),
+        phantomOffsetY: asNumber(src.phantomOffsetY, base.phantomOffsetY, -1.5, 1.5),
+        phantomOpacity: asNumber(src.phantomOpacity, base.phantomOpacity, 0, 1),
+        phantomFade: asNumber(src.phantomFade, base.phantomFade, 0, 1),
         size: asNumber(src.size, base.size, 0.4, 2.2),
         shift: asNumber(src.shift, base.shift, -0.6, 0.6),
         shiftX: asNumber(src.shiftX, base.shiftX, -0.6, 0.6),
@@ -382,6 +437,15 @@ export function normalizeHeroSignatureLetter(raw) {
 export function normalizeHeroSignature(raw) {
     const src = raw && typeof raw === 'object' ? raw : {};
     const group = normalizeHeroSignatureStyle(src.group);
+    const legacyPhantom = normalizeHeroSignaturePhantom(src.phantom);
+    if (legacyPhantom.enabled) {
+        if (group.effect === 'none') group.effect = 'phantom';
+        if (src.group?.phantomCopies == null) group.phantomCopies = legacyPhantom.copies;
+        if (src.group?.phantomOffsetX == null) group.phantomOffsetX = legacyPhantom.offsetX;
+        if (src.group?.phantomOffsetY == null) group.phantomOffsetY = legacyPhantom.offsetY;
+        if (src.group?.phantomOpacity == null) group.phantomOpacity = legacyPhantom.opacity;
+        if (src.group?.phantomFade == null) group.phantomFade = legacyPhantom.fade;
+    }
     /** @type {Record<string, Partial<HeroSignatureStyle>>} */
     const letters = {};
     if (src.letters && typeof src.letters === 'object') {

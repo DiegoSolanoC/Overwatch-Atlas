@@ -2,17 +2,17 @@
  * Story timeline view — year markers and event previews on a pannable track.
  */
 
-import { buildStoryTimelineYearLayout } from './StoryTimelineYears.js';
+import { buildStoryTimelineYearLayout } from './StoryTimelineYears.js?v=1';
 import {
     buildStoryTimelineEventLayout,
     TIMELINE_CARD_SLOT_PX,
-} from './StoryTimelineEventLayout.js';
+} from './StoryTimelineEventLayout.js?v=1';
 import { createEventItem } from '../../system-interface/interface-left-panel/event-system/render/createEventItem.js';
 import { setupEventManagerImageLazyLoading, flushVisibleLazyPreviewImages } from '../../system-interface/interface-left-panel/event-system/render/eventManagerImageLazyLoad.js';
 import { computeOverlapIndexSet } from '../../system-interface/interface-left-panel/event-system/render/overlapDetection.js';
 import {
     filterEventsByStandaloneActiveFilters,
-    isEventManagerAxisSearchActive,
+    isEventManagerSearchActive,
     getFilteredEventsFromList,
 } from '../../system-interface/interface-left-panel/coordinator/search/filterEvents.js';
 import { refreshStoryArchiveEraTintIfActive } from './StoryArchiveEraTint.js';
@@ -28,11 +28,20 @@ import {
 
 const TRACK_PADDING_PX = 80;
 const DOCK_EVENTS_PER_PAGE = 10;
-const TIMELINE_CARD_BATCH_SIZE = 24;
+const TIMELINE_CARD_BATCH_SIZE = 8;
+/** Extra track space kept mounted on each side of the viewport. */
+const TIMELINE_CARD_WINDOW_MARGIN_PX = 720;
 /** How far connector stems tuck under the main era bar (masks rounded caps). */
 const CONNECTOR_LINE_OVERLAP_PX = 10;
 /** How far a stem slides under the near edge of its thumbnail, not through the art. */
 const CONNECTOR_THUMB_TUCK_PX = 14;
+/** Keep the top and bottom card edges inside the timeline viewport. */
+const TIMELINE_CARD_EDGE_INSET_PX = 12;
+const TIMELINE_STEM_GAP_ABOVE_PX = 28;
+const TIMELINE_STEM_GAP_BELOW_PX = 96;
+const TIMELINE_CARD_MIN_HEIGHT_PX = 340;
+const TIMELINE_THUMB_MIN_PX = 200;
+const TIMELINE_THUMB_MAX_PX = 248;
 
 /** @type {(() => void) | null} */
 let panTeardown = null;
@@ -53,7 +62,168 @@ function isPortraitVerticalTimeline() {
         && window.matchMedia('(max-width: 768px) and (orientation: portrait)').matches;
 }
 
+/**
+ * Keep both card rows inside the horizontal timeline viewport.
+ * The old fixed track height plus the upward dock shift clipped the top row
+ * against the search bar.
+ *
+ * @param {HTMLElement} track
+ * @param {HTMLElement | null} [viewport]
+ */
+function fitHorizontalTimelineTrack(track, viewport = null) {
+    const host = viewport || track.parentElement;
+    const eventsWrap = track.querySelector('#storyTimelineEvents');
+    const vertical = !!track.closest('.story-timeline-view--vertical')
+        || track.classList.contains('story-timeline-view__track--vertical');
+
+    if (vertical) {
+        track.style.removeProperty('--story-timeline-line-y');
+        eventsWrap?.style.removeProperty('--story-timeline-card-min-height');
+        eventsWrap?.style.removeProperty('--em-visual-min');
+        eventsWrap?.style.removeProperty('--em-visual-max');
+        return;
+    }
+    if (!host) return;
+
+    const height = host.clientHeight;
+    if (height <= 0) return;
+
+    const applyCardScale = (scale) => {
+        if (!eventsWrap) return;
+        eventsWrap.style.setProperty(
+            '--story-timeline-card-min-height',
+            `${Math.round(TIMELINE_CARD_MIN_HEIGHT_PX * scale)}px`,
+        );
+        eventsWrap.style.setProperty('--em-visual-min', `${Math.round(TIMELINE_THUMB_MIN_PX * scale)}px`);
+        eventsWrap.style.setProperty('--em-visual-max', `${Math.round(TIMELINE_THUMB_MAX_PX * scale)}px`);
+    };
+
+    const measureCardHeight = () => {
+        const card = eventsWrap?.querySelector('.story-timeline-event__card');
+        return card?.offsetHeight || TIMELINE_CARD_MIN_HEIGHT_PX;
+    };
+
+    applyCardScale(1);
+    let cardHeight = measureCardHeight();
+    const gaps = TIMELINE_STEM_GAP_ABOVE_PX + TIMELINE_STEM_GAP_BELOW_PX;
+    const inset = TIMELINE_CARD_EDGE_INSET_PX * 2;
+    const needed = cardHeight * 2 + gaps + inset;
+    if (needed > height) {
+        const scale = Math.max(0.62, (height - gaps - inset) / (cardHeight * 2));
+        applyCardScale(scale);
+        cardHeight = measureCardHeight();
+    }
+
+    const aboveNeed = cardHeight + TIMELINE_STEM_GAP_ABOVE_PX + TIMELINE_CARD_EDGE_INSET_PX;
+    const belowNeed = cardHeight + TIMELINE_STEM_GAP_BELOW_PX + TIMELINE_CARD_EDGE_INSET_PX;
+    const minLine = aboveNeed;
+    const maxLine = height - belowNeed;
+    let lineY = height / 2;
+    if (minLine <= maxLine) {
+        lineY = Math.min(maxLine, Math.max(minLine, lineY));
+    } else {
+        lineY = Math.max(TIMELINE_CARD_EDGE_INSET_PX, minLine);
+    }
+    track.style.setProperty('--story-timeline-line-y', `${Math.round(lineY)}px`);
+}
+
+const YEAR_STEM_HALF_PX = 3;
+const YEAR_STEM_CLEARANCE_PX = 10;
+const YEAR_LABEL_GAP_PX = 14;
+const YEAR_LABEL_FALLBACK_HALF_PX = 52;
+
+/**
+ * @param {number} x
+ * @param {number} half
+ * @param {number} stemX
+ */
+function yearLabelHitsStem(x, half, stemX) {
+    return Math.abs(x - stemX) < half + YEAR_STEM_HALF_PX + YEAR_STEM_CLEARANCE_PX;
+}
+
+/**
+ * Slide a year label off any downward event stem it would cover.
+ * Prefer the side that stays clear of nearby labels and stems.
+ *
+ * @param {HTMLElement} track
+ */
+function nudgeTimelineYearLabels(track) {
+    const vertical = !!track.closest('.story-timeline-view--vertical')
+        || track.classList.contains('story-timeline-view__track--vertical');
+    if (vertical) return;
+
+    const markers = [...track.querySelectorAll('.story-timeline-year')];
+    if (!markers.length) return;
+
+    const stemXs = [...track.querySelectorAll('.story-timeline-connector--below')]
+        .map((connector) => parseFloat(connector.style.left))
+        .filter((x) => Number.isFinite(x))
+        .sort((a, b) => a - b);
+    const trackWidth = track.offsetWidth || 0;
+
+    const items = markers.map((el) => {
+        const baseX = parseFloat(el.dataset.baseX || el.style.left) || 0;
+        const label = el.querySelector('.story-timeline-year__label');
+        const half = Math.max(
+            YEAR_LABEL_FALLBACK_HALF_PX,
+            ((label instanceof HTMLElement ? label.offsetWidth : 0) || 0) / 2,
+        );
+        return { el, baseX, x: baseX, half };
+    }).sort((a, b) => a.baseX - b.baseX);
+
+    const clearOfStems = (x, half) => !stemXs.some((stemX) => yearLabelHitsStem(x, half, stemX));
+
+    const clampX = (x, half) => {
+        if (trackWidth <= 0) return x;
+        const minX = half + 4;
+        const maxX = Math.max(minX, trackWidth - half - 4);
+        return Math.min(maxX, Math.max(minX, x));
+    };
+
+    for (let pass = 0; pass < 4; pass += 1) {
+        for (let i = 0; i < items.length; i += 1) {
+            const item = items[i];
+            let nextX = item.baseX;
+            const hits = stemXs.filter((stemX) => yearLabelHitsStem(nextX, item.half, stemX));
+            if (hits.length) {
+                const leftStem = hits[0];
+                const rightStem = hits[hits.length - 1];
+                const leftX = leftStem - (item.half + YEAR_STEM_HALF_PX + YEAR_STEM_CLEARANCE_PX);
+                const rightX = rightStem + (item.half + YEAR_STEM_HALF_PX + YEAR_STEM_CLEARANCE_PX);
+                const prev = items[i - 1];
+                const next = items[i + 1];
+                const leftRoom = prev ? leftX - (prev.x + prev.half + YEAR_LABEL_GAP_PX) : leftX;
+                const rightRoom = next ? (next.baseX - next.half - YEAR_LABEL_GAP_PX) - rightX : (trackWidth - rightX);
+                const leftOk = clearOfStems(leftX, item.half) && leftRoom >= 0;
+                const rightOk = clearOfStems(rightX, item.half) && rightRoom >= 0;
+                if (leftOk && rightOk) {
+                    nextX = Math.abs(leftX - item.baseX) <= Math.abs(rightX - item.baseX) ? leftX : rightX;
+                    if (leftRoom > rightRoom + 24) nextX = leftX;
+                    else if (rightRoom > leftRoom + 24) nextX = rightX;
+                } else if (leftOk) {
+                    nextX = leftX;
+                } else if (rightOk) {
+                    nextX = rightX;
+                } else {
+                    nextX = leftRoom >= rightRoom ? leftX : rightX;
+                }
+            }
+
+            if (i > 0) {
+                const prev = items[i - 1];
+                const minX = prev.x + prev.half + item.half + YEAR_LABEL_GAP_PX;
+                if (nextX < minX) nextX = minX;
+            }
+            item.x = clampX(nextX, item.half);
+            item.el.style.left = `${Math.round(item.x)}px`;
+        }
+    }
+}
+
 function syncTimelineConnectorStems(track) {
+    const viewport = track.parentElement;
+    fitHorizontalTimelineTrack(track, viewport);
+
     const line = track.querySelector('.story-timeline-view__line');
     if (!line) return;
 
@@ -66,7 +236,10 @@ function syncTimelineConnectorStems(track) {
 
         const slot = track.querySelector(`.story-timeline-event[data-index="${index}"]`);
         const thumbShell = slot?.querySelector('.event-item__thumb-shell');
-        if (!slot || !thumbShell) continue;
+        if (!slot || !thumbShell) {
+            connector.style.removeProperty('height');
+            continue;
+        }
 
         const thumbRect = thumbShell.getBoundingClientRect();
         const isAbove = connector.classList.contains('story-timeline-connector--above');
@@ -101,6 +274,8 @@ function syncTimelineConnectorStems(track) {
         connector.style.width = '';
         connector.style.opacity = span > 0 ? '1' : '0';
     }
+
+    nudgeTimelineYearLabels(track);
 }
 
 /**
@@ -109,7 +284,6 @@ function syncTimelineConnectorStems(track) {
 function scheduleTimelineConnectorStemSync(track) {
     requestAnimationFrame(() => {
         syncTimelineConnectorStems(track);
-        requestAnimationFrame(() => syncTimelineConnectorStems(track));
     });
 }
 
@@ -137,15 +311,8 @@ function ensureConnectorStemSync(track, viewport = null) {
     }
 
     track.addEventListener('load', () => {
-        syncTimelineConnectorStems(track);
+        scheduleTimelineConnectorStemSync(track);
     }, { capture: true, signal });
-
-    const panViewport = track.parentElement;
-    if (panViewport) {
-        panViewport.addEventListener('story-timeline-pan', () => {
-            syncTimelineConnectorStems(track);
-        }, { signal });
-    }
 
     connectorStemTeardown = () => {
         ac.abort();
@@ -154,12 +321,136 @@ function ensureConnectorStemSync(track, viewport = null) {
     };
 }
 
-/** @type {{ scrollToStart: () => void, scrollToDockPage: (page: number, perPage?: number) => void, scrollToDockSliderProgress: (progress: number) => void, scrollToProgress: (progress: number) => void } | null} */
+/**
+ * @param {HTMLElement} viewport
+ * @param {HTMLElement} track
+ * @returns {{ start: number, end: number }}
+ */
+function visibleTimelineWindow(viewport, track) {
+    const vertical = !!track.closest('.story-timeline-view--vertical')
+        || track.classList.contains('story-timeline-view__track--vertical');
+    const offset = readTrackPanOffset(track) || 0;
+    const size = vertical ? viewport.clientHeight : viewport.clientWidth;
+    return {
+        start: -offset - TIMELINE_CARD_WINDOW_MARGIN_PX,
+        end: -offset + size + TIMELINE_CARD_WINDOW_MARGIN_PX,
+    };
+}
+
+/**
+ * @param {StoryTimelineRenderState} state
+ * @param {{ index: number, x: number }} pos
+ * @returns {boolean}
+ */
+function mountTimelineCard(state, pos) {
+    const event = state.events[pos.index];
+    const sourceIndex = state.sourceIndices[pos.index];
+    if (!event || sourceIndex == null) return false;
+
+    const slot = state.slots.get(sourceIndex);
+    if (!slot || slot.querySelector('.story-timeline-event__card')) {
+        state.mounted.add(sourceIndex);
+        return false;
+    }
+
+    const renderService = window.EventRenderService;
+    if (!renderService?.eventManager) return false;
+
+    const card = createEventItem(renderService, event, sourceIndex, state.allEvents, {
+        hasOverlap: state.overlapSet.has(sourceIndex),
+    });
+    card.classList.add('story-timeline-event__card');
+    slot.append(card);
+    state.mounted.add(sourceIndex);
+    return true;
+}
+
+/**
+ * @param {StoryTimelineRenderState} state
+ * @param {number} sourceIndex
+ */
+function unmountTimelineCard(state, sourceIndex) {
+    const slot = state.slots.get(sourceIndex);
+    slot?.querySelector('.story-timeline-event__card')?.remove();
+    state.mounted.delete(sourceIndex);
+}
+
+/**
+ * Mount cards near the viewport and drop cards that have scrolled far away.
+ * @param {boolean} [immediate]
+ */
+function syncVisibleTimelineCards(immediate = false) {
+    const state = timelineRenderState;
+    if (!state || state.generation !== timelineRenderGeneration) return;
+
+    const run = () => {
+        if (!timelineRenderState || timelineRenderState.generation !== timelineRenderGeneration) return;
+        const current = timelineRenderState;
+        const windowRange = visibleTimelineWindow(current.viewport, current.track);
+        let mountedNow = 0;
+
+        for (const pos of current.positions) {
+            const sourceIndex = current.sourceIndices[pos.index];
+            if (sourceIndex == null) continue;
+            const visible = pos.x >= windowRange.start && pos.x <= windowRange.end;
+            if (visible) {
+                if (mountTimelineCard(current, pos)) mountedNow += 1;
+            } else if (current.mounted.has(sourceIndex)) {
+                unmountTimelineCard(current, sourceIndex);
+            }
+        }
+
+        if (mountedNow > 0) {
+            setupEventManagerImageLazyLoading(window.EventRenderService, current.viewport);
+            flushVisibleLazyPreviewImages(current.viewport, 240);
+            scheduleTimelineConnectorStemSync(current.track);
+        } else {
+            flushVisibleLazyPreviewImages(current.viewport, 240);
+        }
+    };
+
+    if (immediate) {
+        run();
+        return;
+    }
+    if (panSideEffectsRaf) return;
+    panSideEffectsRaf = requestAnimationFrame(() => {
+        panSideEffectsRaf = 0;
+        run();
+    });
+}
+
+/** @type {{ scrollToStart: () => void, scrollToDockPage: (page: number, perPage?: number) => void, scrollToDockSliderProgress: (progress: number) => void, scrollToProgress: (progress: number) => void, scrollToOffset: (offset: number) => number } | null} */
 let panApi = null;
 
 /** Layout snapshot for pan math before / without DOM cards. */
-/** @type {{ sourceIndices: number[], positions: { index: number, x: number }[] } | null} */
+/** @type {{ sourceIndices: number[], positions: { index: number, x: number }[], sourceIndexToX: Map<number, number> } | null} */
 let timelinePanLayoutCache = null;
+
+/** @type {number} */
+let timelineRenderGeneration = 0;
+
+/** @type {number} */
+let panSideEffectsRaf = 0;
+
+/**
+ * @typedef {{
+ *   track: HTMLElement,
+ *   viewport: HTMLElement,
+ *   events: unknown[],
+ *   sourceIndices: number[],
+ *   allEvents: unknown[],
+ *   positions: { index: number, x: number, side: string }[],
+ *   overlapSet: Set<number>,
+ *   mounted: Set<number>,
+ *   slots: Map<number, HTMLElement>,
+ *   fingerprint: string,
+ *   generation: number,
+ * }} StoryTimelineRenderState
+ */
+
+/** @type {StoryTimelineRenderState | null} */
+let timelineRenderState = null;
 
 /**
  * @returns {{
@@ -190,11 +481,57 @@ function getDockPaginationContext() {
  */
 function findLayoutXForSourceIndex(sourceIndex) {
     if (!timelinePanLayoutCache) return null;
-    const { sourceIndices, positions } = timelinePanLayoutCache;
-    const filteredIdx = sourceIndices.indexOf(sourceIndex);
-    if (filteredIdx < 0) return null;
-    const pos = positions.find((p) => p.index === filteredIdx);
-    return pos != null ? pos.x : null;
+    const x = timelinePanLayoutCache.sourceIndexToX.get(sourceIndex);
+    return x != null ? x : null;
+}
+
+/**
+ * @param {unknown[]} allEvents
+ * @returns {Map<unknown, number>}
+ */
+function buildEventIndexMap(allEvents) {
+    const map = new Map();
+    if (!Array.isArray(allEvents)) return map;
+    for (let i = 0; i < allEvents.length; i += 1) {
+        map.set(allEvents[i], i);
+    }
+    return map;
+}
+
+/**
+ * @param {unknown[]} events
+ * @param {number[]} sourceIndices
+ * @param {boolean} filterActive
+ * @param {boolean} vertical
+ * @returns {string}
+ */
+function buildTimelineFingerprint(events, sourceIndices, filterActive, vertical) {
+    const variants = window.eventManager?.eventItemVariantIndices;
+    const unsaved = window.eventManager?.unsavedEventIndices;
+    const parts = [
+        vertical ? 'v' : 'h',
+        filterActive ? 'f' : 'a',
+        String(events.length),
+    ];
+    for (let i = 0; i < events.length; i += 1) {
+        const event = events[i];
+        const sourceIndex = sourceIndices[i];
+        const row = event && typeof event === 'object' ? event : {};
+        const variant = variants && typeof variants.get === 'function'
+            ? (variants.get(sourceIndex) ?? 0)
+            : 0;
+        parts.push([
+            sourceIndex,
+            row.name || '',
+            row.image || '',
+            row.yearStart ?? '',
+            row.yearEnd ?? '',
+            row.eraName || '',
+            variant,
+            unsaved && typeof unsaved.has === 'function' && unsaved.has(sourceIndex) ? 1 : 0,
+        ].join(':'));
+    }
+    return parts.join('|');
 }
 
 /**
@@ -213,8 +550,9 @@ function getFirstVisibleSourceIndexOnPage(page1Based, eventsPerPage = DOCK_EVENT
     const { sourceIndices, filterActive } = getStoryTimelineEventSet();
     const visible = filterActive ? new Set(sourceIndices) : null;
 
+    const indexByEvent = buildEventIndexMap(ctx.allEvents);
     for (const event of pageSlice) {
-        const idx = ctx.allEvents.indexOf(event);
+        const idx = indexByEvent.has(event) ? indexByEvent.get(event) : -1;
         if (idx < 0) continue;
         if (visible && !visible.has(idx)) continue;
         if (findLayoutXForSourceIndex(idx) != null || timelinePanLayoutCache == null) {
@@ -251,8 +589,7 @@ function computePanOffsetForSourceIndex(sourceIndex, viewport, track) {
             /* style.top is the stem/thumb anchor after vertical thumb alignment */
             return Math.round(viewport.clientHeight / 2 - coord);
         }
-        const w = slot.offsetWidth || TIMELINE_CARD_SLOT_PX;
-        return panOffsetToCenterX(coord, viewport, w);
+        return panOffsetToCenterX(coord, viewport, TIMELINE_CARD_SLOT_PX);
     }
     const layoutX = findLayoutXForSourceIndex(sourceIndex);
     if (layoutX != null) {
@@ -265,8 +602,9 @@ function computePanOffsetForSourceIndex(sourceIndex, viewport, track) {
 }
 
 /**
- * Dock / timeline curation ignores free-text Search; only Filters + Country axes apply.
+ * Story timeline follows the same Search bar as the list, including free-text.
  * @param {{
+ *   searchQuery?: string,
  *   searchHeroFilters?: string[],
  *   searchFactionFilters?: string[],
  *   searchNpcFilters?: string[],
@@ -274,8 +612,8 @@ function computePanOffsetForSourceIndex(sourceIndex, viewport, track) {
  *   searchUnmatchedFilterTokens?: string[],
  * } | undefined} em
  */
-function eventManagerAxisSearchActive(em) {
-    return isEventManagerAxisSearchActive(em);
+function eventManagerSearchActive(em) {
+    return isEventManagerSearchActive(em);
 }
 
 /**
@@ -295,7 +633,7 @@ function storyTimelineFilterActive() {
     if (isDockEraFilterActive()) return true;
     const activeFilters = window.standaloneActiveFilters;
     if (activeFilters?.size > 0) return true;
-    return eventManagerAxisSearchActive(window.eventManager);
+    return eventManagerSearchActive(window.eventManager);
 }
 
 /**
@@ -338,17 +676,17 @@ function getStoryTimelineEventSet() {
         filterActive = true;
     }
 
-    if (eventManagerAxisSearchActive(em)) {
-        const axisOnlyMgr = { ...em, searchQuery: '' };
-        const searchFiltered = new Set(getFilteredEventsFromList(axisOnlyMgr, allEvents));
+    if (eventManagerSearchActive(em)) {
+        const searchFiltered = new Set(getFilteredEventsFromList(em, allEvents));
         events = events.filter((event) => searchFiltered.has(event));
         filterActive = true;
     }
 
     const sourceIndices = [];
     const resolvedEvents = [];
+    const indexByEvent = buildEventIndexMap(allEvents);
     for (const event of events) {
-        const sourceIndex = allEvents.indexOf(event);
+        const sourceIndex = indexByEvent.has(event) ? indexByEvent.get(event) : -1;
         if (sourceIndex === -1) continue;
         resolvedEvents.push(event);
         sourceIndices.push(sourceIndex);
@@ -462,6 +800,7 @@ function renderTimelineTrack(track, layout, trackWidth, events, sourceIndices, a
         el.className = `story-timeline-year story-timeline-year--${marker.role} story-timeline-year--${yearSide}`;
         el.dataset.year = String(marker.year);
         el.dataset.side = yearSide;
+        el.dataset.baseX = String(marker.x);
         if (vertical) {
             el.style.top = `${marker.x}px`;
             el.style.left = '';
@@ -492,78 +831,87 @@ function renderTimelineTrack(track, layout, trackWidth, events, sourceIndices, a
         return;
     }
 
-    const overlapSet = computeOverlapIndexSet(events, events, null);
+    const overlapSet = computeOverlapIndexSet(allEvents, allEvents, null);
+    const generation = timelineRenderGeneration;
+    /** @type {Map<number, HTMLElement>} */
+    const slots = new Map();
 
-    onReady?.();
+    for (const pos of positions) {
+        const event = events[pos.index];
+        const sourceIndex = sourceIndices[pos.index];
+        if (!event || sourceIndex == null) continue;
 
-    let batchIndex = 0;
-
-    const appendTimelineCardBatch = () => {
-        const end = Math.min(batchIndex + TIMELINE_CARD_BATCH_SIZE, positions.length);
-
-        for (; batchIndex < end; batchIndex += 1) {
-            const pos = positions[batchIndex];
-            const event = events[pos.index];
-            const sourceIndex = sourceIndices[pos.index];
-            if (!event || sourceIndex == null) continue;
-
-            const slot = document.createElement('div');
-            slot.className = `story-timeline-event story-timeline-event--${pos.side}`;
-            if (vertical) {
-                slot.style.top = `${pos.x}px`;
-                slot.style.left = '';
-            } else {
-                slot.style.left = `${pos.x}px`;
-                slot.style.top = '';
-            }
-            slot.dataset.index = String(sourceIndex);
-            slot.dataset.anchorYear = String(pos.anchorYear);
-
-            const connector = document.createElement('span');
-            connector.className = `story-timeline-connector story-timeline-connector--${pos.side}`;
-            connector.dataset.index = String(sourceIndex);
-            if (vertical) {
-                connector.style.top = `${pos.x}px`;
-                connector.style.left = '';
-            } else {
-                connector.style.left = `${pos.x}px`;
-                connector.style.top = '';
-            }
-            connector.style.setProperty('--stem-phase', String((pos.index % 7) * 0.21));
-            const eraHex = getEraStripeColorHexForEvent(event);
-            const eraRgb = hexColorToRgbCsv(eraHex);
-            connector.style.setProperty('--stem-era-rgb', eraRgb);
-            connector.style.backgroundColor = `rgba(${eraRgb}, 0.92)`;
-            connector.style.boxShadow = `0 0 10px rgba(${eraRgb}, 0.5)`;
-            connectorsWrap.appendChild(connector);
-
-            const card = createEventItem(renderService, event, sourceIndex, allEvents, {
-                hasOverlap: overlapSet.has(pos.index),
-            });
-            card.classList.add('story-timeline-event__card');
-            slot.append(card);
-            eventsWrap.appendChild(slot);
+        const slot = document.createElement('div');
+        slot.className = `story-timeline-event story-timeline-event--${pos.side}`;
+        if (vertical) {
+            slot.style.top = `${pos.x}px`;
+            slot.style.left = '';
+        } else {
+            slot.style.left = `${pos.x}px`;
+            slot.style.top = '';
         }
+        slot.dataset.index = String(sourceIndex);
+        slot.dataset.anchorYear = String(pos.anchorYear);
+        eventsWrap.appendChild(slot);
+        slots.set(sourceIndex, slot);
 
-        if (batchIndex < positions.length) {
-            flushVisibleLazyPreviewImages(viewport, 240);
-            requestAnimationFrame(appendTimelineCardBatch);
-            return;
+        const connector = document.createElement('span');
+        connector.className = `story-timeline-connector story-timeline-connector--${pos.side}`;
+        connector.dataset.index = String(sourceIndex);
+        if (vertical) {
+            connector.style.top = `${pos.x}px`;
+            connector.style.left = '';
+        } else {
+            connector.style.left = `${pos.x}px`;
+            connector.style.top = '';
         }
+        connector.style.setProperty('--stem-phase', String((pos.index % 7) * 0.21));
+        const eraHex = getEraStripeColorHexForEvent(event);
+        const eraRgb = hexColorToRgbCsv(eraHex);
+        connector.style.setProperty('--stem-era-rgb', eraRgb);
+        connector.style.backgroundColor = `rgba(${eraRgb}, 0.92)`;
+        connector.style.boxShadow = `0 0 10px rgba(${eraRgb}, 0.5)`;
+        connectorsWrap.appendChild(connector);
+    }
 
-        setupEventManagerImageLazyLoading(renderService, viewport);
-        flushVisibleLazyPreviewImages(viewport, 240);
-        ensureConnectorStemSync(track, viewport);
-
-        const dockPage = window.standaloneDockPagination?.getCurrentPage?.();
-        if (dockPage && isStoryTimelineViewActive()) {
-            requestAnimationFrame(() => {
-                scrollStoryTimelineToDockPage(dockPage, DOCK_EVENTS_PER_PAGE);
-            });
-        }
+    timelineRenderState = {
+        track,
+        viewport,
+        events,
+        sourceIndices,
+        allEvents,
+        positions,
+        overlapSet,
+        mounted: new Set(),
+        slots,
+        fingerprint: buildTimelineFingerprint(events, sourceIndices, filterActive, vertical),
+        generation,
     };
 
-    appendTimelineCardBatch();
+    onReady?.();
+    ensureConnectorStemSync(track, viewport);
+    syncVisibleTimelineCards(true);
+
+    let batchIndex = 0;
+    const mountRemainingVisibleBatch = () => {
+        if (generation !== timelineRenderGeneration || !timelineRenderState) return;
+        const windowRange = visibleTimelineWindow(viewport, track);
+        let mountedNow = 0;
+        for (; batchIndex < positions.length && mountedNow < TIMELINE_CARD_BATCH_SIZE; batchIndex += 1) {
+            const pos = positions[batchIndex];
+            if (pos.x < windowRange.start || pos.x > windowRange.end) continue;
+            if (mountTimelineCard(timelineRenderState, pos)) mountedNow += 1;
+        }
+        if (mountedNow > 0) {
+            setupEventManagerImageLazyLoading(renderService, viewport);
+            flushVisibleLazyPreviewImages(viewport, 240);
+            scheduleTimelineConnectorStemSync(track);
+        }
+        if (batchIndex < positions.length) {
+            requestAnimationFrame(mountRemainingVisibleBatch);
+        }
+    };
+    requestAnimationFrame(mountRemainingVisibleBatch);
 }
 
 /**
@@ -587,6 +935,8 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
     let lastClient = 0;
     let lastMoveTime = 0;
     let momentumRaf = 0;
+    /** @type {{ t: number, x: number }[]} */
+    const panSamples = [];
     const ac = new AbortController();
     const { signal } = ac;
 
@@ -647,7 +997,7 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
             bubbles: true,
             detail: { progress },
         }));
-        flushVisibleLazyPreviewImages(viewport, 240);
+        syncVisibleTimelineCards();
         return clamped;
     }
 
@@ -658,21 +1008,28 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
     function startMomentum(releaseVelocityPxPerMs) {
         stopMomentum();
         let v = releaseVelocityPxPerMs;
-        if (!Number.isFinite(v) || Math.abs(v) < 0.05) return;
+        if (!Number.isFinite(v) || Math.abs(v) < 0.04) return;
+        v = Math.max(-4.5, Math.min(4.5, v));
 
         let prev = performance.now();
         const tick = (now) => {
             const dt = Math.min(34, Math.max(0, now - prev));
             prev = now;
-            /* ~0.955 decay per frame at 60fps */
-            v *= Math.pow(0.955, dt / 16.67);
-            if (Math.abs(v) < 0.02) {
+            /* A near-zero first frame used to look like a bound hit and killed the coast. */
+            if (dt < 1) {
+                momentumRaf = requestAnimationFrame(tick);
+                return;
+            }
+            /* Gentle friction so a flick keeps traveling instead of stopping dead. */
+            v *= Math.pow(0.982, dt / 16.67);
+            if (Math.abs(v) < 0.018) {
                 momentumRaf = 0;
                 return;
             }
             const before = offsetX;
-            const after = applyOffset(offsetX + v * dt);
-            if (Math.abs(after - before) < 0.25) {
+            const intended = before + v * dt;
+            const after = applyOffset(intended);
+            if (Math.abs(after - before) < 0.01 && Math.abs(intended - before) >= 0.01) {
                 /* Hit a bound — drop residual velocity */
                 momentumRaf = 0;
                 return;
@@ -680,6 +1037,49 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
             momentumRaf = requestAnimationFrame(tick);
         };
         momentumRaf = requestAnimationFrame(tick);
+    }
+
+    /**
+     * @param {number} now
+     * @param {number} client
+     */
+    function recordPanSample(now, client) {
+        panSamples.push({ t: now, x: client });
+        while (panSamples.length > 2 && now - panSamples[0].t > 140) {
+            panSamples.shift();
+        }
+    }
+
+    /**
+     * Release speed from the last stretch of the drag, not only the final pointer event.
+     * @param {number} now
+     * @returns {number}
+     */
+    function releasePanVelocity(now) {
+        if (panSamples.length < 2) return velocityPxPerMs;
+        const newest = panSamples[panSamples.length - 1];
+        const idleMs = now - newest.t;
+        if (idleMs > 200) return 0;
+        let oldest = panSamples[0];
+        for (const sample of panSamples) {
+            if (newest.t - sample.t <= 110) {
+                oldest = sample;
+                break;
+            }
+        }
+        const dt = newest.t - oldest.t;
+        let windowVelocity = dt < 12 ? velocityPxPerMs : (newest.x - oldest.x) / dt;
+        if (
+            Number.isFinite(velocityPxPerMs)
+            && Math.sign(velocityPxPerMs) === Math.sign(windowVelocity)
+            && Math.abs(velocityPxPerMs) > Math.abs(windowVelocity)
+        ) {
+            windowVelocity = velocityPxPerMs;
+        }
+        if (idleMs > 48) {
+            windowVelocity *= Math.pow(0.94, idleMs / 16.67);
+        }
+        return windowVelocity;
     }
 
     signal.addEventListener('abort', stopMomentum);
@@ -714,6 +1114,29 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
         const sourceIndex = getFirstVisibleSourceIndexOnPage(page1Based, eventsPerPage);
         if (sourceIndex == null) return null;
         return panOffsetForSourceIndex(sourceIndex);
+    }
+
+    /** @type {Array<number|null> | null} */
+    let dockSliderPageOffsets = null;
+    let dockSliderPageOffsetKey = '';
+
+    /**
+     * @param {number} page1Based
+     * @param {number} eventsPerPage
+     * @returns {number|null}
+     */
+    function cachedDockSliderPageOffset(page1Based, eventsPerPage) {
+        const { totalPages } = getDockPaginationContext();
+        const key = `${eventsPerPage}:${totalPages}:${viewSize()}`;
+        if (!dockSliderPageOffsets || dockSliderPageOffsetKey !== key) {
+            dockSliderPageOffsets = [];
+            for (let page = 1; page <= totalPages; page += 1) {
+                dockSliderPageOffsets[page] = panOffsetForPageFirstEvent(page, eventsPerPage);
+            }
+            dockSliderPageOffsetKey = key;
+        }
+        const page = Math.min(Math.max(1, page1Based | 0), totalPages);
+        return dockSliderPageOffsets[page] ?? null;
     }
 
     function scrollToTimelineStart() {
@@ -774,10 +1197,10 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
         const pageLow = Math.min(totalPages - 1, Math.max(0, Math.floor(fractionalPage)));
         const frac = fractionalPage - pageLow;
 
-        const offsetLow = panOffsetForPageFirstEvent(pageLow + 1, eventsPerPage);
+        const offsetLow = cachedDockSliderPageOffset(pageLow + 1, eventsPerPage);
         const offsetHigh = pageLow + 1 < totalPages
-            ? panOffsetForPageFirstEvent(pageLow + 2, eventsPerPage)
-            : panOffsetForPageFirstEvent(totalPages, eventsPerPage);
+            ? cachedDockSliderPageOffset(pageLow + 2, eventsPerPage)
+            : cachedDockSliderPageOffset(totalPages, eventsPerPage);
 
         if (offsetLow != null && offsetHigh != null) {
             applyOffset(offsetLow + (offsetHigh - offsetLow) * frac);
@@ -816,22 +1239,31 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
     const CARD_PAN_THRESHOLD_PX = vertical ? 8 : 0;
 
     viewport.addEventListener('pointerdown', (event) => {
-        if (event.button !== 0) return;
+        const rightButton = event.button === 2;
+        if (event.button !== 0 && !rightButton) return;
         const onCard = event.target instanceof Element
             && !!event.target.closest('.event-item, .story-timeline-event');
-        /* Horizontal: keep card taps free of pan. Vertical: allow drag-from-card (threshold). */
-        if (onCard && !vertical) return;
+        /* Horizontal left-click keeps card taps free of pan.
+           Right-click pans even from a card. Vertical still allows drag-from-card. */
+        if (onCard && !vertical && !rightButton) return;
+        if (rightButton) event.preventDefault();
         stopMomentum();
         dragging = true;
         dragMoved = false;
-        startedOnCard = onCard;
+        startedOnCard = onCard && !rightButton;
         startX = vertical ? event.clientY : event.clientX;
         startOffset = offsetX;
         lastClient = startX;
         lastMoveTime = performance.now();
         velocityPxPerMs = 0;
+        panSamples.length = 0;
+        recordPanSample(lastMoveTime, startX);
         viewport.setPointerCapture(event.pointerId);
         viewport.classList.add('story-timeline-view__viewport--dragging');
+    }, { signal });
+
+    viewport.addEventListener('contextmenu', (event) => {
+        event.preventDefault();
     }, { signal });
 
     viewport.addEventListener('pointermove', (event) => {
@@ -839,12 +1271,13 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
         const client = vertical ? event.clientY : event.clientX;
         const now = performance.now();
         const sampleDt = now - lastMoveTime;
-        if (sampleDt > 0 && sampleDt < 64) {
-            const instant = (client - lastClient) / sampleDt;
-            velocityPxPerMs = velocityPxPerMs * 0.65 + instant * 0.35;
+        if (sampleDt > 0) {
+            const instant = (client - lastClient) / Math.min(sampleDt, 48);
+            velocityPxPerMs = velocityPxPerMs * 0.45 + instant * 0.55;
         }
         lastClient = client;
         lastMoveTime = now;
+        recordPanSample(now, client);
         const delta = client - startX;
         if (startedOnCard && Math.abs(delta) < CARD_PAN_THRESHOLD_PX) return;
         if (Math.abs(delta) >= CARD_PAN_THRESHOLD_PX) dragMoved = true;
@@ -856,6 +1289,15 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
      */
     const endDrag = (event) => {
         if (!dragging) return;
+        const now = performance.now();
+        const client = vertical ? event.clientY : event.clientX;
+        if (Number.isFinite(client)) {
+            const lastSample = panSamples[panSamples.length - 1];
+            if (!lastSample || lastSample.x !== client) {
+                recordPanSample(now, client);
+            }
+            if (Math.abs(client - startX) >= CARD_PAN_THRESHOLD_PX) dragMoved = true;
+        }
         dragging = false;
         viewport.classList.remove('story-timeline-view__viewport--dragging');
         try {
@@ -875,18 +1317,17 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
             }
         }
         if (dragMoved) {
-            /* Stale sample if the finger paused before lift */
-            const idle = performance.now() - lastMoveTime;
-            const releaseV = idle > 80 ? 0 : velocityPxPerMs;
-            startMomentum(releaseV);
+            startMomentum(releasePanVelocity(now));
         }
         dragMoved = false;
         startedOnCard = false;
         velocityPxPerMs = 0;
+        panSamples.length = 0;
     };
 
     viewport.addEventListener('pointerup', endDrag, { signal });
     viewport.addEventListener('pointercancel', endDrag, { signal });
+    viewport.addEventListener('lostpointercapture', endDrag, { signal });
 
     applyPanConfig();
 
@@ -895,6 +1336,7 @@ function attachPanHandlers(viewport, track, panConfig = {}) {
         scrollToDockPage,
         scrollToDockSliderProgress,
         scrollToProgress,
+        scrollToOffset: applyOffset,
     };
 
     return () => {
@@ -1018,6 +1460,34 @@ export function refreshStoryTimelineView(options = {}) {
         ? readTrackPanOffset(existingTrack)
         : null;
 
+    const { events, sourceIndices, allEvents, filterActive } = getStoryTimelineEventSet();
+    const vertical = isPortraitVerticalTimeline();
+    const fingerprint = buildTimelineFingerprint(events, sourceIndices, filterActive, vertical);
+
+    if (
+        timelineRenderState
+        && timelineRenderState.fingerprint === fingerprint
+        && existingTrack
+        && existingTrack.querySelector('.story-timeline-event')
+        && panApi
+    ) {
+        if (options.scrollToDockProgress != null && Number.isFinite(options.scrollToDockProgress)) {
+            panApi.scrollToDockSliderProgress(options.scrollToDockProgress);
+        } else if (options.scrollToPage) {
+            panApi.scrollToDockPage(options.scrollToPage, options.eventsPerPage ?? DOCK_EVENTS_PER_PAGE);
+        } else if (options.scrollToProgress != null && Number.isFinite(options.scrollToProgress)) {
+            panApi.scrollToProgress(options.scrollToProgress);
+        } else if (savedOffset != null && Number.isFinite(savedOffset)) {
+            panApi.scrollToOffset(savedOffset);
+        }
+        syncVisibleTimelineCards(true);
+        refreshStoryArchiveEraTintIfActive();
+        return;
+    }
+
+    timelineRenderGeneration += 1;
+    timelineRenderState = null;
+
     if (typeof panTeardown === 'function') {
         panTeardown();
         panTeardown = null;
@@ -1027,15 +1497,19 @@ export function refreshStoryTimelineView(options = {}) {
     const track = nextViewport.querySelector('.story-timeline-view__track');
     if (!track) return;
 
-    const { events, sourceIndices, allEvents, filterActive } = getStoryTimelineEventSet();
-    const vertical = isPortraitVerticalTimeline();
     /* Portrait vertical: denser packing — desktop gap (300) leaves huge empty stem runs. */
     const eventLayout = buildStoryTimelineEventLayout(events, TRACK_PADDING_PX, vertical
         ? { minEventGapPx: 200, edgeBleedPx: 96, eraBoundaryExtraPx: 40 }
         : {});
+    const sourceIndexToX = new Map();
+    for (const pos of eventLayout.positions) {
+        const sourceIndex = sourceIndices[pos.index];
+        if (sourceIndex != null) sourceIndexToX.set(sourceIndex, pos.x);
+    }
     timelinePanLayoutCache = {
         sourceIndices,
         positions: eventLayout.positions.map((p) => ({ index: p.index, x: p.x })),
+        sourceIndexToX,
     };
     const layout = buildStoryTimelineYearLayout(events, eventLayout);
 
@@ -1055,7 +1529,7 @@ export function refreshStoryTimelineView(options = {}) {
         return;
     }
 
-    if (layout.startYear == null || layout.endYear == null) {
+    if (!eventLayout.positions.length) {
         if (typeof connectorStemTeardown === 'function') {
             connectorStemTeardown();
         }
@@ -1064,7 +1538,7 @@ export function refreshStoryTimelineView(options = {}) {
         const empty = document.createElement('p');
         empty.className = 'story-timeline-view__empty';
         empty.textContent = filterActive
-            ? 'Matching events have no timeline years to display.'
+            ? 'No story events match the active filters.'
             : 'No timeline years found in story events.';
         track.appendChild(empty);
         return;
@@ -1124,6 +1598,12 @@ export function teardownStoryTimelineView() {
     }
     panApi = null;
     timelinePanLayoutCache = null;
+    timelineRenderState = null;
+    timelineRenderGeneration += 1;
+    if (panSideEffectsRaf) {
+        cancelAnimationFrame(panSideEffectsRaf);
+        panSideEffectsRaf = 0;
+    }
 }
 
 if (typeof window !== 'undefined') {

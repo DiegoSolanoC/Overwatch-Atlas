@@ -8,7 +8,7 @@ import {
     setBioArchiveEventsCache,
 } from './heroBiographyArchiveData.js?v=2';
 import { clearBioFilterManifestCache } from './loadBioFilterManifest.js';
-import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=57';
+import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=71';
 
 /**
  * @param {'promote'|'demote'} direction

@@ -5,8 +5,8 @@
 
 import { normalizeBioBiographyCategory } from './bioBiographyCategories.js';
 import { clearBioArchiveEventsCache } from './heroBiographyArchiveData.js?v=2';
-import { setBioBiographyArchiveDescription } from './heroBiographyArchiveDescription.js?v=2';
-import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=57';
+import { setBioBiographyArchiveDescription } from './heroBiographyArchiveDescription.js?v=15';
+import { getActiveHeroBiographySelection } from './heroBiographySelection.js?v=71';
 
 /** @type {(() => import('./bioBiographyCategories.js').BioBiographyArchiveCategory) | null} */
 let readActiveCategory = null;

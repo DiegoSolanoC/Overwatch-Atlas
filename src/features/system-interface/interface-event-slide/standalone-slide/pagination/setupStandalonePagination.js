@@ -9,22 +9,27 @@
 
 import {
     getDockTimelineEventsForPagination,
-} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
-import { isDialogueTheaterDockActive } from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
-import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
+} from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt12';
+import {
+    buildDialogueTheaterChatterDockRoleStripe,
+    getDialogueTheaterDockRoleFilter,
+    isDialogueTheaterChatterDockActive,
+    isDialogueTheaterDockActive,
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
+import { noteCodexDockTimelinePageChange } from '../../../../codex/codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf6';
 import { shouldDockEventBeLocked } from '../../../interface-globe-markers/filtering/shouldDockEventBeLocked.js';
 import { isEventManagerAxisSearchActive } from '../../../interface-left-panel/coordinator/search/filterEvents.js';
 import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { storyEventHasWrongCategoryRelevancy } from '../../../interface-shared/storyEventWrongCategoryRelevancy.js';
-import { wireStandaloneEventNavButtons } from './standalonePaginationEventNav.js';
+import { wireStandaloneEventNavButtons } from './standalonePaginationEventNav.js?v=3';
 import {
     isStoryTimelineViewActive,
     scrollStoryTimelineToDockPage,
     scrollStoryTimelineToDockSliderProgress,
-} from '../../../../story/story-mode/StoryTimelineView.js';
+} from '../../../../story/story-mode/StoryTimelineView.js?v=9';
 import {
     isStoryListViewActive,
     scrollStoryListToDockPage,
@@ -41,6 +46,7 @@ export function runSetupStandalonePagination(slide) {
         const pageInput = document.getElementById('pageInput');
         const pageSlider = document.getElementById('eventPageSlider');
         const ticksEl = document.getElementById('eventPageSliderTicks');
+        const getTicksEl = () => document.getElementById('eventPageSliderTicks') || ticksEl;
         
         if (!prevBtn || !nextBtn) return;
         
@@ -86,9 +92,10 @@ export function runSetupStandalonePagination(slide) {
         
         // Generate slider ticks matching globe implementation
         const generateSliderTicks = (totalPages) => {
-            if (!ticksEl || totalPages < 1) return;
+            const ticksHost = getTicksEl();
+            if (!ticksHost || totalPages < 1) return;
 
-            ticksEl.innerHTML = '';
+            ticksHost.innerHTML = '';
             const currentEvents = getDockEvents();
             const totalEvents = currentEvents.length;
             if (totalEvents <= 0) return;
@@ -101,12 +108,12 @@ export function runSetupStandalonePagination(slide) {
                 label.className = 'event-page-slider-label';
                 label.style.left = `${(i / pages) * 100}%`;
                 label.textContent = String(i + 1);
-                ticksEl.appendChild(label);
+                ticksHost.appendChild(label);
             }
 
             // Hide redundant "page 1" label when the whole strip is one page
             if (pages === 1) {
-                const lonePageLabel = ticksEl.querySelector('.event-page-slider-label');
+                const lonePageLabel = ticksHost.querySelector('.event-page-slider-label');
                 if (lonePageLabel) lonePageLabel.style.display = 'none';
             }
             
@@ -116,7 +123,7 @@ export function runSetupStandalonePagination(slide) {
                     const tick = document.createElement('span');
                     tick.className = 'event-page-slider-tick event-page-slider-tick--major';
                     tick.style.left = `${(i / pages) * 100}%`;
-                    ticksEl.appendChild(tick);
+                    ticksHost.appendChild(tick);
                 }
             }
             
@@ -133,7 +140,7 @@ export function runSetupStandalonePagination(slide) {
                     numLabel.dataset.pagePosition = e + 1; // 1-10 position
                     numLabel.style.left = `${((p + (e + 0.5) / onPage) / pages) * 100}%`;
                     numLabel.textContent = String(e + 1);
-                    ticksEl.appendChild(numLabel);
+                    ticksHost.appendChild(numLabel);
                 }
             }
             
@@ -147,7 +154,7 @@ export function runSetupStandalonePagination(slide) {
                     tick.dataset.pagePosition = e + 1; // 1-10
                     // Centered on each event position
                     tick.style.left = `${((p + (e + 0.5) / onPage) / pages) * 100}%`;
-                    ticksEl.appendChild(tick);
+                    ticksHost.appendChild(tick);
                 }
             }
             
@@ -170,7 +177,7 @@ export function runSetupStandalonePagination(slide) {
                             ? 'Unfinished + wrong-category hero/NPC relevancy'
                             : 'Unfinished: missing description')
                         : 'Wrong-category hero/NPC relevancy';
-                    ticksEl.appendChild(mark);
+                    ticksHost.appendChild(mark);
                 }
             }
         };
@@ -193,13 +200,23 @@ export function runSetupStandalonePagination(slide) {
             
             if (!eraStrip) return;
 
-            // Theater dock has no era stripe — clear and skip heavy page scans.
+            const currentEvents = getDockEvents();
+
+            // Chatter dock uses role colors on the same strip as story eras.
+            if (isDialogueTheaterChatterDockActive()) {
+                eraStrip.style.background = buildDialogueTheaterChatterDockRoleStripe(
+                    currentEvents,
+                    eventsPerPage,
+                    totalPages,
+                );
+                return;
+            }
+
+            // Dialogue-list theater dock has no era stripe.
             if (isDialogueTheaterDockActive()) {
                 eraStrip.style.background = 'transparent';
                 return;
             }
-            
-            const currentEvents = getDockEvents();
             
             // Try to use EraHoverPreviewTheme first
             if (window.EraHoverPreviewTheme?.buildGlobalEraStripeBackgroundLinearGradient) {
@@ -331,11 +348,18 @@ export function runSetupStandalonePagination(slide) {
                     unfinishedOrWrong += 1;
                 }
             }
-            const dockChromeSignature = `${totalPages}:${currentEvents.length}:${isDialogueTheaterDockActive() ? 1 : 0}:${unfinishedOrWrong}`;
-            if (dockChromeSignature !== lastDockChromeSignature) {
+            const dockChromeSignature = `${totalPages}:${currentEvents.length}:${isDialogueTheaterDockActive() ? 1 : 0}:${isDialogueTheaterChatterDockActive() ? getDialogueTheaterDockRoleFilter() : ''}:${unfinishedOrWrong}`;
+            const liveTicks = getTicksEl();
+            const ticksMissing = !liveTicks
+                || !liveTicks.isConnected
+                || !liveTicks.querySelector('.event-page-slider-tick, .event-page-slider-label');
+            if (dockChromeSignature !== lastDockChromeSignature || ticksMissing || options.forceTicks === true) {
                 generateSliderTicks(totalPages);
                 updateEraStrip(totalPages);
-                lastDockChromeSignature = dockChromeSignature;
+                const rebuiltTicks = getTicksEl();
+                lastDockChromeSignature = rebuiltTicks?.querySelector('.event-page-slider-tick, .event-page-slider-label')
+                    ? dockChromeSignature
+                    : '';
             }
             
             // Update filter-hit ticks for current filter state
@@ -431,7 +455,7 @@ export function runSetupStandalonePagination(slide) {
             const codexOpen = isCodexModeOpen();
 
             // Codex covers the globe — skip marker rebuilds that hitch the board after a page turn.
-            if (!codexOpen) {
+            if (!codexOpen && options.skipGlobeSync !== true) {
                 if (window.globeEventMarkerManager) {
                     window.globeEventMarkerManager.refreshEventMarkers(true);
                 }
@@ -520,6 +544,30 @@ export function runSetupStandalonePagination(slide) {
         // Page slider - Globe-style with tick sounds and live updates
         if (pageSlider) {
             const SLIDER_RESOLUTION = 10000;
+
+            const settleStoryDockSlider = () => {
+                if (!isStoryTimelineViewActive() && !isStoryListViewActive()) return;
+                const heldValue = pageSlider.value;
+                const tp = getTotalPages();
+                if (tp > 1) {
+                    const progress = normalizedProgressFromSliderValue(heldValue);
+                    const newPage = Math.min(tp, Math.max(1, Math.floor(progress * tp) + 1));
+                    if (newPage !== getCurrentPage()) {
+                        handlePageChange(newPage, {
+                            skipSound: true,
+                            skipTimelinePan: true,
+                            skipListScroll: true,
+                            animate: false,
+                            skipGlobeSync: true,
+                        });
+                    }
+                }
+                pageSlider.value = heldValue;
+                if (!isCodexModeOpen()) {
+                    window.globeEventMarkerManager?.refreshEventMarkers?.(true);
+                    window.globeController?.map2dLite?.syncMarkers?.({ mode: 'pageTurn' });
+                }
+            };
             
             // Pointer events for gesture detection
             pageSlider.addEventListener('pointerdown', (e) => {
@@ -544,6 +592,9 @@ export function runSetupStandalonePagination(slide) {
                     window.removeEventListener('pointermove', onMove);
                     window.removeEventListener('pointerup', onUp);
                     window.removeEventListener('pointercancel', onUp);
+
+                    settleStoryDockSlider();
+
                     sliderGesture.down = false;
                     sliderGesture.dragLike = false;
                     sliderGesture.inputEvents = 0;
@@ -565,17 +616,20 @@ export function runSetupStandalonePagination(slide) {
                 const tp = getTotalPages();
                 const progress = normalizedProgressFromSliderValue(pageSlider.value);
 
-                if (isStoryTimelineViewActive()) {
-                    scrollStoryTimelineToDockSliderProgress(progress);
+                if (isStoryTimelineViewActive() || isStoryListViewActive()) {
+                    if (isStoryTimelineViewActive()) {
+                        scrollStoryTimelineToDockSliderProgress(progress);
+                    } else {
+                        scrollStoryListToDockSliderProgress(progress);
+                    }
 
                     if (tp <= 1) return;
 
                     const newPage = Math.min(tp, Math.max(1, Math.floor(progress * tp) + 1));
                     if (newPage === lastSliderPage) return;
                     lastSliderPage = newPage;
-
                     sliderGesture.inputEvents += 1;
-                    handlePageChange(newPage, { skipSound: true, skipTimelinePan: true });
+                    if (pageInput) pageInput.value = String(newPage);
 
                     const isScrubDrag = sliderGesture.dragLike || sliderGesture.inputEvents >= 2;
                     if (isScrubDrag) {
@@ -586,36 +640,17 @@ export function runSetupStandalonePagination(slide) {
                     } else {
                         sliderGesture.tapPendingPageSound = true;
                     }
-                    return;
-                }
 
-                if (isStoryListViewActive()) {
-                    scrollStoryListToDockSliderProgress(progress);
-
-                    if (tp <= 1) return;
-
-                    const newPage = Math.min(tp, Math.max(1, Math.floor(progress * tp) + 1));
-                    if (newPage === lastSliderPage) return;
-                    lastSliderPage = newPage;
-
-                    sliderGesture.inputEvents += 1;
-                    handlePageChange(newPage, {
-                        skipSound: true,
-                        skipTimelinePan: true,
-                        skipListScroll: true,
-                    });
-
-                    const isScrubDrag = sliderGesture.dragLike || sliderGesture.inputEvents >= 2;
-                    if (isScrubDrag) {
-                        sliderGesture.tapPendingPageSound = false;
-                        if (window.PanelResizeGearTick?.play) {
-                            window.PanelResizeGearTick.play();
-                        }
-                    } else {
-                        sliderGesture.tapPendingPageSound = true;
+                    if (!sliderGesture.down) {
+                        settleStoryDockSlider();
                     }
                     return;
                 }
+
+            pageSlider.addEventListener('change', () => {
+                if (sliderGesture.down) return;
+                settleStoryDockSlider();
+            });
 
                 if (tp <= 1) {
                     // Single-page lists: thumb moves across event slots (visual only).

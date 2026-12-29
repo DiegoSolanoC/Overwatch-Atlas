@@ -12,10 +12,10 @@ import {
     localizePdfUrl,
     panelPdfUrlForSource,
     undividedEpisodePdfPath,
-} from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=8';
+} from '../../system-interface/interface-event-slide/standalone-slide/sources/pdfSourceUtils.js?v=11';
 
 const WEBTOON_LIST = 'https://www.webtoons.com/en/action/overwatch/list?title_no=9843';
-const WEBTOON_RELEASED = 42;
+const WEBTOON_RELEASED = 43;
 const WEBTOON_TOTAL = 43;
 
 /** Story novels. Overwatch Declassified is a reference book, not one of these. */
@@ -94,6 +94,8 @@ const SHORT_STORY_TITLES = new Set([
     'thoughless gods',
     'valkyrie',
     'code of violence',
+    'ultimatum',
+    'crucible',
 ]);
 
 function normTitle(title) {

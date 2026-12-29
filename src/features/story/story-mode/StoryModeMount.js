@@ -5,13 +5,13 @@
 import {
     detachEventsManagePanelFromStoryArchive,
     setupStoryArchiveBottomBar,
-} from '../../data-workshop/archive-mode/ArchiveEmbeddedEventPanelLayout.js?v=2';
+} from '../../data-workshop/archive-mode/ArchiveEmbeddedEventPanelLayout.js?v=7';
 import {
     archiveModeSession,
     clearArchiveModeCallbacks,
     disconnectStoryArchiveOverlapObserver,
 } from '../../data-workshop/archive-mode/ArchiveModeSession.js';
-import { embedArchiveEventsPanel } from '../../data-workshop/archive-mode/ArchiveEventPanelEmbed.js';
+import { embedArchiveEventsPanel } from '../../data-workshop/archive-mode/ArchiveEventPanelEmbed.js?v=5';
 import {
     attachCategoryHubEscapeChrome,
     detachStoryArchiveHubDismissChrome,
@@ -30,7 +30,7 @@ import {
     storyModeSession,
     storyTimelineModeSession,
 } from './StoryModeSession.js';
-import { mountStoryViewToggle } from './StoryViewToggle.js';
+import { mountStoryViewToggle } from './StoryViewToggle.js?v=9';
 import { syncArchiveManagePanelActionVisibility } from '../../system-interface/interface-left-panel/event-system/listeners/wireManagePanelButtons.js';
 import { refreshOpenEventSlideDescriptionSearchHighlight } from '../../system-interface/interface-left-panel/coordinator/search/storyDescriptionSearchHighlight.js';
 

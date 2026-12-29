@@ -7,17 +7,17 @@
 import {
     clearBioBiographyEntityFromFilter,
     selectBioBiographyEntityFromFilter,
-} from './heroBiographySelection.js?v=57';
+} from './heroBiographySelection.js?v=71';
 import {
     loadBioFilterManifestEntries,
     resolveBioManifestChipIdentity,
 } from './loadBioFilterManifest.js';
-import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js';
+import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js?v=9';
 import {
     isHeroBiographyDockFilterActive,
     refreshHeroBiographyDockPagination,
-} from './heroBiographyDockTimeline.js?v=dt7';
-import { updateStandalonePaginationForFilters } from '../../system-interface/interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from './heroBiographyDockTimeline.js?v=dt12';
+import { updateStandalonePaginationForFilters } from '../../system-interface/interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { showIntelEntityView } from './intelHeroesSelect.js';
 
 /** Country chips: rebuild only when an entity strip is curated; else shared lock. */

@@ -21,13 +21,13 @@ import {
     buildArchiveCategoryHubRoot,
     enterStoryArchiveEventsView,
     ensureStoryArchiveBackToCategoriesButton
-} from './ArchiveCategoryNavigation.js';
+} from './ArchiveCategoryNavigation.js?v=5';
 import {
     setupStoryArchiveBottomBar,
     setupStoryArchiveCompactChrome,
     hideStoryArchiveEventManagerClose,
     detachEventsManagePanelFromStoryArchive
-} from './ArchiveEmbeddedEventPanelLayout.js?v=2';
+} from './ArchiveEmbeddedEventPanelLayout.js?v=7';
 import { applyStoryArchiveGridSquishFromDefaults } from '../archive-controls-ui/ArchiveGridSquish.js';
 import {
     ensureDataArchiveCategoryHub,

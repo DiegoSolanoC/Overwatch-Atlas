@@ -4,10 +4,10 @@
  * Confirm is retired; Clear and chip toggles both go through here.
  */
 
-import { updateStandalonePaginationForFilters } from './pagination/standalonePaginationFilterSync.js?v=5';
+import { updateStandalonePaginationForFilters } from './pagination/standalonePaginationFilterSync.js?v=10';
 
-import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js';
-import { syncDialogueTheaterListIfActive } from '../../dialogue-theater/dialogue-theater-list/DialogueTheaterListView.js?v=12';
+import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js?v=9';
+import { syncDialogueTheaterListIfActive } from '../../dialogue-theater/dialogue-theater-list/DialogueTheaterListView.js?v=20';
 
 /** @type {number | null} */
 let applyTimer = null;

@@ -11,9 +11,9 @@
  */
 
 import { tryReuseCachedFilterButtons } from './filterButtonCache.js';
-import { createFilterButton } from './createFilterButton.js';
+import { createFilterButton } from './createFilterButton.js?v=6';
 import { buildGroupedFactionArchiveFilterDom } from './archive-layouts/buildGroupedFactionDom.js';
-import { buildGroupedHeroArchiveFilterDom } from './archive-layouts/buildGroupedHeroDom.js';
+import { buildGroupedHeroArchiveFilterDom } from './archive-layouts/buildGroupedHeroDom.js?v=3';
 import { buildGroupedNpcArchiveFilterDom } from './archive-layouts/buildGroupedNpcDom.js';
 import { buildGroupedCountryFilterDom } from './archive-layouts/buildGroupedCountryDom.js';
 

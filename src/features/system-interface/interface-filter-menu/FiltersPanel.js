@@ -39,7 +39,7 @@ import {
   buildCountryFilterUsageMap,
   getCountryEventMatchCount,
 } from "./counts/countryFilterUsage.js";
-import { createFilterButtonsGrid } from "./buttons/createFilterButtonsGrid.js";
+import { createFilterButtonsGrid } from "./buttons/createFilterButtonsGrid.js?v=8";
 import {
   invalidateArchiveLayoutFileCaches,
   ensureArchiveLayoutSnapshotsForFilter,

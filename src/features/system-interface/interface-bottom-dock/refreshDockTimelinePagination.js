@@ -2,11 +2,11 @@
  * Rebuild dock pagination after any dock timeline subset changes (gallery entity, era, etc.).
  */
 
-import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js';
+import { syncStoryTimelineIfActive } from '../../story/story-mode/StoryTimelineView.js?v=9';
 import {
     isDialogueTheaterDockActive,
     isDialogueTheaterModeMounted,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 
 export function refreshDockTimelinePagination() {
     const slide = window.standaloneEventSlide;

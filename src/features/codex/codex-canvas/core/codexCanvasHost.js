@@ -13,7 +13,7 @@ import {
     appendEdgeGlowFilter,
     appendSoftPacketGlowFilter
 } from '../../codex-node-drawing/svg/CodexCordSvgElements.js';
-import '../../codex-edge-cords/canvas/CodexEdgeStore.js?v=cf5';
+import '../../codex-edge-cords/canvas/CodexEdgeStore.js?v=cf6';
 import '../../codex-edge-cords/junction/CodexJunctionOps.js';
 import '../../codex-controls-ui/camera/coords/CodexWorldCoords.js';
 import '../../codex-controls-ui/camera/transform/CodexViewTransform.js';
@@ -56,12 +56,12 @@ import {
     getCodexTimelineGateDebugSnapshot,
     initCodexBioConnectionDockTimelineListener,
     refreshCodexBioConnectionTimelineIndex,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
-import { applyCodexTimelineRangeVisualRefresh } from '../../codex-bio-archive-sync/timeline/CodexTimelineRangeSync.js?v=cf5';
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf6';
+import { applyCodexTimelineRangeVisualRefresh } from '../../codex-bio-archive-sync/timeline/CodexTimelineRangeSync.js?v=cf6';
 import {
     initCodexFactionPortraitLookListener,
     teardownCodexFactionPortraitLookListener,
-} from '../../codex-bio-archive-sync/timeline/CodexFactionPortraitLookSync.js?v=cf5';
+} from '../../codex-bio-archive-sync/timeline/CodexFactionPortraitLookSync.js?v=cf6';
 
 /** Bumped on each mount so a stale async post-open pass cannot paint after teardown. */
 let codexPostOpenGeneration = 0;

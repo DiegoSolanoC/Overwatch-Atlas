@@ -19,9 +19,9 @@ import { syncManagerPaginationForDisplay } from './syncManagerPaginationForDispl
 import { runAddBlankEventAndOpen } from './runAddBlankEventAndOpen.js';
 import { runDeleteEventAtIndex, runDeleteEventWithConfirm } from './runDeleteEventWithConfirm.js';
 import { syncArchiveManagePanelActionVisibility } from '../event-system/listeners/wireManagePanelButtons.js';
-import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js';
+import { syncStoryTimelineIfActive } from '../../../story/story-mode/StoryTimelineView.js?v=9';
 import { refreshStoryArchiveEraTintIfActive } from '../../../story/story-mode/StoryArchiveEraTint.js';
-import { updateStandalonePaginationForFilters } from '../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+import { updateStandalonePaginationForFilters } from '../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { refreshOpenEventSlideDescriptionSearchHighlight } from './search/storyDescriptionSearchHighlight.js';
 
 class EventManager {

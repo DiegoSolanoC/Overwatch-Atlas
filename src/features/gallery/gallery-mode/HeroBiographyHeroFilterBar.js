@@ -18,7 +18,7 @@ import {
     destroyHeroBiographySelection,
     getActiveHeroBiographySelection,
     initHeroBiographySelection,
-} from './heroBiographySelection.js?v=57';
+} from './heroBiographySelection.js?v=71';
 import { loadBioFilterManifestEntries } from './loadBioFilterManifest.js';
 import {
     buildFactionBiographyFlatChipRowSegments,
@@ -43,7 +43,7 @@ import {
     mountGalleryMobilePanelToggles,
     unmountGalleryMobilePanelToggles,
 } from './galleryMobilePanelToggles.js';
-import { configureHeroBiographyArchiveIoBar } from './heroBiographyArchiveIoBar.js?v=2';
+import { configureHeroBiographyArchiveIoBar } from './heroBiographyArchiveIoBar.js?v=14';
 
 /** @type {FilterImageService | null} */
 let sessionImageService = null;

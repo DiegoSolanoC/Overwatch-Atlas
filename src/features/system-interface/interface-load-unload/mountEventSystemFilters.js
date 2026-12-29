@@ -8,7 +8,7 @@
 
 import { updateStatus } from '../../universal-features/atlas-mode-runtime/statusFeed.js';
 import { clearGalleryFilterSelectionIfOpen } from '../../gallery/gallery-mode/galleryFiltersBridge.js';
-import { applyStandaloneFiltersLive } from './applyStandaloneFiltersLive.js?v=11';
+import { applyStandaloneFiltersLive } from './applyStandaloneFiltersLive.js?v=17';
 
 /**
  * Replace `#clearFiltersBtn` with a cloned copy wired for live clear.

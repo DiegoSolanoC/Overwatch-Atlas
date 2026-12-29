@@ -8,7 +8,7 @@ import {
     setDockEraFilter,
     clearDockEraFilter,
 } from './dockEraTimelineFilter.js';
-import { refreshDockTimelinePagination } from './refreshDockTimelinePagination.js';
+import { refreshDockTimelinePagination } from './refreshDockTimelinePagination.js?v=dt11';
 import {
     getDialogueTheaterDockMenuOptions,
     getDialogueTheaterDockStatusOption,
@@ -17,7 +17,7 @@ import {
     isDialogueTheaterDockActive,
     setDialogueTheaterDockStatusFromOptionId,
     refreshDialogueTheaterDockPagination,
-} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 import { closePaletteMenu } from '../../universal-features/atlas-palette/PaletteMenuPositioning.js';
 import { playColorChangeSound } from '../../universal-features/atlas-palette/PaletteSwitching.js';
 import { getEraDockLabelColorHex } from '../interface-shared/hover-badge/eraHoverPreviewTheme.js';
@@ -235,7 +235,7 @@ function updateEraMenuActiveState() {
 }
 
 /**
- * Theater character select uses a text "Roles" toggle instead of an era icon.
+ * Theater character select keeps the dock toggle icon, using the current role or All icon.
  */
 function syncErasToggleChrome() {
     const toggle = document.getElementById('erasToggle');
@@ -244,17 +244,16 @@ function syncErasToggleChrome() {
     toggle.classList.toggle('eras-toggle--roles', rolesMode);
     const labelEl = toggle.querySelector('.globe-control-btn__label, .header-hub-btn-label');
     const iconSpan = toggle.querySelector('#erasToggleIcon') || toggle.querySelector('[id$="Icon"]');
+    if (iconSpan instanceof HTMLElement) iconSpan.hidden = false;
     if (rolesMode) {
         toggle.title = 'Roles';
         toggle.setAttribute('aria-label', 'Roles');
         if (labelEl) labelEl.textContent = 'Roles';
-        if (iconSpan instanceof HTMLElement) iconSpan.hidden = true;
         return;
     }
     toggle.title = 'Eras (E)';
     toggle.setAttribute('aria-label', 'Eras (E)');
     if (labelEl) labelEl.textContent = 'Eras';
-    if (iconSpan instanceof HTMLElement) iconSpan.hidden = false;
 }
 
 /**

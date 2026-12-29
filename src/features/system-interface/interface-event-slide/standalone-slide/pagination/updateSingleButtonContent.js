@@ -7,13 +7,14 @@
  * the original method's 	his).
  */
 
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt12';
 import {
+    applyDialogueTheaterDockRoleAccent,
     applyDialogueTheaterDockThumbMedia,
     clearDialogueTheaterDockThumbMedia,
     hydrateDialogueTheaterDockEventVisuals,
     isDialogueTheaterDockEvent,
-} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 import {
     onHeroBiographyDockEventHover,
     onHeroBiographyDockEventHoverEnd,
@@ -28,7 +29,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { storyEventHasWrongCategoryRelevancy } from '../../../interface-shared/storyEventWrongCategoryRelevancy.js';
 import { setLoadingAssetImageSrc } from '../../../../universal-features/atlas-ui/loadingAssetSlot.js';
 import {
@@ -166,7 +167,9 @@ export function runUpdateSingleButtonContent(slide, btn, event, globalEventIndex
             hydrateDialogueTheaterDockEventVisuals(event);
             imagePath = event._dialogueTheaterScene || event.image || event.imagePath || null;
             if (imgWrap) applyDialogueTheaterDockThumbMedia(imgWrap, event);
+            applyDialogueTheaterDockRoleAccent(btn, event);
         } else {
+            applyDialogueTheaterDockRoleAccent(btn, null);
             clearDialogueTheaterDockThumbMedia(imgWrap);
             if (window.NavigationImageHelpers?.getEventImagePath) {
                 imagePath = window.NavigationImageHelpers.getEventImagePath(displayEvent, plainName, 'story');

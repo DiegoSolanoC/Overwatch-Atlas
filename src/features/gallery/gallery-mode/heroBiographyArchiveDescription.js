@@ -12,8 +12,8 @@ import {
 } from './heroBiographyArchivePersist.js?v=2';
 import { createGalleryIntelCategoryControls } from './galleryIntelCategoryControls.js';
 import { createHeroRoleIcon } from '../../shared/hero-role-select/heroRoleIcons.js';
-import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=57';
-import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js?v=2';
+import { refreshHeroBiographyCategoryChipsIfActive } from './HeroBiographyHeroFilterBar.js?v=71';
+import { transferGalleryEntityKindFromUi } from './galleryEntityKindTransfer.js?v=15';
 import {
     archiveEntryWithConnections,
     resolveConnectionsForArchiveEntry,
@@ -22,8 +22,8 @@ import {
 import {
     clearHeroBiographyConnectionsView,
     renderHeroBiographyConnectionsView,
-} from './heroBiographyArchiveConnectionsView.js';
-import { createGalleryConnectionCanvas } from './galleryConnectionCanvas.js';
+} from './heroBiographyArchiveConnectionsView.js?v=2';
+import { createGalleryConnectionCanvas } from './galleryConnectionCanvas.js?v=2';
 import { refreshGalleryConnectionPortraitLooks } from './heroBiographyConnectionPortraitLooks.js';
 import { createInfoDescriptionTextScaleControls } from '../../system-interface/interface-shared/accessibility/infoDescriptionTextScale.js';
 import { listDisplayableConnectionEntities } from './galleryConnectionCanvasModel.js';
@@ -43,7 +43,7 @@ import {
     configureHeroBiographyArchiveIoBar,
     createGalleryArchiveIoButtonGroup,
     destroyGalleryArchiveIoControls,
-} from './heroBiographyArchiveIoBar.js?v=2';
+} from './heroBiographyArchiveIoBar.js?v=14';
 import {
     intelPerfBegin,
     intelPerfEnd,
@@ -347,6 +347,37 @@ function setConnectionsViewMode(mode) {
 }
 
 /**
+ * View-mode node click: open that entity's Intel page.
+ * @param {{ kind?: string, name?: string } | null | undefined} entity
+ */
+async function openIntelPageFromConnectionNode(entity) {
+    const name = String(entity?.name || '').trim();
+    if (!name) return;
+    const rawKind = String(entity?.kind || 'hero').toLowerCase();
+    const kind = rawKind === 'faction' || rawKind === 'factions'
+        ? 'factions'
+        : rawKind === 'npc' || rawKind === 'npcs'
+            ? 'npcs'
+            : 'heroes';
+    const mod = await import('./openBioEntityInGallery.js');
+    await mod.focusBioEntityInOpenGallery(kind, name);
+}
+
+/**
+ * @param {{ kind?: string, name?: string } | null | undefined} entity
+ */
+function highlightGalleryConnectionListRow(entity) {
+    const name = String(entity?.name || '').trim();
+    if (!name || !connectionsBodyEl) return;
+    setConnectionsViewMode('list');
+    const highlight = window.__SlideBioConnections?.highlightBioConnectionRow;
+    const row = typeof highlight === 'function'
+        ? highlight(connectionsBodyEl, { kind: entity?.kind || 'hero', name })
+        : null;
+    row?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+}
+
+/**
  * Ensure the gallery canvas controller exists (shared by show + prewarm).
  */
 function ensureConnectionsCanvasController() {
@@ -356,7 +387,10 @@ function ensureConnectionsCanvasController() {
             canEdit: canEditGalleryArchive(),
             onDirty: () => {
                 const saveBtn = connectionsCanvasController?.getSaveButton();
-                if (saveBtn) saveBtn.hidden = !canEditGalleryArchive();
+                if (saveBtn) {
+                    saveBtn.hidden = !canEditGalleryArchive()
+                        || connectionsCanvasController?.isNodeEditMode?.() === false;
+                }
             },
             onViewParked: () => {
                 if (canEditGalleryArchive()) {
@@ -371,6 +405,12 @@ function ensureConnectionsCanvasController() {
                     };
                 }
                 window.updateAppStatus?.('Canvas view parked for this session.', 'success');
+            },
+            onViewNodeActivate: (entity) => {
+                void openIntelPageFromConnectionNode(entity);
+            },
+            onViewCordActivate: (entity) => {
+                highlightGalleryConnectionListRow(entity);
             },
         });
         const canvasSaveBtn = connectionsCanvasController.getSaveButton();

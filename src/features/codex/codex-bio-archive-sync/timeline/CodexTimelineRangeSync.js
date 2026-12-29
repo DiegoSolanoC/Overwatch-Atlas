@@ -4,15 +4,15 @@
 
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
-import { refreshCodexTimelineGatePageActive } from './codexBioConnectionDockTimeline.js?v=cf5';
-import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf5';
+import { refreshCodexTimelineGatePageActive } from './codexBioConnectionDockTimeline.js?v=cf6';
+import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf6';
 import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
 import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
 import {
     applyCodexEntryLifetimeNodeClassesNow,
     resetCodexEntryLifetimeVisualState,
-} from './CodexEntryLifetimeSync.js?v=cf5';
-import { applyCodexFactionPortraitLooksNow, resetCodexFactionPortraitLookState } from './CodexFactionPortraitLookSync.js?v=cf5';
+} from './CodexEntryLifetimeSync.js?v=cf6';
+import { applyCodexFactionPortraitLooksNow, resetCodexFactionPortraitLookState } from './CodexFactionPortraitLookSync.js?v=cf6';
 import { beginCodexBulkNodeState, endCodexBulkNodeState } from '../../codex-nodes/filters/CodexBulkNodeState.js?v=cf5';
 
 /** @type {number} */

@@ -26,21 +26,23 @@ import {
     clearHeroBiographyDockHeroFilter,
     refreshHeroBiographyDockPagination,
     setBioBiographyDockFilter,
-} from './heroBiographyDockTimeline.js?v=dt7';
+} from './heroBiographyDockTimeline.js?v=dt12';
 import {
     intelPerfArmSwap,
     intelPerfBegin,
     intelPerfEnd,
     intelPerfMark,
 } from './intelEntitySwapPerfProbe.js';
-import { resetHeroBiographyDockLookHoverState } from './heroBiographyDockLookHover.js';
+import { resetHeroBiographyDockLookHoverState } from './heroBiographyDockLookHover.js?v=11';
 import { wireHeroBiographyPortraitCopy } from './heroBiographyPortraitCopy.js';
 import {
     applyHeroBiographyPortraitScale,
     clearHeroBiographyPortraitScaleCache,
+    fitHeroBiographyPortraitBelowTitle,
+    scheduleHeroBiographyPortraitTitleFit,
     preloadHeroBiographyPortraitReference,
     resetHeroBiographyPortraitScale,
-} from './heroBiographyPortraitScale.js';
+} from './heroBiographyPortraitScale.js?v=6';
 import {
     destroyHeroBiographyLookRangesEditor,
     initHeroBiographyLookRangesEditor,
@@ -65,17 +67,17 @@ import {
     destroyHeroBiographyArchiveDescription,
     initHeroBiographyArchiveDescription,
     setBioBiographyArchiveDescription,
-} from './heroBiographyArchiveDescription.js?v=2';
+} from './heroBiographyArchiveDescription.js?v=15';
 import {
     closeHeroSignatureEditor,
     openHeroSignatureEditor,
-} from './heroSignatureEditor.js?v=53';
+} from './heroSignatureEditor.js?v=56';
 import {
     preloadHeroSignaturePaint,
     renderHeroSignatureTitle,
     renderPlainHeroTitle,
-} from './heroSignatureRender.js?v=49';
-import { getCachedHeroSignature, getHeroSignature, loadHeroSignatures } from './heroSignatureStorage.js?v=13';
+} from './heroSignatureRender.js?v=52';
+import { getCachedHeroSignature, getHeroSignature, loadHeroSignatures } from './heroSignatureStorage.js?v=15';
 
 /** @type {HTMLElement | null} */
 let activeWrap = null;
@@ -138,6 +140,10 @@ let portraitCopyAc = null;
 
 /** @type {number} */
 let portraitLookPickerLastTapMs = 0;
+
+function refitPortraitBelowTitle() {
+    scheduleHeroBiographyPortraitTitleFit(portraitImg, titleEl);
+}
 
 function rewirePortraitCopy() {
     portraitCopyAc?.abort();
@@ -270,6 +276,7 @@ export function initHeroBiographySelection(hostEl, mainEl) {
     portraitEl.append(portraitImg, empty);
     hostEl.insertBefore(portraitEl, mainEl.nextSibling);
     preloadHeroBiographyPortraitReference();
+    window.addEventListener('resize', refitPortraitBelowTitle);
 
     headerEl = document.createElement('div');
     headerEl.className = 'gallery-mode__hero-header';
@@ -509,11 +516,13 @@ async function applyHeroSignatureTitle() {
         const signature = cached || await getHeroSignature(currentFilterKey);
         if (currentCategory !== 'heroes' || !currentFilterKey || !titleEl) return;
         await renderHeroSignatureTitle(titleEl, displayName, signature, { holdReveal: true });
+        scheduleHeroBiographyPortraitTitleFit(portraitImg, titleEl);
     } catch (err) {
         console.warn('[gallery] Hero signature title failed:', err);
         if (titleEl) {
             renderPlainHeroTitle(titleEl, displayName);
             titleEl.classList.remove('is-signature-pending');
+            scheduleHeroBiographyPortraitTitleFit(portraitImg, titleEl);
         }
     }
 }
@@ -547,7 +556,7 @@ function setArchivePortrait(category, filterKey, displayName, lookName) {
     const cat = normalizeBioBiographyCategory(category);
 
     if (!filterKey || (cat !== 'heroes' && cat !== 'factions')) {
-        portraitEl.classList.remove('is-visible', 'has-image');
+        portraitEl.classList.remove('is-visible', 'has-image', 'is-title-fit-pending');
         portraitEl.setAttribute('aria-hidden', 'true');
         portraitImg.onload = null;
         portraitImg.onerror = null;
@@ -575,6 +584,7 @@ function setArchivePortrait(category, filterKey, displayName, lookName) {
         portraitEl.setAttribute('aria-hidden', 'false');
         if (portraitImg.alt !== alt) portraitImg.alt = alt;
         if (cat === 'heroes' && portraitImg.naturalWidth) {
+            portraitEl.classList.add('is-title-fit-pending');
             void applyHeroBiographyPortraitScale(portraitImg, entityKey);
         }
         return;
@@ -582,6 +592,7 @@ function setArchivePortrait(category, filterKey, displayName, lookName) {
 
     portraitEl.classList.add('is-visible');
     portraitEl.classList.remove('has-image');
+    portraitEl.classList.toggle('is-title-fit-pending', cat === 'heroes');
     portraitEl.setAttribute('aria-hidden', 'false');
 
     portraitImg.onload = null;
@@ -851,6 +862,7 @@ export function destroyHeroBiographySelection() {
     destroyHeroBiographyLookRangesEditor();
     destroyHeroBiographyPhraseButton();
     destroyHeroBiographyArchiveDescription();
+    window.removeEventListener('resize', refitPortraitBelowTitle);
     portraitCopyAc?.abort();
     portraitCopyAc = null;
     clearHeroBiosLooksCache();

@@ -213695,7 +213695,7 @@
           "hero": "Vendetta",
           "voice": "Vendetta_-_Celebrate,_then!_It_is_back_in_your_care,_and_you_may_return_to_cowering_behind_its_power_while_the_Gwishin_assau.ogg",
           "voicePrefix": "",
-          "subtitles": "Celebrate, then! It is back in your care, and you may return to cowering behind its power while the Gwishin assau",
+          "subtitles": "Celebrate, then! It is back in your care, and you may return to cowering behind its power while the Gwishin assault your shores",
           "render": "Heroic.png",
           "era": "Overwatch",
           "status": "active"
@@ -213719,7 +213719,7 @@
           ]
         }
       ],
-      "selectedPathId": "c15269ce-5f6c-45b4-9414-424aa1784c3d"
+      "selectedPathId": "5b372312-ff98-4c2c-b449-88ccea9dd0fd"
     },
     {
       "id": "2c69d7d8-a78b-4d32-909b-b5f4b3bba7db",

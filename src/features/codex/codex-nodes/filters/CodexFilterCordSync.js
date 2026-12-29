@@ -16,7 +16,7 @@ import {
     getCodexDockPageIndexSpan,
     getCodexTimelineRangedPathEdgeKeys,
     refreshCodexTimelineGatePageActive,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf6';
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import {
     getCodexViewEdgeBatchPolysCache,

@@ -4,7 +4,7 @@
  */
 
 import { createHeaderHubButton } from '../../universal-features/atlas-header/HeaderHubButton.js';
-import { refreshStoryTimelineView, teardownStoryTimelineView } from './StoryTimelineView.js';
+import { refreshStoryTimelineView, teardownStoryTimelineView } from './StoryTimelineView.js?v=9';
 import { scrollStoryListToDockPage } from './StoryListDockScroll.js';
 import { mountStoryArchiveEraTint, unmountStoryArchiveEraTint, refreshStoryArchiveEraTint } from './StoryArchiveEraTint.js';
 import { resyncStoryArchivePreviewImages } from '../../system-interface/interface-left-panel/event-system/render/eventManagerImageLazyLoad.js';

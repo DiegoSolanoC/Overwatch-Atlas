@@ -11,13 +11,13 @@ import {
     resolveHeroSignatureLetterStyle,
     resolveHeroSignatureStampStyle,
     HERO_SIGNATURE_BLENDS,
-} from './heroSignatureModel.js?v=12';
+} from './heroSignatureModel.js?v=14';
 import {
     refreshHeroSignatureStampMasks,
     renderHeroSignatureTitle,
-} from './heroSignatureRender.js?v=49';
-import { getHeroSignature, saveHeroSignature } from './heroSignatureStorage.js?v=13';
-import { loadHeroStampLibrary, saveHeroStampLibrary } from './heroStampLibrary.js?v=6';
+} from './heroSignatureRender.js?v=52';
+import { getHeroSignature, saveHeroSignature } from './heroSignatureStorage.js?v=15';
+import { loadHeroStampLibrary, saveHeroStampLibrary } from './heroStampLibrary.js?v=8';
 import {
     buildHeroSignatureColorField,
     readHeroSignatureColorEvent,
@@ -100,6 +100,11 @@ const SLIDER_SPECS = {
     papyrusFiber: { label: 'Fray', min: 0, max: 1, step: 0.05, suffix: '' },
     papyrusWear: { label: 'Wear', min: 0, max: 1, step: 0.05, suffix: '' },
     papyrusScale: { label: 'Tear scale', min: 0.4, max: 2.5, step: 0.05, suffix: '' },
+    phantomCopies: { label: 'Copy amount', min: 1, max: 8, step: 1, suffix: '' },
+    phantomOffsetX: { label: 'Offset X', min: -1.5, max: 1.5, step: 0.02, suffix: '' },
+    phantomOffsetY: { label: 'Offset Y', min: -1.5, max: 1.5, step: 0.02, suffix: '' },
+    phantomOpacity: { label: 'Opacity', min: 0, max: 1, step: 0.05, suffix: '' },
+    phantomFade: { label: 'Fade', min: 0, max: 1, step: 0.05, suffix: '' },
     textureScale: { label: 'Scale', min: 0.04, max: 0.4, step: 0.005, suffix: '' },
     textureRotate: { label: 'Rotation', min: 0, max: 360, step: 1, suffix: '°' },
     textureX: { label: 'Position X', min: 0, max: 100, step: 1, suffix: '%' },
@@ -303,6 +308,7 @@ function buildControls() {
             ['glitch', 'Glitch'],
             ['scanlines', 'Scanlines'],
             ['papyrus', 'Papyrus'],
+            ['phantom', 'Phantom'],
         ]),
         withShow(buildSliderField('scanlineGap'), 'scanlines'),
         withShow(buildSliderField('scanlineThickness'), 'scanlines'),
@@ -330,6 +336,11 @@ function buildControls() {
         withShow(buildSliderField('papyrusFiber'), 'papyrus'),
         withShow(buildSliderField('papyrusWear'), 'papyrus'),
         withShow(buildSliderField('papyrusScale'), 'papyrus'),
+        withShow(buildSliderField('phantomCopies'), 'phantom'),
+        withShow(buildSliderField('phantomOffsetX'), 'phantom'),
+        withShow(buildSliderField('phantomOffsetY'), 'phantom'),
+        withShow(buildSliderField('phantomOpacity'), 'phantom'),
+        withShow(buildSliderField('phantomFade'), 'phantom'),
     ]));
 
     const clearRow = document.createElement('div');
@@ -390,6 +401,13 @@ function buildStampSection() {
             <label class="hero-signature-editor__field">
                 <span>Match to text</span>
                 <select data-stamp-field="matchToText">
+                    <option value="false">Off</option>
+                    <option value="true">On</option>
+                </select>
+            </label>
+            <label class="hero-signature-editor__field">
+                <span>Behind text</span>
+                <select data-stamp-field="behindText">
                     <option value="false">Off</option>
                     <option value="true">On</option>
                 </select>
@@ -746,6 +764,8 @@ function syncStampChrome(rebuildLibrary = true, liveControl = null) {
     if (!selected) return;
     const match = editorEl.querySelector('[data-stamp-field="matchToText"]');
     if (match instanceof HTMLSelectElement && match !== liveControl) match.value = String(selected.matchToText);
+    const behind = editorEl.querySelector('[data-stamp-field="behindText"]');
+    if (behind instanceof HTMLSelectElement && behind !== liveControl) behind.value = String(selected.behindText);
     const size = editorEl.querySelector('[data-stamp-field="size"]');
     if (size instanceof HTMLInputElement && size !== liveControl) size.value = String(selected.size);
     const rotate = editorEl.querySelector('[data-stamp-field="rotate"]');
@@ -817,6 +837,7 @@ function syncShowState(row, style) {
     if (row.dataset.show === 'scanlines') row.hidden = style.effect !== 'scanlines';
     if (row.dataset.show === 'glitch') row.hidden = style.effect !== 'glitch';
     if (row.dataset.show === 'papyrus') row.hidden = style.effect !== 'papyrus';
+    if (row.dataset.show === 'phantom') row.hidden = style.effect !== 'phantom';
 }
 
 function renderPreview() {
@@ -842,6 +863,7 @@ function paintEditorPreview() {
         stampsEditable: true,
         selectedStampId,
     });
+    previewEl.classList.toggle('is-stamp-editing', editMode === 'stamps');
 }
 
 /**
@@ -1359,6 +1381,7 @@ function onEditorInput(event) {
             const stamp = selectedStamp();
             if (!stamp) return;
             if (stampKey === 'matchToText') stamp.matchToText = field.value === 'true';
+            if (stampKey === 'behindText') stamp.behindText = field.value === 'true';
             if (stampKey === 'maskBorder') {
                 stamp.maskBorder = field.value === 'true';
                 if (stamp.maskBorder) {
@@ -1468,6 +1491,7 @@ function placeLibraryStamp(item) {
         size: 1,
         rotate: 0,
         matchToText: false,
+        behindText: false,
         maskBorder: false,
         maskApplied: false,
         maskThickness: 6,

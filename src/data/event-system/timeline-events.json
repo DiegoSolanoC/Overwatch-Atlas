@@ -27927,7 +27927,7 @@
     },
     {
       "name": "The Luft Akan",
-      "description": "While Overwatch agents fought Talon across the globe, Efi began designing a new machine, something that could help deal with the hundreds of troops Talon had deployed to take over Watchpoint: Gibraltar. But in order to finish the design, she wanted the help of Torbjörn himself, the legendary Ironclad engineer that she had admired and learned from for years. \n\nMister Lindholm was flattered, and Efi's work reminded her a lot of Mina Liao back in their youth, but at his old age, advanced AI like Orisa felt too obtuse for his comfort. He had come a long way in accepting AI and Omnics after taking in Basiton, but deep down the guilt from all the lives his machines took during the Crisis still weighed on him, and he feared meddling with forces he did not fully understand again. Efi could relate to his fears, as her own struggles with Orisa once led to her own friends getting hurt, and countless amounts of property damage across Numbani. In the eyes of Torbjörn, being an engineer was not unlike being a parent, doing your best to shape and guide a creation even if you don't fully understand their potential, and if they worked together, they could make something that would not be misused, something that after years of learning from mistakes, would be able to turn the tides for Overwatch.\n\nTogether the pair got to work on their project, the Luft Akkans, combining the Yoruba and Sweddish words for Air Crabs. A small, free-roaming turret with a built-in sensor that adapts and learns in active combat to variate its projectile sequences, not only that, but Efi also noticed Talon's new hard light shields gave off unique energy readouts, and she figured out a way to exploit it, allowing the Luft Akkans to quickly break through Talon's defenses and catch them off guard. With a bit more time, the pair could use the guild to mass produce the design into an entire battalion that would help the team retake their home, and ensure it stays safe from further attacks.",
+      "description": "While Overwatch agents fought Talon across the globe, Efi began designing a new machine, something that could help deal with the hundreds of troops Talon had deployed to take over Watchpoint: Gibraltar. But in order to finish the design, she wanted the help of Torbjörn himself, the legendary Ironclad engineer that she had admired and learned from for years. \n\nMister Lindholm was flattered, and Efi's work reminded her a lot of Mina Liao back in their youth, but at his old age, advanced AI like Orisa felt too obtuse for his comfort. He had come a long way in accepting AI and Omnics after taking in Basiton, but deep down the guilt from all the lives his machines took during the Crisis still weighed on him, and he feared meddling with forces he did not fully understand again. Efi could relate to his fears, as her own struggles with Orisa once led to her own friends getting hurt, and countless amounts of property damage across Numbani. In the eyes of Torbjörn, being an engineer was not unlike being a parent, doing your best to shape and guide a creation even if you don't fully understand their potential, and if they worked together, they could make something that would not be misused, something that after years of learning from mistakes, would be able to turn the tides for Overwatch.\n\nTogether the pair got to work on their project, the Luft Akans, combining the Yoruba and Sweddish words for Air Crabs. A small, free-roaming turret with a built-in sensor that adapts and learns in active combat to variate its projectile sequences, not only that, but Efi also noticed Talon's new hard light shields gave off unique energy readouts, and she figured out a way to exploit it, allowing the Luft Akans to quickly break through Talon's defenses and catch them off guard. With a bit more time, the pair could use the guild to mass produce the design into an entire battalion that would help the team retake their home, and ensure it stays safe from further attacks.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -27943,7 +27943,9 @@
           "reasoning": "Efi and Torbjörn create a new machine to aid Overwatch in combat"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Ironclad Guild unveils Luft Akan Guard"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #25",
@@ -27958,21 +27960,21 @@
         {
           "locationName": "",
           "country": "Torbjörn,",
-          "reasoning": "Helps Efi design the Luft Akkan"
+          "reasoning": "Helps Efi design the Luft Akan"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Ironclad Guild,",
-          "reasoning": "Mass produce the Luft Akkans to take back Watchpoint: Gibraltar"
+          "reasoning": "Mass produce the Luft Akans to take back Watchpoint: Gibraltar"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": "Works with Torbjörn to design the Luft Akkan",
+          "reasoning": "Works with Torbjörn to design the Luft Akan",
           "badgePriority": true
         }
       ],
@@ -27985,7 +27987,7 @@
     },
     {
       "name": "Homecoming",
-      "description": "At first, Winston was hesitant when Efi and Torbjörn proposed their plan to take back Gibraltar. Talon was making dangerous alliances and spreading the team thin, but more than anything, he was scared to come back and no longer see Athena with them. One by one, however, each of the dispatcher teams reported their success against Talon, and it made him remember Athena's words of wisdom before the recall. Just because Overwatch was gone didn't mean their agents couldn't make a difference, people didn't simply forget.\n\nIn the end, Winston caved in, and, surprisingly, Vivian did as well. The IJC greatly disapproved of the recent activity across the globe and was considering ruling insubordination, but if they planned to stop Vendetta, the team needed to keep their momentum, so she continued to keep the IJC's demands secret as everyone prepared for retaking the Watchpoint. As each of the teams came back to Gothenburg from their missions, Sojourn watched them with a mix of pride about how far they had come and guilt that this could all be over someday.\n\nThe returning agents welcomed Mizuki into the team with open arms, although he wasn't feeling very sociable given what had happened with the Yokai. Baptiste knew what it was like to be a traitor on a new team, so he took it upon himself to help Mizuki feel at home. The team tested the Luft Akkans and began mass production before the Gibraltar mission, with even Torbjörn proudly joining them in planning, having found a new resolve to protect the world thanks to this new Generation of Overwatch. But as they laid out a plan, a new Talon attack raised the alarms. The MEKA base had been compromised.",
+      "description": "At first, Winston was hesitant when Efi and Torbjörn proposed their plan to take back Gibraltar. Talon was making dangerous alliances and spreading the team thin, but more than anything, he was scared to come back and no longer see Athena with them. One by one, however, each of the dispatcher teams reported their success against Talon, and it made him remember Athena's words of wisdom before the recall. Just because Overwatch was gone didn't mean their agents couldn't make a difference, people didn't simply forget.\n\nIn the end, Winston caved in, and, surprisingly, Vivian did as well. The IJC greatly disapproved of the recent activity across the globe and was considering ruling insubordination, but if they planned to stop Vendetta, the team needed to keep their momentum, so she continued to keep the IJC's demands secret as everyone prepared for retaking the Watchpoint. As each of the teams came back to Gothenburg from their missions, Sojourn watched them with a mix of pride about how far they had come and guilt that this could all be over someday.\n\nThe returning agents welcomed Mizuki into the team with open arms, although he wasn't feeling very sociable given what had happened with the Yokai. Baptiste knew what it was like to be a traitor on a new team, so he took it upon himself to help Mizuki feel at home. The team tested the Luft Akans and began mass production before the Gibraltar mission, with even Torbjörn proudly joining them in planning, having found a new resolve to protect the world thanks to this new Generation of Overwatch. But as they laid out a plan, a new Talon attack raised the alarms. The MEKA base had been compromised.",
       "locationType": "earth",
       "lat": 57.7072326,
       "lon": 11.9670171,
@@ -28033,7 +28035,7 @@
         {
           "locationName": "",
           "country": "Winston, Torbjörn, Echo,",
-          "reasoning": "Plan the retaking of Gibraltar and mass produce the Luft Akkan swarm"
+          "reasoning": "Plan the retaking of Gibraltar and mass produce the Luft Akan swarm"
         },
         {
           "locationName": "",
@@ -28050,14 +28052,14 @@
         {
           "locationName": "",
           "country": "Overwatch, Ironclad Guild,",
-          "reasoning": "Mass produce the Luft Akkan"
+          "reasoning": "Mass produce the Luft Akan"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": "Helps in Luft Akkan production"
+          "reasoning": "Helps in Luft Akan production"
         }
       ],
       "commentary": [
@@ -28524,7 +28526,7 @@
           "url": "https://www.youtube.com/watch?v=6lbNb8SzfHs",
           "urls": [
             "https://www.youtube.com/watch?v=6lbNb8SzfHs",
-            "https://overwatch.blizzard.com/en-us/media/comic/crucible/"
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt97835f9c75cfcc05/6a6a95eff42b959e4b2fa6b8/DoomfistMicro_EN_FNL.pdf"
           ]
         }
       ],
@@ -28753,6 +28755,16 @@
           "country": "Maximillien,",
           "reasoning": "Loses contact with Emre and Freja"
         }
+      ],
+      "commentary": [
+        {
+          "name": "Beyond the Unseen",
+          "theaterId": "4d7e2b09-654c-4986-97a3-03989715a2a1"
+        },
+        {
+          "name": "Back to Bounty Hunting",
+          "theaterId": "fb04255a-48c1-4188-98ba-6b0213bc66b9"
+        }
       ]
     },
     {
@@ -28846,8 +28858,80 @@
       ]
     },
     {
-      "name": "Reclaiming Gibraltar",
-      "description": "No description available.",
+      "name": "Liberated Zealots",
+      "description": "Once rejuvenated and released from his cell, Doctrine was more than willing to work alongside Doomfist and his team, even offering to tend to their sorry deteriorating states, but the Reaper and the Widowmaker cared little about becoming someone else's lab rats again. But the skepticism of Akande's allies meant little to Doctor Tamuka, as this was his chance to rewrite his destiny once more. Doctrine began to toy around with the facilities' technology to ensure their enemies were kept out. As Helix began to send reinforcements to reclaim the Watchpoint, he commanded his colony of drones to take guard of the entire prison, lying in wait for their prey, causing Helix to retreat time and time again.\n\nThe task of forging a new gauntlet for the Doomfist was potentially impossible, given the old gauntlets' physical-defying design, so poorly understood by anyone but its original wielder, the late Adhabu Ngumi, yet if there was anyone able to do it, it would be the genius who managed to cheat death. With time, he crafted a masterpiece of design and complexity, powered by the lingering life of Helix's forces, a new gauntlet, rivaling Ngumi's original model, one that would give Akande a literal upper hand when the time came to take down Vendetta.\n\nIn exchange for his services, Doctrine asked Akande but one thing. Many prisoners of Grímsvötn had escaped during the original jailbreak, but he wished for everyone held at the facility to be released with no strings attached. The years pondering his sentence deluded the doctor into seeing himself as a martyr, and his prison as one filled with fellow visionaries, innovators, free tinkers daring enough to see beyond man-made laws. Despite the worries of his allies, Akande agreed to release the Zealots, seeing it as an opportunity for the world to adapt once more, and possibly a way to gain allies who would back their cause willingly, and not through any back-handed deal.",
+      "locationType": "earth",
+      "lat": 0,
+      "lon": 0,
+      "image": "",
+      "cityDisplayName": "Watchpoint: Grímsvötn, Iceland",
+      "yearStart": 2080,
+      "yearEnd": null,
+      "eraName": "The Reign of Talon",
+      "secondaryCountryPlaces": [
+        {
+          "locationName": "Watchpoint: Grímsvötn, Iceland",
+          "country": "Iceland",
+          "reasoning": "Talon secures Watchpoint: Grímsvötn"
+        }
+      ],
+      "headlines": [
+        "Helix troops retreat from Grímsvötn after drone swarm eliminated half their forces in an instant"
+      ],
+      "sources": [
+        {
+          "text": "Cost of Life",
+          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta86aa83bc3687adf/6aab21212c0580c09c274054/OW_PrisonBreak_EN_FNL.pdf",
+          "urls": [
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta86aa83bc3687adf/6aab21212c0580c09c274054/OW_PrisonBreak_EN_FNL.pdf",
+            "https://www.youtube.com/watch?v=2ZHZBa-Zt2c"
+          ]
+        },
+        {
+          "text": "Breakout",
+          "url": "https://www.youtube.com/watch?v=h5dwH7nx9do"
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Doctrine, Doomfist,",
+          "reasoning": "Doctrine creates a new gauntlet for Akande"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Lock them up again",
+          "theaterId": "0d1e89e5-52f9-4e2d-b77b-22229eb67e31"
+        },
+        {
+          "name": "Wisdom of Age",
+          "theaterId": "4597467e-3d17-41fc-ade0-94065bcf2cb3"
+        },
+        {
+          "name": "Rebuilt Gauntlet",
+          "theaterId": "f913fe2f-9c7f-4bad-8b84-69b5680d4750"
+        },
+        {
+          "name": "Deprived of Purpose",
+          "theaterId": "7fb9cb03-0bed-405b-b5ac-6eae95c4dcb6"
+        },
+        {
+          "name": "Blasfemous Contradiction",
+          "theaterId": "4c002443-c0a2-489f-bdff-c51f826e6676"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Helix Securities,",
+          "reasoning": "Fails multiple times to retake the Prison"
+        }
+      ]
+    },
+    {
+      "name": "Undivided",
+      "description": "Tracer Winston Echo Brigitte Juno and Efi were part of the coast team, infiltrating Gibraltar by boat, climbing up the cliff and using a Junie to deactivate the defense turrets, while Winston shut down the remaining systems. It didn't take long for Talon to figure out they were being attacked, but the coast team held them off long enough for the sky team to arrive. Torbjörn led the Luft Akans swarm from Fika's lifeline grapple, followed by the drop-ship with the rest of the agents.\n\nThe Luft Akans tore down Talon's phalanx, allowing for Pharah to unleash a barrage, escorting Winston and Echo into the command center. Once inside, it was nearly impossible to remove Talon's newly installed firewalls, until Echo attempted to dock into the systems. While risky, her compatibility with Dr. Laio's code allowed her not only to regain control of the base, but she was also able to find traces of Athena, hiding in the code, awaiting to be brought back. Winston welcomed his old friend back, as the defense systems shot down incoming Talon reinforcements.\n\nOn the other side of the conflict, the rest of the team held off well against Talon until the appearance of a Gladiator, enhanced with Chimera Serum and wielding a Snake Anima Lance. The warrior incapacitated Lena and Brigitte, resisting most attacks. When backup arrived, Juno coordinated a counterattack, having Cassidy flash bang the warrior while Mizuki chained him down with his Anima. Sierra and Anran drew his attention and got him to shoot his lance towards Juno, where she activated a hyper ring with reversed polarization, causing the lance to bounce back at the gladiator at Max velocity. With the Elite soldier defeated and the defense systems back, the remaining Talon troops were taken down until they began retreating. After months away from home, Overwatch finally returned.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -28859,12 +28943,14 @@
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "Overwatch retakes Watchpoint: Gibraltar",
           "lat": 36.1407517,
           "lon": -5.345374
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Overwatch retakes Watchpoint: Gibraltar from Talon"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #33",
@@ -28908,12 +28994,12 @@
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Reclaim Watchpoint: Gibraltar"
         },
         {
           "locationName": "",
           "country": "Talon Empire, Colosseo Gladiatori,",
-          "reasoning": ""
+          "reasoning": "Fail to defend Watchpoint: Gibraltar"
         }
       ],
       "npcFilterPlaces": [
@@ -28925,7 +29011,7 @@
         {
           "locationName": "",
           "country": "Titus,",
-          "reasoning": ""
+          "reasoning": "Taken Prisoner by Overwatch"
         }
       ],
       "commentary": [
@@ -28969,7 +29055,7 @@
     },
     {
       "name": "Ultimatum",
-      "description": "No description available.",
+      "description": "Overwatch had barely settled back in Gibraltar when an incoming transmission from Rome was received by Athena, a declaration from the Wolf of Retribution. After months of preparations, Vendetta was ready to issue her challenge, preaching to all world elites and governments, over a broken society controlled by corrupt and inept leaders. As she recounted her passage as one born in power who had her birthright stolen by spinless worms, she formally declared to the world her siege of Talon, and how she planned to use it to realize her vision for the world.\n\nShe rejoices in their victories over every continent, besting military and security forces while acquiring the most advanced technology for her Gladiators, using them as proof of her conviction compared to the spineless leaders who saw her as nothing but a minor threat to their power. In Retribution, she planned to unleash the Electromagnetic Pulse Bomb, now capable of a blast that would send the entirety of Europe into chaos, killing all Omnics in its radius and destroying most technology. As one last taunt, she welcomed any governments to prove her wrong, sending their champions to attempt to stop her, or watch as billions suffer for their pride. With only forty-eight hours before the dawn of a new world, the world watches in fear at Vendetta's final message, bow or break.\n\nOverwatch attempted to get any information out of the Gladiator prisoner, only to be met by a delusional fanatic, proclaiming that defying Vendetta was an attack on fate itself, as anyone who actually tried would be annihilated, becoming a footnote in her story. With so little information on Vendetta, their only chance to stop her was attacking Rome head on. Before the team could get their hopes up on how this mission would look to the IJC, it was about time Vivian told them that the decision to shut Overwatch down had already been made, and while this put in perspective a lot of her choices for the team, as Wuyang put it, they were here to save people, they needed to focus on that, regardless of what would happen after. With only two days before the bomb went off, they missed no time and began preparing to save Rome, regardless of what the IJC thought.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -28981,12 +29067,23 @@
         {
           "locationName": "Colosseo, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Announces the incoming detonation of the EMP to the world",
           "lat": 41.8933203,
           "lon": 12.4829321
+        },
+        {
+          "locationName": "Watchpoint: Gibraltar",
+          "country": "Gibraltar",
+          "reasoning": "Overwatch prepares to stop Vendetta in Rome",
+          "lat": 36.1407517,
+          "lon": -5.345374
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Marzia Bartalotti announces EMP explosion",
+        "Evacuation efforts across Europe halted by goverments",
+        "MEKA pronnounces themselves over EMP capabilities"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #35",
@@ -28995,52 +29092,55 @@
         {
           "text": "Overwatch Undivided #38",
           "url": "https://www.webtoons.com/en/action/overwatch/episode-38/viewer?title_no=9843&episode_no=38"
+        },
+        {
+          "text": "Ultimatum",
+          "url": "https://www.youtube.com/watch?v=zl9OHKv4AGU",
+          "urls": [
+            "https://www.youtube.com/watch?v=zl9OHKv4AGU",
+            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt5b3638a048adb303/6a6a9837e8b07f546b4749e2/Gladiators_EN_FNL.pdf"
+          ]
         }
       ],
       "heroFilterPlaces": [
         {
           "locationName": "",
           "country": "Vendetta,",
-          "reasoning": ""
+          "reasoning": "Annonces her plan to desimate Europe"
         },
         {
           "locationName": "",
-          "country": "Domina,",
-          "reasoning": ""
+          "country": "Sojourn,",
+          "reasoning": "Reveals to the team that the IJC is shutting them down"
         },
         {
-          "locationName": "",
-          "country": "Emre, Freja,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Moira, Sigma,",
-          "reasoning": ""
+          "locationName": "Overwatch",
+          "country": "Ana, Reinhardt, Torbjörn, Mei, Cassidy, Tracer, Mercy, Echo, Winston, D.va, Baptiste, Zarya, Pharah, Orisa, Bastion, Juno, Wuyang, Anran, Sierra, Mizuki, Jetpack Cat,",
+          "reasoning": "Prepare for the Rome mission"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "Talon Empire,",
-          "reasoning": ""
+          "country": "Talon Empire, Colosseo Gladiatori,",
+          "reasoning": "Prepares for the EMP's detonation"
         },
         {
           "locationName": "",
-          "country": "Colosseo Gladiatori,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Vishkar Corporation,",
-          "reasoning": ""
+          "country": "Overwatch, IJC,",
+          "reasoning": "Prepares to stop Vendetta in spite of IJC scrutiny"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
-          "country": "Maximillien,",
-          "reasoning": ""
+          "country": "Titus,",
+          "reasoning": "Refuses to cooperate with Overwatch"
+        },
+        {
+          "locationName": "",
+          "country": "Efi",
+          "reasoning": "Prepares for the Rome mission"
         }
       ],
       "commentary": [
@@ -29053,86 +29153,15 @@
           "theaterId": "6eb27b78-ae6e-4fd4-bb25-d8b4b4ce27b0"
         },
         {
-          "name": "Beyond the Unseen",
-          "theaterId": "4d7e2b09-654c-4986-97a3-03989715a2a1"
-        },
-        {
-          "name": "Back to Bounty Hunting",
-          "theaterId": "fb04255a-48c1-4188-98ba-6b0213bc66b9"
+          "name": "Hope from our people",
+          "theaterId": "6105a672-670a-4f22-a700-b3ffed3a8404",
+          "pathName": "Ture Strength"
         }
       ]
     },
     {
-      "name": "Masterpiece",
-      "description": "No description available.",
-      "locationType": "earth",
-      "lat": 0,
-      "lon": 0,
-      "image": "",
-      "cityDisplayName": "Watchpoint: Grímsvötn, Iceland",
-      "yearStart": 2080,
-      "yearEnd": null,
-      "eraName": "The Reign of Talon",
-      "secondaryCountryPlaces": [
-        {
-          "locationName": "Watchpoint: Grímsvötn, Iceland",
-          "country": "Iceland",
-          "reasoning": ""
-        }
-      ],
-      "headlines": [],
-      "sources": [
-        {
-          "text": "Cost of Life",
-          "url": "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta86aa83bc3687adf/6aab21212c0580c09c274054/OW_PrisonBreak_EN_FNL.pdf",
-          "urls": [
-            "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blta86aa83bc3687adf/6aab21212c0580c09c274054/OW_PrisonBreak_EN_FNL.pdf",
-            "https://www.youtube.com/watch?v=2ZHZBa-Zt2c"
-          ]
-        },
-        {
-          "text": "Breakout",
-          "url": "https://www.youtube.com/watch?v=h5dwH7nx9do"
-        }
-      ],
-      "heroFilterPlaces": [
-        {
-          "locationName": "",
-          "country": "Doctrine,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Doomfist,",
-          "reasoning": ""
-        }
-      ],
-      "commentary": [
-        {
-          "name": "Lock them up again",
-          "theaterId": "0d1e89e5-52f9-4e2d-b77b-22229eb67e31"
-        },
-        {
-          "name": "Wisdom of Age",
-          "theaterId": "4597467e-3d17-41fc-ade0-94065bcf2cb3"
-        },
-        {
-          "name": "Rebuilt Gauntlet",
-          "theaterId": "f913fe2f-9c7f-4bad-8b84-69b5680d4750"
-        },
-        {
-          "name": "Deprived of Purpose",
-          "theaterId": "7fb9cb03-0bed-405b-b5ac-6eae95c4dcb6"
-        },
-        {
-          "name": "Blasfemous Contradiction",
-          "theaterId": "4c002443-c0a2-489f-bdff-c51f826e6676"
-        }
-      ]
-    },
-    {
-      "name": "System Bypass",
-      "description": "No description available.",
+      "name": "Spying Feline",
+      "description": "Preparations at Gibraltar took time. Mister Lindholm and Efi got the Luft Akan guard integrated into Athena's defensive systems, while most of the other agents trained, stocked on supplies and munitions or came up with a strategy to take down Talon. With the stakes higher than ever, it began to take the best of Winston's mind as he ran multiple pre-battle checks per hour, worrying they could get blindsided again if they did not prepare well. Vivian wasn't holding off much better. Unable to sleep, she snuck into the kitchen and triggered Winston's motion sensors.\n\nWorrying about the legal repercussions of the mission more than not making it back, knowing the IJC will dance around the fact they saved thousands of lives to focus only on how much they stepped international law in order to do so. For the longest time, she thought she could prove she could lead Overwatch within the UN's perimeters, unlike Jack or Gabe, but now she had brought several bright minds into a sinking ship that could ruin their future. Winston argued, however, that everyone there knew the consequences, and joined because they believed in Overwatch. Not going to Rome would be a choice that none of them could live with. \n\nThe two continued to talk as they watched the sunset marking the dawn of the final day. But under everyone's noses, turns out there was an infiltration into the Watchpoint: that night after all. Fika innocently walked into Winston's computers, and while he was away, she began to type, bypassing Athena's systems and retrieving all the data Overwatch had on Lucheng and their projects. Juno and Red Promise, Winston, Horizon, and even the newly documented files on Hammond after the Busan attack. But before she could do anything, Winston came in, thinking little of the incident and letting the cat walk out. Brigitte was right, Fika was not a regular house cat, she was a Lucheng Asset, part of Star Companion that successfully infiltrated Overwatch since Juno's return from Lijiang. Her erratic behavior in Suva was disposal of evidence before either Talon or Overwatch could get their hands on it, and now that she knew how to access Winston's intel, it was only a matter of time before she could send it back to Doctor Chao.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -29145,12 +29174,14 @@
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "Fika accesses Lucheng's information in Athena's files",
           "lat": 36.1407517,
           "lon": -5.345374
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Ironclad to rebuild Watchpoint: Gibraltar"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #39",
@@ -29164,72 +29195,72 @@
       "heroFilterPlaces": [
         {
           "locationName": "",
-          "country": "Jetpack Cat, Winston,",
-          "reasoning": ""
+          "country": "Jetpack Cat,",
+          "reasoning": "Bypasses Athena's defenses"
         },
         {
           "locationName": "",
-          "country": "Sojourn,",
-          "reasoning": ""
+          "country": "Sojourn, Winston,",
+          "reasoning": "Bonding overnight"
         },
         {
           "locationName": "",
           "country": "Brigitte, Torbjörn,",
-          "reasoning": ""
+          "reasoning": "Working on the machinery"
         },
         {
           "locationName": "",
           "country": "Ana, Reinhardt,",
-          "reasoning": ""
+          "reasoning": "Watching the Horizon"
         },
         {
           "locationName": "",
           "country": "Mercy, Genji,",
-          "reasoning": ""
+          "reasoning": "Catching up through letters"
         },
         {
           "locationName": "",
           "country": "Tracer,",
-          "reasoning": ""
+          "reasoning": "Catching up with Emliy"
         },
         {
           "locationName": "",
           "country": "Lúcio, Anran, Wuyang, Juno, Mei, Zarya,",
-          "reasoning": ""
+          "reasoning": "Training before the mission"
         },
         {
           "locationName": "",
           "country": "Mizuki, Cassidy, Baptiste,",
-          "reasoning": ""
+          "reasoning": "Stocking on medical supplies"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Lucheng Interstellar,",
-          "reasoning": ""
+          "reasoning": "Using Fika to spy on Overwatch"
         },
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Preparing to attack Vendetta in Rome"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Athena,",
-          "reasoning": ""
+          "reasoning": "Overriden by Fika"
         },
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": ""
+          "reasoning": "Integrating the Luft Akan into Gibraltar"
         },
         {
           "locationName": "",
           "country": "Emily,",
-          "reasoning": ""
+          "reasoning": "Calling in Tracer to catch up"
         }
       ],
       "commentary": [
@@ -29261,7 +29292,7 @@
     },
     {
       "name": "Until the End",
-      "description": "No description available.",
+      "description": "On the final day before the EMP Bomb's detonation, Overwatch headed to Rome, splitting up into three teams. Team 1 was made out of Zarya, Mercy, Baptiste, Mizuki, and Anran, focusing on civilian evacuation. Team 2 was made out of Echo, Mei, Brigitte, Juno, Orisa, D.va, the Jetpack Cat, all joined by D.mon from the MEKA squad, who would be in charge of disarming and retrieving the EMP once it was located. The remaining agents, one team 3, Reinhardt, Ana, Wuyang, Bastion, Pharah, Sierra, Cassidy and Lúcio were supposed to neutralize enemy combatants on the ground, then rendezvous with Sojourn, Tracer and Winston to find and defeat Vendetta.\n\nBut as the drop-ships approached, Sojourn and her escorts were taken down by an inbound missile, forcing the three of them to jump out of the ship and land in the middle of a battleship. Team 3 caught up with Sojourn and continued their advance into the Colosseo, but while Sojourn cut Talon off with a rail gun shot at the pillars, the team still had to deal with the Gladiator Lieutenants on the other side of the corridor. Zarya lead the charge against them but was quickly taken down, forcing Mercy and Baptiste to offer assistance while the rest of them fought. \n\nThe relentless Gladiators remained strong against all of their attacks, but the team was able to keep them occupied long enough to create an opening. Winston and Tracer both pushed Sojourn to take her shot and leave the rest of the team to hold the line, leading to Sojourn rushing into the Arena Victoriae on her own, as the world stood still in the final hours before damnation. Vivian's mind, often plagued with doubt over the scrutiny she would face for her leadership, was now cleared after seeing the efforts of her agents to stop Vendetta. She knew that while Overwatch was far from perfect, the people holding it together were determined to do good, and that right now, more than ever, the world needed something to believe in.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -29279,7 +29310,10 @@
           "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Less than 5 hours remain before Vendetta's EMP Bomb threat expires",
+        "Overwatch arrives in Rome and helps in Civilian evacuation"
+      ],
       "sources": [
         {
           "text": "Until the End",
@@ -29298,32 +29332,42 @@
         },
         {
           "locationName": "",
-          "country": "Winston, Tracer, Mercy, Reinhardt, Ana,",
-          "reasoning": "Team 3"
+          "country": "Winston, Tracer",
+          "reasoning": "Sojourn's escorts"
         },
         {
           "locationName": "",
-          "country": "Zarya, Mizuki, Anran, Baptiste, Wuyang,",
-          "reasoning": "Team 1"
+          "country": "Echo, Mei, Brigitte, Juno, Orisa, D.va, Jetpack Cat, D.mon,",
+          "reasoning": "EMP disarming Team"
+        },
+        {
+          "locationName": "",
+          "country": "Reinhardt, Ana, Bastion, Pharah, Sierra, Cassidy, Lúcio, Wuyang,",
+          "reasoning": "Civilian Rescue Team"
+        },
+        {
+          "locationName": "",
+          "country": "Zarya, Mercy, Baptiste, Mizuki, Anran",
+          "reasoning": "Combat Team"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "On the ground actively fighting Talon"
         },
         {
           "locationName": "",
           "country": "Talon Empire, Colosseo Gladiatori,",
-          "reasoning": ""
+          "reasoning": "Defending the Colosseo at the final hour"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Zephyrus, Maximus,",
-          "reasoning": ""
+          "reasoning": "Block Overwatch's way and incapacitate Zarya"
         }
       ],
       "commentary": [
@@ -29339,7 +29383,7 @@
     },
     {
       "name": "Fracture",
-      "description": "No description available.",
+      "description": "Brigitte found that the energy readings in Rome suggested the EMP Bomb was hiding under the Colosseo's barracks, but she had not been the only one keeping track of the EMP. Doomfist had arrived in Rome as one of Vendetta's challengers, and while his allies stood on stand by, Sombra was also trying to locate Sigma, ditching their operation to go find him. She quietly broke into Talon's stronghold, but it was already too late. Overwatch had found the EMP and was quickly getting overwhelmed trying to control the panicking old man. The gravity in the room shifted violently as Sigma begged to be released, fighting Overwatch more so out of confusion and fear than any ill will.\n\nTo make matters worse, Moira had been alerted to the intruders and quickly brought reinforcements. In the middle of all the fire, Sombra managed to translocate near Sigma, allowing for a small respite in Sigma's mind, a moment of clarity in the chaotic cacophony of the Universe. This brief lapse allowed Sombra to experience time and space the way Doctor Siebren always does, being taken into a quiet snowy scene on a bench, a moment from Sigma's life, be it his past or future he did not know. Their reunion was marked with Sombra's regret, but to a being who had experienced the infinity of time all at once, her feelings were fleeting. All that mattered was that she came. \n\nBefore being snapped back into reality, Sigma agreed to help Sombra stop the bomb, but in a matter of seconds after their return, he had forgotten himself again. With Sigma pulled back by the power of his own mind, Sombra needed to focus on getting him out of there. She told Overwath to wait for her signal, as she translocated near the bomb and hacked the breaker, giving Overwatch an opening to diffuse it. While Overwatch was able to disarm the EMP with the help of MEKA, Sigma and Sombra had vanished in the commotion, and Dr. O'Deorain retreated before she could be captured.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -29352,12 +29396,14 @@
         {
           "locationName": "Colosseo, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Overwatch retrieves the disarmed EMP Bomb",
           "lat": 41.8933203,
           "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Overwatch confirms EMP Bomb has been located and Disarmed"
+      ],
       "sources": [
         {
           "text": "Fracture",
@@ -29372,44 +29418,40 @@
         {
           "locationName": "",
           "country": "Sigma, Sombra,",
-          "reasoning": ""
+          "reasoning": "Reunite and escape after sabotaging the EMP"
         },
         {
           "locationName": "",
           "country": "Brigitte, Juno, Mei, D.va, Orisa, Jetpack Cat, Echo, D.mon,",
-          "reasoning": "Team 2"
+          "reasoning": "Locate and deactivate the EMP  thanks to Sombra"
         },
         {
           "locationName": "",
           "country": "Moira,",
-          "reasoning": ""
+          "reasoning": "Commands Talon to attck Overwatch"
         },
         {
           "locationName": "",
           "country": "Reaper, Widowmaker,",
-          "reasoning": ""
+          "reasoning": "On Standby waiting for Doomfist"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "The EMP is Sabotaged by Sombra"
         },
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Disarm and retrieve the EMP to be taken back to Busan"
         }
       ],
       "commentary": [
         {
           "name": "Dull fangs",
           "theaterId": "41e0174b-24ff-49d4-b969-91ed7c889fed"
-        },
-        {
-          "name": "Hope from our people",
-          "theaterId": "6105a672-670a-4f22-a700-b3ffed3a8404"
         },
         {
           "name": "Contemptible farce",
@@ -29423,7 +29465,7 @@
     },
     {
       "name": "In the Wolf's Mouth",
-      "description": "No description available.",
+      "description": "Sojourn ran through the Colosseo's inner hallways before the walls started collapsing on her, a stalker in the shadows was trying to cut her off, and as she tried contacting her team, the Wolf made her appearance, branding a new Armor coated in a hard light membrane and an energy flickering Anima Greatsword. Vendetta dragged Sojourn from the shadows into the Arena and toyed around with her prey, wounded and overwhelmed by the hunter. But before she could finish Sojourn off, a hooded figure landed from the top of the Colosseo's walls, with an impact strong enough to push both women away. \n\nThe sight of Doomfist fueled Vendetta with rage. She rushed to slide him with her fang, but the madman dodged each hit, taunting her. She proclaimed Talon belonged to her, while Doomfist reminded her it belonged to whoever could take it. Having had enough, she commanded the Anima in her sword, a large red wolf that rushed in a beam of energy towards Doomfist, but Doctrine designed the gauntlet to match his own machiavellian technology, allowing Akande to siphon the Anima's life-force as he reached directly for the blade. Vendetta was taken by surprise, forced to block several direct hits until the Gauntlet broke the Anima fang in half, releasing the Avatar entrapped inside, before he was able to deliver the final hit that knocked her down.\n\nDesperate and out of options, she warned Akande to kill her, or else she would come back to haunt him once more, but Akande expected no less of her, welcoming her to challenge him again, before she passed out. As Sojourn got back on her feet, Akande sparked her life, allowing her to take Vendetta. Tracer and Winston had just arrived to her aid, but Doomfist wasn't alone either, as his own guard was watching from the shadows for Overwatch to make the wrong move. Waging her options, Sojourn made the prudent choice to let Doomfist go, as Vendetta and the EMP had both been neutralized. Both her and Akande made it clear their battle was not over, as this day marked the beginning of a New Evolution for Talon, and when the time came, Overwatch would be ready to take them down once more.",
       "locationType": "earth",
       "lat": 41.8933203,
       "lon": 12.4829321,
@@ -29436,12 +29478,15 @@
         {
           "locationName": "Colosseo, Italy",
           "country": "Italy",
-          "reasoning": "",
+          "reasoning": "Vendetta is defeated by the returning Doomfist",
           "lat": 41.8933203,
           "lon": 12.4829321
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Collosseo champion Vendetta is apprehended by Overwatch",
+        "IJC Confirms Akande Ogundimu is alive and has retaken control of Talon"
+      ],
       "sources": [
         {
           "text": "In the Wolf's Mouth",
@@ -29452,39 +29497,39 @@
         {
           "locationName": "",
           "country": "Vendetta,",
-          "reasoning": ""
+          "reasoning": "Defeated by Doomfist and taken in by Overwatch"
         },
         {
           "locationName": "",
           "country": "Doomfist,",
-          "reasoning": ""
+          "reasoning": "Regains control of Talon and spares Vendetta and Sojourn's lifes"
         },
         {
           "locationName": "",
           "country": "Sojourn, Winston, Tracer,",
-          "reasoning": ""
+          "reasoning": "Call off the mission after retrieving Vendetta"
         },
         {
           "locationName": "",
           "country": "Sigma, Reaper, Sombra, Widowmaker,",
-          "reasoning": ""
+          "reasoning": "Watching from the shadows awaiting Akande's signal to attack"
         },
         {
           "locationName": "",
           "country": "Brigitte, Baptiste,",
-          "reasoning": ""
+          "reasoning": "Confirmed the remaining teams secured the perimeter"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Doomfist reclaims his throne from Vendetta's hands"
         },
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Lets Doomfist go but retrieves Vendetta and the EMP"
         }
       ],
       "commentary": [
@@ -29513,30 +29558,14 @@
           "theaterId": "21706633-2703-42d6-b028-957099dc7749"
         },
         {
-          "name": "Not as Simple as Cartoons",
-          "theaterId": "a3e593c8-d79f-460f-a566-ed0273da8882"
-        },
-        {
-          "name": "Letting Doomfist free",
-          "theaterId": "755813ed-8478-4543-a69a-ca7ff7bd1a9b"
-        },
-        {
-          "name": "Cut Sojourn slack",
-          "theaterId": "9e94051d-e1c5-40a1-bd1d-623ab7656652"
-        },
-        {
           "name": "Touched",
           "theaterId": "1686606a-d9df-4287-88a3-548b05530c16"
-        },
-        {
-          "name": "New Battle Ahead",
-          "theaterId": "9de9ceee-f808-4682-ad00-b09ce5158ec0"
         }
       ]
     },
     {
       "name": "Damnatio Memoriae",
-      "description": "No description available.",
+      "description": "Overwatch retreated from Rome with a half victory on their hands. The dangeorus EMP Bomb was once again at the hands of MEKA thanks to D.mon collaboration, restoring the hope of the people of Busan against the Gwishin. Vendetta was taken prisoner and Talon suffered immense loss in their home turf, but the entire mission was overshadowed by the return of Doomfist to power, surrounded by his most dangerous allies who evaded capture after the Rome attack. \n\nWhile many agents had mixed opinions about Sojourn's handling of the situation, Efi and Orisa were particularly hurt, given their young age and the personal history that Doomfist had with Numbani. Seeing Sojourn, the hero they admired most, letting him walk free was a hard offense to forgive. Following the arrest, Vendetta's assets across Italy began to be confiscated, and the many statues in her image that she had built in her territories were covered in shame, including those of her feats at the Colosseo, which publicly denounced the Champion that they themselves allowed to rise into infamy. In the span of a few months, the Empire that Vendetta had fought her life to build, fell completely, and her name was marked as taboo history even by those who helped her on the way.\n\nVendetta herself was taken to the IJC, and given Helix's continued failure to reclaim Watchpoint: Grímsvötn, meant the UN had to hold her under their personal supervision.  After years of letting her rage guide her with the sole focus of reclaiming what Doomfist had taken from her, Marzia found herself chained, and her next move uncertain. But her ambition was an undying flame, and she was not known for accepting defeat quietly. She could not be contained for long, and this is likely just what Akande had planned from the beginning.",
       "locationType": "earth",
       "lat": 47.3744489,
       "lon": 8.5410422,
@@ -29549,7 +29578,7 @@
         {
           "locationName": "Zurich, Switzerland",
           "country": "Switzerland",
-          "reasoning": ""
+          "reasoning": "Vendetta is taken prisoner by the IJC"
         }
       ],
       "headlines": [],
@@ -29561,12 +29590,87 @@
             "https://blz-contentstack-assets.akamaized.net/v3/assets/blt2477dcaf4ebd440c/blt8de40d749d9dbeb2/6ad7cebc626f24ec2dfb147a/Talon_EN_FNL.pdf",
             "https://www.youtube.com/watch?v=Y062yXbCRKc"
           ]
+        },
+        {
+          "text": "Overwatch Website: Vendetta",
+          "url": "https://overwatch.blizzard.com/en-us/heroes/vendetta/"
+        }
+      ],
+      "heroFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Orisa,",
+          "reasoning": "Denounces Sojourn's choice to let Doomfist go"
+        },
+        {
+          "locationName": "",
+          "country": "Sojourn,",
+          "reasoning": "Delivers Vendetta to the IJC"
+        }
+      ],
+      "factionFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Overwatch, IJC,",
+          "reasoning": "Supervise Vendetta's sentence due to the lost of Watchpoint: Grímsvötn"
+        },
+        {
+          "locationName": "",
+          "country": "Talon Empire,",
+          "reasoning": "Retreats from the lost turft in Italy"
+        },
+        {
+          "locationName": "",
+          "country": "Colosseo Gladiatori,",
+          "reasoning": "Covers up Vendetta's statues and cooperates with the UN to arrest her allies"
+        }
+      ],
+      "npcFilterPlaces": [
+        {
+          "locationName": "",
+          "country": "Efi,",
+          "reasoning": "Denounces Sojourn's choice to let Doomfist go"
+        }
+      ],
+      "commentary": [
+        {
+          "name": "Fun while it Lasted",
+          "theaterId": "2435fd40-a6e2-413d-ab07-5c6e0ae5e4fe"
+        },
+        {
+          "name": "Mocking Monk",
+          "theaterId": "51af71fe-abc5-4abd-aca9-cbd6f9075c22"
+        },
+        {
+          "name": "Wisdom to Understand",
+          "theaterId": "f1c997b5-ad2f-4ec5-a252-fe15eccd4b5d"
+        },
+        {
+          "name": "Not as Simple as Cartoons",
+          "theaterId": "a3e593c8-d79f-460f-a566-ed0273da8882"
+        },
+        {
+          "name": "Letting Doomfist free",
+          "theaterId": "755813ed-8478-4543-a69a-ca7ff7bd1a9b"
+        },
+        {
+          "name": "Cut Sojourn slack",
+          "theaterId": "9e94051d-e1c5-40a1-bd1d-623ab7656652"
+        },
+        {
+          "name": "New Battle Ahead",
+          "theaterId": "9de9ceee-f808-4682-ad00-b09ce5158ec0"
+        },
+        {
+          "name": "Hope from our people",
+          "theaterId": "6105a672-670a-4f22-a700-b3ffed3a8404",
+          "pathName": "Celebrate then"
         }
       ]
     },
     {
       "name": "Final Verdict",
-      "description": "No description available.",
+      "description": "Sojourn prepared to meet with the IJC once more, expecting the worst, curious to see how they would try to spin Overwatch saving all of Europe as a crime. But this time around, the entire team flew to Zurich as a surprise, supporting Vivian in the lobby with their comms open while she and Lena handled the trial. The IJC council had already agreed to shut Overwatch down, and they had more than enough reasons to do it, but after what happened in Rome, this meeting was more so a way to convince themselves than a proper argument. \n\nThey attempted to twist every operation as a unilateral failure. From the failure at Grand Mesa and the conflict of interest involving Cassidy and Deadlock, to the rescue in Tokyo, deploying without clearance to deal with a local thread, and the lack of preparation for the Junker attack on Busan, where the IJC fully blamed Overwatch for the loss of the EMP. But perhaps the biggest blunder was losing Gibraltar, proving Overwatch is not even able to defend itself. This barrage continued until Osei interrupted, allowing Vivian to stand up for her actions. In her testimony, Vivian highlighted how all the IJC's expectations after allowing Overwatch to operate again came without providing any official support beyond their empty approval. The current team of first responders couldn't possibly be held to the standards of an international enterprise like the Overwatch of the past. \n\nGibraltar had been left to rot for years, leaving it vulnerable to an attack in the first place, and Overwatch still managed to reclaim it. Cassidy's knowledge of Deadlock was what tipped them off about Talon's role in Grand Mesa, allowing them to provide support in time. Not unlike Genji's own knowledge of the Hashimoto, with him having to act on his own due to Overwatch's inability to monitor local threads, the very same issue that blinded them to the Junkers in Busan, had it not been thanks to D.va's connections to MEKA. And in spite all of this Overwatch was able to neutralize Vendetta, retreat the bomb and evacuate civilians without any IJC support. Alongside her, she carried a file with testimonies of every group Overwatch cooperated with, all evidence of their impact and goodwill. If the IJC was looking for perfection without providing anything to achieve it, then Overwatch bowed to offer the world what it actually needed; real heroes who would put everything on the line to protect the world.",
       "locationType": "earth",
       "lat": 47.3769,
       "lon": 8.5417,
@@ -29578,10 +29682,13 @@
         {
           "locationName": "Zurich, Switzerland",
           "country": "Switzerland",
-          "reasoning": ""
+          "reasoning": "Sojourn testifies to the IJC over her insubordination"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "IJC to hear Overwatch's side beofre final verdict",
+        "Overwatch to testify after the Rome attack"
+      ],
       "sources": [
         {
           "text": "Overwatch Undivided #41",
@@ -29597,41 +29704,36 @@
         {
           "locationName": "",
           "country": "Sojourn,",
-          "reasoning": ""
+          "reasoning": "Defends Overwatch against the IJC and calls out their incompetence"
         },
         {
           "locationName": "",
           "country": "Tracer,",
-          "reasoning": ""
+          "reasoning": "Escorts Sojourn to Zurich"
         },
         {
           "locationName": "",
           "country": "Winston, Juno, Pharah, Cassidy, Lúcio, Mizuki, Baptiste, Mercy, Mei, Ana, Brigitte,",
-          "reasoning": ""
+          "reasoning": "Join Sojourn for support at the lobby"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "IJC,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Overwatch,",
-          "reasoning": ""
+          "country": "IJC, Overwatch,",
+          "reasoning": "The IJC calls in Overwatch to testify over their failures"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Osai,",
-          "reasoning": ""
+          "reasoning": "Provides Vivian a chance to defend herself"
         },
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": ""
+          "reasoning": "Joins Sojourn for support at the lobby"
         }
       ]
     },
@@ -29726,20 +29828,12 @@
           "theaterId": "79f89ee1-54a0-4936-b2a0-04ddfd1d7ce9"
         },
         {
-          "name": "Fun while it Lasted",
-          "theaterId": "2435fd40-a6e2-413d-ab07-5c6e0ae5e4fe"
-        },
-        {
           "name": "Your Hunt ended",
           "theaterId": "7a49e941-7f47-4bef-9688-23a85aeacaa7"
         },
         {
           "name": "Hope you Might change",
           "theaterId": "1308182d-9f72-4666-a464-992a2b669be0"
-        },
-        {
-          "name": "Wisdom to Understand",
-          "theaterId": "f1c997b5-ad2f-4ec5-a252-fe15eccd4b5d"
         },
         {
           "name": "Peace breeds Complacency",
@@ -29784,10 +29878,6 @@
         {
           "name": "Old Steps",
           "theaterId": "39223ee1-7175-4932-9f4c-160855994763"
-        },
-        {
-          "name": "Mocking Monk",
-          "theaterId": "51af71fe-abc5-4abd-aca9-cbd6f9075c22"
         },
         {
           "name": "Interesting Life",
@@ -29841,8 +29931,8 @@
           ]
         },
         {
-          "text": "Overwatch Undivided",
-          "url": "https://www.webtoons.com/en/action/overwatch/list?title_no=9843"
+          "text": "Overwatch Undivided #43",
+          "url": "https://www.webtoons.com/en/action/overwatch/episode-43-season-1-finale/viewer?title_no=9843&episode_no=43"
         }
       ],
       "heroFilterPlaces": [

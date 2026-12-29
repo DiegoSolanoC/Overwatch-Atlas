@@ -4,6 +4,13 @@
 
 export const HERO_ROLE_ICON_BASE = 'src/assets/images/Icons/Role%20Icons/';
 
+/** Vivid role colors used on headings, menus, and dock chatter lines. */
+export const HERO_ROLE_COLORS = Object.freeze({
+    Tank: '#1E9BFF',
+    Damage: '#FF2A2A',
+    Support: '#FFD400',
+});
+
 /**
  * @param {string} role
  * @returns {string}
@@ -17,7 +24,16 @@ export function heroRoleIconUrl(role) {
 }
 
 /**
- * White-ringed role icon wrap.
+ * @param {string} role
+ * @returns {string}
+ */
+export function heroRoleColor(role) {
+    const key = String(role || '').trim();
+    return HERO_ROLE_COLORS[key] || '';
+}
+
+/**
+ * Role icon wrap.
  * @param {string} role
  * @param {string} [extraClass]
  * @returns {HTMLElement | null}
@@ -49,6 +65,10 @@ export function fillHeroRoleHeading(heading, role) {
     const label = String(role || '').trim();
     heading.replaceChildren();
     heading.classList.add('hero-role-heading');
+    heading.dataset.role = label;
+    const color = heroRoleColor(label);
+    if (color) heading.style.color = color;
+    else heading.style.removeProperty('color');
 
     const icon = createHeroRoleIcon(label);
     if (icon) heading.appendChild(icon);

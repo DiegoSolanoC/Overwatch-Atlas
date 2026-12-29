@@ -7,7 +7,7 @@
  * the original method's 	his).
  */
 
-import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt7';
+import { isHeroBiographyDockFilterActive } from '../../../../gallery/gallery-mode/heroBiographyDockTimeline.js?v=dt12';
 import { isDockEraFilterActive } from '../../../interface-bottom-dock/dockEraTimelineFilter.js';
 import {
     onHeroBiographyDockEventHover,
@@ -23,14 +23,15 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import { setLoadingAssetImageSrc } from '../../../../universal-features/atlas-ui/loadingAssetSlot.js';
 import {
+    applyDialogueTheaterDockRoleAccent,
     applyDialogueTheaterDockThumbMedia,
     clearDialogueTheaterDockThumbMedia,
     hydrateDialogueTheaterDockEventVisuals,
     isDialogueTheaterDockEvent,
-} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=8';
+} from '../../../../dialogue-theater/dialogue-theater-mode/dialogueTheaterDockTimeline.js?v=13';
 import {
     thumbPageTurnShrinkKeyframes,
     thumbPageTurnGrowKeyframes
@@ -167,7 +168,9 @@ export function runWireNumberButtons(slide, pageEvents, pageNum, allEvents) {
                 hydrateDialogueTheaterDockEventVisuals(event);
                 imagePath = event._dialogueTheaterScene || event.image || event.imagePath || null;
                 if (imgWrap) applyDialogueTheaterDockThumbMedia(imgWrap, event);
+                applyDialogueTheaterDockRoleAccent(newBtn, event);
             } else {
+                applyDialogueTheaterDockRoleAccent(newBtn, null);
                 clearDialogueTheaterDockThumbMedia(imgWrap);
                 if (window.NavigationImageHelpers?.getEventImagePath) {
                     imagePath = window.NavigationImageHelpers.getEventImagePath(displayEvent, plainName, 'story');

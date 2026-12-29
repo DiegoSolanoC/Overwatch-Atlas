@@ -29,7 +29,7 @@ import {
     createDataArchivePanel,
     openDataArchiveEventsView as openDataArchiveEventsViewImpl,
     exitDataArchive
-} from '../../data-workshop/archive-mode/ArchiveModeMount.js';
+} from '../../data-workshop/archive-mode/ArchiveModeMount.js?v=5';
 import {
     runUniversalFeatures as runUniversalFeaturesImpl,
     killUniversalFeatures as killUniversalFeaturesImpl
@@ -39,19 +39,19 @@ import { runGlobeMode, killGlobeMode } from '../../world/worldview-mode-entry/Wo
 import {
     mountGalleryMode,
     unmountGalleryMode,
-} from '../../gallery/gallery-mode/GalleryModeMount.js?v=68';
+} from '../../gallery/gallery-mode/GalleryModeMount.js?v=83';
 import {
     mountGalleryHubMode,
     unmountGalleryHubMode,
-} from '../../gallery/gallery-hub-placeholder/GalleryHubModeMount.js?v=7';
+} from '../../gallery/gallery-hub-placeholder/GalleryHubModeMount.js?v=10';
 import {
     mountStoryMode,
     unmountStoryMode,
-} from '../../story/story-mode/StoryModeMount.js?v=2';
+} from '../../story/story-mode/StoryModeMount.js?v=11';
 import {
     mountDialogueTheaterMode,
     unmountDialogueTheaterMode,
-} from '../../dialogue-theater/dialogue-theater-mode/DialogueTheaterModeMount.js?v=118';
+} from '../../dialogue-theater/dialogue-theater-mode/DialogueTheaterModeMount.js?v=124';
 import {
     mountOfficialArchiveMode,
     unmountOfficialArchiveMode,
@@ -151,7 +151,7 @@ export class ModeOrchestrator {
 
     async _ensureCodexModeService() {
         if (window.CodexModeService?.enterCodexMode) return window.CodexModeService;
-        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js?v=5');
+        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js?v=6');
         return window.CodexModeService || null;
     }
 

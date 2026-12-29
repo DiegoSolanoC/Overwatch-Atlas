@@ -19,7 +19,7 @@ import {
     updateStandaloneSliderTicks,
     eventRootSlotMissingDescription,
     eventSlotMissingDescription
-} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=5';
+} from '../../../interface-load-unload/pagination/standalonePaginationFilterSync.js?v=10';
 import {
     thumbPageTurnShrinkKeyframes,
     thumbPageTurnGrowKeyframes
@@ -606,18 +606,9 @@ export function runSaveFullEdit(slide, eventData, editBtn, saveBtn) {
             }
         }
         
-        // Regenerate slider ticks to update unfinished markers
-        // Force a full regeneration by calling generateSliderTicks directly
-        const ticksEl = document.getElementById('eventPageSliderTicks');
-        const pageSlider = document.getElementById('eventPageSlider');
-        if (ticksEl && pageSlider && slide.allEvents) {
-            const totalPages = Math.max(1, Math.ceil(slide.allEvents.length / 50));
-            ticksEl.innerHTML = '';
-            // Call the local generateSliderTicks function
-            // We need to access it from the closure - let's trigger updatePaginationUI instead
-            if (slide.updatePaginationUI) {
-                slide.updatePaginationUI();
-            }
+        // Rebuild slider ticks so unfinished markers stay in sync after a save.
+        if (slide.updatePaginationUI) {
+            slide.updatePaginationUI({ forceTicks: true });
         }
         
         // Play sound

@@ -40,9 +40,11 @@
       "src/assets/pdfs/Yokai_Micro_EN_Final.pdf",
       "src/assets/pdfs/Moira_Micro_EN_FNL.pdf",
       "src/assets/pdfs/OW_Sierra_Micro_LOC_EN_FNL.pdf",
-      "src/assets/pdfs/Ha$H_EN_FNL.pdf",
       "src/assets/pdfs/JPCollab_LOC_EN_Final.pdf",
+      "src/assets/pdfs/Ha$H_EN_FNL.pdf",
       "src/assets/pdfs/OW_Ravine_EN_FNL.pdf",
+      "src/assets/pdfs/DoomfistMicro_EN_FNL.pdf",
+      "src/assets/pdfs/Gladiators_EN_FNL.pdf",
       "src/assets/pdfs/Talon_EN_FNL.pdf",
       "src/assets/pdfs/LastCall_EN_FNL.pdf"
     ],
@@ -86,10 +88,10 @@
       "src/assets/comics/OW_Mizuki_EN_FULL_FNL.pdf",
       "src/assets/comics/OW_KIRIKO_EN_FNL.pdf",
       "src/assets/comics/OW_D.Mon_EN_FNL.pdf",
-      "src/assets/comics/OW_Bomb_EN_FNL.pdf",
       "src/assets/comics/OW_Junkers_FNL_EN_FNL.pdf",
       "src/assets/comics/OW_PrisonBreak_EN_FNL.pdf",
       "src/assets/comics/Endgame_EN_FNL.pdf",
+      "src/assets/comics/OW_Bomb_EN_FNL.pdf",
       "src/assets/comics/OW_Detective_EN_FNL.pdf",
       "src/assets/comics/OW_Holiday_EN_FNL.pdf"
     ],
@@ -149,7 +151,6 @@
       "https://www.youtube.com/watch?v=lxz-055QD6Q",
       "https://www.youtube.com/watch?v=UKJL7JfIvNg&t=29s",
       "https://www.youtube.com/watch?v=i2zohQuNcbo",
-      "https://www.youtube.com/watch?v=6lbNb8SzfHs",
       "https://www.youtube.com/watch?v=h5dwH7nx9do",
       "https://www.youtube.com/watch?v=gI2tyTGvFag",
       "https://www.youtube.com/watch?v=hFZrXAc_dJA"
@@ -201,6 +202,7 @@
     ]
   },
   "released": {
+    "webtoon:43": "2026-12-22",
     "webtoon:42": "2026-12-15",
     "webtoon:41": "2026-12-08",
     "webtoon:40": "2026-12-01",
@@ -368,6 +370,8 @@
     "src/assets/pdfs/OW_Freja_EN_Single.pdf": "2025-03-18",
     "src/assets/pdfs/OW_Ravine_EN_FNL.pdf": "2026-05-26",
     "src/assets/pdfs/LastCall_EN_FNL.pdf": "2026-09-02",
+    "src/assets/pdfs/DoomfistMicro_EN_FNL.pdf": "2026-08-27",
+    "src/assets/pdfs/Gladiators_EN_FNL.pdf": "2026-09-24",
     "src/assets/pdfs/JPCollab_LOC_EN_Final.pdf": "2026-05-14",
     "src/assets/pdfs/Recruits_Micro_EN_FINAL.pdf": "2025-12-12",
     "src/assets/pdfs/OW_LoreBites_Max_EN_FINAL.pdf": "2024-10-03",

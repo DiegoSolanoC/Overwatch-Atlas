@@ -8,6 +8,37 @@
  *   if a track is already queued; self-detaches once `playing` fires.
  */
 
+import { isAmbientPath } from '../musicPaletteThemes.js?v=2';
+
+/**
+ * Restart the default ambient bed. Native `loop` can still drop to `ended`
+ * when the host cannot satisfy the seek-back range request.
+ * @param {import('../MusicService.js').MusicService} service
+ */
+function restartAmbientLoop(service) {
+    const bg = service.backgroundMusic;
+    if (!bg) return;
+    bg.loop = true;
+    try {
+        bg.currentTime = 0;
+    } catch (_) { /* ignore */ }
+    if (!bg.muted && bg.volume === 0 && service.volumeService) {
+        bg.volume = service.volumeService.getAudibleVolume();
+    }
+    const playPromise = bg.play();
+    if (playPromise !== undefined) {
+        playPromise.catch(() => {});
+    }
+}
+
+/**
+ * @param {import('../MusicService.js').MusicService} service
+ * @returns {boolean}
+ */
+function isAmbientPlayback(service) {
+    return service._musicMode === 'ambient' || isAmbientPath(service.currentSong);
+}
+
 /**
  * @param {import('../MusicService.js').MusicService} service
  * @param {{ fadeOut: Function, playNextSong: Function, transitionToAmbient: Function }} opts
@@ -20,7 +51,12 @@ export function wireNearEndFadeAndTrackEnded(service, opts) {
     const vol = service.volumeService;
 
     bg.addEventListener('timeupdate', () => {
-        if (service._musicMode === 'ambient' || service._musicMode === 'startup') return;
+        if (isAmbientPlayback(service)) {
+            if (!bg.loop) bg.loop = true;
+            if (bg.ended) restartAmbientLoop(service);
+            return;
+        }
+        if (service._musicMode === 'startup') return;
         if (progress.isInteracting()) return;
         const fadeDuration = 2000;
         const timeRemaining = bg.duration - bg.currentTime;
@@ -32,6 +68,10 @@ export function wireNearEndFadeAndTrackEnded(service, opts) {
     bg.addEventListener('ended', () => {
         if (service._musicMode === 'startup' && transitionToAmbient) {
             transitionToAmbient();
+            return;
+        }
+        if (isAmbientPlayback(service)) {
+            restartAmbientLoop(service);
             return;
         }
         if (service.isLooping && service._musicMode === 'catalog' && !shuffle.isShuffling) {

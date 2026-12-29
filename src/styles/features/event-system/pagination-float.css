@@ -427,6 +427,25 @@ body:not(:has(#paginationDock)) .event-page-slider-row--desktop-only {
     gap: 0;
 }
 
+.event-number-btn.event-number-btn--theater-role {
+    box-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.3),
+        inset 0 -4px 0 var(--theater-role-color, transparent);
+}
+
+.event-number-buttons.event-number-buttons--thumbs-desktop .event-number-btn.event-number-btn--theater-role .event-number-btn__visual::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 5px;
+    z-index: 3;
+    pointer-events: none;
+    background: var(--theater-role-color, transparent);
+    box-shadow: 0 0 10px var(--theater-role-color, transparent);
+}
+
 /*
  * Era map: same horizontal inset as ticks; tucked under the range so it reads as one control.
  */

@@ -127,7 +127,7 @@ export function setupSingleValueAutocomplete(input, options, type, config = {}) 
         listEl.style.bottom = 'auto';
         const listHeight = listEl.offsetHeight || 240;
         listEl.style.top = `${Math.max(8, localTop - listHeight - 8)}px`;
-        listEl.style.zIndex = '10050';
+        listEl.style.zIndex = '480';
         listEl.style.pointerEvents = 'auto';
         listEl.style.lineHeight = 'normal';
     };

@@ -57,11 +57,8 @@
     align-items: center;
     justify-content: center;
     flex: 0 0 auto;
-    width: 1.52em;
-    height: 1.52em;
-    padding: 0.14em;
-    border: 3px solid #fff;
-    border-radius: 50%;
+    width: 1.7em;
+    height: 1.7em;
     box-sizing: border-box;
     background: transparent;
 }
@@ -87,7 +84,22 @@
     text-transform: uppercase;
     color: var(--accent-primary, #2196f3);
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
-    border-bottom: 1px solid color-mix(in srgb, var(--accent-primary, #2196f3) 40%, transparent);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 40%, transparent);
+}
+
+.chatters-hero-select__heading[data-role='Tank'],
+.hero-role-heading[data-role='Tank'] {
+    color: #1E9BFF;
+}
+
+.chatters-hero-select__heading[data-role='Damage'],
+.hero-role-heading[data-role='Damage'] {
+    color: #FF2A2A;
+}
+
+.chatters-hero-select__heading[data-role='Support'],
+.hero-role-heading[data-role='Support'] {
+    color: #FFD400;
 }
 
 .chatters-hero-select__heading.hero-role-heading {

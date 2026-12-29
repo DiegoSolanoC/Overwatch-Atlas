@@ -38,7 +38,7 @@ import {
     isCodexEdgeTimelineActiveForDockPage,
     isCodexEdgeTimelineRangeInactive,
     isDirectedCodexEdgeOnActiveBioConnectionPath,
-} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf5';
+} from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf6';
 import {
     codexEdgeMatchesActiveFilters,
     codexFiltersActive,

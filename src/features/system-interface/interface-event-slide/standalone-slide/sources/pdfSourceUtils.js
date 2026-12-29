@@ -38,8 +38,8 @@ export function isPdfSourceUrl(url) {
 /** Local comic used when a story source still cites the old MangaDex chapter. */
 export const PROTECTOR_OF_KANEZAKA_PDF = 'src/assets/comics/Protector of Kanezaka.pdf';
 
-/** Saved Undivided episode PDFs. Episode 43 is not in this folder yet. */
-export const UNDIVIDED_PDF_EPISODES = 42;
+/** Saved Undivided episode PDFs, including the Season 1 finale. */
+export const UNDIVIDED_PDF_EPISODES = 43;
 
 const KANEZAKA_CHAPTER = 'bdd4f526-5f60-4677-9453-0dd5a8145055';
 
