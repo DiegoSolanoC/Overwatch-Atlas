@@ -13,8 +13,8 @@ import { parseMigrateAndDedupeCodexSource } from '../migration/CodexPayloadMigra
 import { CODEX_SAVE_VERSION, CODEX_STORAGE_KEY } from '../persistence/CodexLayoutConstants.js';
 import { getCodexLoadingOverlayLineSetter } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { normalizeCodexCountryKey, resolveCodexNodeScale } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
-import { clearCodexVirtualScroll, updateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
+import { clearCodexVirtualScroll, updateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { hydrateCodexPortraitImagesInViewport, observeCodexImage } from '../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
 

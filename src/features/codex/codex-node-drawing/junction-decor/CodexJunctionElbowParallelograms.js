@@ -145,15 +145,17 @@ function buildLayoutCenterMap(nodes) {
  * @param {string} id
  */
 function resolveElbowCenter(ctx, layoutCenters, id) {
+    const el = ctx.codexNodeElById?.(id);
+    if (el && !el.classList.contains('codex-node--target-hidden')) {
+        const c = ctx.getNodeCenterWorldPx?.(el);
+        if (c) {
+            const kind = el.dataset.codexKind || layoutCenters?.get(id)?.kind || '';
+            return { x: c.x, y: c.y, kind };
+        }
+    }
     const fromLayout = layoutCenters?.get(id);
     if (fromLayout) return fromLayout;
-    const el = ctx.codexNodeElById?.(id);
-    if (!el) return null;
-    if (el.classList.contains('codex-node--target-hidden')) return null;
-    const c = ctx.getNodeCenterWorldPx?.(el);
-    if (!c) return null;
-    const kind = el.dataset.codexKind || '';
-    return { x: c.x, y: c.y, kind };
+    return null;
 }
 
 function elbowFillAndFilter(appearance, cordColorHex, plainFills) {
@@ -309,6 +311,52 @@ export function appendCodexJunctionElbowParallelograms(parentG, ns, worldCullRec
     for (let i = 0; i < specs.length; i += 1) {
         paintCodexElbowSpec(parentG, ns, specs[i], { skipTitles });
     }
+}
+
+/**
+ * After an edit, drop shoulders that touch these nodes and repaint only the bends
+ * that still pass the axis ↔ diagonal shoulder rules.
+ * @param {SVGGElement} parentG
+ * @param {string} ns
+ * @param {Iterable<string>|Set<string>} nodeIds
+ * @param {CodexJunctionElbowContext} ctx
+ * @returns {number}
+ */
+export function repaintCodexElbowsTouchingNodeIds(parentG, ns, nodeIds, ctx) {
+    if (!parentG || !ns || !ctx) return 0;
+    const idSet =
+        nodeIds instanceof Set
+            ? nodeIds
+            : new Set([...nodeIds].map((id) => String(id || '')).filter(Boolean));
+    if (!idSet.size) return 0;
+
+    parentG.querySelectorAll('g[data-codex-elbow-junction]').forEach((group) => {
+        const jId = group.getAttribute('data-codex-elbow-junction');
+        const inFrom = group.getAttribute('data-codex-elbow-in-from');
+        const outTo = group.getAttribute('data-codex-elbow-out-to');
+        if (idSet.has(jId) || idSet.has(inFrom) || idSet.has(outTo)) {
+            group.remove();
+        }
+    });
+
+    const specs = collectCodexJunctionElbowSpecs(null, ctx);
+    const skipTitles = ctx.skipTitles === true;
+    let painted = 0;
+    for (let i = 0; i < specs.length; i += 1) {
+        const spec = specs[i];
+        if (!idSet.has(spec.fromId) && !idSet.has(spec.jId) && !idSet.has(spec.toId)) continue;
+        paintCodexElbowSpec(parentG, ns, spec, { skipTitles });
+        painted += 1;
+    }
+
+    const elbowAnchor = parentG.querySelector('.codex-edge-segment-group')
+        || parentG.querySelector('.codex-edge-packets');
+    if (elbowAnchor) {
+        parentG.querySelectorAll(':scope > g[data-codex-elbow-junction]').forEach((group) => {
+            parentG.insertBefore(group, elbowAnchor);
+        });
+    }
+    return painted;
 }
 
 const ELBOW_PAINT_CHUNK = 48;

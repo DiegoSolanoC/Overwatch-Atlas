@@ -23,7 +23,7 @@ import {
     isCodexViewEdgeBatchesActive,
     rebuildCodexViewEdgeBatchesFromCache,
 } from '../../codex-edge-cords/canvas/CodexViewEdgeBatches.js?v=cf5';
-import { codexFiltersActive } from './CodexNodeFilterMatch.js?v=cf5';
+import { codexFiltersActive } from './CodexNodeFilterMatch.js?v=cf9';
 
 /** @type {number} */
 let filterCordSecondarySyncRaf = 0;

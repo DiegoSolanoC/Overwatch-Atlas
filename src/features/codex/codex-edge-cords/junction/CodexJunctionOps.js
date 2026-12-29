@@ -4,8 +4,8 @@ import { s } from '../../codex-canvas/core/canvasSession.js';
 import { playSoundEffect, updateAppStatus } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { edgeDirectedKey, generateNodeId } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { CODEX_JUNCTION_BASE_PX, resolveCodexNodeScale } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
-import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
+import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 
 
 function junctionTopLeftBetweenNodeElements(elFrom, elTo) {

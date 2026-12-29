@@ -17,7 +17,7 @@ import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { playSoundEffect } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { applyCodexCordPacketAnimPref } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 
 const CODEX_ROOT_ID = 'codex-view-root';
 const DOCK_PARENT_ID = 'dockGlobeRailLeft';

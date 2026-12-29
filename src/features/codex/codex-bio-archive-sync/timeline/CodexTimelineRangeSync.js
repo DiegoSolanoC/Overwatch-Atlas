@@ -5,9 +5,9 @@
 import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { refreshCodexTimelineGatePageActive } from './codexBioConnectionDockTimeline.js?v=cf6';
-import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf6';
-import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
+import { syncCodexTimelineRangeCordDom, syncCodexFilterCordDom, resetCodexFilterCordSyncSignature } from '../../codex-nodes/filters/CodexFilterCordSync.js?v=cf9';
+import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf9';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import {
     applyCodexEntryLifetimeNodeClassesNow,
     resetCodexEntryLifetimeVisualState,

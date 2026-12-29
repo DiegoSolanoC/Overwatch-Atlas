@@ -5,7 +5,7 @@ import {
     saveCodexLayout,
     previewBioCodexArchiveLinkDiff,
     syncCodexEdgesFromBioArchiveConnections
-} from './core/codexCanvasHost.js?v=cf6';
+} from './core/codexCanvasHost.js?v=cf9';
 import { api } from './core/codexCanvasApi.js';
 import { s } from './core/canvasSession.js';
 import { buildDirectCodexBioPairKeySet, pairKeyForBioArchiveConnection } from '../../system-interface/interface-shared/bio-archive/bioArchiveDirectCodexPairKeys.js?v=cf5';

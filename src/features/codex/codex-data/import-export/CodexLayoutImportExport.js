@@ -8,11 +8,27 @@ import { CODEX_SAVE_VERSION, CODEX_STORAGE_KEY } from '../persistence/CodexLayou
 import { downloadTextFileAsJson, stringifyCodexLayoutJson } from '../persistence/CodexLayoutSerialization.js';
 import { updateAppStatus, userConfirms, getCodexLoadingOverlayLineSetter } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import { stopCordAnimAndClearCordPacketState } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { redrawCodexEdges, redrawCodexEdgesDuringLoad } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { clearCodexVirtualScroll, updateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { redrawCodexEdges, redrawCodexEdgesDuringLoad } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
+import { clearCodexVirtualScroll, updateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { parseCodexJsonInWorker } from '../load/CodexJsonParseWorker.js';
 
 const STRIP_NODE_CHUNK = 80;
+
+function rebuildCodexNodeLayoutMap(nodes) {
+    const map = new Map();
+    const list = Array.isArray(nodes) ? nodes : [];
+    for (let i = 0; i < list.length; i += 1) {
+        const node = list[i];
+        if (node?.id) map.set(node.id, node);
+    }
+    s.codexNodeLayoutById = map;
+}
+
+function clearCodexEdgesLayerDom() {
+    const svg = s.codexEdgesSvgEl || s.root?.querySelector('.codex-edges-layer');
+    if (!svg) return;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+}
 
 function scheduleDeferredCodexWork(fn) {
     const run = () => {
@@ -81,6 +97,7 @@ async function stripCodexBoardForFullReplaceChunked() {
             }
         }
     }
+    clearCodexEdgesLayerDom();
 }
 
 /** Sync variant kept for callers that expect an immediate wipe. */
@@ -95,6 +112,7 @@ function stripCodexBoardForFullReplace() {
     const world = s.codexWorldEl || s.root;
     world.querySelectorAll('.codex-node').forEach((n) => n.remove());
     stopCordAnimAndClearCordPacketState();
+    clearCodexEdgesLayerDom();
 }
 
 /**
@@ -148,15 +166,17 @@ async function importCodexLayoutFromJsonText(jsonText, opts = {}) {
      * disappears on next reload (centerCodexViewOnNodes also early-returns on empty model).
      */
     s.codexAllNodes = nodes || [];
+    rebuildCodexNodeLayoutMap(s.codexAllNodes);
     clearCodexVirtualScroll();
     api.clearCodexTargetedSelection?.();
     s.codexViewModeInitialRenderDone = false;
     s.codexViewZoom = CODEX_ZOOM_INITIAL;
+    clearCodexEdgesLayerDom();
 
     if (!nodes.length) {
         api.centerCodexViewOnWorldCenter();
         api.applyCodexWorldTransformStyle();
-        redrawCodexEdges();
+        redrawCodexEdges({ force: true });
         api.markCodexLayoutDirty();
         scheduleDeferredCodexWork(mirrorImportedLayoutToLocalStorage);
         void ensureCodexConnectionPayload(true);

@@ -23,14 +23,15 @@ import { playSoundEffect } from '../../codex-canvas/bridge/CodexAppBridge.js';
 import {
     appendCodexJunctionElbowParallelograms as appendCodexJunctionElbowParallelogramsCore,
     appendCodexJunctionElbowParallelogramsChunked as appendCodexJunctionElbowParallelogramsChunkedCore,
-} from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js';
+    repaintCodexElbowsTouchingNodeIds,
+} from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js?v=cf9';
 import { deleteCodexCordPacketStateForKey } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit, scheduleRedrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import {
     buildCodexUndirectedAdjacency,
     buildCodexNodeKindMapFromSession,
     shortestPathNodeIdsForTargetedRoutePreview
-} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf5';
+} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf9';
 import { appendCodexEdgeNodeMask as appendCodexEdgeNodeMaskCore } from '../../codex-node-drawing/svg/CodexNodeFrameSvg.js';
 import { codexNodeCenterFromLayoutRecord } from '../../codex-nodes/placement/CodexNodePortraitMetrics.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
@@ -44,7 +45,7 @@ import {
     codexFiltersActive,
     getCodexFilterDerivedState,
     resolveCodexNodeIdsForActiveFilters,
-} from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
+} from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf9';
 import { isCodexLinkFiltersEnabled } from '../../codex-controls-ui/stage/CodexDockToggles.js';
 import { codexEdgeIsHiddenOnBoard } from '../../codex-connections/codexHiddenConnectionCords.js?v=cf5';
 
@@ -329,16 +330,18 @@ function clearPendingCodexDeleteStateAndRefreshEdgesIfNeeded() {
 }
 
 function getCodexLayoutNodeMap() {
-    if (s.codexNodeLayoutById instanceof Map && s.codexNodeLayoutById.size) {
+    const nodes = Array.isArray(s.codexAllNodes) ? s.codexAllNodes : [];
+    if (
+        s.codexNodeLayoutById instanceof Map
+        && s.codexNodeLayoutById.size
+        && s.codexNodeLayoutById.size === nodes.length
+    ) {
         return s.codexNodeLayoutById;
     }
     const map = new Map();
-    const nodes = s.codexAllNodes;
-    if (Array.isArray(nodes)) {
-        for (let i = 0; i < nodes.length; i++) {
-            const n = nodes[i];
-            if (n?.id) map.set(n.id, n);
-        }
+    for (let i = 0; i < nodes.length; i++) {
+        const n = nodes[i];
+        if (n?.id) map.set(n.id, n);
     }
     s.codexNodeLayoutById = map;
     return map;
@@ -622,6 +625,24 @@ function appendCodexJunctionElbowParallelogramsChunked(parentG, ns, worldCullRec
         ns,
         worldCullRect,
         buildCodexElbowPaintContext(edgesOverride, { plainFills: true, skipTitles: true }),
+    );
+}
+
+/**
+ * Reapply shoulder rules for bends that touch the edited nodes.
+ * @param {Iterable<string>|Set<string>} nodeIds
+ * @param {{ fromId: string, toId: string }[]|null} [edgesOverride]
+ */
+function refreshCodexElbowsAroundNodeIds(nodeIds, edgesOverride = null) {
+    const svg = s.root?.querySelector('.codex-edges-layer');
+    const contentRoot = svg?.querySelector('.codex-edges-masked');
+    if (!contentRoot) return 0;
+    invalidateCodexElbowHoverIndex();
+    return repaintCodexElbowsTouchingNodeIds(
+        contentRoot,
+        'http://www.w3.org/2000/svg',
+        nodeIds,
+        buildCodexElbowPaintContext(edgesOverride),
     );
 }
 
@@ -1188,6 +1209,7 @@ api.syncCodexEdgeNodeMaskDom = syncCodexEdgeNodeMaskDom;
 api.codexEffectivePacketStrokeRange = codexEffectivePacketStrokeRange;
 api.appendCodexJunctionElbowParallelograms = appendCodexJunctionElbowParallelograms;
 api.appendCodexJunctionElbowParallelogramsChunked = appendCodexJunctionElbowParallelogramsChunked;
+api.refreshCodexElbowsAroundNodeIds = refreshCodexElbowsAroundNodeIds;
 api.collectCodexDirectedChainEdgeKeys = collectCodexDirectedChainEdgeKeys;
 api.resolveCodexChainBioEndpoints = resolveCodexChainBioEndpoints;
 api.codexEdgeHoverChainSetsEqual = codexEdgeHoverChainSetsEqual;

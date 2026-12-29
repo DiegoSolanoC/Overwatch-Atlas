@@ -4,8 +4,8 @@ import { s } from '../../../codex-canvas/core/canvasSession.js';
 import { DRAG_THRESHOLD_PX } from '../../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
 import {
     scheduleRedrawCodexEdges,
-} from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { syncCodexEdgesAroundNodeIds } from '../../../codex-node-drawing/redraw/CodexEdgeDragSync.js';
+} from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
+import { syncCodexEdgesAroundNodeIds, syncCodexEdgesDuringNodeDrag } from '../../../codex-node-drawing/redraw/CodexEdgeDragSync.js?v=cf9';
 import { codexStopCordAnimRafOnly } from '../../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../../codex-canvas/core/canvasConstants.js';
 
@@ -106,7 +106,10 @@ function beginActualNodeDrag(prep, firstMoveEv) {
             const rotStr = hexRot ? ` rotate(${hexRot}deg)` : '';
             nodeEl.style.transform = `translate3d(${tx}px, ${ty}px, 0)${rotStr}`;
         });
-        scheduleRedrawCodexEdges();
+        // Follow the live transform immediately so incident cords stay attached while dragging.
+        if (!syncCodexEdgesDuringNodeDrag()) {
+            scheduleRedrawCodexEdges();
+        }
     };
 
     applyClient(firstMoveEv.clientX, firstMoveEv.clientY);
@@ -155,7 +158,7 @@ function beginActualNodeDrag(prep, firstMoveEv) {
         });
         // Commit transform → left/top, then light-sync incident cords only (no full board redraw).
         if (moved) {
-            syncCodexEdgesAroundNodeIds(dragIds);
+            syncCodexEdgesAroundNodeIds(dragIds, { hideElbows: true });
             api.scheduleCodexEdgeNodeMaskSync?.();
         }
         s.codexActiveDragNodeIds.clear();
@@ -166,8 +169,10 @@ function beginActualNodeDrag(prep, firstMoveEv) {
         el.removeEventListener('lostpointercapture', onLost);
         if (moved) {
             api.applyOctilinearSnapOnDragRelease(dragIds);
-            // Snap may move nodes again — light-sync once more, still no full redraw.
-            syncCodexEdgesAroundNodeIds(dragIds);
+        }
+        // Shoulders stay hidden through the drag, then return only if the bend still qualifies.
+        syncCodexEdgesAroundNodeIds(dragIds);
+        if (moved) {
             api.scheduleCodexEdgeNodeMaskSync?.();
             bases.forEach(({ el: nodeEl }) => {
                 api.markNodeVisualUnsaved(nodeEl);

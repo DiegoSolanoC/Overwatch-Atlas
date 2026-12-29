@@ -8,7 +8,7 @@ import {
     isCodexNodeInVirtualViewport
 } from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
 import { hydrateCodexPortraitImagesInViewport } from '../lazy-images/CodexImageLazyLoad.js';
-import { syncCodexEditEdgeLayerToViewport } from '../redraw/CodexEdgeRedraw.js';
+import { syncCodexEditEdgeLayerToViewport } from '../redraw/CodexEdgeRedraw.js?v=cf9';
 
 /** @type {CodexVirtualScrollRuntime|null} */
 let _rt = null;

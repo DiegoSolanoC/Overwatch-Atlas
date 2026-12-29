@@ -13,7 +13,7 @@ import {
     heroNamesLooselyEqualCodex
 } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
 import { CODEX_TARGETED_LINK_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
-import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import { stopCordAnimAndClearCordPacketState } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
 import {
     buildAllowedBioNodeIdsForTargetedSeed,

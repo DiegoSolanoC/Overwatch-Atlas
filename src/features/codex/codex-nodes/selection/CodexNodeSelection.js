@@ -3,8 +3,8 @@ import { api } from '../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../codex-canvas/core/canvasSession.js';
 import { CODEX_WORLD_H, CODEX_WORLD_W } from '../../codex-data/persistence/CodexLayoutConstants.js';
 import { playSoundEffect, updateAppStatus, userConfirms } from '../../codex-canvas/bridge/CodexAppBridge.js';
-import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
-import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
+import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { capOpts, DOUBLE_RIGHT_MS, CODEX_JUNCTION_PREVIEW_DATA_URI, MAX_SUGGEST, CODEX_DEBUG_UI_PREF_KEY_LEGACY, CODEX_MODE_PREF_KEY } from '../../codex-canvas/core/canvasConstants.js';
 import {
     CODEX_NODE_BG_DEFAULT,

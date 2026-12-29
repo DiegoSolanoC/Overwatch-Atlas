@@ -13,33 +13,33 @@ import {
     appendEdgeGlowFilter,
     appendSoftPacketGlowFilter
 } from '../../codex-node-drawing/svg/CodexCordSvgElements.js';
-import '../../codex-edge-cords/canvas/CodexEdgeStore.js?v=cf6';
-import '../../codex-edge-cords/junction/CodexJunctionOps.js';
+import '../../codex-edge-cords/canvas/CodexEdgeStore.js?v=cf9';
+import '../../codex-edge-cords/junction/CodexJunctionOps.js?v=cf9';
 import '../../codex-controls-ui/camera/coords/CodexWorldCoords.js';
-import '../../codex-controls-ui/camera/transform/CodexViewTransform.js';
-import '../../codex-controls-ui/camera/gestures/CodexViewGestures.js';
-import '../../codex-data/save/CodexLayoutSave.js?v=cf5';
-import '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf5';
-import '../../codex-data/load/CodexLayoutLoad.js?v=cf5';
-import '../../codex-data/import-export/CodexLayoutImportExport.js?v=cf5';
-import '../../codex-nodes/filters/CodexNodeFilters.js?v=cf5';
-import '../../codex-nodes/selection/CodexNodeSelection.js';
-import '../../codex-nodes/placement/CodexNodePlacement.js';
+import '../../codex-controls-ui/camera/transform/CodexViewTransform.js?v=cf9';
+import '../../codex-controls-ui/camera/gestures/CodexViewGestures.js?v=cf9';
+import '../../codex-data/save/CodexLayoutSave.js?v=cf9';
+import '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf9';
+import '../../codex-data/load/CodexLayoutLoad.js?v=cf9';
+import '../../codex-data/import-export/CodexLayoutImportExport.js?v=cf9';
+import '../../codex-nodes/filters/CodexNodeFilters.js?v=cf9';
+import '../../codex-nodes/selection/CodexNodeSelection.js?v=cf9';
+import '../../codex-nodes/placement/CodexNodePlacement.js?v=cf9';
 import '../../codex-nodes/cull/CodexNodeDomCull.js';
 import '../../codex-controls-ui/toolbar/CodexToolbar.js';
 import '../../codex-nodes/picker/CodexNodePicker.js';
 import '../mode/shell/CodexCanvasShell.js';
-import '../../codex-controls-ui/input/pointer/CodexPointerInput.js';
-import { registerCodexVirtualScrollRuntime, unregisterCodexVirtualScrollRuntime, clearCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import '../../codex-controls-ui/input/pointer/CodexPointerInput.js?v=cf9';
+import { registerCodexVirtualScrollRuntime, unregisterCodexVirtualScrollRuntime, clearCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { registerCodexBioPreviewRuntime, unregisterCodexBioPreviewRuntime, previewBioCodexArchiveLinkDiff } from '../../codex-bio-archive-sync/preview/CodexCanvasBioSyncPreview.js';
 import { registerCodexBioArchiveEdgeSyncRuntime, syncCodexEdgesFromBioArchiveConnections, unregisterCodexBioArchiveEdgeSyncRuntime } from '../../codex-bio-archive-sync/reconcile/CodexBioArchiveEdgeSync.js';
-import { registerCodexEdgeRedrawRuntime, unregisterCodexEdgeRedrawRuntime, redrawCodexEdges, redrawCodexEdgesDuringLoad, scheduleRedrawCodexEdges, clearCodexEdgeRedrawSchedule } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf5';
+import { registerCodexEdgeRedrawRuntime, unregisterCodexEdgeRedrawRuntime, redrawCodexEdges, redrawCodexEdgesDuringLoad, scheduleRedrawCodexEdges, clearCodexEdgeRedrawSchedule } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import { registerCodexCordPacketRuntime, unregisterCodexCordPacketRuntime, stopCordAnimAndClearCordPacketState } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
 import {
     disconnectCodexImageObserver,
     hydrateCodexPortraitImagesInViewport,
 } from '../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
-import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf5';
+import { codexFiltersActive } from '../../codex-nodes/filters/CodexNodeFilterMatch.js?v=cf9';
 import { terminateCodexJsonParseWorker } from '../../codex-data/load/CodexJsonParseWorker.js';
 import { serializeCodexLayoutSnapshot } from '../../codex-data/persistence/CodexLayoutSerialization.js';
 import { CODEX_ZOOM_INITIAL } from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
@@ -57,7 +57,7 @@ import {
     initCodexBioConnectionDockTimelineListener,
     refreshCodexBioConnectionTimelineIndex,
 } from '../../codex-bio-archive-sync/timeline/codexBioConnectionDockTimeline.js?v=cf6';
-import { applyCodexTimelineRangeVisualRefresh } from '../../codex-bio-archive-sync/timeline/CodexTimelineRangeSync.js?v=cf6';
+import { applyCodexTimelineRangeVisualRefresh } from '../../codex-bio-archive-sync/timeline/CodexTimelineRangeSync.js?v=cf9';
 import {
     initCodexFactionPortraitLookListener,
     teardownCodexFactionPortraitLookListener,
@@ -293,6 +293,7 @@ export function initCodexCanvas(rootElement) {
         codexNodeElById: api.codexNodeElById,
         getNodeCenterWorldPx: api.getNodeCenterWorldPx,
         syncCodexEdgeNodeMaskDom: api.syncCodexEdgeNodeMaskDom,
+        refreshElbowsAroundNodeIds: api.refreshCodexElbowsAroundNodeIds,
         getViewZoom: () => s.codexViewZoom,
         getVisualPrefs: () => s.codexVisualPrefs,
         getDoubleRightMs: () => DOUBLE_RIGHT_MS,
@@ -490,5 +491,5 @@ export function destroyCodexCanvas() {
 }
 
 export { previewBioCodexArchiveLinkDiff };
-export { saveCodexLayout } from '../../codex-data/save/CodexLayoutSave.js?v=cf5';
+export { saveCodexLayout } from '../../codex-data/save/CodexLayoutSave.js?v=cf9';
 export { syncCodexEdgesFromBioArchiveConnections };

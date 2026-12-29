@@ -2,8 +2,8 @@
 import { api } from '../../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../../codex-canvas/core/canvasSession.js';
 import { CODEX_SCALE_MAX, CODEX_SCALE_MIN } from '../../../codex-nodes/placement/CodexNodePortraitMetrics.js';
-import { syncCodexEdgesAroundNodeIds } from '../../../codex-node-drawing/redraw/CodexEdgeDragSync.js';
-import { redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { syncCodexEdgesAroundNodeIds } from '../../../codex-node-drawing/redraw/CodexEdgeDragSync.js?v=cf9';
+import { redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 
 /**
  * Scale changes only move incident cord endpoints / masks — avoid wiping the full edges SVG.

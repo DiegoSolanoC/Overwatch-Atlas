@@ -151,7 +151,7 @@ export class ModeOrchestrator {
 
     async _ensureCodexModeService() {
         if (window.CodexModeService?.enterCodexMode) return window.CodexModeService;
-        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js?v=6');
+        await import('../../codex/codex-canvas/mode/mode-entry/CodexModeService.js?v=9');
         return window.CodexModeService || null;
     }
 

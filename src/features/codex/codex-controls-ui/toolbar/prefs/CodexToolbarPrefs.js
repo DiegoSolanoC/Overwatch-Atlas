@@ -14,12 +14,12 @@ import {
     CODEX_VISUAL_PREFS_KEY,
     normalizeCodexVisualPrefs
 } from '../../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
-import { redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import {
     fillMissingCodexViewNodesChunked,
     scheduleUpdateCodexVirtualScroll,
     updateCodexVirtualScroll
-} from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+} from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { applyCodexModeDockToggles } from '../../stage/CodexDockToggles.js';
 import { setCodexBoardBusy } from '../../../codex-canvas/ui/CodexBoardBusy.js';
 

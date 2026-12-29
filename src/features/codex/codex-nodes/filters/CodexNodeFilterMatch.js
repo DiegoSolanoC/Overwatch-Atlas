@@ -8,7 +8,7 @@ import {
     buildCodexPruneAwareBranchGraphForSeedIds,
     buildCodexUndirectedAdjacency,
     shortestPathNodeIds,
-} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf5';
+} from '../../codex-controls-ui/stage/CodexTargetedSelection.js?v=cf9';
 import { buildAllowedBioNodeIdsBySeedIds } from '../../codex-controls-ui/stage/codexTargetedSelectionAllowlist.js?v=cf5';
 import {
     isCodexConnectionPairPruned,

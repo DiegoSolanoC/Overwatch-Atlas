@@ -2,7 +2,7 @@
 import { api } from '../../../codex-canvas/core/codexCanvasApi.js';
 import { s } from '../../../codex-canvas/core/canvasSession.js';
 import { DRAG_THRESHOLD_PX } from '../viewport/CodexCanvasTuning.js';
-import { clearCodexEdgeRedrawSchedule } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { clearCodexEdgeRedrawSchedule } from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import {
     cancelCodexEditViewportSettle,
     scheduleCodexEditViewportSettle,

@@ -22,7 +22,7 @@ import {
     syncCodexEdgesAroundNodeIds,
     syncCodexEdgesDuringNodeDrag,
     unregisterCodexEdgeDragSyncRuntime,
-} from './CodexEdgeDragSync.js';
+} from './CodexEdgeDragSync.js?v=cf9';
 import {
     appendCodexEdgeNodeMaskForElement,
     createCodexEdgeNodeMaskShell,
@@ -56,14 +56,14 @@ let edgeRedrawScheduleTimer = 0;
 /** @type {number} */
 let edgeDragSyncRaf = 0;
 
-const CODEX_LOAD_REDRAW_CHUNK = 96;
+const CODEX_LOAD_REDRAW_CHUNK = 180;
 /** View mode: larger chunks — no mask build, so we can paint cords faster. */
-const CODEX_LOAD_REDRAW_CHUNK_VIEW = 220;
+const CODEX_LOAD_REDRAW_CHUNK_VIEW = 280;
 const CODEX_LOAD_REDRAW_PROGRESS_EVERY = 64;
-const CODEX_LOAD_MASK_CHUNK = 128;
-const CODEX_LOAD_DOM_CULL_CHUNK = 32;
-const CODEX_LOAD_YIELD_WORK_BUDGET = 160;
-const CODEX_LOAD_YIELD_WORK_BUDGET_VIEW = 480;
+const CODEX_LOAD_MASK_CHUNK = 160;
+const CODEX_LOAD_DOM_CULL_CHUNK = 48;
+const CODEX_LOAD_YIELD_WORK_BUDGET = 280;
+const CODEX_LOAD_YIELD_WORK_BUDGET_VIEW = 560;
 
 const CONNECTION_LOAD_PHASE_SPAN = {
     plan: 0.32,
@@ -77,11 +77,7 @@ let _loadSavedNodeMap = null;
 
 function yieldCodexLoadRedraw() {
     return new Promise((resolve) => {
-        if (typeof requestIdleCallback === 'function') {
-            requestIdleCallback(() => resolve(), { timeout: 16 });
-        } else {
-            requestAnimationFrame(resolve);
-        }
+        requestAnimationFrame(() => resolve());
     });
 }
 
@@ -899,6 +895,7 @@ export function registerCodexEdgeRedrawRuntime(rt) {
         getTargetedSelectionVisibleIds: rt.getTargetedSelectionVisibleIds,
         getTargetedSelectionVisibleEdgeKeys: rt.getTargetedSelectionVisibleEdgeKeys,
         syncCodexEdgeNodeMaskDom: rt.syncCodexEdgeNodeMaskDom,
+        refreshElbowsAroundNodeIds: rt.refreshElbowsAroundNodeIds,
     });
 }
 
@@ -959,7 +956,7 @@ export function redrawCodexEdges(opts = {}) {
     if (dragIds.size > 0 && !forceRedraw) {
         // Any active node drag must stay on the light path — a full wipe freezes ~1k junctions.
         syncCodexEdgesDuringNodeDrag()
-            || syncCodexEdgesAroundNodeIds(dragIds, { syncMasks: false });
+            || syncCodexEdgesAroundNodeIds(dragIds, { syncMasks: false, hideElbows: true });
         return;
     }
 

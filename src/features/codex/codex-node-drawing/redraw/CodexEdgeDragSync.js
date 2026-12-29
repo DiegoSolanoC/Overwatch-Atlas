@@ -4,15 +4,6 @@
  */
 
 import { codexUnorderedPairKey } from '../../codex-edge-cords/topology/CodexGraphPrimitives.js';
-import {
-    CODEX_ELBOW_BEARING_TOL_DEG,
-    CODEX_ELBOW_PARALLELOGRAM_ARM_PX,
-} from '../../codex-controls-ui/camera/viewport/CodexCanvasTuning.js';
-import {
-    classifyCodexSegmentAxisOrDiagonal,
-    codexElbowParallelogramPoints,
-    codexWaypointIsSimpleCorner,
-} from '../junction-decor/CodexJunctionElbowParallelograms.js';
 
 /** @type {CodexEdgeDragSyncRuntime|null} */
 let _rt = null;
@@ -21,6 +12,7 @@ let _rt = null;
  * @typedef {object} CodexEdgeDragSyncRuntime
  * @property {() => HTMLElement|null} getRoot
  * @property {() => { fromId: string, toId: string }[]} getEdges
+ * @property {() => { id: string, kind?: string, x: number, y: number, scale?: number }[]} [getCodexAllNodes]
  * @property {() => Set<string>} getActiveDragNodeIds
  * @property {() => boolean} getDragUseLightSync
  * @property {(v: boolean) => void} setDragUseLightSync
@@ -31,6 +23,7 @@ let _rt = null;
  * @property {() => Set<string>} [getTargetedSelectionVisibleIds]
  * @property {() => Set<string>} [getTargetedSelectionVisibleEdgeKeys]
  * @property {() => boolean} [syncCodexEdgeNodeMaskDom]
+ * @property {(nodeIds: Iterable<string>|Set<string>, edges?: { fromId: string, toId: string }[]) => void} [refreshElbowsAroundNodeIds]
  */
 
 /**
@@ -88,14 +81,6 @@ function setLineEndpoints(line, x1, y1, x2, y2) {
 }
 
 /**
- * @param {{ x: number, y: number }[]} pts
- * @returns {string}
- */
-function pointsToAttr(pts) {
-    return pts.map((p) => `${p.x},${p.y}`).join(' ');
-}
-
-/**
  * @param {SVGSVGElement} svg
  * @param {Set<string>} dragIds
  * @param {{ fromId: string, toId: string }[]} edges
@@ -136,17 +121,14 @@ function syncDraggedEdgeSegments(svg, dragIds, edges) {
 }
 
 /**
+ * Hide shoulders that touch the edited nodes. They come back only after release,
+ * and only when the bend still meets the axis ↔ diagonal shoulder rules.
  * @param {SVGSVGElement} svg
  * @param {Set<string>} dragIds
- * @param {{ fromId: string, toId: string }[]} edges
  */
-function syncDraggedJunctionElbows(svg, dragIds, edges) {
+function hideDraggedJunctionElbows(svg, dragIds) {
     const contentRoot = svg.querySelector('.codex-edges-masked');
     if (!contentRoot) return;
-
-    const arm = CODEX_ELBOW_PARALLELOGRAM_ARM_PX;
-    const tolDeg = CODEX_ELBOW_BEARING_TOL_DEG;
-    const seen = new Set();
 
     contentRoot.querySelectorAll('g[data-codex-elbow-junction]').forEach((group) => {
         const jId = group.getAttribute('data-codex-elbow-junction');
@@ -160,38 +142,7 @@ function syncDraggedJunctionElbows(svg, dragIds, edges) {
         ) {
             return;
         }
-
-        const key = `${inFrom}\x1e${jId}\x1e${outTo}`;
-        if (seen.has(key)) return;
-        seen.add(key);
-
-        if (!codexWaypointIsSimpleCorner(jId, edges)) return;
-
-        const elJ = _rt.codexNodeElById(jId);
-        const elA = _rt.codexNodeElById(inFrom);
-        const elB = _rt.codexNodeElById(outTo);
-        if (!elJ || !elA || !elB) return;
-
-        const cJ = _rt.getNodeCenterWorldPx(elJ);
-        const cA = _rt.getNodeCenterWorldPx(elA);
-        const cB = _rt.getNodeCenterWorldPx(elB);
-        const dxIn = cJ.x - cA.x;
-        const dyIn = cJ.y - cA.y;
-        const dxOut = cB.x - cJ.x;
-        const dyOut = cB.y - cJ.y;
-        const clsIn = classifyCodexSegmentAxisOrDiagonal(dxIn, dyIn, tolDeg);
-        const clsOut = classifyCodexSegmentAxisOrDiagonal(dxOut, dyOut, tolDeg);
-        if (clsIn !== 'axis' && clsIn !== 'diag') return;
-        if (clsOut !== 'axis' && clsOut !== 'diag') return;
-        if (clsIn === clsOut) return;
-
-        const pts = codexElbowParallelogramPoints(cJ.x, cJ.y, dxIn, dyIn, dxOut, dyOut, arm);
-        if (!pts) return;
-
-        const pointsStr = pointsToAttr(pts);
-        group.querySelectorAll('polygon').forEach((poly) => {
-            poly.setAttribute('points', pointsStr);
-        });
+        group.style.display = 'none';
     });
 }
 
@@ -199,7 +150,7 @@ function syncDraggedJunctionElbows(svg, dragIds, edges) {
  * In-place cord + elbow sync for a set of nodes (scale changes, light drag).
  * Skips full alpha-mask rebuild during frequent updates — callers schedule mask sync on drag end.
  * @param {Iterable<string>|Set<string>} nodeIds
- * @param {{ syncMasks?: boolean }} [opts]
+ * @param {{ syncMasks?: boolean, hideElbows?: boolean }} [opts]
  * @returns {boolean} True when geometry was updated in-place (skip full redraw).
  */
 export function syncCodexEdgesAroundNodeIds(nodeIds, opts = {}) {
@@ -216,7 +167,11 @@ export function syncCodexEdgesAroundNodeIds(nodeIds, opts = {}) {
 
     const edges = getEdgesForDragSync();
     syncDraggedEdgeSegments(svg, idSet, edges);
-    syncDraggedJunctionElbows(svg, idSet, edges);
+    if (opts.hideElbows === true) {
+        hideDraggedJunctionElbows(svg, idSet);
+    } else {
+        _rt.refreshElbowsAroundNodeIds?.(idSet, edges);
+    }
     if (opts.syncMasks === true) {
         _rt.syncCodexEdgeNodeMaskDom?.();
     }
@@ -234,5 +189,5 @@ export function syncCodexEdgesDuringNodeDrag() {
     if (!dragIds.size) return false;
 
     // Never rebuild the full portrait alpha mask every pointer frame — that alone freezes the board.
-    return syncCodexEdgesAroundNodeIds(dragIds, { syncMasks: false });
+    return syncCodexEdgesAroundNodeIds(dragIds, { syncMasks: false, hideElbows: true });
 }

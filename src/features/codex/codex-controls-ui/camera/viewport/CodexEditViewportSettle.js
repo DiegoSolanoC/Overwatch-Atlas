@@ -2,11 +2,11 @@
 import { s } from '../../../codex-canvas/core/canvasSession.js';
 import { api } from '../../../codex-canvas/core/codexCanvasApi.js';
 import { setCodexBoardBusy } from '../../../codex-canvas/ui/CodexBoardBusy.js';
-import { updateCodexVirtualScrollChunked } from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { updateCodexVirtualScrollChunked } from '../../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import {
     redrawCodexEdges,
     syncCodexEditEdgeLayerToViewport,
-} from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+} from '../../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import { hydrateCodexPortraitImagesInViewport } from '../../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
 import { applyCodexCordPacketAnimPref } from '../../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
 

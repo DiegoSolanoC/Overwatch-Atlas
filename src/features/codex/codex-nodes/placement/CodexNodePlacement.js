@@ -8,9 +8,9 @@ import { applyLocationFlagBioHighlight, getEventManager, playSoundEffect, update
 import { CODEX_FRAME_PATH, CODEX_IMG_BASE_PX, CODEX_JUNCTION_BASE_PX, CODEX_SCALE_MAX, CODEX_SCALE_MIN, codexCountryFlagSrc, normalizeCodexCountryKey, resolveCodexNodeScale } from './CodexNodePortraitMetrics.js';
 import { codexFrameVariantForId, codexHexRotationDegreesForId } from './CodexNodeVisualHash.js';
 import { observeCodexImage } from '../../codex-node-drawing/lazy-images/CodexImageLazyLoad.js';
-import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+import { redrawCodexEdges, refreshCodexEdgesAfterLocalEdit } from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import { animateCodexNodeHoverMaskScale, readCodexNodeHoverVisualScale } from '../../codex-node-drawing/svg/CodexNodeFrameSvg.js';
-import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+import { scheduleUpdateCodexVirtualScroll } from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 import { capOpts, DOUBLE_RIGHT_MS } from '../../codex-canvas/core/canvasConstants.js';
 import {
     isCodexNodeBgDefault,

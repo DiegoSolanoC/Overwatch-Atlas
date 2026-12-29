@@ -115,7 +115,7 @@ import {
     registerCodexEdgeRedrawRuntime,
     scheduleRedrawCodexEdges,
     unregisterCodexEdgeRedrawRuntime
-} from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js';
+} from '../../codex-node-drawing/redraw/CodexEdgeRedraw.js?v=cf9';
 import {
     codexStopCordAnimRafOnly,
     deleteCodexCordPacketStateForKey,
@@ -125,7 +125,7 @@ import {
     syncCodexCordPacketState,
     unregisterCodexCordPacketRuntime
 } from '../../codex-node-drawing/packets/CodexCordPacketAnimation.js';
-import { appendCodexJunctionElbowParallelograms as appendCodexJunctionElbowParallelogramsCore } from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js';
+import { appendCodexJunctionElbowParallelograms as appendCodexJunctionElbowParallelogramsCore } from '../../codex-node-drawing/junction-decor/CodexJunctionElbowParallelograms.js?v=cf9';
 import {
     previewBioCodexArchiveLinkDiff,
     registerCodexBioPreviewRuntime,
@@ -137,5 +137,5 @@ import {
     scheduleUpdateCodexVirtualScroll,
     unregisterCodexVirtualScrollRuntime,
     updateCodexVirtualScroll
-} from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js';
+} from '../../codex-node-drawing/virtual-scroll/CodexVirtualScroll.js?v=cf9';
 
