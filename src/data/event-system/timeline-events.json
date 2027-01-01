@@ -30151,6 +30151,11 @@
           "locationName": "",
           "country": "Efi,",
           "reasoning": "Sets the Luft Akan guard to patrol the Watchpoint"
+        },
+        {
+          "locationName": "",
+          "country": "Mansour,",
+          "reasoning": "Objects to Overwatch's handling of Gibraltar security"
         }
       ],
       "secondaryCountryPlaces": [
@@ -30211,7 +30216,7 @@
         {
           "locationName": "",
           "country": "D.va, D.mon,",
-          "reasoning": "On leave to spend the holidays with the MEKA Squad"
+          "reasoning": "Hana is on leave to spend the holidays with the MEKA Squad"
         }
       ],
       "factionFilterPlaces": [
@@ -30235,12 +30240,17 @@
         {
           "locationName": "",
           "country": "Efi, Athena,",
-          "reasoning": ""
+          "reasoning": "Join the rest in the celebration"
         },
         {
           "locationName": "",
           "country": "Benicio, Sam,",
           "reasoning": "Among the several guests"
+        },
+        {
+          "locationName": "",
+          "country": "King, Overlord, Casino,",
+          "reasoning": "Celebrate the Holidays with Hana"
         }
       ],
       "secondaryCountryPlaces": [
