@@ -29739,7 +29739,7 @@
     },
     {
       "name": "All That Follows",
-      "description": "No description available.",
+      "description": "Having lost most of their ground in Italy to Vendetta's fall, the newly reformed Talon under Doomfist's command convened at Grimsvötn, and Doctrine documented the meetings that took place between the loyalists and the betrayers, and the pandemonium that followed. Both groups alike had their grievances with Doctor Tamuka, particularly over his choice to free all prisoners without strings attached, but there was more tension between the sinners and the devoted. \n\nDr. O'Derain lost most of her best test subjects, as Sombra refused to let her work in Sigma again, and both the Widowmaker and the Reaper resisted further testing beyond the basic care required to keep their conditions stable. Maximilien worried about further investigation into his plotting behind the scenes and what restrictions may be placed onto him, but even more so about the possibility of Vendetta's escape, as she will surely come to strike him down. Among the chaos, Doctrine noticed Mauga, enjoying the chaotic outburst as much as him.\n\nBut Akande cared little for their betrayal since the opportunities they presented him with allowed them all to evolve, reclaiming the fortress where they were meeting that day, one that Doctrine was slowly reshaping into their own image. As the meeting ended, a shared understanding lingered in the new council. Every setback would be used to forge the strength to move forward, and those unable to evolve would not be needed.",
       "locationType": "earth",
       "lat": 64.3984222,
       "lon": -17.3178863,
@@ -29752,10 +29752,13 @@
         {
           "locationName": "Watchpoint: Grímsvötn, Iceland",
           "country": "Iceland",
-          "reasoning": ""
+          "reasoning": "Talon reconvenes at the stolen Watchpoint: as their new base"
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Talon troops seen moving into Watchpoint: Grímsvötn",
+        "Watchpoint: Grímsvötn prisonners released by Talon"
+      ],
       "sources": [
         {
           "text": "All that Follows",
@@ -29770,56 +29773,56 @@
         {
           "locationName": "",
           "country": "Doctrine,",
-          "reasoning": ""
+          "reasoning": "Acting as Doomfist's right hand man"
         },
         {
           "locationName": "",
           "country": "Doomfist,",
-          "reasoning": ""
+          "reasoning": "Calls for everyone to evolve past their setbacks"
         },
         {
           "locationName": "",
           "country": "Widowmaker, Sombra, Reaper,",
-          "reasoning": ""
+          "reasoning": "Protest Doctrine's choices"
         },
         {
           "locationName": "",
-          "country": "Moira, Mauga,",
-          "reasoning": ""
+          "country": "Moira,",
+          "reasoning": "Angered at the lost of her test subjects"
         },
         {
           "locationName": "",
           "country": "Sigma,",
-          "reasoning": ""
+          "reasoning": "Still under Talon's eye but guarded by Sombra"
         },
         {
           "locationName": "",
-          "country": "Vendetta,",
-          "reasoning": ""
+          "country": "Mauga,",
+          "reasoning": "Relishes in the chaos of the meeting"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Talon Empire,",
-          "reasoning": ""
+          "reasoning": "Fully appropriates Watchpoint: Grímsvötn"
         },
         {
           "locationName": "",
           "country": "Helix Securities,",
-          "reasoning": ""
+          "reasoning": "Fails to reclaim Watchpoint: Grímsvötn"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Maximillien,",
-          "reasoning": ""
+          "reasoning": "Scared of what would happen to him after his betrayal"
         },
         {
           "locationName": "",
           "country": "Sven,",
-          "reasoning": ""
+          "reasoning": "Presummably released by Talon"
         }
       ],
       "commentary": [
@@ -29903,7 +29906,7 @@
     },
     {
       "name": "Terms of Justice",
-      "description": "No description available.",
+      "description": "Following the final round of talks in Zurich, Sojourn fully anticipated the IJC to continue their ruling to shut Overwatch down and was prepared to take full legal responsibility as their leader. She had led herself get carried away by her emotions during her speech at the summit, but she stood by what she said, remembering the words Jack told her when she started with Overwatch. She asked her what she thought made a good leader. Without hesitation, she told him sticking to protocol was a key to success, but he said he would always choose saving lives over following the rules.\n\nAll the agents began to pack up, two different drop-ships would split them between those traveling east and west of the strait. They each said their last goodbyes, some made plans to keep in contact or even go together. Vivian worried about many of them. Juno and Mizuki for example, had no real home to return to. Winston and Echo intended to stay at Gibraltar, having found it to be their home, but it was uncertain if the IJC would even let them stay behind after Talon's breach. But right as everyone was getting ready to depart, Vivian got word in her comms of a UN drop-ship arriving at the hangar.\n\nSecretary General Osei arrived at Watchpoint: and asked Vivian to join her on a walk through the base, where she informed Vivian that the IJC elected to renew Overwatch's charter. After the collaboration in Grand Mesa, the IJC determined that merging Overwatch onto Helix as an International thread response division would do both organizations good. Vivian was quite conflicted. While it meant they could continue operating, Helix was far stricter and unforgiving with its agents than the IJC ever was. By the time Osei left, Sojourn found everyone had stalled their departure awaiting her, and while the future of Helix was uncertain, it wouldn't stop them from celebrating the fact that, after so many years, Overwatch was truly, officially back.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -29915,12 +29918,15 @@
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "The IJC renews Overwatch's charter as part of Helix",
           "lat": 36.1407517,
           "lon": -5.345374
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "The IJC renovates Overwatch's charter under Helix supervision",
+        "Watchpoint: Gibraltar set for renovation following the IJC's new charter"
+      ],
       "sources": [
         {
           "text": "Terms of Justice",
@@ -29939,41 +29945,51 @@
         {
           "locationName": "",
           "country": "Sojourn,",
-          "reasoning": ""
+          "reasoning": "Is informed of the IJC's decision by Osei"
         },
         {
           "locationName": "",
-          "country": "Winston, Tracer, Echo,",
-          "reasoning": ""
+          "country": "Winston, Echo,",
+          "reasoning": "Staying at Gibraltar no matter what"
         },
         {
           "locationName": "",
-          "country": "Cassidy, Mizuki, D.va,",
-          "reasoning": ""
+          "country": "Cassidy,",
+          "reasoning": "Thanks Vivian for bouching for him"
         },
         {
           "locationName": "",
-          "country": "Sierra, Anran, Juno, Wuyang,",
-          "reasoning": ""
+          "country": "Juno, Mizuki,",
+          "reasoning": "Left without nowhere to go"
+        },
+        {
+          "locationName": "",
+          "country": "Tracer, Ana, Reinhardt, Sierra, Pharah, Brigitte, Jetpack Cat, Mercy, Mei, Zarya, Baptiste, D.va, Anran, Wuyang, Bastion, Lúcio, Orisa,",
+          "reasoning": "Prepare to go home before the news of the Renewal"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch, Helix Securities,",
-          "reasoning": ""
+          "reasoning": "Overwatch is absorbed onto Helix"
         },
         {
           "locationName": "",
           "country": "IJC,",
-          "reasoning": ""
+          "reasoning": "Renews overwatchs charter"
+        },
+        {
+          "locationName": "",
+          "country": "Efi",
+          "reasoning": "Prepares to go home before the news of the Renewal"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Osai,",
-          "reasoning": ""
+          "reasoning": "Anounces to Vivian that Overwatch is back"
         }
       ],
       "commentary": [
@@ -30021,7 +30037,7 @@
     },
     {
       "name": "No Easy Answers",
-      "description": "No description available.",
+      "description": "It had been eighteen months since the start of the Null Sector invasion, and it seemed like the world had already forgotten. With Null Sector's sudden retreat into the shadows being followed by Vendetta's conquest, it captured the attention of the media across the globe, and the mystery of the thousands of kidnapped Omnics remained unsolved. There was not many left actively looking into the case as a priority, but Hudson was still looking. It was hard to keep his spirits up, still grieving Rigby, and he would do so no matter the cost.\n\nWhile the world moved on, he continued digging, hiring a smuggler to get ahold of a neural suppressor device, rare to come by since the sentinels ran away with most subjugated Omnics. The only issue is that, for all his talents for dealing with people, Hudson was not much of a tech person. That was Rigby's job, so if he wanted to crack the code behind Null Sector's plans, he would need some help across the pond. With nothing to lose, he traveled to London, where he arranged a deal with the local Phreaks, previous cooperators in his investigations.\n\nTouch-Up and Susie began working on breaking through the device's code, but while they got it unlocked, the data it showed seemed random, another dead end. But Hudson refused to let go of his shot in the dark, and while the rest of the Phreaks rested for the night, he began burning oil, manually reviewing the data to find any useful clue it might have. Susie remained at his side, empathizing with his cause as a fellow Omnic who lost a lot of mates in the Invasion as well. Among the chaos, she found a recurrent geotag in the files, directing to Monaco. It was not much, but if Null Sector had any business in Monte Carlo, Hudson knew of a guy who would be in the know, and it was time to pay him a visit.",
       "locationType": "earth",
       "lat": 51.5074456,
       "lon": -0.1277653,
@@ -30034,31 +30050,33 @@
         {
           "locationName": "",
           "country": "Hudson,",
-          "reasoning": ""
+          "reasoning": "Stays awake overnight looking for clues in the data"
         },
         {
           "locationName": "",
           "country": "Hazard,",
-          "reasoning": ""
+          "reasoning": "Cooperates with Hudson to help find Null Sector"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "London, United Kingdom",
           "country": "United Kingdom",
-          "reasoning": "",
+          "reasoning": "The Phreaks help Hudson crack Null Sector's code",
           "lat": 51.5074456,
           "lon": -0.1277653
         },
         {
           "locationName": "New York City, United States",
           "country": "United States",
-          "reasoning": "",
+          "reasoning": "Hudson hires a smuggler to adquire a Null Sector device",
           "lat": 40.7579554,
           "lon": -73.9855319
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Mysterious smuggler steals cargo contained confiscated Null Sector device"
+      ],
       "sources": [
         {
           "text": "Shot in the Dark",
@@ -30077,30 +30095,30 @@
         {
           "locationName": "",
           "country": "The Phreaks,",
-          "reasoning": ""
+          "reasoning": "Contracted by Hudson to help crack Null Sector's code"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Susannah, Touch Up,",
-          "reasoning": ""
+          "reasoning": "Decode the Subjugator head clamp"
         },
         {
           "locationName": "",
           "country": "Revel, Jackdaw,",
-          "reasoning": ""
+          "reasoning": "Cooperate with Hudson to help find Null Sector"
         },
         {
           "locationName": "",
           "country": "Maximillien,",
-          "reasoning": ""
+          "reasoning": "Seemignly in the know of Null Sector's plans"
         }
       ]
     },
     {
       "name": "Reformation",
-      "description": "No description available.",
+      "description": "With the integration of Overwatch into Helix Securities, the IJC arranged a meeting with General Mansour in the Iberian Peninsula, the man in charge of supervising all Overwatch operations going forward. Sojourn hoped that the general might have a soft spot for fellow Helix operatives, so she sent Sierra and Fareeha to act as official liaisons and ease down tensions between both groups.\n\nUnder his command, Watchpoint: Gibraltar was renovated, repairing the damage left from the Talon attack, and upgrading its defensive systems with new premier Ironclad turrets' courtesy of the Lindholms and Bastion. This also came with intensive updates to Athena's systems and databases, as well as deploying the Luft Akan army as airborne patrols. But in spite of all of these improvements, General Mansour had several objections about the reliance the group had on not just machinery, but its Omnic and artificial agents. \n\nAs a crisis veteran, he was skeptical of Omnics and machines even at his advanced age, and this caused him to clash with Overwatch leadership on several occasions, as Echo Orisa and Bastion had proven to be valuable assets to the team, and they wouldn't stand for any discrimination towards them. Fareeha was also more than comfortable calling out the hypocrisy in calling Overwatch incompetent over the loss of Gibraltar given Helix's own failures over the years, from Oasis, Cairo, Riyadh, Grímsvötn and even Grand Mesa. Be it disagreements over Omnics or the lengthy expenses on peanut butter and cat food, Helix and Overwatch had already started off on the wrong foot.",
       "locationType": "earth",
       "lat": 39.8963997,
       "lon": -4.4974366,
@@ -30113,48 +30131,45 @@
         {
           "locationName": "",
           "country": "Sierra, Pharah,",
-          "reasoning": ""
+          "reasoning": "Sent by Sojourn as liaisons"
         },
         {
           "locationName": "",
-          "country": "Torbjörn,",
-          "reasoning": ""
+          "country": "Torbjörn, Bastion,",
+          "reasoning": "Upgrading Gibraltar with Ironclad tech"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
-          "country": "Helix Securities, Overwatch,",
-          "reasoning": ""
-        },
-        {
-          "locationName": "",
-          "country": "Ironclad Guild,",
-          "reasoning": ""
+          "country": "Helix Securities, Overwatch, Ironclad Guild,",
+          "reasoning": "Worling together to upgrade Gibraltar"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Efi,",
-          "reasoning": ""
+          "reasoning": "Sets the Luft Akan guard to patrol the Watchpoint"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "Iberian Peninsula, Spain",
           "country": "Spain,",
-          "reasoning": ""
+          "reasoning": "Overwatch coordinates with General Mansour"
         },
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "Remodelations begin to  upgrade the Watchpoint",
           "lat": 36.1407517,
           "lon": -5.345374
         }
       ],
-      "headlines": [],
+      "headlines": [
+        "Ironclad unveils new security turrets and Airborn defense squadron"
+      ],
       "sources": [
         {
           "text": "The Leap",
@@ -30168,7 +30183,7 @@
     },
     {
       "name": "The Leap",
-      "description": "No description available.",
+      "description": "One of Overwatch's meetings with Captain Mansour was abruptly interrupted by Lena, but despite of her anxious appearance, it wasn't a Talon or Null Sector attack. Much like the year prior, Overwatch was organizing another holiday party with the families of every agent, and with Emily on the way, Lena was ready to make her move. After considering it for a long time, she decided she would ask for her hand in marriage at the party. \n\nFareeha and Sierra supported her fully as the first person to know. Both of them had tragically sad love lives, with Sierra's obsession with uncovering Soldier: 00 being a deal-breaker with any girl or guy she brought home. Fareeha didn't have it much better, in spite of her annoyance at the constant flirting between Reinheart and her mom, she too longed for something serious, but the last time she had something real, it was an undercover Talon agent in the Raptora Unit. Seeing someone as messy as Lena manage to make it so far inspired both, and they were fully onboard to help her prepare for a grand proposal while everyone else was busy with the holiday preparations.\n\nAs the guest arrived, Emily went out looking for Lena, and Sierra redirected her to a private corner decorated for perfection. Lena opened her proposal expressing how, in spite of how much she struggled to live in the present, the thing that always kept her grounded, through every hiccup, was Emily. But as she reached for the ring she noticed it was not in her suit. She was ready to recall the past and go get it, but Emily stopped her in her tracks. Lena was always one to leap before she looked, and Emily was always one step ahead, ready to catch her. In truth, she had a ring prepared to propose herself. The two of them walked into the main lobby, announcing the news to everyone before the celebrations started.",
       "locationType": "earth",
       "lat": 36.1407517,
       "lon": -5.345374,
@@ -30181,36 +30196,41 @@
         {
           "locationName": "",
           "country": "Tracer,",
-          "reasoning": ""
+          "reasoning": "Proposes to Emily and becomes engage"
         },
         {
           "locationName": "Overwatch",
           "country": "Sojourn, Cassidy, Reinhardt, Ana, Bastion, Brigitte, Winston, Lúcio,  Echo, Juno, Anran, Wuyang, Jetpack Cat, Mizuki, Baptiste, Mei, Zarya, Mercy, Sierra, Orisa",
-          "reasoning": ""
+          "reasoning": "Celebrating the holidays with family"
         },
         {
           "locationName": "",
           "country": "Genji,",
-          "reasoning": ""
+          "reasoning": "Visiting from Japan to be present for Lena's proposal"
+        },
+        {
+          "locationName": "",
+          "country": "D.va, D.mon,",
+          "reasoning": "On leave to spend the holidays with the MEKA Squad"
         }
       ],
       "factionFilterPlaces": [
         {
           "locationName": "",
           "country": "Overwatch,",
-          "reasoning": ""
+          "reasoning": "Overwatch invites family for another holiday party"
         },
         {
           "locationName": "",
           "country": "M.E.K.A Squad,",
-          "reasoning": ""
+          "reasoning": "Spending the Holidays  together with Hana"
         }
       ],
       "npcFilterPlaces": [
         {
           "locationName": "",
           "country": "Emily,",
-          "reasoning": ""
+          "reasoning": "Proposes to Lena after she forgot the ring"
         },
         {
           "locationName": "",
@@ -30220,14 +30240,14 @@
         {
           "locationName": "",
           "country": "Benicio, Sam,",
-          "reasoning": ""
+          "reasoning": "Among the several guests"
         }
       ],
       "secondaryCountryPlaces": [
         {
           "locationName": "Watchpoint: Gibraltar",
           "country": "Gibraltar",
-          "reasoning": "",
+          "reasoning": "Lena proposes to Emily at the Holiday Party",
           "lat": 36.1407517,
           "lon": -5.345374
         }
